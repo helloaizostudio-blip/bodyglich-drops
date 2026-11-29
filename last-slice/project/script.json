@@ -1,0 +1,67 @@
+{
+ "title": "The Last Slice",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25,
+ "outro": 0.6,
+ "gap": 0.24,
+ "sources": [
+  "Original comedy script (fiction)."
+ ],
+ "lines": [
+  {
+   "text": "There's been one slice of cake on my grandparents' table since 2003.",
+   "caps": "There's been | one *slice | of cake | on the table | since *2003."
+  },
+  {
+   "text": "Nobody will take the last slice.",
+   "caps": "*Nobody | will take | the *last slice."
+  },
+  {
+   "text": "Grandpa won't take it, in case Grandma wants it.",
+   "caps": "*Grandpa | won't take it, | in case | *Grandma | wants it."
+  },
+  {
+   "text": "Grandma won't take it, in case Grandpa wants it.",
+   "caps": "*Grandma | won't take it, | in case | *Grandpa | wants it."
+  },
+  {
+   "text": "So they cut it in half. And in half again.",
+   "caps": "So they | cut it | in *half. | And in half | *again."
+  },
+  {
+   "text": "It is now 41 crumbs.",
+   "caps": "It is now | *41 | crumbs."
+  },
+  {
+   "text": "It has its own chair.",
+   "caps": "It has | its own | *chair."
+  },
+  {
+   "text": "Grandpa says goodnight to it.",
+   "caps": "Grandpa says | *goodnight | to it."
+  },
+  {
+   "text": "It came on holiday with us.",
+   "caps": "It came | on *holiday | with us."
+  },
+  {
+   "text": "Then, on Sunday... a dog walked in.",
+   "caps": "Then, on | *Sunday... | a *dog | walked in."
+  },
+  {
+   "text": "The dog ate every single crumb.",
+   "caps": "The dog | ate *every | single | *crumb.",
+   "gap": 0.45
+  },
+  {
+   "text": "Except one.",
+   "caps": "*Except | one.",
+   "gap": 0.55
+  },
+  {
+   "text": "Out of respect.",
+   "caps": "Out of | *respect."
+  }
+ ]
+}

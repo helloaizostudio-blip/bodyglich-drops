@@ -1,0 +1,84 @@
+{
+ "duration": 33.703,
+ "estimated": true,
+ "lines": [
+  {
+   "i": 0,
+   "text": "There's been one slice of cake on my grandparents' table since 2003.",
+   "start": 0.25,
+   "end": 4.25
+  },
+  {
+   "i": 1,
+   "text": "Nobody will take the last slice.",
+   "start": 4.49,
+   "end": 6.49
+  },
+  {
+   "i": 2,
+   "text": "Grandpa won't take it, in case Grandma wants it.",
+   "start": 6.73,
+   "end": 9.89
+  },
+  {
+   "i": 3,
+   "text": "Grandma won't take it, in case Grandpa wants it.",
+   "start": 10.13,
+   "end": 13.29
+  },
+  {
+   "i": 4,
+   "text": "So they cut it in half. And in half again.",
+   "start": 13.53,
+   "end": 17.183
+  },
+  {
+   "i": 5,
+   "text": "It is now 41 crumbs.",
+   "start": 17.423,
+   "end": 19.09
+  },
+  {
+   "i": 6,
+   "text": "It has its own chair.",
+   "start": 19.33,
+   "end": 20.997
+  },
+  {
+   "i": 7,
+   "text": "Grandpa says goodnight to it.",
+   "start": 21.237,
+   "end": 22.903
+  },
+  {
+   "i": 8,
+   "text": "It came on holiday with us.",
+   "start": 23.143,
+   "end": 25.143
+  },
+  {
+   "i": 9,
+   "text": "Then, on Sunday... a dog walked in.",
+   "start": 25.383,
+   "end": 28.197
+  },
+  {
+   "i": 10,
+   "text": "The dog ate every single crumb.",
+   "start": 28.437,
+   "end": 30.437
+  },
+  {
+   "i": 11,
+   "text": "Except one.",
+   "start": 30.887,
+   "end": 31.553
+  },
+  {
+   "i": 12,
+   "text": "Out of respect.",
+   "start": 32.103,
+   "end": 33.103
+  }
+ ]
+}
