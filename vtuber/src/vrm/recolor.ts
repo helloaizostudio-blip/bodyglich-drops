@@ -15,9 +15,11 @@ export interface Look {
   choker: boolean;
   /** glossy metallic sheen on the clothes */
   metallic: boolean;
+  /** small, big-headed chibi body */
+  chibi: boolean;
 }
 
-export const defaultLook: Look = { hair: '', eyes: '', top: '', bottom: '', shoes: '', skin: '', headphones: false, buns: false, choker: false, metallic: false };
+export const defaultLook: Look = { hair: '', eyes: '', top: '', bottom: '', shoes: '', skin: '', headphones: false, buns: false, choker: false, metallic: false, chibi: false };
 /** The look a fresh install starts with: pale blue bob with buns, blue eyes, white outfit, headphones. */
 export const initialLook: Look = { ...defaultLook, hair: '#8cc3e6', eyes: '#3d86d8', top: '#f6f6fb', bottom: '#eceaf4', headphones: true, buns: true };
 export type LookPart = 'hair' | 'eyes' | 'top' | 'bottom' | 'shoes' | 'skin';

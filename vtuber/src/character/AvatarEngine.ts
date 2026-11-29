@@ -48,6 +48,8 @@ export class AvatarEngine {
   private lastAzimuth: number | null = null;
   private show: { cues: TimedCue[]; t: number; next: number; duration: number; restore: Settings['expression'] } | null = null;
   private mouthTrack: { levels: number[]; fps: number; t: number } | null = null;
+  private chibiAmount = 0;
+  private chibiVelocity = 0;
   /** When true the engine only advances through {@link step} (offline reel rendering). */
   manual = false;
   readonly lipSync = new LipSync();
@@ -169,6 +171,8 @@ export class AvatarEngine {
     this.stage.scene.add(rig.root);
     this.expressions.setSupportCheck((n) => rig.supports(n));
     rig.setLook?.(settings.get().look);
+    this.chibiAmount = 0;
+    this.chibiVelocity = 0;
     rig.setLookTarget(this.lookTarget);
     // Settle one frame so bones/anchors are valid before framing.
     rig.setPose(this.pose);
@@ -265,6 +269,7 @@ export class AvatarEngine {
         if (cue.kind === 'gesture') this.gestures.play(cue.name);
         else if (cue.kind === 'expression') settings.set({ expression: cue.name });
         else if (cue.kind === 'camera') settings.set({ cameraPreset: cue.preset });
+        else if (cue.kind === 'form') this.transform(cue.form === 'toggle' ? undefined : cue.form === 'chibi');
       }
       if (sh.t >= sh.duration) {
         settings.set({ expression: sh.restore });
@@ -391,6 +396,23 @@ export class AvatarEngine {
         0,
         -Math.sin(az) * ow + fbm(this.time * 0.43, 23) * breeze,
       );
+      // Chibi transformation: a springy morph with a little overshoot and a puff of hearts.
+      const chibiTarget = s.look.chibi ? 1 : 0;
+      if (Math.abs(chibiTarget - this.chibiAmount) > 0.001 || Math.abs(this.chibiVelocity) > 0.01) {
+        const h = Math.min(dt, 1 / 30);
+        this.chibiVelocity += ((chibiTarget - this.chibiAmount) * 90 - this.chibiVelocity * 12) * h;
+        this.chibiAmount += this.chibiVelocity * h;
+        if (Math.abs(chibiTarget - this.chibiAmount) <= 0.001 && Math.abs(this.chibiVelocity) <= 0.01) {
+          this.chibiAmount = chibiTarget;
+          this.chibiVelocity = 0;
+          rig.settlePhysics?.();
+        }
+        rig.setChibi?.(this.chibiAmount);
+        this.anchors = rig.getAnchors();
+        this.cam.setAnchors(this.anchors);
+        this.cam.frame(s.cameraPreset);
+        this.sparkles.points.position.copy(this.anchors.head);
+      }
       rig.setWind?.(this.wind);
       rig.setFace(w);
       rig.setGesture?.(g.active ? g : null);
@@ -404,6 +426,17 @@ export class AvatarEngine {
     this.stage.render(this.cam.camera);
     // Same task as the render, so the WebGL buffer is still valid for copying.
     for (const fn of this.afterRender) fn(this.canvas);
+  }
+
+  /** Switch between her normal and chibi bodies (no argument = toggle), with a puff of hearts. */
+  transform(chibi?: boolean) {
+    const look = settings.get().look;
+    const next = chibi ?? !look.chibi;
+    if (next === look.chibi) return;
+    settings.set({ look: { ...look, chibi: next } });
+    const origin = this.anchors?.chest.clone() ?? new THREE.Vector3(0, 1.1, 0);
+    origin.z += 0.15;
+    this.hearts.burst(origin, this.cam.camera);
   }
 
   /** Play a gesture from the library (queued if one is already running). */

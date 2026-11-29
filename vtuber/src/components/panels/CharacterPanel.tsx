@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Card, Seg, Switch } from '../ui';
 import { settings, status, toast } from '../../state/store';
 import { useStore } from '../../state/createStore';
+import { withEngine } from '../../hooks/engine';
 import { describeError } from '../../utils/errors';
 import { loadModelUrl, loadUserModel, resetToPlaceholder, SAMPLE_VRM_URL } from '../../vrm/modelLibrary';
 import { defaultLook, initialLook, type Look, type LookPart } from '../../vrm/recolor';
@@ -172,6 +173,7 @@ export function CharacterPanel() {
           ))}
           <Switch label="Headphones" checked={look.headphones} onChange={(v) => settings.set({ look: { ...look, headphones: v } })} />
           <Switch label="Hair buns" checked={look.buns} onChange={(v) => settings.set({ look: { ...look, buns: v } })} />
+          <Switch label="Chibi form" checked={look.chibi} onChange={(v) => withEngine((e) => e.transform(v))} />
           <Switch label="Choker" checked={look.choker} onChange={(v) => settings.set({ look: { ...look, choker: v } })} />
           <Switch label="Metallic clothes" checked={look.metallic} onChange={(v) => settings.set({ look: { ...look, metallic: v } })} />
           <p className="hint">Colours are repainted onto her textures, so shading and patterns are kept. Shapes (hairstyle, face, outfit) come from the VRM file.</p>

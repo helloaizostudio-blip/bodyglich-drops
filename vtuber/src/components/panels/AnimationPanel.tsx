@@ -17,6 +17,12 @@ export function AnimationPanel() {
   };
   return (
     <>
+      <Card title="Transform">
+        <button className="btn primary" onClick={() => withEngine((e) => e.transform())}>
+          ✨ {s.look.chibi ? 'Back to normal' : 'Turn chibi'}
+        </button>
+        <p className="hint">Switches between her normal body and a small, big-headed chibi form. In scripts: <code>[chibi]</code>, <code>[tall]</code> or <code>[transform]</code>.</p>
+      </Card>
       <Card title="Gestures">
         <div className="grid2">
           {GESTURE_NAMES.map((name) => (

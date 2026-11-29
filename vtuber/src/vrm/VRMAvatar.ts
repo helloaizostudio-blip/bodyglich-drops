@@ -296,9 +296,12 @@ export class VRMAvatar implements AvatarRig {
 
     const S = arm.upper.getWorldPosition(this.vS);
     // Target wrist position (blend of two anchored offsets).
-    const T = this.anchorPos(goal.anchor, arm, this.vT).add(this.charDir(goal.pos, arm, this.v1).multiplyScalar(s));
+    // Targets around the head move out with it when the head is enlarged (chibi form).
+    const reach1 = goal.anchor === 'head' ? this.headK : 1;
+    const reach2 = goal.anchor2 === 'head' ? this.headK : 1;
+    const T = this.anchorPos(goal.anchor, arm, this.vT).add(this.charDir(goal.pos, arm, this.v1).multiplyScalar(s * reach1));
     if (goal.mix > 0) {
-      const T2 = this.anchorPos(goal.anchor2, arm, this.v2).add(this.charDir(goal.pos2, arm, this.v1).multiplyScalar(s));
+      const T2 = this.anchorPos(goal.anchor2, arm, this.v2).add(this.charDir(goal.pos2, arm, this.v1).multiplyScalar(s * reach2));
       T.lerp(T2, goal.mix);
     }
     // Clamp to reach.
@@ -351,6 +354,51 @@ export class VRMAvatar implements AvatarRig {
       const handLocal = this.q3.copy(lowerWorld).invert().multiply(handWorld);
       arm.hand.quaternion.slerp(handLocal, w);
     }
+  }
+
+  // --- chibi form -----------------------------------------------------------
+  private chibi = 0;
+  /** how much bigger the head is than normal (IK scales head-relative targets by this) */
+  private headK = 1;
+  private legLength = 0;
+
+  /**
+   * Morph between her normal proportions (0) and a chibi body (1): the whole
+   * figure shrinks, the head grows, legs shorten and thicken and the hands get
+   * bigger. Done by scaling bones, so it works on any humanoid VRM and all
+   * gestures keep working.
+   */
+  setChibi(amount: number) {
+    const k = Math.min(1.2, Math.max(0, amount));
+    if (Math.abs(k - this.chibi) < 1e-4) return;
+    this.chibi = k;
+    const mix = (to: number) => 1 + (to - 1) * k;
+    const raw = (n: VRMHumanBoneName) => this.vrm.humanoid.getRawBoneNode(n);
+    if (!this.legLength) {
+      const lower = this.bone('leftLowerLeg');
+      const foot = this.bone('leftFoot');
+      this.legLength = (lower?.position.length() ?? 0.4) + (foot?.position.length() ?? 0.4);
+    }
+    const body = mix(0.56);
+    const legY = mix(0.5);
+    const legXZ = mix(1.3);
+    this.headK = mix(2.25);
+    this.root.scale.setScalar(body);
+    raw('head')?.scale.setScalar(this.headK);
+    for (const side of ['left', 'right'] as const) {
+      raw(`${side}UpperLeg`)?.scale.set(legXZ, legY, legXZ);
+      // undo most of the squash on the feet so they stay shoe-shaped
+      raw(`${side}Foot`)?.scale.set(mix(1.15) / legXZ, mix(0.8) / legY, mix(1.15) / legXZ);
+      raw(`${side}Hand`)?.scale.setScalar(mix(1.3));
+      raw(`${side}UpperArm`)?.scale.set(1, mix(1.25), mix(1.25));
+    }
+    // Shorter legs would leave her floating: lower the figure so her feet stay on the floor.
+    this.root.position.y = -this.legLength * (1 - legY) * body;
+  }
+
+  /** Call once a chibi transition has finished so hair physics settles from the new shape. */
+  settlePhysics() {
+    this.vrm.springBoneManager?.reset();
   }
 
   // --- appearance -----------------------------------------------------------

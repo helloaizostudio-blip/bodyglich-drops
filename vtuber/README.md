@@ -58,6 +58,13 @@ with the *Blue idol* preset (pale blue hair, blue eyes, white outfit, headphones
 model's own colours. Shapes (hairstyle, face, outfit, body) and the rendering style come from the VRM file and
 can't be changed here.
 
+More in the same panel: a choker, a metallic sheen for clothes, the *Silver suit* and *Streetwear* presets, and a
+*Room* background (Camera → Background; `public/backgrounds/room.jpg`, an AI-generated room with no people).
+
+**Chibi form:** *Motion → Transform* (or the *Chibi form* switch, `engine.transform()`, or `[chibi]` / `[tall]` /
+`[transform]` in a script) morphs her into a small, big-headed body and back. It scales bones rather than swapping
+models, so every gesture keeps working and it applies to any humanoid VRM.
+
 ## Motion, gestures and scripted reels
 
 **Gestures** (*Motion → Gestures*): wave, flying kiss, peace, thumbs up, point, thinking, giggle, shy, cheer, clap,

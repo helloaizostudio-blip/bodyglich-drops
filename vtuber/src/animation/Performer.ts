@@ -9,14 +9,16 @@ import { GESTURE_NAMES, type GestureName } from './gestures';
  * Text is what she says; `[tags]` are stage directions that fire when the
  * speech reaches that point. Tags can be a gesture (wave, kiss, peace…), an
  * expression (happy, sad, surprised…), a camera framing (face, bust, upper,
- * full) or `[pause 0.6]`. Add `@seconds` to pin
+ * full), a body form (chibi, tall, transform) or `[pause 0.6]`. Add `@seconds` to pin
  * a tag to an exact time: `[kiss@3.2]`.
  */
 export type Cue =
   | { kind: 'gesture'; name: GestureName; at: number; time?: number }
   | { kind: 'expression'; name: ExpressionName; at: number; time?: number }
   | { kind: 'pause'; seconds: number; at: number; time?: number }
-  | { kind: 'camera'; preset: 'face' | 'bust' | 'upper' | 'full'; at: number; time?: number };
+  | { kind: 'camera'; preset: 'face' | 'bust' | 'upper' | 'full'; at: number; time?: number }
+  /** switch body form: chibi, tall, or toggle */
+  | { kind: 'form'; form: 'chibi' | 'tall' | 'toggle'; at: number; time?: number };
 
 export interface ParsedScript {
   /** the spoken words, with the tags removed */
@@ -79,6 +81,8 @@ export function parseScript(src: string): ParsedScript {
     if (gesture) cues.push({ kind: 'gesture', name: gesture, at, time });
     else if ((EXPRESSION_NAMES as readonly string[]).includes(key)) cues.push({ kind: 'expression', name: key as ExpressionName, at, time });
     else if (key === 'face' || key === 'bust' || key === 'upper' || key === 'full') cues.push({ kind: 'camera', preset: key, at, time });
+    else if (key === 'chibi' || key === 'tall') cues.push({ kind: 'form', form: key, at, time });
+    else if (key === 'transform') cues.push({ kind: 'form', form: 'toggle', at, time });
     else unknown.push(raw);
   }
   text += src.slice(last);

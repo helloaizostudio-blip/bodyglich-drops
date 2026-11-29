@@ -37,6 +37,9 @@ export interface AvatarRig {
   setWind?(wind: THREE.Vector3): void;
   /** Recolour hair, eyes, skin and clothes (VRM avatars). */
   setLook?(look: Look): void;
+  /** Blend between the normal body (0) and the chibi body (1). */
+  setChibi?(amount: number): void;
+  settlePhysics?(): void;
   getHandPosition?(side: 'left' | 'right', out: THREE.Vector3): THREE.Vector3;
   dispose(): void;
 }
