@@ -1,0 +1,40 @@
+{
+ "title": "How Doctors Pull a Clot Out of Your Brain",
+ "voice": "elevenlabs:TX3LPaxmHKxFdv7VOQHJ",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.12,
+ "music": "tension",
+ "sources": [
+  "Saver JL (2006). 'Time is brain\u2014quantified.' Stroke 37:263-266: in a typical large-vessel ischaemic stroke, about 1.9 million neurons are lost each minute untreated",
+  "Mechanical thrombectomy: a catheter is passed from an artery in the groin (or wrist) up to the blocked brain artery; a stent retriever (wire-mesh device) is opened inside the clot to grab it, and the clot is pulled out, restoring blood flow (NHS, 'Stroke - Treatment'; American Stroke Association)",
+  "DAWN trial: Nogueira et al. (2018), NEJM 378:11-21 - thrombectomy benefited selected patients 6 to 24 hours after stroke onset"
+ ],
+ "lines": [
+  {
+   "text": "Every minute of a stroke, your brain loses about two million neurons. Here's how doctors pull the clot out."
+  },
+  {
+   "text": "A blood clot is jammed inside an artery in your brain."
+  },
+  {
+   "text": "So doctors slide a thin tube from your groin, all the way up into your head."
+  },
+  {
+   "text": "They push a tiny mesh cage right through the clot,"
+  },
+  {
+   "text": "it grabs the clot, and they pull it out."
+  },
+  {
+   "text": "Blood floods back into the brain."
+  },
+  {
+   "text": "And here's the twist. For some patients, it can still work up to a full day after the stroke."
+  },
+  {
+   "text": "Could you spot a stroke? Tell me below."
+  }
+ ]
+}
