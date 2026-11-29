@@ -15,10 +15,12 @@ Scripts live in `scripts/` next to this file. Call them by full path; they need 
 | `render.mjs <project>` | Renders `<project>/index.html` to `out/film.mp4`. `--contact`, `--at`, `--strip a,b` for stills |
 | `sound.mjs <project>` | Builds `sounds/audio.wav` from `sounds/cues.json` (synthesized SFX + the user's music) |
 | `lib/motion.js` | Easing, tween, keys, spring, stagger, split (mask reveals), seeded rng, noise, beat helpers |
-| `lib/kit.js` | Bigger moves: `whip` camera + `mountBlur`, `zoomTo` screen-in-screen, `typeOn`, `drawVoxels`/`buildOrder`/`island`, `mountCode` wall, `mountGrain` |
+| `lib/kit.js` | Bigger moves: `whip` camera + `mountBlur`, `zoomTo` screen-in-screen, `typeOn`, `drawVoxels`/`buildOrder`/`island`, `mountCode` wall, `mountGrain`; soft style: `softWords`/`focusIn`, `scatter`, `orbit`, `mountPixels` |
 | `template/` | A working 9s vertical film with sound. Copy it to start; render it first if anything breaks |
 | `examples/prompt-to-world/` | 7s landscape: typed prompt over a code wall, voxel island build, pull-out through a monitor |
 | `references/reel-playbook.md` | The fast captioned explainer-reel format (hook, dive, set pieces, collapse, inversion, ask): structure, style spec, move-to-helper map. **Read it when the user wants "that kind of video" or a tool/idea explainer** |
+| `references/soft-promo-playbook.md` | The calm, light product-promo format (small type that focuses in, chat bubbles, scattered cards, glow logo). **Read it for an app, service or brand launch that should feel premium rather than loud** |
+| `examples/soft-promo/` | 9s landscape in that style: chat bubble, card scatter, glow lockup |
 
 ## 1. Get the reference onto disk first
 
@@ -47,6 +49,21 @@ Write the analysis as a **style spec**, not a description:
 - Sound: tempo, where whooshes and hits land relative to the moves
 
 Match the **language** (pacing, type scale, move set, palette logic), never the content. Do not copy the reference's words, logo, characters, footage or music.
+
+### Pick the style before the storyboard
+
+Two house styles are documented from analysed references. Choose one (or analyse a new reference) and say which:
+
+| | Explainer reel (`reel-playbook.md`) | Soft promo (`soft-promo-playbook.md`) |
+|---|---|---|
+| For | an idea, a tool, a how-it-works, a hot take | an app, a service, a brand |
+| Ground | dark, warm, spotlit, grain | light, empty, clean |
+| Type | huge condensed caps, boxed punch word, mono labels | small sentence-case grotesk |
+| Arrival | mask reveals, stamps, springs | words focusing in |
+| Transition | whip-pan with blur | hard cut between grounds |
+| Sound | whooshes, hits, beat-cut | soft bed, ticks |
+
+The craft rules below are written for the first; the soft playbook lists where it deliberately differs.
 
 ## 2. Brief and storyboard
 

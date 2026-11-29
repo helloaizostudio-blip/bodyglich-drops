@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Soft promo</title>
+<!-- Soft product-promo style: chat bubble that focuses in, cards scattering round a line, glow logo lockup. -->
+<style>
+  :root { --ground:#EEEEEF; --ink:#16181D; --dim:#6B7280; --blue:#3D8FE8; }
+  html, body { margin:0; background:var(--ground); overflow:hidden; }
+  #frame { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--ground);
+           font-family:"Inter Display", Inter, sans-serif; color:var(--ink); letter-spacing:-.022em; }
+  #frame > * { position:absolute; }
+  #bubble { left:520px; top:430px; width:980px; padding:44px 54px; box-sizing:border-box; background:#fff; border-radius:34px;
+            font-size:46px; font-weight:450; line-height:1.3; box-shadow:0 20px 60px rgba(20,30,60,.08); transform-origin:0 50%; }
+  #dot { left:400px; top:470px; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFD9B8, #F2A46B); }
+  #line { left:0; width:1920px; top:486px; text-align:center; font-size:84px; font-weight:500; }
+  .card { width:150px; height:150px; border-radius:22px; box-shadow:0 14px 40px rgba(20,30,60,.16); }
+  #glow { left:460px; top:240px; width:1000px; height:600px; border-radius:50%; background:radial-gradient(closest-side, rgba(110,170,255,.55), rgba(110,170,255,0)); }
+  #logo { left:0; width:1920px; top:430px; text-align:center; font-size:190px; font-weight:600; letter-spacing:-.05em; color:var(--blue); }
+  #tag { left:0; width:1920px; top:680px; text-align:center; font-size:44px; font-weight:450; color:var(--dim); }
+</style>
+<div id="frame">
+  <div id="dot"></div>
+  <div id="bubble">Hey, can someone help me book a slot for tomorrow?</div>
+  <div id="cards"></div>
+  <div id="line">answered every single time</div>
+  <div id="glow"></div>
+  <div id="logo">Yourbrand</div>
+  <div id="tag">Your one calm line goes here.</div>
+</div>
+<script type="module">
+import { ease, tween, range, spring, lerp } from '/lib/motion.js';
+import { softWords, focusIn, scatter } from '/lib/kit.js';
+
+window.FILM = { duration: 9, fps: 30, width: 1920, height: 1080, shots: [{ still: 2.0 }, { still: 5.0 }, { still: 8.2 }] };
+const $ = id => document.getElementById(id);
+const T = { chat: 0, line: 3.0, logo: 6.2 };
+const bubble = softWords($('bubble')), line = softWords($('line')), tag = softWords($('tag')), logo = softWords($('logo'));
+const TINTS = ['#BFD9F5', '#F6D2C0', '#CDE8D3', '#E3D4F4', '#F8E4B0', '#C9E3EF'];
+const cards = scatter(12, { seed: 8 }).map((p, i) => { const d = document.createElement('div'); d.className = 'card';
+  d.style.cssText = `position:absolute;left:${p.x}px;top:${p.y}px;background:linear-gradient(150deg, ${TINTS[i % 6]}, #fff)`;
+  $('cards').appendChild(d); return { d, ...p }; });
+
+window.seek = t => {
+  // 1. a message arrives: avatar pops, bubble grows from it, words focus in, everything drifts left and blurs away
+  const leave = ease.inCubic(range(t, T.line - 0.45, T.line - 0.05));
+  $('dot').style.transform = `scale(${spring(t, 0.1, { freq: 2.6, damp: 0.65 }) * (1 - leave)})`;
+  $('bubble').style.transform = `translateX(${-60 * leave}px) scale(${tween(t, 0.3, 0.55, 0.9, 1)})`;
+  $('bubble').style.opacity = range(t, 0.3, 0.5) * (1 - leave);
+  focusIn(bubble, t, 0.55, { gap: 0.11 });
+
+  // 2. one calm line; cards bloom outward from the centre around it, then are pulled back in
+  focusIn(line, t, T.line + 0.1, { gap: 0.09, out: T.logo - 0.5 });
+  cards.forEach(({ d, x, y, r, s, rank: dist }) => {
+    const a = ease.outExpo(range(t, T.line + 0.35 + dist * 0.35, T.line + 1.2 + dist * 0.35));
+    const b = ease.inExpo(range(t, T.logo - 0.6, T.logo - 0.1));
+    const k = a * (1 - b);                                   // 0 at centre, 1 at rest
+    d.style.transform = `translate(${(885 - x) * (1 - k)}px,${(465 - y) * (1 - k) + Math.sin(t * 0.9 + x) * 6}px) rotate(${r * k}deg) scale(${s * lerp(0.2, 1, k)})`;
+    d.style.opacity = Math.min(1, k * 3);
+  });
+
+  // 3. logo lockup inside a breathing glow, tagline focuses in, held
+  const g = ease.outCubic(range(t, T.logo - 0.1, T.logo + 0.9));
+  $('glow').style.opacity = g * (0.85 + 0.15 * Math.sin(t * 1.4));
+  $('glow').style.transform = `scale(${lerp(0.5, 1, g)})`;
+  focusIn(logo, t, T.logo + 0.05, { blur: 26, rise: 0, dur: 0.8 });
+  $('logo').style.transform = `scale(${tween(t, T.logo, 2.8, 1.08, 1, ease.outCubic)})`;
+  focusIn(tag, t, T.logo + 0.9, { gap: 0.07 });
+};
+window.seek(0);
+</script>
