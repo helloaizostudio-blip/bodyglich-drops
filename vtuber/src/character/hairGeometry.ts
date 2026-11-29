@@ -30,7 +30,7 @@ export function buildHairGeometry(strands: StrandSpec[], samples = 22, radial = 
   for (const s of strands) {
     const curve = new THREE.CatmullRomCurve3(s.points, false, 'centripetal');
     const base = pos.length / 3;
-    const tint = 0.92 + Math.random() * 0.16;
+    const tint = 0.9 + Math.random() * 0.2;
     for (let i = 0; i <= samples; i++) {
       const t = i / samples;
       curve.getPointAt(t, p);
@@ -54,7 +54,9 @@ export function buildHairGeometry(strands: StrandSpec[], samples = 22, radial = 
         pos.push(v.x, v.y, v.z);
         nor.push(n.x, n.y, n.z);
         tArr.push(t);
-        const shadeV = (0.78 + 0.35 * t) * tint;
+        // Root→tip gradient plus an "angel ring" highlight band around the crown.
+        const ring = Math.exp(-Math.pow((v.y - 0.058) / 0.011, 2)) * 0.32;
+        const shadeV = (0.74 + 0.3 * t) * tint + ring;
         col.push(shadeV, shadeV, shadeV);
       }
     }

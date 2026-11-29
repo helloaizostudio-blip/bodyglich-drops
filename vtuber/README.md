@@ -13,7 +13,12 @@ npm run build      # typecheck + production build into dist/
 
 ## The avatar: you need a VRM file
 
-**No production character is bundled.** Without a model the app shows a clearly labelled **procedural
+**Default avatar:** `public/models/aiko.vrm` is VRoid's *AvatarSample_A* and loads automatically on first run.
+It is not CC0: it is free to use under VRoid's sample-model conditions
+(https://vroid.pixiv.help/hc/en-us/articles/4402394424089), so read them before streaming commercially.
+Uploading another model, or pressing *Use placeholder*, replaces it and is remembered.
+
+If that file is missing the app shows a clearly labelled **procedural
 placeholder** (stylised bust, canvas-drawn anime eyes, tapered hair strands, headphones). It exists only so you
 can test the animation, expression and lip-sync pipeline. It is not a finished premium avatar.
 

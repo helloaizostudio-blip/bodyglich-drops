@@ -144,7 +144,7 @@ export class AvatarEngine {
     this.avatar?.dispose();
     this.avatar = rig;
     rig.root.rotation.y = (rig.baseYaw ?? 0) + THREE.MathUtils.degToRad(settings.get().modelRotation);
-    this.stage.setLightScale(rig.kind === 'vrm' ? 0.4 : 1);
+    this.stage.setLook(rig.kind);
     this.stage.scene.add(rig.root);
     this.expressions.setSupportCheck((n) => rig.supports(n));
     rig.setLookTarget(this.lookTarget);
@@ -251,7 +251,8 @@ export class AvatarEngine {
       w.blinkLeft = lerp(bl, track.weights.blinkLeft ?? 0, tc);
       w.blinkRight = lerp(bl, track.weights.blinkRight ?? 0, tc);
     } else {
-      const suppress = clamp((w.surprised ?? 0) * 0.8 + clamp((w.happy ?? 0) - 0.8) * 4);
+      // Smiles already close the eyes on most models; blinking on top over-closes the lids.
+      const suppress = clamp((w.surprised ?? 0) * 0.8 + ((w.happy ?? 0) - 0.4) * 3);
       w.blink = this.blink.update(dt, suppress);
     }
 

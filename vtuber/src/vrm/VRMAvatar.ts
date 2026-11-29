@@ -16,6 +16,8 @@ export class VRMAvatar implements AvatarRig {
   /** VRM 0.x normalized bones are mirrored about Y, so X/Z rotations flip sign. */
   private readonly flip: number;
   private available = new Set<string>();
+  /** Standard name → the model's own differently-cased clip (e.g. VRoid's custom "Surprised"). */
+  private alias = new Map<string, string>();
   private lastSet = new Set<string>();
   private rest = new Map<string, THREE.Quaternion>();
   private tmpEuler = new THREE.Euler();
@@ -28,6 +30,11 @@ export class VRMAvatar implements AvatarRig {
     this.flip = isV0 ? -1 : 1;
     const mgr = vrm.expressionManager;
     if (mgr) for (const e of mgr.expressions) this.available.add(e.expressionName);
+    for (const want of WANTED) {
+      if (this.available.has(want)) continue;
+      const match = [...this.available].find((n) => n.toLowerCase() === want.toLowerCase());
+      if (match) this.alias.set(want, match);
+    }
 
     const meta = vrm.meta as unknown as Record<string, unknown>;
     const metaName = (meta.name ?? meta.title) as string | undefined;
@@ -43,7 +50,7 @@ export class VRMAvatar implements AvatarRig {
       license,
       supported: [...this.available].sort(),
       missing: [
-        ...WANTED.filter((n) => !this.available.has(n)),
+        ...WANTED.filter((n) => !this.supports(n)),
       ],
       springBones: springCount,
     };
@@ -64,12 +71,23 @@ export class VRMAvatar implements AvatarRig {
       b.rotation.set(x * this.flip, y, z * this.flip);
       this.rest.set(name, b.quaternion.clone());
     };
-    set('leftUpperArm', 0, 0, -1.2);
-    set('rightUpperArm', 0, 0, 1.2);
-    set('leftLowerArm', 0, -0.25, 0);
-    set('rightLowerArm', 0, 0.25, 0);
-    set('leftHand', 0, 0, -0.1);
-    set('rightHand', 0, 0, 0.1);
+    set('leftUpperArm', 0.05, 0, -1.24);
+    set('rightUpperArm', 0.05, 0, 1.24);
+    set('leftLowerArm', 0, -0.3, -0.08);
+    set('rightLowerArm', 0, 0.3, 0.08);
+    set('leftHand', 0, 0, -0.08);
+    set('rightHand', 0, 0, 0.08);
+    // Loosely curled fingers instead of flat, splayed hands.
+    for (const side of ['left', 'right'] as const) {
+      const dir = side === 'left' ? -1 : 1;
+      for (const finger of ['Index', 'Middle', 'Ring', 'Little']) {
+        const base = finger === 'Index' ? 0.18 : finger === 'Middle' ? 0.24 : finger === 'Ring' ? 0.3 : 0.36;
+        set(`${side}${finger}Proximal` as VRMHumanBoneName, 0, 0, dir * base);
+        set(`${side}${finger}Intermediate` as VRMHumanBoneName, 0, 0, dir * (base + 0.12));
+        set(`${side}${finger}Distal` as VRMHumanBoneName, 0, 0, dir * base * 0.7);
+      }
+      set(`${side}ThumbProximal` as VRMHumanBoneName, 0, dir * 0.25, 0);
+    }
     for (const n of ['hips', 'spine', 'chest', 'upperChest', 'neck', 'head', 'leftShoulder', 'rightShoulder'] as VRMHumanBoneName[]) {
       const b = this.bone(n);
       if (b) this.rest.set(n, b.quaternion.clone());
@@ -77,7 +95,7 @@ export class VRMAvatar implements AvatarRig {
   }
 
   supports(expression: string) {
-    return this.available.has(expression);
+    return this.available.has(expression) || this.alias.has(expression);
   }
 
   setFace(weights: FaceWeights) {
@@ -85,7 +103,8 @@ export class VRMAvatar implements AvatarRig {
     if (!mgr) return;
     for (const name of this.lastSet) if (!(name in weights)) mgr.setValue(name, 0);
     this.lastSet.clear();
-    for (const [name, v] of Object.entries(weights)) {
+    for (const [key, v] of Object.entries(weights)) {
+      const name = this.alias.get(key) ?? key;
       if (!this.available.has(name)) continue;
       mgr.setValue(name, Math.min(1, Math.max(0, v)));
       this.lastSet.add(name);

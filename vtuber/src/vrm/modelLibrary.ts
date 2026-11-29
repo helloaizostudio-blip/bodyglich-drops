@@ -1,7 +1,7 @@
 import type { AvatarEngine } from '../character/AvatarEngine';
 import { engineRef } from '../hooks/engine';
 import { status, toast } from '../state/store';
-import { idbDelete, idbGet, idbPut } from '../utils/idb';
+import { idbGet, idbPut } from '../utils/idb';
 import { describeError } from '../utils/errors';
 import { broadcastModelChanged } from '../livestream/WindowSync';
 
@@ -14,6 +14,9 @@ const KEY = 'last-model';
  */
 export const SAMPLE_VRM_URL =
   'https://pixiv.github.io/three-vrm/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm';
+
+/** Bundled default avatar, used when no model was chosen yet. */
+export const DEFAULT_VRM_URL = '/models/aiko.vrm';
 
 /** Load a user-supplied file and remember it for reloads / the pop-out window. */
 export async function loadUserModel(file: File) {
@@ -48,7 +51,8 @@ export async function loadModelUrl(url: string) {
 export async function resetToPlaceholder() {
   engineRef.current?.usePlaceholder();
   try {
-    await idbDelete(KEY);
+    // Remember the choice so the bundled default doesn't come back on reload.
+    await idbPut(KEY, { name: 'placeholder', placeholder: true });
     broadcastModelChanged();
   } catch {
     /* ignore */
@@ -70,7 +74,7 @@ export async function restoreInitialModel(engine: AvatarEngine) {
       await engine.loadVRM(param, decodeURIComponent(param.split('/').pop() || 'model.vrm'));
       return;
     }
-    const cached = await idbGet<{ blob?: Blob; url?: string; name: string }>(KEY).catch(() => undefined);
+    const cached = await idbGet<{ blob?: Blob; url?: string; name: string; placeholder?: boolean }>(KEY).catch(() => undefined);
     if (cached?.blob) {
       await engine.loadVRM(cached.blob, cached.name);
       return;
@@ -79,8 +83,20 @@ export async function restoreInitialModel(engine: AvatarEngine) {
       await engine.loadVRM(cached.url, cached.name);
       return;
     }
+    if (cached?.placeholder) {
+      engine.usePlaceholder();
+      return;
+    }
   } catch (e) {
     toast(`Could not load model: ${describeError(e).replace(/\.$/, '')}. Showing the placeholder instead.`, 'error', 9000);
+  }
+  if (!param) {
+    try {
+      await engine.loadVRM(DEFAULT_VRM_URL, 'aiko.vrm');
+      return;
+    } catch {
+      /* default model not present: fall through to the placeholder */
+    }
   }
   if (!engine.avatar || engine.avatar.kind !== 'placeholder') engine.usePlaceholder();
 }

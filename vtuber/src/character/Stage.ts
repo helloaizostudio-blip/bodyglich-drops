@@ -65,9 +65,16 @@ export class Stage {
 
   private lights: { light: THREE.Light; base: number }[] = [];
 
-  /** MToon sums every light at full strength, so VRM avatars need a dimmer rig than the PBR placeholder. */
-  setLightScale(k: number) {
-    for (const { light, base } of this.lights) light.intensity = base * k;
+  /**
+   * VRM avatars use MToon, which is authored for un-tonemapped output and adds
+   * every light at full strength: give them a rig that sums to roughly 1x
+   * albedo and skip filmic tone mapping (it greys out anime skin tones).
+   * The PBR placeholder keeps the brighter studio rig.
+   */
+  setLook(kind: 'vrm' | 'placeholder') {
+    const vrmRig = [0.3, 1.0, 0.15, 0.35, 0.15]; // hemi, key, fill, rim, rim2
+    this.lights.forEach(({ light, base }, i) => (light.intensity = kind === 'vrm' ? vrmRig[i] : base));
+    this.renderer.toneMapping = kind === 'vrm' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   }
 
   private makeGradient() {

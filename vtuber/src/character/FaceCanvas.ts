@@ -283,14 +283,15 @@ export class FaceCanvas {
     const c = this.ctx;
     const open = clamp(p.aa + p.oh * 0.8 + p.ou * 0.55 + p.ih * 0.4 + p.ee * 0.35 + p.surprised * 0.15);
     const wide = p.ee * 0.5 + p.ih * 0.35 - p.ou * 0.55 - p.oh * 0.3 + p.happy * 0.3 - p.surprised * 0.2;
-    const smile = p.happy * 1.0 - p.sad * 0.9 - p.angry * 0.6;
-    const w = 40 * (1 + wide);
+    // A faint resting smile keeps the neutral face friendly.
+    const smile = 0.3 + p.happy * 0.8 - p.sad * 1.2 - p.angry * 0.9;
+    const w = 46 * (1 + wide);
     c.save();
     c.translate(cx, cy);
     c.lineCap = 'round';
     if (open < 0.06) {
       c.strokeStyle = '#a24d55';
-      c.lineWidth = 3;
+      c.lineWidth = 3.6;
       c.beginPath();
       c.moveTo(-w / 2, -smile * 5);
       c.quadraticCurveTo(0, smile * 9, w / 2, -smile * 5);
