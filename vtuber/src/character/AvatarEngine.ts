@@ -121,7 +121,7 @@ export class AvatarEngine {
     this.sparkles.points.visible = s.sparkles;
     if (changed('quality')) this.sparkles.setViewport(this.stage.renderer.getDrawingBufferSize(new THREE.Vector2()).y, s.fov);
     if (changed('cameraPreset')) this.cam.frame(s.cameraPreset);
-    if (this.avatar && changed('modelRotation')) this.avatar.root.rotation.y = THREE.MathUtils.degToRad(s.modelRotation);
+    if (this.avatar && changed('modelRotation')) this.avatar.root.rotation.y = (this.avatar.baseYaw ?? 0) + THREE.MathUtils.degToRad(s.modelRotation);
     if (prev && changed('avatarStyle') && this.avatar instanceof PlaceholderAvatar) this.usePlaceholder();
     if (this.avatar instanceof PlaceholderAvatar) {
       if (changed('hairColor')) this.avatar.setHairColor(s.hairColor);
@@ -143,7 +143,8 @@ export class AvatarEngine {
     }
     this.avatar?.dispose();
     this.avatar = rig;
-    rig.root.rotation.y = THREE.MathUtils.degToRad(settings.get().modelRotation);
+    rig.root.rotation.y = (rig.baseYaw ?? 0) + THREE.MathUtils.degToRad(settings.get().modelRotation);
+    this.stage.setLightScale(rig.kind === 'vrm' ? 0.4 : 1);
     this.stage.scene.add(rig.root);
     this.expressions.setSupportCheck((n) => rig.supports(n));
     rig.setLookTarget(this.lookTarget);

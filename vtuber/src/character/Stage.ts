@@ -58,7 +58,16 @@ export class Stage {
     rim2.position.set(1.8, 1.6, -1.8);
     this.scene.add(rim2);
 
+    this.lights = [hemi, this.key, fill, rim, rim2].map((light) => ({ light, base: light.intensity }));
+
     this.gradient = this.makeGradient();
+  }
+
+  private lights: { light: THREE.Light; base: number }[] = [];
+
+  /** MToon sums every light at full strength, so VRM avatars need a dimmer rig than the PBR placeholder. */
+  setLightScale(k: number) {
+    for (const { light, base } of this.lights) light.intensity = base * k;
   }
 
   private makeGradient() {

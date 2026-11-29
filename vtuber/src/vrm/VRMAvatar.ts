@@ -12,6 +12,9 @@ export class VRMAvatar implements AvatarRig {
   readonly kind = 'vrm' as const;
   readonly root: THREE.Object3D;
   readonly info: ModelInfo;
+  readonly baseYaw: number;
+  /** VRM 0.x normalized bones are mirrored about Y, so X/Z rotations flip sign. */
+  private readonly flip: number;
   private available = new Set<string>();
   private lastSet = new Set<string>();
   private rest = new Map<string, THREE.Quaternion>();
@@ -20,6 +23,9 @@ export class VRMAvatar implements AvatarRig {
 
   constructor(public readonly vrm: VRM, name: string) {
     this.root = vrm.scene;
+    const isV0 = (vrm.meta as { metaVersion?: string }).metaVersion === '0';
+    this.baseYaw = isV0 ? Math.PI : 0;
+    this.flip = isV0 ? -1 : 1;
     const mgr = vrm.expressionManager;
     if (mgr) for (const e of mgr.expressions) this.available.add(e.expressionName);
 
@@ -55,7 +61,7 @@ export class VRMAvatar implements AvatarRig {
     const set = (name: VRMHumanBoneName, x: number, y: number, z: number) => {
       const b = this.bone(name);
       if (!b) return;
-      b.rotation.set(x, y, z);
+      b.rotation.set(x * this.flip, y, z * this.flip);
       this.rest.set(name, b.quaternion.clone());
     };
     set('leftUpperArm', 0, 0, -1.2);
@@ -90,7 +96,7 @@ export class VRMAvatar implements AvatarRig {
     const b = this.bone(name);
     const rest = this.rest.get(name);
     if (!b || !rest) return;
-    this.tmpEuler.set(e.x, e.y, e.z, 'YXZ');
+    this.tmpEuler.set(e.x * this.flip, e.y, e.z * this.flip, 'YXZ');
     this.tmpQuat.setFromEuler(this.tmpEuler);
     b.quaternion.copy(rest).multiply(this.tmpQuat);
   }

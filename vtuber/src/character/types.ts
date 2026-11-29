@@ -20,6 +20,8 @@ export interface AvatarRig {
   readonly kind: 'vrm' | 'placeholder';
   readonly root: THREE.Object3D;
   readonly info: ModelInfo;
+  /** Yaw the model needs to face the camera (VRM 0.x is authored facing -Z). */
+  readonly baseYaw?: number;
   supports(expression: string): boolean;
   setFace(weights: FaceWeights): void;
   setPose(pose: BodyPose): void;
