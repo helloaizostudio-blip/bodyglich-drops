@@ -70,7 +70,7 @@ export function buildShots(E) {
     V.update(flowT(t), 0, 0, 0);
     if (o.aim) Object.assign(o, o.aim());
     vcam.position.copy(o.pos); vcam.lookAt(o.at);
-    E.render(V.scene, vcam, { ...LOOK, focus: o.pos.distanceTo(o.at), aperture: 0.0016, bloom: 0.25, bloomThreshold: 0.92, exposure: 0.92 });
+    E.render(V.scene, vcam, { ...LOOK, focus: o.pos.distanceTo(o.at), aperture: 0.0016, bloom: (t > 14.9 && t < 16.7) ? 0 : 0.25, bloomThreshold: 0.92, exposure: 0.92 });
   }
 
   // ── studio (Blip + host) ──────────────────────────────────────────────────
