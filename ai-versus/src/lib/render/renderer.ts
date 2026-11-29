@@ -5,7 +5,8 @@ import { createCanvas, GlobalFonts, loadImage, type Canvas, type Image, type SKR
 import { FFMPEG, probe } from "../audio/ffmpeg";
 import { rng } from "../audio/synth";
 import { ASSETS_DIR } from "../store";
-import { drawProcedural, PROCEDURAL_HOLE, type ProceduralScene } from "./procedural";
+import { getStory, PROCEDURAL_HOLE, type ProceduralScene } from "./procedural";
+import type { StageState, Story } from "./story";
 import {
   CHARACTER_ORDER,
   type CharacterId,
@@ -157,6 +158,8 @@ export class SceneRenderer {
   private blinkTimes: Record<string, number[]> = {};
   private k: number; // layout scale
   private bgFrame: Canvas | null = null;
+  private story: Story | null = null;
+  private st!: StageState;
 
   constructor(
     private a: RenderAssets,
@@ -167,6 +170,7 @@ export class SceneRenderer {
     this.canvas = createCanvas(tl.width, tl.height);
     this.ctx = this.canvas.getContext("2d");
     this.k = tl.width / 1080;
+    this.story = a.procedural ? getStory(a.procedural) : null;
     // deterministic blink schedule per character
     for (const id of CHARACTER_ORDER) {
       const r = rng(tl.seed * 31 + id.length * 7 + id.charCodeAt(0));
@@ -203,7 +207,7 @@ export class SceneRenderer {
     x: number,
     feetY: number,
     h: number,
-    o: { expr: Expression; talkEnv?: number; t: number; dim?: number; rot?: number; hop?: number; sx?: number; sy?: number; alpha?: number },
+    o: { expr: Expression; talkEnv?: number; t: number; dim?: number; rot?: number; hop?: number; sx?: number; sy?: number; alpha?: number; shadow?: boolean },
   ) {
     const ch = this.a.characters[id];
     const anchor = ch.anchor ?? { x: 0, y: 0, bodyHeight: 1 };
@@ -213,7 +217,7 @@ export class SceneRenderer {
     const H = img.height * scale;
     const bmp = this.cache.get(img, key, w, H, o.dim ?? 0);
     const ctx = this.ctx;
-    if (this.hazard !== "water") {
+    if (this.hazard !== "water" && o.shadow !== false) {
       ctx.save();
       ctx.fillStyle = `rgba(0,0,0,${0.35 * Math.max(0.3, 1 - (o.hop ?? 0) / (h * 0.3))})`;
       ctx.beginPath();
@@ -257,7 +261,7 @@ export class SceneRenderer {
       if (this.hazard === "space") ctx.rotate(Math.sin(f.t * 0.9) * 0.018);
       ctx.scale(zoom * 1.04, zoom * 1.04);
       ctx.translate(-fx, -fy);
-      drawProcedural(this.a.procedural, ctx, f.t, this.k);
+      this.story!.back(ctx, this.st, this.k);
       ctx.restore();
       return;
     }
@@ -273,7 +277,7 @@ export class SceneRenderer {
   }
 
   private drawEmergencyLight(t: number) {
-    if (this.hazard === "none" || this.hazard === "snow") return;
+    if (this.hazard === "none" || this.hazard === "snow" || this.hazard === "power") return;
     const { ctx, k } = this;
     const flick = 0.55 + 0.45 * Math.max(0, Math.sin(t * 5.2)) * (0.7 + 0.3 * noise(t * 6, 9));
     const color =
@@ -635,6 +639,10 @@ export class SceneRenderer {
 
     const dur = sc.voiceEnd - sc.voiceStart;
     const rise = this.waterRise(t);
+    const titleFrom = this.story?.titleFrom?.(this.tl) ?? sc.start + 0.05;
+    // twist endings: stay scared until the reveal lands, then celebrate
+    const reveal = intro ? undefined : this.story?.revealAt?.(this.tl);
+    const partyFrom = reveal ?? sc.start;
     CHARACTER_ORDER.forEach((id, i) => {
       const r = rng(i * 17 + 3);
       const phase = r() * 6;
@@ -647,11 +655,16 @@ export class SceneRenderer {
           expr = "surprised";
           hop = Math.abs(Math.sin((t - sc.voiceStart) * 9 + i)) * 10 * Math.max(0, 1 - (p - 0.4) * 2);
         }
+      } else if (reveal !== undefined && t < reveal) {
+        expr = "surprised";
+        rot = Math.sin(t * 38 + phase) * 0.025; // trembling
       } else {
-        // ending: staggered happy hops
+        // ending: staggered happy hops, then a little victory bounce
         expr = "happy";
-        const hp = (local - 0.25 - i * 0.12) / 0.45;
+        const since = t - partyFrom;
+        const hp = (since - 0.25 - i * 0.12) / 0.45;
         if (hp > 0 && hp < 1) hop = Math.sin(hp * Math.PI) * 46;
+        else if (hp >= 1 && reveal !== undefined) hop = Math.abs(Math.sin(since * 6.5 + i * 0.9)) * 18;
         rot += Math.sin(t * 3 + phase) * 0.03;
       }
       const face = this.faceFor(id, t, 0, f.frame, expr);
@@ -659,16 +672,17 @@ export class SceneRenderer {
       const feet = ROW_FEET + (i % 2) * 10;
       this.drawCharacter(id, ROW_X[i] * this.k, feet * this.k, ROW_H * this.k, { expr: face, t, hop: hop * this.k, rot, sy: breath, sx: 2 - breath });
       this.drawRipples(ROW_X[i] * this.k, (feet - 50 + -rise * 40) * this.k, t + i * 0.3, 150);
-      const appear = intro ? clamp((local - 0.5 - i * 0.12) / 0.35) : clamp((local - 0.1) / 0.3);
+      const appear = intro ? clamp((t - titleFrom - 0.45 - i * 0.12) / 0.35) : clamp((local - 0.1) / 0.3);
       this.drawNameLabel(id, ROW_X[i], feet - ROW_H - 64 + (i % 2) * 0, appear);
     });
     this.drawWaterBand(1478 - rise * 70, t, 1, 1);
     this.drawParticles(t, "front");
+    this.story?.front?.(this.ctx, this.st, this.k);
     this.drawDisclaimer();
 
     if (intro) {
       const sc0 = this.a.script;
-      const ap = easeOutBack(clamp((local - 0.05) / 0.35));
+      const ap = easeOutBack(clamp((t - titleFrom) / 0.35));
       const ctx = this.ctx;
       ctx.save();
       ctx.translate(540 * this.k, 330 * this.k);
@@ -680,15 +694,18 @@ export class SceneRenderer {
       ctx.restore();
       this.drawCaptions(sc.words, t, [], "#7CF5D9");
     } else {
-      const p = easeOutBack(clamp((t - sc.voiceStart + 0.15) / 0.45));
+      const cardFrom = reveal !== undefined ? reveal + 0.6 : sc.voiceStart - 0.15;
+      if (reveal !== undefined && t < cardFrom) this.drawCaptions(sc.words, t, [], "#7CF5D9");
+      const p = easeOutBack(clamp((t - cardFrom) / 0.45));
+      const cy = this.story?.endingCardY ?? 620;
       const lines = this.wrap(upper(this.a.script.endingCaption), 100, 880);
       const ctx = this.ctx;
       ctx.save();
-      ctx.translate(540 * this.k, 620 * this.k);
+      ctx.translate(540 * this.k, cy * this.k);
       ctx.scale(p, p);
       ctx.rotate(Math.sin(t * 2) * 0.015);
-      ctx.translate(-540 * this.k, -620 * this.k);
-      const top = 620 - ((lines.length - 1) * 108) / 2;
+      ctx.translate(-540 * this.k, -cy * this.k);
+      const top = cy - ((lines.length - 1) * 108) / 2;
       this.roundRect(70, top - 100, 940, lines.length * 108 + 150, 50, "rgba(15,15,35,0.55)");
       lines.forEach((l, i) => this.text(l, 540, top + i * 108, { size: 100, color: i === lines.length - 1 ? "#FFE14D" : "#FFFFFF", stroke: 18, maxWidth: 900 }));
       this.text("COMMENT YOUR PICK BELOW!", 540, top + lines.length * 108 + 10, { size: 40, color: "#FFFFFF", stroke: 10 });
@@ -739,23 +756,84 @@ export class SceneRenderer {
     const sx = 1 - 0.015 * env * moodEnergy;
     const hop = (env * 12 + hopW * 26) * moodEnergy;
     const base: Expression = sc.mood === "cheerful" || sc.mood === "excited" ? "happy" : "neutral";
-    const face = this.faceFor(id, t, env, f.frame, talking ? "neutral" : base);
+    // punchline: snap into a pose on the last highlighted word
+    const lastEmph = emphasisWords.length ? emphasisWords[emphasisWords.length - 1] : null;
+    const posed = !!(sc.finalPose && lastEmph && t >= lastEmph.start && this.a.sprites[id][sc.finalPose]);
+    const posePop = posed ? 1 + 0.16 * Math.exp(-(t - lastEmph!.start) * 9) : 1;
+    const face = posed ? sc.finalPose! : this.faceFor(id, t, env, f.frame, talking ? "neutral" : base);
     const feetY = SPEAKER_FEET + (1 - enter) * 520;
-    this.drawCharacter(id, 540 * this.k, feetY * this.k, SPEAKER_H * this.k * lerp(0.8, 1, enter), {
+    this.drawSpeakerBurst(ch.accent, env, t, clamp((local - 0.1) / 0.5));
+    const size = SPEAKER_H * this.k * lerp(0.8, 1, enter);
+    if (enter < 0.985)
+      for (const g of [2, 1])
+        this.drawCharacter(id, 540 * this.k, (feetY + g * 120) * this.k, size, { expr: face, t, rot, alpha: 0.2 / g, shadow: false });
+    this.drawCharacter(id, 540 * this.k, feetY * this.k, size, {
       expr: face,
       t,
       rot,
-      sx,
-      sy,
+      sx: sx * posePop,
+      sy: sy * posePop,
       hop: hop * this.k,
     });
     const rise = this.waterRise(t);
     this.drawRipples(540 * this.k, (1660 - rise * 60) * this.k, t, 420);
     this.drawWaterBand(1650 - rise * 70, t, 1, 3);
     this.drawParticles(t, "front");
+    this.story?.front?.(this.ctx, this.st, this.k);
+    this.drawImpact(emphasisWords, t);
     this.drawDisclaimer();
     this.drawCharacterCard(id, sc, f);
     this.drawCaptions(sc.words, t, sc.emphasis, ch.accent);
+  }
+
+  /** Rotating light rays behind the speaker, in their colour, pulsing with the voice. */
+  private drawSpeakerBurst(color: string, env: number, t: number, appear: number) {
+    if (appear <= 0) return;
+    const { ctx, k } = this;
+    const n = parseInt(color.slice(1), 16);
+    const rgb = `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+    ctx.save();
+    ctx.translate(540 * k, 1400 * k);
+    ctx.rotate(t * 0.22);
+    const g = ctx.createRadialGradient(0, 0, 140 * k, 0, 0, 1150 * k);
+    g.addColorStop(0, `rgba(${rgb},${(0.3 + 0.28 * env) * appear})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g;
+    const rays = 14;
+    for (let i = 0; i < rays; i++) {
+      const a0 = (i / rays) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 1500 * k, a0, a0 + (Math.PI / rays) * 0.85);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /** Anime-style impact streaks from the screen edges on highlighted words. */
+  private drawImpact(words: WordTiming[], t: number) {
+    const { ctx, k } = this;
+    for (const w of words) {
+      const p = (t - w.start) / 0.2;
+      if (p < 0 || p >= 1) continue;
+      const a = 1 - p;
+      ctx.save();
+      ctx.translate(540 * k, 1000 * k);
+      ctx.strokeStyle = `rgba(255,255,255,${0.75 * a})`;
+      ctx.lineCap = "round";
+      for (let i = 0; i < 20; i++) {
+        const ang = (i / 20) * Math.PI * 2 + w.start;
+        const r0 = (560 + p * 140 + (i % 4) * 30) * k;
+        const r1 = r0 + (240 + (i % 3) * 110) * k;
+        ctx.lineWidth = (6 + (i % 3) * 5) * k * a + 1;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0 * 1.7);
+        ctx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1 * 1.7);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
   }
 
   /** Render one frame into the canvas and return its raw RGBA bytes. */
@@ -763,11 +841,26 @@ export class SceneRenderer {
     const sc = this.tl.scenes[sceneIndex];
     const t = frame / this.tl.fps;
     const f: FrameCtx = { t, local: t - sc.start, frame, scene: sc, next: this.tl.scenes[sceneIndex + 1], tl: this.tl };
-    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
-    this.ctx.fillStyle = "#101018";
-    this.ctx.fillRect(0, 0, this.tl.width, this.tl.height);
+    const { ctx, k } = this;
+    const W = this.tl.width,
+      H = this.tl.height;
+    this.st = { t, tl: this.tl, scene: sc, local: f.local, env: this.envelopeAt(sc.audioRole, sc, t) };
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#101018";
+    ctx.fillRect(0, 0, W, H);
+    // camera shake: story events + a kick on every highlighted word
+    let amp = this.story?.shake?.(this.st) ?? 0;
+    if (sc.kind === "response")
+      for (const w of sc.words) if (t >= w.start && sc.emphasis.some((e) => norm(e) === norm(w.text))) amp += 7 * Math.exp(-(t - w.start) * 10);
+    if (amp > 0.3) {
+      const z = 1 + amp * 0.004;
+      ctx.translate(W / 2 + noise(t * 31, 5) * amp * k, H / 2 + noise(t * 29, 6) * amp * k);
+      ctx.scale(z, z);
+      ctx.translate(-W / 2, -H / 2);
+    }
     if (sc.kind === "response") this.drawResponseScene(f);
     else this.drawGroupScene(f);
+    this.story?.top?.(ctx, this.st, k);
     this.drawTransition(f);
     return this.canvas.data();
   }

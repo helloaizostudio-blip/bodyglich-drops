@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { decodePcm, encodeWav, ffmpeg } from "../audio/ffmpeg";
-import { SR, sfxAmbience, sfxChime, sfxPop, sfxWhoosh, synthMusic } from "../audio/synth";
+import { SR, sfxAmbience, sfxBeep, sfxChargeUp, sfxChime, sfxDing, sfxPop, sfxPowerDown, sfxShine, sfxThud, sfxTick, sfxWhoosh, sfxZap, synthMusic } from "../audio/synth";
+import type { SfxCue } from "./story";
 import type { AudioRole, Settings, Timeline } from "../types";
 
 /**
@@ -14,6 +15,7 @@ export async function mixSoundtrack(
   s: Settings,
   hazard: Parameters<typeof sfxAmbience>[1],
   out: string,
+  story: { cues?: SfxCue[]; musicGaps?: [number, number][] } = {},
 ): Promise<{ peak: number; dialogIntervals: [number, number][] }> {
   const n = Math.ceil(tl.duration * SR);
   const L = new Float32Array(n);
@@ -52,7 +54,21 @@ export async function mixSoundtrack(
     }
   };
 
-  if (s.video.music) add(synthMusic(tl.duration, { seed: tl.seed, hazard }), 0, Math.pow(10, (s.video.musicVolumeDb + 18) / 20), true);
+  if (s.video.music) {
+    const music = synthMusic(tl.duration, { seed: tl.seed, hazard });
+    // dramatic dropouts (e.g. the screen dies): fade the music out and back in
+    for (const [from, to] of story.musicGaps ?? []) {
+      const a0 = Math.max(0, Math.floor((from - 0.15) * SR));
+      const a1 = Math.min(n, Math.ceil((to + 0.25) * SR));
+      for (let i = a0; i < a1; i++) {
+        const tt = i / SR;
+        const g = tt < from ? (from - tt) / 0.15 : tt > to ? (tt - to) / 0.25 : 0;
+        music[0][i] *= g;
+        music[1][i] *= g;
+      }
+    }
+    add(music, 0, Math.pow(10, (s.video.musicVolumeDb + 18) / 20), true);
+  }
   if (s.video.sfx) {
     add(sfxAmbience(tl.duration, hazard, tl.seed), 0, 0.35, true);
     for (const sc of tl.scenes) {
@@ -60,6 +76,21 @@ export async function mixSoundtrack(
       if (sc.kind === "response") add(sfxPop(), sc.start + 0.2, 0.5);
       if (sc.kind === "ending") add(sfxChime(), sc.voiceStart - 0.05, 0.55);
     }
+  }
+  if (s.video.sfx && story.cues?.length) {
+    const bank: Record<SfxCue["kind"], [Float32Array, Float32Array]> = {
+      beep: sfxBeep(),
+      tick: sfxTick(),
+      zap: sfxZap(tl.seed),
+      shine: sfxShine(),
+      powerdown: sfxPowerDown(),
+      chargeup: sfxChargeUp(),
+      ding: sfxDing(),
+      thud: sfxThud(tl.seed),
+      pop: sfxPop(),
+      whoosh: sfxWhoosh(tl.seed + 40),
+    };
+    for (const c of story.cues) add(bank[c.kind], c.at, c.gain ?? 0.5);
   }
   for (let i = 0; i < n; i++) {
     L[i] += dialog[i];
@@ -71,7 +102,7 @@ export async function mixSoundtrack(
     for (const B of [L, R]) {
       const v = B[i];
       const a = Math.abs(v);
-      B[i] = a > 0.9 ? Math.sign(v) * (0.9 + 0.1 * Math.tanh((a - 0.9) / 0.1)) : v;
+      B[i] = a > 0.82 ? Math.sign(v) * (0.82 + 0.14 * Math.tanh((a - 0.82) / 0.14)) : v;
       peak = Math.max(peak, Math.abs(B[i]));
     }
   }

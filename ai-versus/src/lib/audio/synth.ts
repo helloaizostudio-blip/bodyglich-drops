@@ -210,3 +210,120 @@ export function sfxAmbience(seconds: number, hazard: Hazard, seed: number): [Flo
   }
   return [L, R];
 }
+
+// ---------------------------------------------------------------------------------------------
+// story sound effects
+
+const stereo = (o: Float32Array): [Float32Array, Float32Array] => [o, Float32Array.from(o)];
+
+/** Two-tone "low battery" alert. */
+export function sfxBeep(): [Float32Array, Float32Array] {
+  const n = Math.floor(0.5 * SR);
+  const o = new Float32Array(n);
+  for (const [at, f] of [
+    [0, 880],
+    [0.2, 660],
+  ] as const)
+    for (let k = Math.floor(at * SR); k < Math.min(n, Math.floor((at + 0.16) * SR)); k++) {
+      const t = k / SR - at;
+      o[k] += 0.4 * Math.sin(2 * Math.PI * f * t) * Math.min(1, t / 0.005) * Math.min(1, (0.16 - t) / 0.02);
+    }
+  return stereo(o);
+}
+
+export function sfxTick(): [Float32Array, Float32Array] {
+  const n = Math.floor(0.06 * SR);
+  const o = new Float32Array(n);
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    o[k] = 0.5 * Math.sin(2 * Math.PI * 1500 * t) * Math.exp(-t * 90) + 0.4 * Math.sin(2 * Math.PI * 90 * t) * Math.exp(-t * 40);
+  }
+  return stereo(o);
+}
+
+/** Electric zap / dive transition. */
+export function sfxZap(seed = 3): [Float32Array, Float32Array] {
+  const n = Math.floor(0.45 * SR);
+  const o = new Float32Array(n);
+  const rand = rng(seed);
+  let ph = 0;
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    const f = 1800 * Math.exp(-t * 7) + 90;
+    ph += (2 * Math.PI * f) / SR;
+    const saw = ((ph / Math.PI) % 2) - 1;
+    o[k] = (0.3 * saw + 0.3 * (rand() * 2 - 1) * Math.exp(-t * 12)) * Math.min(1, t / 0.004) * Math.exp(-t * 5);
+  }
+  return stereo(o);
+}
+
+/** Bright rising shimmer. */
+export function sfxShine(): [Float32Array, Float32Array] {
+  const n = Math.floor(0.7 * SR);
+  const o = new Float32Array(n);
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    const sweep = 500 + 2600 * (t / 0.7);
+    o[k] = 0.22 * Math.sin(2 * Math.PI * sweep * t * 0.5) * Math.sin((Math.PI * t) / 0.7) + 0.12 * Math.sin(2 * Math.PI * 2093 * t) * Math.exp(-t * 6);
+  }
+  return stereo(o);
+}
+
+/** Descending "power down". */
+export function sfxPowerDown(): [Float32Array, Float32Array] {
+  const n = Math.floor(1.1 * SR);
+  const o = new Float32Array(n);
+  let ph = 0;
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    const f = 420 * Math.exp(-t * 2.6) + 45;
+    ph += (2 * Math.PI * f) / SR;
+    o[k] = 0.45 * (Math.sin(ph) + 0.3 * Math.sin(2 * ph)) * Math.min(1, t / 0.01) * Math.min(1, (1.1 - t) / 0.25);
+  }
+  return stereo(o);
+}
+
+/** Rising arpeggio + sparkle: "charging!". */
+export function sfxChargeUp(): [Float32Array, Float32Array] {
+  const n = Math.floor(1.8 * SR);
+  const o = new Float32Array(n);
+  [72, 76, 79, 84, 88].forEach((note, i) => {
+    const f = midi(note);
+    const at = i * 0.085;
+    for (let k = Math.floor(at * SR); k < n; k++) {
+      const t = k / SR - at;
+      o[k] += 0.17 * Math.exp(-t * 3) * Math.min(1, t / 0.004) * (Math.sin(2 * Math.PI * f * t) + 0.4 * Math.sin(2 * Math.PI * f * 2 * t));
+    }
+  });
+  let ph = 0;
+  for (let k = 0; k < Math.floor(0.6 * SR); k++) {
+    const t = k / SR;
+    ph += (2 * Math.PI * (120 + 900 * t * t)) / SR;
+    o[k] += 0.16 * Math.sin(ph) * Math.sin((Math.PI * t) / 0.6);
+  }
+  return stereo(o);
+}
+
+export function sfxDing(): [Float32Array, Float32Array] {
+  const n = Math.floor(0.5 * SR);
+  const o = new Float32Array(n);
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    o[k] = 0.3 * Math.exp(-t * 9) * Math.min(1, t / 0.003) * (Math.sin(2 * Math.PI * 1318 * t) + 0.5 * Math.sin(2 * Math.PI * 1976 * t));
+  }
+  return stereo(o);
+}
+
+/** Heavy plug-in thump. */
+export function sfxThud(seed = 9): [Float32Array, Float32Array] {
+  const n = Math.floor(0.5 * SR);
+  const o = new Float32Array(n);
+  const rand = rng(seed);
+  let ph = 0;
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    ph += (2 * Math.PI * (55 + 120 * Math.exp(-t * 30))) / SR;
+    o[k] = 0.9 * Math.sin(ph) * Math.exp(-t * 9) + 0.35 * (rand() * 2 - 1) * Math.exp(-t * 60);
+  }
+  return stereo(o);
+}

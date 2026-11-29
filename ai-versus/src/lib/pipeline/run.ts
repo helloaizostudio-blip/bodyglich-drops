@@ -9,7 +9,7 @@ import { synthesize } from "../providers/elevenlabs";
 import { generateImage, imageToVideo } from "../providers/fal";
 import { loadRenderAssets, renderSceneToFile, SceneRenderer } from "../render/renderer";
 import { assembleVideo, mixSoundtrack } from "../render/mix";
-import type { ProceduralScene } from "../render/procedural";
+import { getStory, type ProceduralScene } from "../render/procedural";
 import { APP_ROOT, DATA_DIR, getIdea, getProject, getStore, loadSettings, saveProject } from "../store";
 import {
   AUDIO_ROLES,
@@ -285,7 +285,7 @@ export async function runPipeline(req: RunRequest, log: Logger = console.log): P
     const spriteKeys = (id: CharacterId) => Object.values(characters[id].sprites).map((r) => r!.key).sort();
     const spriteSig = CHARACTER_ORDER.map(spriteKeys).flat();
     for (const scene of tl.scenes) {
-      const hash = hashOf({ scene, next: tl.scenes[scene.index + 1]?.characterId, spriteSig, bg: p!.background, script: p!.script, video: s.video, v: 3 });
+      const hash = hashOf({ scene, next: tl.scenes[scene.index + 1]?.characterId, spriteSig, bg: p!.background, script: p!.script, video: s.video, v: 4 });
       const prev = p!.sceneRenders[scene.index];
       const file = path.join(wd, "scenes", `scene-${String(scene.index).padStart(2, "0")}.mp4`);
       if (!force.has(scene.index) && prev?.hash === hash && (await store.hasFile(prev.key))) {
@@ -307,7 +307,8 @@ export async function runPipeline(req: RunRequest, log: Logger = console.log): P
     const clips: Partial<Record<AudioRole, string>> = {};
     for (const r of AUDIO_ROLES) clips[r] = await store.localPath(p!.audio[r]!.key);
     const wav = path.join(wd, "soundtrack.wav");
-    p!.mix = await mixSoundtrack(tl, clips, s, p!.script!.environment.hazard, wav);
+    const story = p!.background!.source === "procedural" ? getStory(p!.background!.procedural as ProceduralScene) : null;
+    p!.mix = await mixSoundtrack(tl, clips, s, p!.script!.environment.hazard, wav, { cues: story?.cues?.(tl), musicGaps: story?.musicGaps?.(tl) });
     l(`soundtrack mixed (peak ${p!.mix.peak.toFixed(3)})`);
     finalFile = path.join(wd, "final.mp4");
     await assembleVideo(tl.scenes.map((x) => sceneFiles[x.index]), wav, tl.duration, finalFile, wd);

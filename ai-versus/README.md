@@ -185,3 +185,26 @@ captions, mix, assembly, QC and export.
   squash/stretch on emphasis.
 - Image-to-video backgrounds are optional and off by default, to save cost. The renderer loops the
   clip under the characters.
+
+## Story episodes (code-drawn worlds)
+
+`src/lib/render/story.ts` defines a `Story`: a fully code-drawn, animated world for one episode
+(background, word-synced gags, overlays, camera shake, sound cues, music dropouts). Stories cost
+nothing to render and are registered in `src/lib/render/procedural.ts`:
+
+- `blackhole-cockpit` — spaceship cockpit with a spinning black hole.
+- `phone-battery` — inside a phone at 1% battery (`src/lib/render/phone-story.ts`): fake
+  low-battery popup as the hook, a giant battery that drains for the whole video, one gag per
+  answer (brightness slider, low power mode, 47 tabs, power nap, SOS notifications), a blackout at
+  0% and a charger plugging in as the twist.
+
+Script lines may set `finalPose` (the pose the speaker snaps into on the punchline), and the
+renderer adds speaker light rays, impact streaks and a camera kick on highlighted words.
+
+Run an episode from local files: `npm run episode -- samples/phone-battery`.
+
+## Free local voices (no API key, no quota)
+
+`scripts/local-tts.py` voices an episode with Kokoro TTS on your own machine. Setup and usage are
+in the file header. Voices are chosen per role under `localVoices` in `episode.json`. Kokoro
+ignores delivery tags like `[sassy]`, so it is less expressive than ElevenLabs.

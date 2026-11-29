@@ -1,11 +1,13 @@
 import type { SKRSContext2D } from "@napi-rs/canvas";
 import { rng } from "../audio/synth";
+import { phoneStory } from "./phone-story";
+import type { Story } from "./story";
 
 /**
  * Procedural, fully animated environments drawn in code (no image generation needed).
  * Coordinates use the 1080x1920 reference space; `k` scales to the output size.
  */
-export const PROCEDURAL_SCENES = ["blackhole-cockpit"] as const;
+export const PROCEDURAL_SCENES = ["blackhole-cockpit", "phone-battery"] as const;
 export type ProceduralScene = (typeof PROCEDURAL_SCENES)[number];
 
 const HOLE = { x: 540, y: 560 };
@@ -281,16 +283,21 @@ function drawCabin(ctx: SKRSContext2D, t: number, k: number) {
   ctx.restore();
 }
 
-/** Draw a procedural scene in reference coordinates (caller applies camera transform). */
-export function drawProcedural(name: ProceduralScene, ctx: SKRSContext2D, t: number, k: number) {
-  if (name === "blackhole-cockpit") {
+const blackholeStory: Story = {
+  back(ctx, st, k) {
     ctx.save();
     windowPath(ctx, k);
     ctx.clip();
-    drawSpace(ctx, t, k, 1 + t * 0.02); // the pull slowly gets stronger
+    drawSpace(ctx, st.t, k, 1 + st.t * 0.02); // the pull slowly gets stronger
     ctx.restore();
-    drawCabin(ctx, t, k);
-  }
-}
+    drawCabin(ctx, st.t, k);
+  },
+};
+
+const STORIES: Record<ProceduralScene, Story> = {
+  "blackhole-cockpit": blackholeStory,
+  "phone-battery": phoneStory,
+};
+export const getStory = (name: ProceduralScene): Story => STORIES[name];
 
 export const PROCEDURAL_HOLE = HOLE;

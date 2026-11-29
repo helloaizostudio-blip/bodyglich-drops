@@ -14,7 +14,7 @@ export type ViewName = (typeof VIEW_NAMES)[number];
 
 export type Mood = "calm" | "excited" | "smug" | "worried" | "cheerful" | "thoughtful";
 export type ListenerReaction = "none" | "surprised" | "happy" | "confused";
-export type Hazard = "water" | "fire" | "zombies" | "space" | "snow" | "sand" | "none";
+export type Hazard = "water" | "fire" | "zombies" | "space" | "snow" | "sand" | "power" | "none";
 
 export interface VoiceProfile {
   /** ElevenLabs voice id. */
@@ -90,6 +90,8 @@ export interface ScriptLine {
   emphasis: string[];
   mood: Mood;
   listenerReaction: ListenerReaction;
+  /** pose the speaker snaps into on the last highlighted word (the punchline) */
+  finalPose?: Expression;
 }
 
 export interface Script {
@@ -177,6 +179,7 @@ export interface Scene {
   emphasis: string[];
   mood: Mood;
   listenerReaction: ListenerReaction;
+  finalPose?: Expression;
 }
 
 export interface Timeline {

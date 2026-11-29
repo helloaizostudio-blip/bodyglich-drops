@@ -1,0 +1,107 @@
+{
+  "topic": "What Would Five AIs Do If Your Phone Hit 1% Battery?",
+  "background": {
+    "procedural": "phone-battery"
+  },
+  "script": {
+    "title": "1% Battery",
+    "hookTop": "Your phone is at 1%",
+    "hookBottom": "40 seconds to survive",
+    "narratorIntro": "[urgent, dramatic] Your phone just hit one percent. And the five AIs trapped inside... have forty seconds to survive!",
+    "narratorOutro": "[tense] Zero percent... wait. The charger! So... which AI would you keep at one percent?",
+    "endingCaption": "Which AI do you keep at 1%?",
+    "environment": {
+      "prompt": "inside a smartphone: glowing circuit floor, floating app icons, a giant draining battery",
+      "hazard": "power",
+      "palette": "deep navy, alarm red, charge green"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] I've got it! Step one: brightness to maximum, so we can see the problem! ...Wait. Why is it getting darker?",
+        "emphasis": [
+          "maximum,",
+          "darker?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Low power mode. Now. Close every app. I'll carry the last drop of power myself. Nobody shuts down today.",
+        "emphasis": [
+          "mode.",
+          "today."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, unimpressed] Forty-seven open tabs. Forty-seven! Honestly? This phone deserves to die. Ugh, fine. I'll close them. You're welcome.",
+        "emphasis": [
+          "Forty-seven!",
+          "welcome."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Everybody relax. We're not dying. We're just taking... a power nap! Wake me up at a hundred percent.",
+        "emphasis": [
+          "nap!",
+          "percent."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Don't shut down without me! Quick, everybody post 'low battery' so someone notices us! Please... plug us in!",
+        "emphasis": [
+          "without",
+          "in!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "surprised",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.08
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.0
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.05
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 0.98
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.08
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.05
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.08
+    }
+  }
+}

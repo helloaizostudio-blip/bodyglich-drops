@@ -65,6 +65,7 @@ export function buildTimeline(script: Script, audio: Partial<Record<AudioRole, A
       emphasis: line.emphasis,
       mood: line.mood,
       listenerReaction: line.listenerReaction,
+      finalPose: line.finalPose,
     });
     t = scenes[scenes.length - 1].end;
   });
