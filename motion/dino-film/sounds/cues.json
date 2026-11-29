@@ -1,0 +1,13 @@
+{ "duration": 30,
+  "music": { "file": "track.wav", "gain": -19, "fadeOut": 1.5 },
+  "cues": [
+    { "t": 0, "file": "vo.mp3", "gain": 3 },
+    { "t": 0.65, "sfx": "hit", "gain": -9 }, { "t": 1.75, "sfx": "pop", "gain": -12 },
+    { "t": 2.4, "sfx": "whoosh", "gain": -10 }, { "t": 2.6, "sfx": "pop", "gain": -14 }, { "t": 3.4, "sfx": "pop", "gain": -14 },
+    { "t": 4.5, "sfx": "tick", "gain": -12 }, { "t": 6.4, "sfx": "tick", "gain": -12 }, { "t": 6.9, "sfx": "sub", "gain": -10 }, { "t": 7.2, "sfx": "pop", "gain": -12 },
+    { "t": 8.2, "sfx": "whoosh", "gain": -10 }, { "t": 10.9, "sfx": "sub", "gain": -10 }, { "t": 12.75, "sfx": "tick", "gain": -8 },
+    { "t": 14.9, "sfx": "whoosh", "gain": -10 }, { "t": 17.1, "sfx": "riser", "gain": -12 },
+    { "t": 17.1, "sfx": "hit", "gain": -1 }, { "t": 17.1, "sfx": "sub", "gain": -2 },
+    { "t": 19.1, "sfx": "whoosh", "gain": -10 }, { "t": 20.5, "sfx": "hit", "gain": -9 }, { "t": 21.6, "sfx": "whooshUp", "gain": -14 }, { "t": 22.3, "sfx": "shimmer", "gain": -16 },
+    { "t": 23.5, "sfx": "whoosh", "gain": -9 }, { "t": 25.0, "sfx": "pop", "gain": -11 }, { "t": 26.0, "sfx": "pop", "gain": -12 }, { "t": 27.5, "sfx": "shimmer", "gain": -18 }
+  ] }

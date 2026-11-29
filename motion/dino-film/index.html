@@ -1,0 +1,243 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dinosaurs never left</title>
+<style>
+  @font-face { font-family: Anton; src: url(assets/anton.woff2); }
+  @font-face { font-family: Mono; src: url(assets/mono.woff2); }
+  :root { --cream:#EDE3D2; --ink:#161A12; --lava:#F0642F; --leaf:#9BD14B; --dim:#8E9A7E; }
+  html, body { margin:0; background:#000; overflow:hidden; }
+  #frame { position:relative; width:1080px; height:1920px; transform-origin:0 0; overflow:hidden; }
+  #stage { position:absolute; inset:0; overflow:hidden;
+    background: radial-gradient(ellipse 90% 60% at 50% -6%, #3C5A26 0%, #1A2413 44%, #0B0F09 80%); }
+  #world { position:absolute; left:0; top:0; }
+  .sc { position:absolute; top:0; width:1080px; height:1920px; color:var(--cream); font-family:"Inter Display","Inter",sans-serif; }
+  .sc * { position:absolute; }
+  .sc span { position:static; }
+  .anton { font-family:Anton; text-transform:uppercase; line-height:1.08; white-space:pre; }
+  .mono { font-family:Mono; letter-spacing:.12em; text-transform:uppercase; white-space:pre; font-size:32px; color:var(--lava); }
+  .cap { font-weight:600; font-size:58px; letter-spacing:-.015em; white-space:pre; line-height:1.2; }
+  #vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 85% 75% at 50% 50%, transparent 50%, rgba(0,0,0,.6) 100%); }
+  #flash { position:absolute; inset:0; background:#FFF3DC; pointer-events:none; opacity:0; }
+</style>
+
+<div id="frame">
+  <div id="stage"><div id="world">
+
+    <!-- 0 · hook -->
+    <div class="sc" id="s0">
+      <div id="h1" class="anton" data-fit="908" style="left:86px;top:250px;font-size:300px">T. rex</div>
+      <div id="h2" class="anton" data-fit="908" style="left:86px;top:560px;font-size:250px;color:var(--lava);transform-origin:0 50%">never met</div>
+      <div id="rex0" style="left:86px;top:1040px"></div>
+      <div id="steg0" style="left:604px;top:1100px"></div>
+      <div id="x0" style="left:495px;top:1130px;width:90px;height:90px"><div style="left:-8px;top:36px;width:106px;height:18px;background:var(--lava);transform:rotate(45deg)"></div><div style="left:-8px;top:36px;width:106px;height:18px;background:var(--lava);transform:rotate(-45deg)"></div></div>
+      <div id="h3" class="anton" data-fit="908" style="left:86px;top:1330px;font-size:190px">Stegosaurus.</div>
+    </div>
+
+    <!-- 1 · the timeline -->
+    <div class="sc" id="s1">
+      <div id="t1lab" class="mono" style="left:86px;top:236px">Millions of years ago</div>
+      <div id="axis" style="left:150px;top:350px;width:10px;height:1150px;background:#5C6B4C;transform-origin:50% 0;border-radius:5px"></div>
+      <div id="axis2" style="left:150px;top:986px;width:10px;height:514px;background:var(--lava);transform-origin:50% 0;border-radius:5px"></div>
+      <div class="node" style="left:127px;top:327px"></div>
+      <div id="n1a" class="anton" style="left:220px;top:300px;font-size:84px">Stegosaurus</div>
+      <div id="n1b" class="mono" style="left:224px;top:402px;color:var(--dim);font-size:38px">150</div>
+      <div class="node" style="left:127px;top:963px"></div>
+      <div id="n2a" class="anton" style="left:220px;top:936px;font-size:84px">T. rex</div>
+      <div id="n2b" class="mono" style="left:224px;top:1038px;color:var(--dim);font-size:38px">67</div>
+      <div class="node" style="left:127px;top:1477px;background:var(--lava)"></div>
+      <div id="n3a" class="anton" style="left:220px;top:1444px;font-size:84px;color:var(--lava)">You</div>
+      <div id="g1" class="anton" style="left:216px;top:500px;font-size:300px;color:var(--cream)">83</div>
+      <div id="g1b" class="mono" style="left:560px;top:668px;color:var(--cream);font-size:34px;line-height:1.5">million<br>years apart</div>
+      <div id="g2" class="anton" style="left:216px;top:1090px;font-size:300px;color:var(--lava)">67</div>
+      <div id="g2b" class="mono" style="left:560px;top:1258px;color:var(--lava);font-size:34px;line-height:1.5">million<br>years apart</div>
+    </div>
+
+    <!-- 2 · the reign -->
+    <div class="sc" id="s2">
+      <div id="r0" class="mono" style="left:86px;top:260px">Dinosaurs ran the planet for</div>
+      <div id="r1" class="anton" style="left:80px;top:316px;font-size:440px;font-variant-numeric:tabular-nums">0</div>
+      <div id="r2" class="anton" data-fit="908" style="left:86px;top:790px;font-size:170px;color:var(--leaf)">million years.</div>
+      <div id="bl1" class="mono" style="left:86px;top:1052px;color:var(--leaf)">Dinosaurs</div>
+      <div id="bar1" style="left:86px;top:1104px;width:908px;height:84px;background:var(--leaf);border-radius:10px;transform-origin:0 50%"></div>
+      <div id="bl2" class="mono" style="left:86px;top:1248px">Humans · 0.3 million</div>
+      <div id="bar2" style="left:86px;top:1300px;width:6px;height:84px;background:var(--lava);border-radius:3px;transform-origin:0 50%"></div>
+      <div id="ring2" style="left:44px;top:1297px;width:90px;height:90px;border:6px solid var(--lava);border-radius:50%;box-sizing:border-box"></div>
+      <div id="r3" class="cap" style="left:86px;top:1452px">We are a rounding error.</div>
+    </div>
+
+    <!-- 3 · the rock -->
+    <div class="sc" id="s3">
+      <div id="k0" class="mono" style="left:86px;top:250px">66 million years ago</div>
+      <div id="k1" class="anton" data-fit="908" style="left:86px;top:306px;font-size:240px">One bad day.</div>
+      <div id="ground" style="left:-60px;top:1400px;width:1200px;height:520px;background:linear-gradient(#22301A,#0E140B)"></div>
+      <div id="glow3" style="left:400px;top:1250px;width:600px;height:300px;border-radius:50%;background:radial-gradient(closest-side,#FFB25C,rgba(240,100,47,.6) 50%,transparent)"></div>
+      <div id="wave3" style="left:550px;top:1250px;width:300px;height:300px;border-radius:50%;border:14px solid #FFD9A8;box-sizing:border-box"></div>
+      <div id="rex3" style="left:90px;top:1240px"></div>
+      <div id="trail" style="width:900px;height:130px;margin-top:-65px;transform-origin:0 50%;background:linear-gradient(90deg,#FFE2A8,rgba(240,100,47,.85) 18%,rgba(240,100,47,0));border-radius:65px"></div>
+      <div id="rock" style="width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8A6A52,#3B2A20)"></div>
+      <div id="k2" class="anton" data-fit="908" style="left:86px;top:610px;font-size:300px;color:var(--lava);transform-origin:0 50%">10 km rock.</div>
+    </div>
+
+    <!-- 4 · never left -->
+    <div class="sc" id="s4">
+      <div id="v0" class="mono" style="left:86px;top:250px">Except</div>
+      <div id="v1" class="anton" data-fit="908" style="left:86px;top:306px;font-size:250px">They never</div>
+      <div id="v2" class="anton" style="left:86px;top:560px;font-size:330px;color:var(--lava);transform-origin:0 50%">left.</div>
+      <div id="morph" style="left:0;top:0"></div>
+      <div id="v3" class="cap" style="left:86px;top:1452px">Birds are living dinosaurs.</div>
+    </div>
+
+    <!-- 5 · the ask -->
+    <div class="sc" id="s5" style="background:radial-gradient(ellipse 90% 70% at 50% 40%, #F7F0E2 0%, #E6DAC6 70%, #D5C7B0 100%);color:var(--ink)">
+      <div id="e0" class="mono" style="left:86px;top:250px;color:#B8431A">Alive right now</div>
+      <div id="e1" class="anton" style="left:80px;top:300px;font-size:330px;color:var(--ink);font-variant-numeric:tabular-nums">0</div>
+      <div id="e2" class="anton" data-fit="908" style="left:86px;top:672px;font-size:170px;color:var(--ink)">species of</div>
+      <div id="ebox" style="left:86px;top:880px;width:908px;height:250px;background:var(--leaf);border-radius:16px;transform-origin:0 50%"></div>
+      <div id="e3" class="anton" data-fit="850" style="left:114px;top:872px;font-size:250px;color:var(--ink)">dinosaur.</div>
+      <div id="bird5" style="left:400px;top:1196px"></div>
+      <div id="e4" class="cap" style="left:0;width:1080px;top:1476px;text-align:center;color:var(--ink)">Look out your window.</div>
+    </div>
+
+  </div></div>
+  <div id="vig"></div>
+  <div id="flash"></div>
+</div>
+
+<script type="module">
+import { ease, tween, range, split, stagger, spring, lerp, clamp, rng, noise, pulse, count } from '/lib/motion.js';
+import { whip, mountBlur, mountGrain } from '/lib/kit.js';
+
+await document.fonts.load('100px Anton'); await document.fonts.load('30px Mono');
+const $ = id => document.getElementById(id);
+const SCALE = 1, W = 1080, H = 1920, BPM = 100;
+const C = [0, 2.4, 8.2, 14.9, 19.1, 23.5], DUR = 30;          // camera arrival per scene, set from the voiceover's pauses
+window.FILM = { duration: DUR, fps: 30, width: W * SCALE, height: H * SCALE,
+  shots: [2.2, 7.7, 14.2, 18.6, 23.0, 29.0].map(still => ({ still })) };
+$('frame').style.transform = `scale(${SCALE})`;
+
+// shrink any headline that runs wider than its box (condensed faces are hard to guess)
+document.querySelectorAll('[data-fit]').forEach(el => { const max = +el.dataset.fit, w = el.offsetWidth;
+  if (w > max) el.style.fontSize = Math.floor(parseFloat(el.style.fontSize) * max / w) + 'px'; });
+const line = id => split($(id), 'lines')[0];
+const L = Object.fromEntries(['h1', 'h3', 't1lab', 'n1a', 'n2a', 'n3a', 'r0', 'r2', 'r3', 'k0', 'k1', 'v0', 'v1', 'v3', 'e0', 'e2', 'e3', 'e4'].map(id => [id, line(id)]));
+const rise = (el, t, start, dur = 0.5) => { el.style.transform = `translateY(${tween(t, start, dur, 118, 0)}%)`; };
+const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const slam = (t, at) => tween(t, at, 0.2, 2.5, 1, ease.outExpo);
+document.querySelectorAll('.node').forEach(n => { n.style.width = n.style.height = '56px'; n.style.borderRadius = '50%'; if (!n.style.background) n.style.background = '#EDE3D2'; n.style.boxShadow = '0 0 0 8px #0F150C'; });
+const nodes = [...document.querySelectorAll('.node')];
+
+// ---------- pixel creatures ----------
+const REX = [
+  '................#######...', '...............##.#######.', '...............##########.', '...............#####.#.#..', '..............######......', '.............#########....',
+  '#...........######........', '##.......##########.#.....', '.###..#############.......', '..#################.......', '....##############........', '......###########.........',
+  '.......####..###..........', '.......###...##...........', '.......##....##...........', '.......###...###..........'];
+const STEG = [
+  '.........#...#...#........', '........###.###.###.#.....', '.......###############....', '.....###################..', '...######################.',
+  '.#########################', '##.######################.', '.#######################..', '.....####.......####......', '.....###........###.......',
+  '.....###........###.......', '.....####.......####......'];
+const BIRD = [
+  '.........###....', '........#####...', '........##.####.', '........#####...', '..#....######...', '.###.########...',
+  '############....', '.##########.....', '...#######......', '.....#.#........', '.....#.#........', '....##.##.......'];
+const cells = rows => rows.flatMap((r, y) => [...r].map((c, x) => (c === '#' ? { x, y } : null)).filter(Boolean));
+const sprite = (host, rows, cell, color) => cells(rows).map(p => { const d = document.createElement('div');
+  d.style.cssText = `left:${p.x * cell}px;top:${p.y * cell}px;width:${cell + 0.5}px;height:${cell + 0.5}px;background:${color}`;
+  host.appendChild(d); return { d, ...p }; });
+const popIn = (px, t, start, gap = 0.012) => px.forEach(({ d, x, y }) => { d.style.transform = `scale(${clamp(spring(t, start + (x + y) * gap, { freq: 3, damp: 0.7 }), 0, 1.2)})`; });
+
+const rex0 = sprite($('rex0'), REX, 15, '#9BD14B'), steg0 = sprite($('steg0'), STEG, 15, '#EDE3D2');
+const rex3 = sprite($('rex3'), REX, 10, '#9BD14B'), r3 = rng(21);
+rex3.forEach(p => { p.vx = (r3() - 0.75) * 900; p.vy = -300 - r3() * 900; p.rot = (r3() - 0.5) * 900; });
+const bird5 = sprite($('bird5'), BIRD, 18, '#161A12');
+// morph: every rex pixel flies to a bird pixel; spare ones shrink away
+const MC = 22, rexC = cells(REX), birdC = cells(BIRD).sort((a, b) => a.x - b.x || a.y - b.y);
+const morph = [...rexC].sort((a, b) => a.x - b.x || a.y - b.y).map((p, i) => { const d = document.createElement('div');
+  d.style.cssText = `width:${MC + 0.5}px;height:${MC + 0.5}px;background:#9BD14B`; $('morph').appendChild(d);
+  const b = i < birdC.length ? birdC[i] : null;
+  return { d, x0: 254 + p.x * MC, y0: 990 + p.y * MC, x1: b ? 364 + b.x * MC : 540, y1: b ? 1030 + b.y * MC : 1160, keep: !!b, k: i / rexC.length, sx: p.x, sy: p.y }; });
+
+const cam = whip(C, { pitch: W }), setBlur = mountBlur($('stage'), W, H), grain = mountGrain($('frame'), W, H);
+const scenes = C.map((_, i) => $('s' + i)); scenes.forEach((s, i) => { s.style.left = i * W + 'px'; });
+const HITS = [[0.85, 14], [17.1, 46], [20.65, 14]];             // [time, strength] camera shakes
+
+window.seek = t => {
+  const x = cam.x(t);
+  let shake = 0; HITS.forEach(([at, k]) => { if (t >= at) shake += k * Math.exp(-(t - at) * 8); });
+  $('world').style.transform = `translate(${-x + noise(t * 1.2, 2) * 3 + noise(t * 40, 5) * shake}px,${noise(t * 1.1, 7) * 3 + noise(t * 43, 9) * shake}px)`;
+  setBlur(cam.blur(t)); grain(t);
+  $('vig').style.opacity = 1 - 0.8 * clamp((x - 4 * W) / W);
+  scenes.forEach((s, i) => { const on = cam.near(t, i); vis(s, on); if (on) s.style.transform = `scale(${1 + 0.03 * range(t, C[i], C[i + 1] ?? DUR)})`; });
+
+  // 0 · hook
+  rise(L.h1, t, 0.05, 0.45);
+  $('h2').style.transform = `scale(${slam(t, 0.65)})`; $('h2').style.opacity = range(t, 0.65, 0.7);
+  popIn(rex0, t, 0.15); popIn(steg0, t, 1.25);
+  $('x0').style.transform = `scale(${spring(t, 1.75, { freq: 3, damp: 0.5 })}) rotate(${lerp(-90, 0, ease.outExpo(range(t, 1.75, 2.1)))}deg)`;
+  rise(L.h3, t, 1.35, 0.45);
+
+  // 1 · timeline: the axis draws, three nodes land, the two gaps count up
+  rise(L.t1lab, t, C[1] - 0.05);
+  $('axis').style.transform = `scaleY(${tween(t, C[1] + 0.15, 1.5, 0, 1, ease.inOutCubic)})`;
+  $('axis2').style.transform = `scaleY(${tween(t, 5.5, 0.5, 0, 1)})`;
+  [2.6, 3.4, 7.2].forEach((at, i) => { nodes[i].style.transform = `scale(${spring(t, at, { freq: 3, damp: 0.55 })})`; });
+  rise(L.n1a, t, C[1] + 0.25); $('n1b').style.opacity = range(t, C[1] + 0.5, C[1] + 0.7);
+  rise(L.n2a, t, C[1] + 1.05); $('n2b').style.opacity = range(t, C[1] + 1.3, C[1] + 1.5);
+  rise(L.n3a, t, 7.25);
+  $('g1').textContent = count(t, 3.6, 0.9, 83); $('g1').style.opacity = range(t, 3.6, 3.7);
+  $('g1b').style.opacity = range(t, 4.3, 4.5);
+  $('g2').textContent = count(t, 5.6, 0.8, 67); $('g2').style.opacity = range(t, 5.6, 5.7);
+  $('g2').style.transform = `scale(${1 + 0.07 * Math.exp(-Math.max(0, t - 6.9) * 6) * (t > 6.9 ? 1 : 0)})`; $('g2').style.transformOrigin = '0 60%';
+  $('g2b').style.opacity = range(t, 6.4, 6.6);
+  $('g1').style.color = t > 6.9 ? '#6E7A60' : '#EDE3D2'; $('g1b').style.color = t > 6.9 ? '#6E7A60' : '#EDE3D2';
+
+  // 2 · the reign
+  rise(L.r0, t, C[2] - 0.05);
+  $('r1').textContent = count(t, 9.5, 1.4, 165); rise(L.r2, t, 11.1);
+  $('bl1').style.opacity = range(t, 8.9, 9.1);
+  $('bar1').style.transform = `scaleX(${tween(t, 9.0, 2.2, 0, 1, ease.inOutCubic)})`;
+  $('bl2').style.opacity = range(t, 12.7, 12.9);
+  $('bar2').style.transform = `scaleY(${spring(t, 12.75, { freq: 3, damp: 0.5 })})`;
+  const rp = ((t - 12.9) % 0.6) / 0.6;
+  $('ring2').style.transform = `scale(${t > 12.9 ? 0.5 + rp * 1.3 : 0})`; $('ring2').style.opacity = t > 12.9 ? 1 - rp : 0;
+  rise(L.r3, t, 13.6);
+
+  // 3 · the rock falls, hits, and the rex comes apart
+  const HIT = 17.1;
+  rise(L.k0, t, C[3] - 0.05); rise(L.k1, t, 15.7, 0.4);
+  const fp = ease.inCubic(range(t, 16.0, HIT)), rx = lerp(1290, 700, fp), ry = lerp(-260, 1380, fp);
+  vis($('rock'), t < HIT); vis($('trail'), t < HIT && fp > 0.02);
+  $('rock').style.left = rx + 'px'; $('rock').style.top = ry + 'px';
+  $('trail').style.left = rx + 'px'; $('trail').style.top = ry + 'px';
+  $('trail').style.transform = `rotate(${-70.2}deg) scaleX(${0.3 + fp})`;
+  const a = t - HIT;
+  $('flash').style.opacity = a >= 0 ? Math.exp(-a * 7) * 0.95 : 0;
+  $('glow3').style.transform = `scale(${a >= 0 ? ease.outExpo(clamp(a / 0.6)) * 2.2 : 0})`; $('glow3').style.opacity = a >= 0 ? Math.max(0.35, 1 - a * 0.5) : 0;
+  $('wave3').style.transform = `scale(${a >= 0 ? 0.2 + ease.outCubic(clamp(a / 0.9)) * 6 : 0})`; $('wave3').style.opacity = a >= 0 ? 1 - clamp(a / 0.9) : 0;
+  popIn(rex3, t, C[3] - 0.2, 0.008);
+  if (a > 0.04) rex3.forEach(({ d, vx, vy, rot }) => { const u = a - 0.04;
+    d.style.transform = `translate(${vx * u}px,${vy * u + 1400 * u * u}px) rotate(${rot * u}deg)`; d.style.opacity = 1 - clamp(u / 1.3); });
+  else rex3.forEach(({ d }) => { d.style.opacity = 1; });
+  $('k2').style.transform = `scale(${slam(t, HIT + 0.12)})`; $('k2').style.opacity = range(t, HIT + 0.12, HIT + 0.17);
+
+  // 4 · never left: the rex's own pixels become a bird
+  rise(L.v0, t, C[4] - 0.05); rise(L.v1, t, 19.95, 0.42);
+  $('v2').style.transform = `scale(${slam(t, 20.5)})`; $('v2').style.opacity = range(t, 20.5, 20.55);
+  morph.forEach(({ d, x0, y0, x1, y1, keep, k, sx, sy }) => {
+    const p = ease.inOutExpo(range(t, 21.2 + k * 0.35, 21.9 + k * 0.35));
+    const arc = Math.sin(p * Math.PI) * -120;
+    d.style.left = lerp(x0, x1, p) + 'px'; d.style.top = lerp(y0, y1, p) + arc + 'px';
+    d.style.transform = `scale(${clamp(spring(t, C[4] - 0.2 + (sx + sy) * 0.01, { freq: 3, damp: 0.7 }), 0, 1.2) * (keep ? 1 : 1 - p)}) rotate(${p * (1 - p) * 360}deg)`;
+    d.style.background = `color-mix(in srgb, #EDE3D2 ${p * 100}%, #9BD14B)`;
+  });
+  rise(L.v3, t, 21.5);
+
+  // 5 · the ask (cream), bird hops on the beat
+  rise(L.e0, t, C[5] - 0.05);
+  $('e1').textContent = count(t, 23.6, 1.1, 10000) + '+'; rise(L.e2, t, 24.6);
+  $('ebox').style.transform = `scaleX(${tween(t, 25.0, 0.4, 0, 1)})`; rise(L.e3, t, 25.15, 0.4);
+  popIn(bird5, t, 26.0, 0.012);
+  const hop = t > 26.7 ? Math.abs(Math.sin(((t - 0) * BPM / 60) * Math.PI)) : 0;
+  $('bird5').style.transform = `translateY(${-34 * hop}px)`;
+  rise(L.e4, t, 27.5);
+};
+window.seek(0);
+</script>
