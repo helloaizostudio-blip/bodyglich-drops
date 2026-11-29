@@ -18,7 +18,20 @@ export interface StageState {
   env: number;
 }
 
-export type SfxKind = "beep" | "tick" | "zap" | "shine" | "powerdown" | "chargeup" | "ding" | "thud" | "pop" | "whoosh";
+export type SfxKind =
+  | "beep"
+  | "tick"
+  | "zap"
+  | "shine"
+  | "powerdown"
+  | "chargeup"
+  | "ding"
+  | "thud"
+  | "pop"
+  | "whoosh"
+  | "horn"
+  | "screech"
+  | "hiss";
 export interface SfxCue {
   at: number;
   kind: SfxKind;
@@ -38,6 +51,8 @@ export interface Story {
   titleFrom?(tl: Timeline): number;
   /** when the ending twist lands: celebration + question card start here */
   revealAt?(tl: Timeline): number;
+  /** y the background camera zooms about; set it to the HUD centre so the HUD stays put */
+  focusY?: number;
   /** vertical centre of the ending question card */
   endingCardY?: number;
   cues?(tl: Timeline): SfxCue[];
@@ -67,3 +82,43 @@ export const easeOutBack = (t: number) => {
 };
 /** 1 at t0, decaying; 0 before t0 */
 export const pulse = (t: number, t0: number, rate: number) => (t >= t0 ? Math.exp(-(t - t0) * rate) : 0);
+
+/** Piecewise-linear keyframes: [[time, value], ...]. */
+export function keyframes(frames: [number, number][], t: number): number {
+  if (t <= frames[0][0]) return frames[0][1];
+  for (let i = 1; i < frames.length; i++) {
+    if (t <= frames[i][0]) {
+      const [t0, v0] = frames[i - 1];
+      const [t1, v1] = frames[i];
+      return t1 === t0 ? v1 : lerp(v0, v1, (t - t0) / (t1 - t0));
+    }
+  }
+  return frames[frames.length - 1][1];
+}
+
+export function roundRectPath(ctx: SKRSContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+export function drawText(
+  ctx: SKRSContext2D,
+  s: string,
+  x: number,
+  y: number,
+  size: number,
+  fill: string,
+  o: { font?: string; stroke?: string; sw?: number; align?: CanvasTextAlign; weight?: string } = {},
+) {
+  ctx.font = `${o.weight ? `${o.weight} ` : ""}${size}px ${o.font ?? "Lilita"}`;
+  ctx.textAlign = o.align ?? "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  if (o.stroke) {
+    ctx.strokeStyle = o.stroke;
+    ctx.lineWidth = o.sw ?? 10;
+    ctx.strokeText(s, x, y);
+  }
+  ctx.fillStyle = fill;
+  ctx.fillText(s, x, y);
+}

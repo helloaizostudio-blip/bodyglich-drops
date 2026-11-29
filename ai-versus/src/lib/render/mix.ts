@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { decodePcm, encodeWav, ffmpeg } from "../audio/ffmpeg";
-import { SR, sfxAmbience, sfxBeep, sfxChargeUp, sfxChime, sfxDing, sfxPop, sfxPowerDown, sfxShine, sfxThud, sfxTick, sfxWhoosh, sfxZap, synthMusic } from "../audio/synth";
+import { SR, sfxAmbience, sfxBeep, sfxChargeUp, sfxChime, sfxDing, sfxHiss, sfxHorn, sfxPop, sfxPowerDown, sfxScreech, sfxShine, sfxThud, sfxTick, sfxWhoosh, sfxZap, synthMusic } from "../audio/synth";
 import type { SfxCue } from "./story";
 import type { AudioRole, Settings, Timeline } from "../types";
 
@@ -89,6 +89,9 @@ export async function mixSoundtrack(
       thud: sfxThud(tl.seed),
       pop: sfxPop(),
       whoosh: sfxWhoosh(tl.seed + 40),
+      horn: sfxHorn(),
+      screech: sfxScreech(tl.seed),
+      hiss: sfxHiss(tl.seed),
     };
     for (const c of story.cues) add(bank[c.kind], c.at, c.gain ?? 0.5);
   }

@@ -14,7 +14,7 @@ export type ViewName = (typeof VIEW_NAMES)[number];
 
 export type Mood = "calm" | "excited" | "smug" | "worried" | "cheerful" | "thoughtful";
 export type ListenerReaction = "none" | "surprised" | "happy" | "confused";
-export type Hazard = "water" | "fire" | "zombies" | "space" | "snow" | "sand" | "power" | "none";
+export type Hazard = "water" | "fire" | "zombies" | "space" | "snow" | "sand" | "power" | "train" | "none";
 
 export interface VoiceProfile {
   /** ElevenLabs voice id. */

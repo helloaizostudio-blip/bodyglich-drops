@@ -1,5 +1,5 @@
 {
-  "projectId": "734f2bda-6f3e-4ce4-8509-7ab72ac62f1f",
+  "projectId": "82be8187-a17a-4b7b-9f70-36f460fb18ae",
   "script": {
     "title": "1% Battery",
     "hookTop": "Your phone is at 1%",
@@ -1237,6 +1237,6 @@
       }
     ],
     "failedScenes": [],
-    "checkedAt": "2026-11-29T05:51:37.427Z"
+    "checkedAt": "2026-11-29T06:12:12.447Z"
   }
 }

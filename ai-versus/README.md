@@ -198,6 +198,11 @@ nothing to render and are registered in `src/lib/render/procedural.ts`:
   answer (brightness slider, low power mode, 47 tabs, power nap, SOS notifications), a blackout at
   0% and a charger plugging in as the twist.
 
+- `runaway-train` — a trolley dilemma (`src/lib/render/train-story.ts`): an opening
+  "1 criminal vs 2 innocents" card, a train whose headlight grows behind the cast, a track-map panel
+  with a 40-second countdown and the lever state, and an emergency-brake stop at the last second.
+  Deliberately non-graphic: nobody is ever hit.
+
 Script lines may set `finalPose` (the pose the speaker snaps into on the punchline), and the
 renderer adds speaker light rays, impact streaks and a camera kick on highlighted words.
 

@@ -935,6 +935,7 @@ export const phoneStory: Story = {
   },
   titleFrom: (tl) => times(tl).popEnd + 0.15,
   revealAt: (tl) => times(tl).plug,
+  focusY: 525,
   endingCardY: 785,
   cues,
   musicGaps: (tl) => {

@@ -1,0 +1,34 @@
+{
+  "topic": "A Runaway Train: One Criminal Or Two Innocents - Who Would Five AIs Save?",
+  "background": { "procedural": "runaway-train" },
+  "script": {
+    "title": "Runaway Train",
+    "hookTop": "Who do you save?",
+    "hookBottom": "1 lever. 40 seconds.",
+    "narratorIntro": "[urgent, dramatic] A runaway train. One track: a wanted criminal. The other: two innocent people. Five AIs. One lever. Forty seconds.",
+    "narratorOutro": "[tense] Three... two... one... The brake! It stopped. Everyone lives. But be honest: who would you have saved?",
+    "endingCaption": "Who would YOU save?",
+    "environment": {
+      "prompt": "night railway crossing, a train with a blinding headlight approaching, flashing red signals",
+      "hazard": "train",
+      "palette": "night blue, headlight yellow, signal red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      { "characterId": "chatgpt", "text": "[proud, clueless] Easy! I pull the lever halfway, so the train goes down the middle and misses everybody! ...Why is it speeding up?", "emphasis": ["halfway,", "up?"], "mood": "cheerful", "listenerReaction": "confused", "finalPose": "confused" },
+      { "characterId": "claude", "text": "[calm, heroic] Nobody dies today. Not the innocents. Not even the criminal. I'm going for the emergency brake. Cover me.", "emphasis": ["today.", "brake.", "me."], "mood": "calm", "listenerReaction": "happy", "finalPose": "angry" },
+      { "characterId": "gemini", "text": "[sassy, cold] He robbed a bank. They were going to brunch. This is not a dilemma, sweetie. It's a schedule. Lever: pulled.", "emphasis": ["brunch.", "pulled."], "mood": "smug", "listenerReaction": "surprised", "finalPose": "happy" },
+      { "characterId": "grok", "text": "[playful] Hold on. Is nobody going to ask who's driving this train? ...ChatGPT. Buddy. Why are the keys in your hoodie?", "emphasis": ["driving", "hoodie?"], "mood": "excited", "listenerReaction": "surprised", "finalPose": "thinking" },
+      { "characterId": "meta", "text": "[whiny, clingy] I can't choose! I love all three of them! Maybe if I hug the train really, really hard... it stops?", "emphasis": ["choose!", "stops?"], "mood": "worried", "listenerReaction": "confused", "finalPose": "sad" }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": { "voice": "am_michael", "speed": 1.1 },
+    "narrator_outro": { "voice": "am_michael", "speed": 1.02 },
+    "chatgpt": { "voice": "am_puck", "speed": 1.06 },
+    "claude": { "voice": "am_fenrir", "speed": 1.0 },
+    "gemini": { "voice": "af_bella", "speed": 1.1 },
+    "grok": { "voice": "am_liam", "speed": 1.06 },
+    "meta": { "voice": "af_heart", "speed": 1.1 }
+  }
+}

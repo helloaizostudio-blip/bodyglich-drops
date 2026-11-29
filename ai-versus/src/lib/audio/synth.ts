@@ -327,3 +327,55 @@ export function sfxThud(seed = 9): [Float32Array, Float32Array] {
   }
   return stereo(o);
 }
+
+/** Two-note train horn. */
+export function sfxHorn(): [Float32Array, Float32Array] {
+  const n = Math.floor(1.3 * SR);
+  const o = new Float32Array(n);
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    const env = Math.min(1, t / 0.04) * Math.min(1, (1.3 - t) / 0.3);
+    let v = 0;
+    for (const f of [277, 349, 415]) {
+      const ph = 2 * Math.PI * f * t * (1 - 0.012 * t);
+      v += Math.sin(ph) + 0.5 * Math.sin(2 * ph) + 0.3 * Math.sin(3 * ph) + 0.15 * Math.sin(5 * ph);
+    }
+    o[k] = 0.11 * v * env;
+  }
+  return stereo(o);
+}
+
+/** Metal-on-metal brake screech. */
+export function sfxScreech(seed = 5): [Float32Array, Float32Array] {
+  const n = Math.floor(1.3 * SR);
+  const o = new Float32Array(n);
+  const rand = rng(seed);
+  let ph1 = 0,
+    ph2 = 0;
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    const f = 2900 - 1500 * (t / 1.3) + 60 * Math.sin(t * 40);
+    ph1 += (2 * Math.PI * f) / SR;
+    ph2 += (2 * Math.PI * f * 1.507) / SR;
+    const env = Math.min(1, t / 0.03) * Math.pow(1 - t / 1.3, 0.8);
+    o[k] = (0.16 * Math.sin(ph1) + 0.12 * Math.sin(ph2) + 0.1 * (rand() * 2 - 1)) * env;
+  }
+  return stereo(o);
+}
+
+/** Steam release. */
+export function sfxHiss(seed = 6): [Float32Array, Float32Array] {
+  const n = Math.floor(1.4 * SR);
+  const o = new Float32Array(n);
+  const rand = rng(seed);
+  let hp = 0,
+    prev = 0;
+  for (let k = 0; k < n; k++) {
+    const t = k / SR;
+    const x = rand() * 2 - 1;
+    hp = 0.86 * (hp + x - prev);
+    prev = x;
+    o[k] = 0.3 * hp * Math.min(1, t / 0.02) * Math.exp(-t * 2.4);
+  }
+  return stereo(o);
+}

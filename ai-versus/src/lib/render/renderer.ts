@@ -254,12 +254,14 @@ export class SceneRenderer {
       syn = noise(f.t * 9, 2) * shake * this.k;
     if (!this.bgFrame && this.a.procedural) {
       // camera: zoom about the focus point, plus a slow "gravity" wobble for space scenes
+      const pinned = this.story?.focusY;
       const fx = W / 2,
-        fy = focusY * this.k;
+        fy = (pinned ?? focusY) * this.k;
+      const z = pinned !== undefined ? zoom : zoom * 1.04;
       ctx.save();
       ctx.translate(fx + sxn, fy + syn);
       if (this.hazard === "space") ctx.rotate(Math.sin(f.t * 0.9) * 0.018);
-      ctx.scale(zoom * 1.04, zoom * 1.04);
+      ctx.scale(z, z);
       ctx.translate(-fx, -fy);
       this.story!.back(ctx, this.st, this.k);
       ctx.restore();
@@ -277,7 +279,7 @@ export class SceneRenderer {
   }
 
   private drawEmergencyLight(t: number) {
-    if (this.hazard === "none" || this.hazard === "snow" || this.hazard === "power") return;
+    if (this.hazard === "none" || this.hazard === "snow" || this.hazard === "power" || this.hazard === "train") return;
     const { ctx, k } = this;
     const flick = 0.55 + 0.45 * Math.max(0, Math.sin(t * 5.2)) * (0.7 + 0.3 * noise(t * 6, 9));
     const color =

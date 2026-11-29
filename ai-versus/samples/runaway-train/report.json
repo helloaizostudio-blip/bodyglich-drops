@@ -1,0 +1,1304 @@
+{
+  "projectId": "01260bed-38d0-4fdf-b130-f9a5b51ea5a1",
+  "script": {
+    "title": "Runaway Train",
+    "hookTop": "Who do you save?",
+    "hookBottom": "1 lever. 40 seconds.",
+    "narratorIntro": "[urgent, dramatic] A runaway train. One track: a wanted criminal. The other: two innocent people. Five AIs. One lever. Forty seconds.",
+    "narratorOutro": "[tense] Three... two... one... The brake! It stopped. Everyone lives. But be honest: who would you have saved?",
+    "endingCaption": "Who would YOU save?",
+    "environment": {
+      "prompt": "night railway crossing, a train with a blinding headlight approaching, flashing red signals",
+      "hazard": "train",
+      "palette": "night blue, headlight yellow, signal red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Easy! I pull the lever halfway, so the train goes down the middle and misses everybody! ...Why is it speeding up?",
+        "emphasis": [
+          "halfway,",
+          "up?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "confused",
+        "finalPose": "confused",
+        "caption": "Easy! I pull the lever halfway, so the train goes down the middle and misses everybody! ...Why is it speeding up?"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Nobody dies today. Not the innocents. Not even the criminal. I'm going for the emergency brake. Cover me.",
+        "emphasis": [
+          "today.",
+          "brake.",
+          "me."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "angry",
+        "caption": "Nobody dies today. Not the innocents. Not even the criminal. I'm going for the emergency brake. Cover me."
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] He robbed a bank. They were going to brunch. This is not a dilemma, sweetie. It's a schedule. Lever: pulled.",
+        "emphasis": [
+          "brunch.",
+          "pulled."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "He robbed a bank. They were going to brunch. This is not a dilemma, sweetie. It's a schedule. Lever: pulled."
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Hold on. Is nobody going to ask who's driving this train? ...ChatGPT. Buddy. Why are the keys in your hoodie?",
+        "emphasis": [
+          "driving",
+          "hoodie?"
+        ],
+        "mood": "excited",
+        "listenerReaction": "surprised",
+        "finalPose": "thinking",
+        "caption": "Hold on. Is nobody going to ask who's driving this train? ...ChatGPT. Buddy. Why are the keys in your hoodie?"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] I can't choose! I love all three of them! Maybe if I hug the train really, really hard... it stops?",
+        "emphasis": [
+          "choose!",
+          "stops?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad",
+        "caption": "I can't choose! I love all three of them! Maybe if I hug the train really, really hard... it stops?"
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration": 48.7,
+    "scenes": [
+      {
+        "index": 0,
+        "kind": "intro",
+        "audioRole": "narrator_intro",
+        "start": 0,
+        "end": 8.233333333333333,
+        "voiceStart": 0.3,
+        "voiceEnd": 7.9399999999999995,
+        "words": [
+          {
+            "text": "A",
+            "start": 0.33999999999999997,
+            "end": 0.47
+          },
+          {
+            "text": "runaway",
+            "start": 0.45999999999999996,
+            "end": 0.8999999999999999
+          },
+          {
+            "text": "train.",
+            "start": 0.8899999999999999,
+            "end": 1.24
+          },
+          {
+            "text": "One",
+            "start": 1.82,
+            "end": 2.03
+          },
+          {
+            "text": "track:",
+            "start": 2.02,
+            "end": 2.34
+          },
+          {
+            "text": "a",
+            "start": 2.33,
+            "end": 2.54
+          },
+          {
+            "text": "wanted",
+            "start": 2.53,
+            "end": 2.9
+          },
+          {
+            "text": "criminal.",
+            "start": 2.8899999999999997,
+            "end": 3.4099999999999997
+          },
+          {
+            "text": "The",
+            "start": 3.61,
+            "end": 3.78
+          },
+          {
+            "text": "other:",
+            "start": 3.77,
+            "end": 4.09
+          },
+          {
+            "text": "two",
+            "start": 4.08,
+            "end": 4.25
+          },
+          {
+            "text": "innocent",
+            "start": 4.24,
+            "end": 4.61
+          },
+          {
+            "text": "people.",
+            "start": 4.61,
+            "end": 5.05
+          },
+          {
+            "text": "Five",
+            "start": 5.31,
+            "end": 6.13
+          },
+          {
+            "text": "AIs.",
+            "start": 6.12,
+            "end": 6.83
+          },
+          {
+            "text": "One",
+            "start": 7.09,
+            "end": 7.3
+          },
+          {
+            "text": "lever.",
+            "start": 7.29,
+            "end": 7.66
+          },
+          {
+            "text": "Forty",
+            "start": 7.79,
+            "end": 7.83
+          },
+          {
+            "text": "seconds.",
+            "start": 7.82,
+            "end": 7.86
+          }
+        ],
+        "emphasis": [],
+        "mood": "worried",
+        "listenerReaction": "surprised"
+      },
+      {
+        "index": 1,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 8.233333333333333,
+        "end": 15.033333333333333,
+        "voiceStart": 8.74,
+        "voiceEnd": 14.72,
+        "words": [
+          {
+            "text": "Easy!",
+            "start": 8.78,
+            "end": 9
+          },
+          {
+            "text": "I",
+            "start": 8.99,
+            "end": 9.1
+          },
+          {
+            "text": "pull",
+            "start": 9.09,
+            "end": 9.36
+          },
+          {
+            "text": "the",
+            "start": 9.35,
+            "end": 9.65
+          },
+          {
+            "text": "lever",
+            "start": 9.64,
+            "end": 9.91
+          },
+          {
+            "text": "halfway,",
+            "start": 9.9,
+            "end": 10.23
+          },
+          {
+            "text": "so",
+            "start": 10.34,
+            "end": 10.5
+          },
+          {
+            "text": "the",
+            "start": 10.49,
+            "end": 10.71
+          },
+          {
+            "text": "train",
+            "start": 10.7,
+            "end": 11.05
+          },
+          {
+            "text": "goes",
+            "start": 11.040000000000001,
+            "end": 11.31
+          },
+          {
+            "text": "down",
+            "start": 11.3,
+            "end": 11.61
+          },
+          {
+            "text": "the",
+            "start": 11.6,
+            "end": 11.81
+          },
+          {
+            "text": "middle",
+            "start": 11.8,
+            "end": 12.15
+          },
+          {
+            "text": "and",
+            "start": 12.14,
+            "end": 12.35
+          },
+          {
+            "text": "misses",
+            "start": 12.34,
+            "end": 12.7
+          },
+          {
+            "text": "everybody!",
+            "start": 12.690000000000001,
+            "end": 13.190000000000001
+          },
+          {
+            "text": "...Why",
+            "start": 13.46,
+            "end": 13.629999999999999
+          },
+          {
+            "text": "is",
+            "start": 13.620000000000001,
+            "end": 13.760000000000002
+          },
+          {
+            "text": "it",
+            "start": 13.75,
+            "end": 13.89
+          },
+          {
+            "text": "speeding",
+            "start": 13.879999999999999,
+            "end": 14.36
+          },
+          {
+            "text": "up?",
+            "start": 14.350000000000001,
+            "end": 14.48
+          }
+        ],
+        "emphasis": [
+          "halfway,",
+          "up?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "confused",
+        "finalPose": "confused"
+      },
+      {
+        "index": 2,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 15.033333333333333,
+        "end": 22.266666666666666,
+        "voiceStart": 15.520000000000001,
+        "voiceEnd": 21.950000000000003,
+        "words": [
+          {
+            "text": "Nobody",
+            "start": 15.56,
+            "end": 16.200000000000003
+          },
+          {
+            "text": "dies",
+            "start": 16.19,
+            "end": 16.69
+          },
+          {
+            "text": "today.",
+            "start": 16.68,
+            "end": 17.21
+          },
+          {
+            "text": "Not",
+            "start": 17.32,
+            "end": 17.520000000000003
+          },
+          {
+            "text": "the",
+            "start": 17.51,
+            "end": 17.66
+          },
+          {
+            "text": "innocents.",
+            "start": 17.650000000000002,
+            "end": 18.03
+          },
+          {
+            "text": "Not",
+            "start": 18.21,
+            "end": 18.41
+          },
+          {
+            "text": "even",
+            "start": 18.400000000000002,
+            "end": 18.66
+          },
+          {
+            "text": "the",
+            "start": 18.650000000000002,
+            "end": 18.92
+          },
+          {
+            "text": "criminal.",
+            "start": 18.91,
+            "end": 19.32
+          },
+          {
+            "text": "I'm",
+            "start": 19.450000000000003,
+            "end": 19.61
+          },
+          {
+            "text": "going",
+            "start": 19.6,
+            "end": 19.900000000000002
+          },
+          {
+            "text": "for",
+            "start": 19.89,
+            "end": 20.16
+          },
+          {
+            "text": "the",
+            "start": 20.150000000000002,
+            "end": 20.35
+          },
+          {
+            "text": "emergency",
+            "start": 20.340000000000003,
+            "end": 20.830000000000002
+          },
+          {
+            "text": "brake.",
+            "start": 20.82,
+            "end": 21.16
+          },
+          {
+            "text": "Cover",
+            "start": 21.36,
+            "end": 21.68
+          },
+          {
+            "text": "me.",
+            "start": 21.67,
+            "end": 21.87
+          }
+        ],
+        "emphasis": [
+          "today.",
+          "brake.",
+          "me."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "angry"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "gemini",
+        "audioRole": "gemini",
+        "start": 22.266666666666666,
+        "end": 28.866666666666667,
+        "voiceStart": 22.750000000000004,
+        "voiceEnd": 28.550000000000004,
+        "words": [
+          {
+            "text": "He",
+            "start": 22.790000000000003,
+            "end": 22.910000000000004
+          },
+          {
+            "text": "robbed",
+            "start": 22.900000000000002,
+            "end": 23.180000000000003
+          },
+          {
+            "text": "a",
+            "start": 23.170000000000005,
+            "end": 23.300000000000004
+          },
+          {
+            "text": "bank.",
+            "start": 23.290000000000003,
+            "end": 23.520000000000003
+          },
+          {
+            "text": "They",
+            "start": 23.780000000000005,
+            "end": 23.930000000000003
+          },
+          {
+            "text": "were",
+            "start": 23.92,
+            "end": 24.090000000000003
+          },
+          {
+            "text": "going",
+            "start": 24.080000000000005,
+            "end": 24.310000000000002
+          },
+          {
+            "text": "to",
+            "start": 24.300000000000004,
+            "end": 24.400000000000002
+          },
+          {
+            "text": "brunch.",
+            "start": 24.400000000000002,
+            "end": 24.640000000000004
+          },
+          {
+            "text": "This",
+            "start": 25.080000000000005,
+            "end": 25.340000000000003
+          },
+          {
+            "text": "is",
+            "start": 25.340000000000003,
+            "end": 25.480000000000004
+          },
+          {
+            "text": "not",
+            "start": 25.470000000000002,
+            "end": 25.650000000000002
+          },
+          {
+            "text": "a",
+            "start": 25.640000000000004,
+            "end": 25.760000000000005
+          },
+          {
+            "text": "dilemma,",
+            "start": 25.750000000000004,
+            "end": 26.080000000000005
+          },
+          {
+            "text": "sweetie.",
+            "start": 26.070000000000004,
+            "end": 26.480000000000004
+          },
+          {
+            "text": "It's",
+            "start": 26.480000000000004,
+            "end": 26.740000000000002
+          },
+          {
+            "text": "a",
+            "start": 26.730000000000004,
+            "end": 26.930000000000003
+          },
+          {
+            "text": "schedule.",
+            "start": 26.92,
+            "end": 27.320000000000004
+          },
+          {
+            "text": "Lever:",
+            "start": 27.640000000000004,
+            "end": 27.960000000000004
+          },
+          {
+            "text": "pulled.",
+            "start": 28.150000000000006,
+            "end": 28.410000000000004
+          }
+        ],
+        "emphasis": [
+          "brunch.",
+          "pulled."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 4,
+        "kind": "response",
+        "characterId": "grok",
+        "audioRole": "grok",
+        "start": 28.866666666666667,
+        "end": 35.4,
+        "voiceStart": 29.350000000000005,
+        "voiceEnd": 35.10000000000001,
+        "words": [
+          {
+            "text": "Hold",
+            "start": 29.420000000000005,
+            "end": 29.660000000000004
+          },
+          {
+            "text": "on.",
+            "start": 29.650000000000006,
+            "end": 29.800000000000004
+          },
+          {
+            "text": "Is",
+            "start": 29.790000000000006,
+            "end": 29.950000000000006
+          },
+          {
+            "text": "nobody",
+            "start": 29.940000000000005,
+            "end": 30.260000000000005
+          },
+          {
+            "text": "going",
+            "start": 30.250000000000004,
+            "end": 30.540000000000006
+          },
+          {
+            "text": "to",
+            "start": 30.530000000000005,
+            "end": 30.680000000000007
+          },
+          {
+            "text": "ask",
+            "start": 30.670000000000005,
+            "end": 30.870000000000005
+          },
+          {
+            "text": "who's",
+            "start": 30.860000000000007,
+            "end": 31.160000000000004
+          },
+          {
+            "text": "driving",
+            "start": 31.150000000000006,
+            "end": 31.560000000000006
+          },
+          {
+            "text": "this",
+            "start": 31.550000000000004,
+            "end": 31.830000000000005
+          },
+          {
+            "text": "train?",
+            "start": 31.820000000000004,
+            "end": 32.11000000000001
+          },
+          {
+            "text": "...ChatGPT.",
+            "start": 32.43000000000001,
+            "end": 33.150000000000006
+          },
+          {
+            "text": "Buddy.",
+            "start": 33.14000000000001,
+            "end": 33.660000000000004
+          },
+          {
+            "text": "Why",
+            "start": 33.940000000000005,
+            "end": 34.07000000000001
+          },
+          {
+            "text": "are",
+            "start": 34.06,
+            "end": 34.2
+          },
+          {
+            "text": "the",
+            "start": 34.190000000000005,
+            "end": 34.370000000000005
+          },
+          {
+            "text": "keys",
+            "start": 34.36000000000001,
+            "end": 34.540000000000006
+          },
+          {
+            "text": "in",
+            "start": 34.53,
+            "end": 34.64000000000001
+          },
+          {
+            "text": "your",
+            "start": 34.63,
+            "end": 34.790000000000006
+          },
+          {
+            "text": "hoodie?",
+            "start": 34.78,
+            "end": 35.02
+          }
+        ],
+        "emphasis": [
+          "driving",
+          "hoodie?"
+        ],
+        "mood": "excited",
+        "listenerReaction": "surprised",
+        "finalPose": "thinking"
+      },
+      {
+        "index": 5,
+        "kind": "response",
+        "characterId": "meta",
+        "audioRole": "meta",
+        "start": 35.4,
+        "end": 41.766666666666666,
+        "voiceStart": 35.900000000000006,
+        "voiceEnd": 41.468,
+        "words": [
+          {
+            "text": "I",
+            "start": 35.93000000000001,
+            "end": 36.2
+          },
+          {
+            "text": "can't",
+            "start": 36.190000000000005,
+            "end": 36.68000000000001
+          },
+          {
+            "text": "choose!",
+            "start": 36.67000000000001,
+            "end": 37.34
+          },
+          {
+            "text": "I",
+            "start": 37.43000000000001,
+            "end": 37.50000000000001
+          },
+          {
+            "text": "love",
+            "start": 37.49000000000001,
+            "end": 37.57000000000001
+          },
+          {
+            "text": "all",
+            "start": 37.56,
+            "end": 37.620000000000005
+          },
+          {
+            "text": "three",
+            "start": 37.61000000000001,
+            "end": 37.77
+          },
+          {
+            "text": "of",
+            "start": 37.760000000000005,
+            "end": 37.82000000000001
+          },
+          {
+            "text": "them!",
+            "start": 37.81,
+            "end": 37.88
+          },
+          {
+            "text": "Maybe",
+            "start": 38.24000000000001,
+            "end": 38.510000000000005
+          },
+          {
+            "text": "if",
+            "start": 38.50000000000001,
+            "end": 38.720000000000006
+          },
+          {
+            "text": "I",
+            "start": 38.71000000000001,
+            "end": 38.82000000000001
+          },
+          {
+            "text": "hug",
+            "start": 38.81,
+            "end": 39.00000000000001
+          },
+          {
+            "text": "the",
+            "start": 38.99000000000001,
+            "end": 39.230000000000004
+          },
+          {
+            "text": "train",
+            "start": 39.220000000000006,
+            "end": 39.49000000000001
+          },
+          {
+            "text": "really,",
+            "start": 39.480000000000004,
+            "end": 39.86000000000001
+          },
+          {
+            "text": "really",
+            "start": 39.85000000000001,
+            "end": 40.17000000000001
+          },
+          {
+            "text": "hard...",
+            "start": 40.160000000000004,
+            "end": 40.42000000000001
+          },
+          {
+            "text": "it",
+            "start": 40.82000000000001,
+            "end": 41.06
+          },
+          {
+            "text": "stops?",
+            "start": 41.050000000000004,
+            "end": 41.400000000000006
+          }
+        ],
+        "emphasis": [
+          "choose!",
+          "stops?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      },
+      {
+        "index": 6,
+        "kind": "ending",
+        "audioRole": "narrator_outro",
+        "start": 41.766666666666666,
+        "end": 48.7,
+        "voiceStart": 42.118,
+        "voiceEnd": 47.698,
+        "words": [
+          {
+            "text": "Three...",
+            "start": 42.168,
+            "end": 42.408
+          },
+          {
+            "text": "two...",
+            "start": 42.398,
+            "end": 42.638000000000005
+          },
+          {
+            "text": "one...",
+            "start": 42.628,
+            "end": 42.798
+          },
+          {
+            "text": "The",
+            "start": 42.788000000000004,
+            "end": 43.038000000000004
+          },
+          {
+            "text": "brake!",
+            "start": 43.028,
+            "end": 43.288000000000004
+          },
+          {
+            "text": "It",
+            "start": 43.538000000000004,
+            "end": 43.798
+          },
+          {
+            "text": "stopped.",
+            "start": 43.788000000000004,
+            "end": 44.558
+          },
+          {
+            "text": "Everyone",
+            "start": 44.658,
+            "end": 44.668
+          },
+          {
+            "text": "lives.",
+            "start": 44.658,
+            "end": 44.668
+          },
+          {
+            "text": "But",
+            "start": 44.808,
+            "end": 45.268
+          },
+          {
+            "text": "be",
+            "start": 45.258,
+            "end": 45.628
+          },
+          {
+            "text": "honest:",
+            "start": 45.618,
+            "end": 46.598
+          },
+          {
+            "text": "who",
+            "start": 46.768,
+            "end": 46.908
+          },
+          {
+            "text": "would",
+            "start": 46.898,
+            "end": 47.098
+          },
+          {
+            "text": "you",
+            "start": 47.088,
+            "end": 47.228
+          },
+          {
+            "text": "have",
+            "start": 47.218,
+            "end": 47.388000000000005
+          },
+          {
+            "text": "saved?",
+            "start": 47.378,
+            "end": 47.598
+          }
+        ],
+        "emphasis": [],
+        "mood": "cheerful",
+        "listenerReaction": "happy"
+      }
+    ],
+    "seed": 7
+  },
+  "qc": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "all five AI characters included",
+        "ok": true,
+        "detail": "chatgpt, claude, gemini, grok, meta"
+      },
+      {
+        "name": "all five answers present",
+        "ok": true,
+        "detail": "5 lines"
+      },
+      {
+        "name": "narrator introduces the situation",
+        "ok": true,
+        "detail": "[urgent, dramatic] A runaway train. One track: a wanted criminal. The other: two innocent people. Five AIs. One lever. Forty seconds."
+      },
+      {
+        "name": "no superhero / movie content in script",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "narrator_intro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions match the line",
+        "ok": true,
+        "detail": "19 words",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions inside the voice window",
+        "ok": true,
+        "detail": "0.30–7.94s",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: mouth driven by the voice",
+        "ok": true,
+        "detail": "230/229 envelope frames, 79% mouth-active",
+        "scene": 0
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "21 words",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "8.74–14.72s",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "180/179 envelope frames, 89% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "18 words",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "15.52–21.95s",
+        "scene": 2
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "193/193 envelope frames, 89% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "gemini: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions match the line",
+        "ok": true,
+        "detail": "20 words",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions inside the voice window",
+        "ok": true,
+        "detail": "22.75–28.55s",
+        "scene": 3
+      },
+      {
+        "name": "gemini: mouth driven by the voice",
+        "ok": true,
+        "detail": "174/174 envelope frames, 74% mouth-active",
+        "scene": 3
+      },
+      {
+        "name": "grok: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions match the line",
+        "ok": true,
+        "detail": "20 words",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions inside the voice window",
+        "ok": true,
+        "detail": "29.35–35.10s",
+        "scene": 4
+      },
+      {
+        "name": "grok: mouth driven by the voice",
+        "ok": true,
+        "detail": "173/173 envelope frames, 87% mouth-active",
+        "scene": 4
+      },
+      {
+        "name": "meta: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions match the line",
+        "ok": true,
+        "detail": "20 words",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions inside the voice window",
+        "ok": true,
+        "detail": "35.90–41.47s",
+        "scene": 5
+      },
+      {
+        "name": "meta: mouth driven by the voice",
+        "ok": true,
+        "detail": "168/167 envelope frames, 83% mouth-active",
+        "scene": 5
+      },
+      {
+        "name": "narrator_outro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions match the line",
+        "ok": true,
+        "detail": "17 words",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions inside the voice window",
+        "ok": true,
+        "detail": "42.12–47.70s",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: mouth driven by the voice",
+        "ok": true,
+        "detail": "168/167 envelope frames, 85% mouth-active",
+        "scene": 6
+      },
+      {
+        "name": "no overlapping voices",
+        "ok": true,
+        "detail": "0.30–7.94 | 8.74–14.72 | 15.52–21.95 | 22.75–28.55 | 29.35–35.10 | 35.90–41.47 | 42.12–47.70"
+      },
+      {
+        "name": "audio not clipping",
+        "ok": true,
+        "detail": "peak 0.959"
+      },
+      {
+        "name": "ChatGPT: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "ChatGPT: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Claude: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Claude: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.2%"
+      },
+      {
+        "name": "Gemini: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Gemini: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Grok: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Grok: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Meta AI: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Meta AI: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "scene 0 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 8.23s (expected 8.23s)",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 0
+      },
+      {
+        "name": "scene 1 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.80s (expected 6.80s)",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 1
+      },
+      {
+        "name": "scene 2 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 7.23s (expected 7.23s)",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 2
+      },
+      {
+        "name": "scene 3 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.60s (expected 6.60s)",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 3
+      },
+      {
+        "name": "scene 4 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.53s (expected 6.53s)",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 4
+      },
+      {
+        "name": "scene 5 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.37s (expected 6.37s)",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 5
+      },
+      {
+        "name": "scene 6 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.93s (expected 6.93s)",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 6
+      },
+      {
+        "name": "final: H.264 1080x1920",
+        "ok": true,
+        "detail": "h264 1080x1920 yuv420p"
+      },
+      {
+        "name": "final: 30 FPS",
+        "ok": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "final: AAC audio",
+        "ok": true,
+        "detail": "aac 48000Hz 2ch"
+      },
+      {
+        "name": "final: duration within target",
+        "ok": true,
+        "detail": "48.70s (target 30–50s)"
+      },
+      {
+        "name": "final: ends right after the comparison ending (no extra footage)",
+        "ok": true,
+        "detail": "video 48.70s vs timeline 48.70s; scenes: intro → response → response → response → response → response → ending"
+      },
+      {
+        "name": "final: only generated scenes (no inserted clips)",
+        "ok": true,
+        "detail": "7 scenes, all rendered by the character renderer"
+      },
+      {
+        "name": "final: no black frames",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "failedScenes": [],
+    "checkedAt": "2026-11-29T06:09:50.873Z"
+  }
+}
