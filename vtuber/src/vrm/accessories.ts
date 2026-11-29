@@ -57,6 +57,59 @@ export function buildHeadphones(h: HeadShape): THREE.Group {
   return g;
 }
 
+/** A chrome-like matcap: bright bands on a dark sphere, added on top of a material for a metallic sheen. */
+let matcap: THREE.CanvasTexture | null = null;
+export function metalMatcap(): THREE.CanvasTexture {
+  if (matcap) return matcap;
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, 256, 256);
+  const base = g.createRadialGradient(100, 80, 10, 128, 128, 128);
+  base.addColorStop(0, '#ffffff');
+  base.addColorStop(0.25, '#9aa4bd');
+  base.addColorStop(0.55, '#2a2f44');
+  base.addColorStop(0.8, '#8f9bb8');
+  base.addColorStop(1, '#10121c');
+  g.fillStyle = base;
+  g.beginPath();
+  g.arc(128, 128, 128, 0, Math.PI * 2);
+  g.fill();
+  // a soft horizon band and a pink bounce from below, like a neon-lit room
+  const band = g.createLinearGradient(0, 0, 0, 256);
+  band.addColorStop(0.0, 'rgba(255,255,255,0)');
+  band.addColorStop(0.42, 'rgba(255,255,255,0.45)');
+  band.addColorStop(0.5, 'rgba(255,255,255,0)');
+  band.addColorStop(0.82, 'rgba(255,120,200,0.35)');
+  band.addColorStop(1, 'rgba(255,120,200,0)');
+  g.globalCompositeOperation = 'lighter';
+  g.fillStyle = band;
+  g.beginPath();
+  g.arc(128, 128, 128, 0, Math.PI * 2);
+  g.fill();
+  matcap = new THREE.CanvasTexture(c);
+  matcap.colorSpace = THREE.SRGBColorSpace;
+  return matcap;
+}
+
+/** A metal choker with a small ring at the front. Built around the origin; `radius` is the neck radius. */
+export function buildChoker(radius: number): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'Choker';
+  const metal = toon('#3a3d4a', '#191a22');
+  metal.matcapTexture = metalMatcap();
+  metal.matcapFactor = new THREE.Color(1, 1, 1);
+  const bandGeo = new THREE.CylinderGeometry(radius, radius * 1.03, 0.017, 40, 1, true);
+  const band = new THREE.Mesh(bandGeo, metal);
+  metal.side = THREE.DoubleSide;
+  g.add(band);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.008, 0.002, 8, 20), metal);
+  ring.position.set(0, -0.012, radius + 0.002);
+  g.add(ring);
+  return g;
+}
+
 /** Two small hair buns on top of the head. `material` is shared so they follow the hair colour. */
 export function buildBuns(h: HeadShape, material: THREE.Material): THREE.Group {
   const g = new THREE.Group();

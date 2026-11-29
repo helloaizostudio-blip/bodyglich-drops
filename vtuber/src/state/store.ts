@@ -3,7 +3,7 @@ import type { ExpressionName } from '../expressions/presets';
 import { defaultLook, initialLook, type Look } from '../vrm/recolor';
 
 export type Quality = 'low' | 'medium' | 'high';
-export type Background = 'gradient' | 'transparent' | 'green' | 'solid';
+export type Background = 'gradient' | 'transparent' | 'green' | 'solid' | 'room';
 export type CameraPreset = 'face' | 'bust' | 'upper' | 'full';
 export type EyeMode = 'camera' | 'mouse' | 'wander';
 

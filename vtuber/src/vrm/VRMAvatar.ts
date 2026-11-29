@@ -7,7 +7,7 @@ import { HAND_SHAPES, type Anchor, type Vec3 } from '../animation/gestures';
 import type { ModelInfo } from '../state/store';
 import { VISEMES, VRM_EMOTION_PRESETS } from '../expressions/presets';
 import { ORIGINAL_HAIR, PART_PATTERNS, recolorImage, textureFrom, type Look, type LookPart } from './recolor';
-import { buildBuns, buildHeadphones, bunMaterial, disposeGroup, type HeadShape } from './accessories';
+import { buildBuns, buildChoker, buildHeadphones, bunMaterial, disposeGroup, metalMatcap, type HeadShape } from './accessories';
 
 const WANTED = [...VRM_EMOTION_PRESETS, ...VISEMES, 'blink', 'blinkLeft', 'blinkRight'];
 const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'] as const;
@@ -22,6 +22,8 @@ type MToonLike = THREE.Material & {
   shadeMultiplyTexture?: THREE.Texture | null;
   color: THREE.Color;
   shadeColorFactor?: THREE.Color;
+  matcapTexture?: THREE.Texture | null;
+  matcapFactor?: THREE.Color;
 };
 
 interface Arm {
@@ -352,7 +354,7 @@ export class VRMAvatar implements AvatarRig {
   }
 
   // --- appearance -----------------------------------------------------------
-  private lookMats: { part: LookPart; mat: MToonLike; map: THREE.Texture | null; shadeMap: THREE.Texture | null; color: THREE.Color; shade: THREE.Color | null }[] | null = null;
+  private lookMats: { part: LookPart; mat: MToonLike; map: THREE.Texture | null; shadeMap: THREE.Texture | null; color: THREE.Color; shade: THREE.Color | null; matcap: THREE.Texture | null; matcapFactor: THREE.Color | null }[] | null = null;
   private lookTextures = new Map<string, THREE.Texture>();
   private appliedLook = '';
   private headphones: THREE.Group | null = null;
@@ -393,7 +395,29 @@ export class VRMAvatar implements AvatarRig {
     this.headMount = mount;
   }
 
+  private choker: THREE.Group | null = null;
+
+  /** The choker sits on the neck bone, sized from the gap between neck and head. */
+  private setChoker(on: boolean) {
+    if (on === !!this.choker) return;
+    if (!on) {
+      disposeGroup(this.choker!);
+      this.choker = null;
+      return;
+    }
+    const neck = this.vrm.humanoid.getRawBoneNode('neck');
+    const head = this.vrm.humanoid.getRawBoneNode('head');
+    if (!neck || !head) return;
+    const len = head.position.length() || 0.07;
+    this.choker = buildChoker(len * 0.52);
+    this.choker.position.copy(head.position).multiplyScalar(0.42);
+    // VRM 0.x rigs face -z: turn the ring to the front.
+    if (this.flip < 0) this.choker.rotation.y = Math.PI;
+    neck.add(this.choker);
+  }
+
   private setAccessories(look: Look) {
+    this.setChoker(look.choker);
     if (!this.headShape || !this.headMount) return;
     if (look.headphones && !this.headphones) {
       this.headphones = buildHeadphones(this.headShape);
@@ -434,7 +458,16 @@ export class VRMAvatar implements AvatarRig {
         const part = (Object.keys(PART_PATTERNS) as LookPart[]).find((p) => PART_PATTERNS[p].test(m.name));
         if (!part) continue;
         const mat = m as MToonLike;
-        out.push({ part, mat, map: mat.map ?? null, shadeMap: mat.shadeMultiplyTexture ?? null, color: mat.color.clone(), shade: mat.shadeColorFactor?.clone() ?? null });
+        out.push({
+          part,
+          mat,
+          map: mat.map ?? null,
+          shadeMap: mat.shadeMultiplyTexture ?? null,
+          color: mat.color.clone(),
+          shade: mat.shadeColorFactor?.clone() ?? null,
+          matcap: mat.matcapTexture ?? null,
+          matcapFactor: mat.matcapFactor?.clone() ?? null,
+        });
       }
     });
     return out;
@@ -473,8 +506,18 @@ export class VRMAvatar implements AvatarRig {
       }
       // Repainted parts get a neutral shadow so the original (brownish) shade tint doesn't muddy them.
       if (e.shade) {
-        if (color) e.mat.shadeColorFactor!.set(new THREE.Color(color).lerp(new THREE.Color('#8a8fb0'), 0.35).multiplyScalar(0.9).lerp(new THREE.Color('#ffffff'), 0.25));
+        if (color) e.mat.shadeColorFactor!.set(new THREE.Color('#ffffff').lerp(new THREE.Color('#8a8fb0'), 0.45));
         else e.mat.shadeColorFactor!.copy(e.shade);
+      }
+      // Metallic clothes: add a chrome-like reflection on top of the fabric.
+      if (e.matcapFactor && (e.part === 'top' || e.part === 'bottom' || e.part === 'shoes')) {
+        if (look.metallic) {
+          e.mat.matcapTexture = metalMatcap();
+          e.mat.matcapFactor!.setScalar(0.55);
+        } else {
+          e.mat.matcapTexture = e.matcap;
+          e.mat.matcapFactor!.copy(e.matcapFactor);
+        }
       }
       e.mat.map = color ? tinted(e.map, color) : e.map;
       if ('shadeMultiplyTexture' in e.mat) e.mat.shadeMultiplyTexture = color ? tinted(e.shadeMap, color) : e.shadeMap;
@@ -542,6 +585,7 @@ export class VRMAvatar implements AvatarRig {
     for (const tex of this.lookTextures.values()) tex.dispose();
     if (this.headphones) disposeGroup(this.headphones);
     if (this.buns) disposeGroup(this.buns);
+    if (this.choker) disposeGroup(this.choker);
     this.root.removeFromParent();
     VRMUtils.deepDispose(this.root);
   }

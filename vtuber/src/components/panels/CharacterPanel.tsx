@@ -16,9 +16,13 @@ const LOOK_PARTS: [LookPart, string, string][] = [
   ['shoes', 'Shoes', '#3a2a2a'],
 ];
 
-const LOOK_PRESETS: { name: string; look: Partial<Look>; bg?: string }[] = [
+const BLUE = { hair: '#8cc3e6', eyes: '#3d86d8', headphones: true, buns: true, choker: true };
+
+const LOOK_PRESETS: { name: string; look: Partial<Look>; bg?: string; room?: boolean }[] = [
   { name: 'Original', look: {} },
   { name: 'Blue idol', look: initialLook, bg: '#d98fae' },
+  { name: 'Silver suit', look: { ...BLUE, top: '#aeb6c6', bottom: '#a7afc0', shoes: '#dfe3ea', metallic: true }, room: true },
+  { name: 'Streetwear', look: { ...BLUE, top: '#121216', bottom: '#101014', shoes: '#f3f3f6' }, room: true },
   { name: 'Blue-eyed brunette', look: { hair: '#6b4630', eyes: '#3f8fe0' } },
   { name: 'Blonde', look: { hair: '#e8c477', eyes: '#3fa6d9', top: '#cfe3f7' } },
   { name: 'Pink', look: { hair: '#f29bc1', eyes: '#c2409a', top: '#fff0f6', bottom: '#7a4a8c' } },
@@ -143,7 +147,13 @@ export function CharacterPanel() {
               <button
                 key={p.name}
                 className="btn sm"
-                onClick={() => settings.set({ look: { ...defaultLook, ...p.look }, ...(p.bg ? { background: 'solid' as const, bgColor: p.bg } : {}) })}
+                onClick={() =>
+                  settings.set({
+                    look: { ...defaultLook, ...p.look },
+                    ...(p.bg ? { background: 'solid' as const, bgColor: p.bg } : {}),
+                    ...(p.room ? { background: 'room' as const } : {}),
+                  })
+                }
               >
                 {p.name}
               </button>
@@ -162,6 +172,8 @@ export function CharacterPanel() {
           ))}
           <Switch label="Headphones" checked={look.headphones} onChange={(v) => settings.set({ look: { ...look, headphones: v } })} />
           <Switch label="Hair buns" checked={look.buns} onChange={(v) => settings.set({ look: { ...look, buns: v } })} />
+          <Switch label="Choker" checked={look.choker} onChange={(v) => settings.set({ look: { ...look, choker: v } })} />
+          <Switch label="Metallic clothes" checked={look.metallic} onChange={(v) => settings.set({ look: { ...look, metallic: v } })} />
           <p className="hint">Colours are repainted onto her textures, so shading and patterns are kept. Shapes (hairstyle, face, outfit) come from the VRM file.</p>
         </Card>
       )}
