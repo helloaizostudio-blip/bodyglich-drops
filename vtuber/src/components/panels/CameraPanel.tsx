@@ -1,4 +1,4 @@
-import { Card, Seg, Slider } from '../ui';
+import { Card, Seg, Slider, Switch } from '../ui';
 import { settings, type Background, type CameraPreset, type Quality } from '../../state/store';
 import { useStore } from '../../state/createStore';
 import { withEngine } from '../../hooks/engine';
@@ -48,6 +48,13 @@ export function CameraPanel() {
         {s.background === 'transparent' && (
           <p className="hint">True transparency is visible in OBS browser sources. Window capture needs green screen + chroma key instead.</p>
         )}
+      </Card>
+      <Card title="Dreamy effects">
+        <Switch label="Soft glow" hint="Bloom on highlights, eyes and lights (off when the background is transparent)" checked={s.glow} onChange={(v) => settings.set({ glow: v })} />
+        {s.glow && (
+          <Slider label="Glow strength" value={s.glowStrength} min={0} max={1.5} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => settings.set({ glowStrength: v })} />
+        )}
+        <Switch label="Sparkles" hint="Twinkling stars around her head" checked={s.sparkles} onChange={(v) => settings.set({ sparkles: v })} />
       </Card>
       <Card title="Graphics">
         <div className="lbl">Quality</div>

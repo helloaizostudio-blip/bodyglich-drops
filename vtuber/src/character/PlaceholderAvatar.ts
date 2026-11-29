@@ -7,6 +7,9 @@ import { buildHairGeometry, createHairMaterial, createOutlineMaterial, type Stra
 import { clamp, rand, Spring } from '../utils/math';
 
 const R = 0.1; // head radius (m)
+
+/** 'miyu' = blue bob with buns, white fluffy hoodie, heart eyes. 'classic' = long hair, halter top. */
+export type PlaceholderStyle = 'miyu' | 'classic';
 const SUPPORTED = ['happy', 'angry', 'sad', 'relaxed', 'surprised', 'aa', 'ih', 'ou', 'ee', 'oh', 'blink', 'blinkLeft', 'blinkRight'];
 
 /** Anime-style head shaping: tapered jaw, pointed chin, slightly narrow skull. */
@@ -77,10 +80,11 @@ export class PlaceholderAvatar implements AvatarRig {
   private torsoMesh!: THREE.Mesh;
   private hairLineMat: THREE.MeshBasicMaterial | null = null;
 
-  constructor(hairColor = '#5a3a2e', eyeColor = '#3f8fe0') {
+  constructor(hairColor = '#9fd4ff', eyeColor = '#4aa8ff', readonly style: PlaceholderStyle = 'miyu') {
     this.root.name = 'PlaceholderAvatar';
     this.hair = createHairMaterial(hairColor);
     this.face.eyeColor = eyeColor;
+    this.face.hearts = style === 'miyu';
     this.build();
     this.setHairColor(hairColor);
   }
@@ -138,32 +142,61 @@ export class PlaceholderAvatar implements AvatarRig {
     this.torsoMesh.scale.z = 0.7;
     add(this.spine, this.torsoMesh, 0, 0.96);
 
-    // Outfit: glossy white halter top + dark skirt
-    const topProfile = [
-      [0.0, 0.93], [0.116, 0.93], [0.121, 0.97], [0.112, 1.03], [0.122, 1.09], [0.139, 1.15], [0.141, 1.19], [0.1, 1.215],
-    ].map(([r, y]) => new THREE.Vector2(r, y));
-    const top = new THREE.Mesh(this.track(new THREE.LatheGeometry(topProfile, 48)), cloth);
-    top.scale.z = 0.72;
-    add(this.spine, top, 0, 0.96);
+    const miyu = this.style === 'miyu';
+    const fluffy = this.track(
+      new THREE.MeshPhysicalMaterial({ color: '#fbf8ff', roughness: 0.95, sheen: 1, sheenColor: new THREE.Color('#ffe4f2'), sheenRoughness: 0.8 }),
+    );
+    const sleeve = miyu ? fluffy : skin;
+
+    if (miyu) {
+      // Oversized fluffy hoodie with a hood resting behind the neck.
+      const hoodieProfile = [
+        [0.0, 0.86], [0.15, 0.86], [0.152, 0.95], [0.148, 1.05], [0.152, 1.13], [0.156, 1.2], [0.145, 1.255], [0.11, 1.295], [0.06, 1.315], [0.0, 1.32],
+      ].map(([r, y]) => new THREE.Vector2(r, y));
+      const hoodie = new THREE.Mesh(this.track(new THREE.LatheGeometry(hoodieProfile, 48)), fluffy);
+      hoodie.scale.z = 0.74;
+      add(this.spine, hoodie, 0, 0.96);
+      const hood = new THREE.Mesh(this.track(new THREE.TorusGeometry(0.065, 0.03, 16, 40, Math.PI * 1.25)), fluffy);
+      hood.rotation.set(Math.PI / 2 + 0.5, 0, Math.PI * 0.875);
+      hood.position.set(0, 0, -0.035);
+      add(this.chest, hood, 1.305, 1.14);
+      const collar = new THREE.Mesh(this.track(new THREE.TorusGeometry(0.048, 0.016, 12, 40)), fluffy);
+      collar.rotation.x = Math.PI / 2 + 0.25;
+      collar.position.z = 0.006;
+      add(this.chest, collar, 1.3, 1.14);
+      // drawstrings
+      for (const s of [-1, 1]) {
+        const cord = new THREE.Mesh(this.track(new THREE.CylinderGeometry(0.0025, 0.0025, 0.08, 6)), accent);
+        cord.position.set(s * 0.022, 0, 0.1);
+        cord.rotation.x = 0.25;
+        add(this.chest, cord, 1.24, 1.14);
+      }
+    } else {
+      // Glossy white halter top + dark skirt
+      const topProfile = [
+        [0.0, 0.93], [0.116, 0.93], [0.121, 0.97], [0.112, 1.03], [0.122, 1.09], [0.139, 1.15], [0.141, 1.19], [0.1, 1.215],
+      ].map(([r, y]) => new THREE.Vector2(r, y));
+      const top = new THREE.Mesh(this.track(new THREE.LatheGeometry(topProfile, 48)), cloth);
+      top.scale.z = 0.72;
+      add(this.spine, top, 0, 0.96);
+      for (const s of [-1, 1]) {
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(s * 0.018, 1.33, 0.03),
+          new THREE.Vector3(s * 0.04, 1.275, 0.062),
+          new THREE.Vector3(s * 0.062, 1.213, 0.066),
+        ]);
+        const strap = new THREE.Mesh(this.track(new THREE.TubeGeometry(curve, 12, 0.006, 6)), cloth);
+        add(this.chest, strap, 0, 1.14);
+      }
+    }
     const skirtProfile = [[0.118, 0.97], [0.124, 0.92], [0.16, 0.82], [0.2, 0.72]].map(([r, y]) => new THREE.Vector2(r, y));
     const skirt = new THREE.Mesh(this.track(new THREE.LatheGeometry(skirtProfile, 24)), dark);
     skirt.scale.z = 0.75;
     add(this.hips, skirt, 0, 0.92);
 
-    // Halter straps
-    for (const s of [-1, 1]) {
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(s * 0.018, 1.33, 0.03),
-        new THREE.Vector3(s * 0.04, 1.275, 0.062),
-        new THREE.Vector3(s * 0.062, 1.213, 0.066),
-      ]);
-      const strap = new THREE.Mesh(this.track(new THREE.TubeGeometry(curve, 12, 0.006, 6)), cloth);
-      add(this.chest, strap, 0, 1.14);
-    }
-
     // Shoulders and arms
     for (const s of [-1, 1]) {
-      const shoulder = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(0.032, 0.08, 6, 16)), skin);
+      const shoulder = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.042 : 0.032, 0.08, 6, 16)), sleeve);
       shoulder.rotation.z = Math.PI / 2 + s * 0.22;
       shoulder.scale.set(1, 1, 0.85);
       shoulder.position.set(s * 0.1, 0, 0);
@@ -171,10 +204,10 @@ export class PlaceholderAvatar implements AvatarRig {
       const arm = s < 0 ? this.armR : this.armL;
       arm.position.set(s * 0.165, 1.255 - 1.14, 0);
       this.chest.add(arm);
-      const upper = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(0.03, 0.2, 6, 16)), skin);
+      const upper = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.042 : 0.03, 0.2, 6, 16)), sleeve);
       upper.position.set(0, -0.12, 0);
       arm.add(upper);
-      const fore = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(0.025, 0.2, 6, 16)), skin);
+      const fore = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.038 : 0.025, 0.2, 6, 16)), sleeve);
       fore.position.set(0, -0.36, 0.02);
       fore.rotation.x = -0.15;
       arm.add(fore);
@@ -184,12 +217,19 @@ export class PlaceholderAvatar implements AvatarRig {
     // Neck + choker
     const neckMesh = new THREE.Mesh(this.track(new THREE.CylinderGeometry(0.031, 0.036, 0.15, 24)), skin);
     add(this.neck, neckMesh, 1.385, 1.34);
-    const choker = new THREE.Mesh(this.track(new THREE.TorusGeometry(0.035, 0.008, 12, 40)), cloth);
+    const chokerMat = miyu
+      ? this.track(new THREE.MeshPhysicalMaterial({ color: '#ffb3d6', roughness: 0.35, clearcoat: 0.8 }))
+      : cloth;
+    const choker = new THREE.Mesh(this.track(new THREE.TorusGeometry(0.035, 0.008, 12, 40)), chokerMat);
     choker.rotation.x = Math.PI / 2 + 0.15;
     add(this.neck, choker, 1.345, 1.34);
-    const gem = new THREE.Mesh(this.track(new THREE.SphereGeometry(0.006, 16, 12)), accent);
-    gem.position.z = 0.04;
-    add(this.neck, gem, 1.338, 1.34);
+    const gem = new THREE.Mesh(
+      this.track(miyu ? new THREE.OctahedronGeometry(0.009, 0) : new THREE.SphereGeometry(0.006, 16, 12)),
+      miyu ? chrome : accent,
+    );
+    gem.position.z = 0.041;
+    if (miyu) gem.scale.set(1, 1, 0.35);
+    add(this.neck, gem, miyu ? 1.326 : 1.338, 1.34);
 
     // Head
     const headGeo = this.track(new THREE.SphereGeometry(R, 64, 48));
@@ -238,6 +278,24 @@ export class PlaceholderAvatar implements AvatarRig {
     const hairLine = this.track(createOutlineMaterial(0.0011, '#2a1418', this.hair.uniforms));
     this.hairLineMat = hairLine;
     this.headInner.add(new THREE.Mesh(hairGeo, hairLine));
+
+    if (miyu) {
+      // Two space buns on top of the head.
+      for (const s of [-1, 1]) {
+        const bunGeo = this.track(new THREE.SphereGeometry(0.03, 32, 24));
+        const n = bunGeo.attributes.position.count;
+        bunGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(0.95), 3));
+        bunGeo.setAttribute('aT', new THREE.BufferAttribute(new Float32Array(n), 1));
+        const bun = new THREE.Mesh(bunGeo, this.hair.mat);
+        bun.position.copy(sph(s * 0.8, 0.17 * Math.PI, R * 1.13));
+        bun.scale.set(1, 0.92, 0.95);
+        this.headInner.add(bun);
+        const bunLine = new THREE.Mesh(bunGeo, hairLine);
+        bunLine.position.copy(bun.position);
+        bunLine.scale.copy(bun.scale);
+        this.headInner.add(bunLine);
+      }
+    }
 
     // Headphones (inspired by the reference: white shell, chrome ring, glowing accent)
     const phones = new THREE.Group();
@@ -288,6 +346,11 @@ export class PlaceholderAvatar implements AvatarRig {
       strands.push({ points: pts, width: 0.026 + rand(0, 0.008), thickness: 0.005, outward: new THREE.Vector3(Math.sin(az), 0.2, Math.cos(az)) });
     }
 
+    if (this.style === 'miyu') {
+      this.makeBob(strands, jitter);
+      return strands;
+    }
+
     // Side locks framing the face, falling to the chest.
     for (const s of [-1, 1]) {
       for (let i = 0; i < 7; i++) {
@@ -328,6 +391,40 @@ export class PlaceholderAvatar implements AvatarRig {
       strands.push({ points: pts, width: 0.024 + rand(0, 0.008), thickness: 0.006, outward: new THREE.Vector3(sx, 0, sz) });
     }
     return strands;
+  }
+
+  /** Chin-length bob: side locks end at the jaw, back hair curls in at the nape. */
+  private makeBob(strands: StrandSpec[], jitter: (v: number) => number) {
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 8; i++) {
+        const az = s * (0.95 + i * 0.08);
+        const tipY = -1.15 - rand(0, 0.15) - i * 0.03;
+        const pts = [
+          sph(az * 0.8, 0.18 * Math.PI, R * 1.07),
+          sph(az, 0.38 * Math.PI, R * 1.14),
+          sph(az * 1.02, 0.6 * Math.PI, R * 1.15),
+          new THREE.Vector3(s * R * (1.04 + i * 0.02), (tipY + 0.25) * R, R * (0.45 - i * 0.07)),
+          new THREE.Vector3(s * R * (0.94 + i * 0.02), tipY * R, R * (0.5 - i * 0.07)),
+        ].map((p) => p.set(jitter(p.x), p.y, jitter(p.z)));
+        strands.push({ points: pts, width: 0.026 + rand(0, 0.006), thickness: 0.007, outward: new THREE.Vector3(s, 0, 0.3) });
+      }
+    }
+    const backCount = 40;
+    for (let i = 0; i < backCount; i++) {
+      const u = i / (backCount - 1);
+      const az = Math.PI * (0.55 + u * 0.9);
+      const sx = Math.sin(az);
+      const sz = Math.cos(az);
+      const tipY = -(1.35 + rand(0, 0.15) - Math.abs(sx) * 0.15);
+      const pts = [
+        sph(az, (0.12 + rand(0, 0.08)) * Math.PI, R * 1.07),
+        sph(az, 0.42 * Math.PI, R * 1.16),
+        sph(az, 0.66 * Math.PI, R * 1.18),
+        new THREE.Vector3(sx * R * 1.12, (tipY + 0.2) * R, sz * R * 1.08),
+        new THREE.Vector3(sx * R * 0.98, tipY * R, sz * R * 0.9),
+      ].map((p) => p.set(jitter(p.x), p.y, jitter(p.z)));
+      strands.push({ points: pts, width: 0.03 + rand(0, 0.008), thickness: 0.007, outward: new THREE.Vector3(sx, 0, sz) });
+    }
   }
 
   setHairColor(color: string) {

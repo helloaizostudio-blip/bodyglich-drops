@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Card } from '../ui';
+import { Card, Seg } from '../ui';
 import { settings, status, toast } from '../../state/store';
 import { useStore } from '../../state/createStore';
 import { describeError } from '../../utils/errors';
@@ -9,6 +9,7 @@ export function CharacterPanel() {
   const model = useStore(status, (s) => s.model);
   const hairColor = useStore(settings, (s) => s.hairColor);
   const eyeColor = useStore(settings, (s) => s.eyeColor);
+  const avatarStyle = useStore(settings, (s) => s.avatarStyle);
   const fileInput = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState('');
 
@@ -101,7 +102,15 @@ export function CharacterPanel() {
 
       {model?.kind === 'placeholder' && (
         <Card title="Placeholder look">
-          <p>Colours for the temporary stand-in. Real avatars get their look from the VRM file.</p>
+          <p>Look of the temporary stand-in. Real avatars get their look from the VRM file.</p>
+          <Seg
+            value={avatarStyle}
+            onChange={(v) => settings.set({ avatarStyle: v })}
+            options={[
+              { value: 'miyu', label: 'Miyu (bob + buns + hoodie)' },
+              { value: 'classic', label: 'Classic (long hair)' },
+            ]}
+          />
           <div className="row">
             <span className="grow">Hair colour</span>
             <input type="color" value={hairColor} onChange={(e) => settings.set({ hairColor: e.target.value })} aria-label="Hair colour" />

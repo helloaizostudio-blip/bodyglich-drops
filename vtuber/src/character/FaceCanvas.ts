@@ -39,6 +39,8 @@ export class FaceCanvas {
   private lastKey = '';
   eyeColor = '#3f8fe0';
   browColor = '#4a2f26';
+  /** Draw pink heart-shaped highlights in the irises. */
+  hearts = false;
 
   constructor() {
     this.canvas = document.createElement('canvas');
@@ -53,7 +55,7 @@ export class FaceCanvas {
     const q = (v: number) => Math.round(v * 60);
     const key = [p.blinkL, p.blinkR, p.lookX, p.lookY, p.happy, p.angry, p.sad, p.surprised, p.relaxed, p.aa, p.ih, p.ou, p.ee, p.oh]
       .map(q)
-      .join(',') + this.eyeColor + this.browColor;
+      .join(',') + this.eyeColor + this.browColor + this.hearts;
     if (key === this.lastKey) return;
     this.lastKey = key;
 
@@ -209,6 +211,17 @@ export class FaceCanvas {
     c.beginPath();
     c.ellipse(ix, iy + iry * 0.55, irx * 0.6, iry * 0.18, 0, 0, Math.PI * 2);
     c.fill();
+    if (this.hearts) {
+      const hs = irx * 0.78;
+      const hx = ix;
+      const hy = iy + iry * 0.08;
+      c.fillStyle = 'rgba(255,170,215,0.95)';
+      heartPath(c, hx, hy, hs);
+      c.fill();
+      c.fillStyle = 'rgba(255,235,247,0.9)';
+      heartPath(c, hx, hy + hs * 0.06, hs * 0.45);
+      c.fill();
+    }
     c.restore();
 
     // upper lash line
@@ -317,6 +330,15 @@ export class FaceCanvas {
   dispose() {
     this.texture.dispose();
   }
+}
+
+function heartPath(c: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  const s = size / 2;
+  c.beginPath();
+  c.moveTo(x, y + s * 0.9);
+  c.bezierCurveTo(x - s * 1.4, y - s * 0.1, x - s * 0.7, y - s * 1.1, x, y - s * 0.4);
+  c.bezierCurveTo(x + s * 0.7, y - s * 1.1, x + s * 1.4, y - s * 0.1, x, y + s * 0.9);
+  c.closePath();
 }
 
 function shade(hex: string, amt: number): string {

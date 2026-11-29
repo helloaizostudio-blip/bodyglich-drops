@@ -1,4 +1,8 @@
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import type { Background, Quality } from '../state/store';
 
 /** Renderer, lights and background — the "photo studio" around the avatar. */
@@ -73,7 +77,47 @@ export class Stage {
     return tex;
   }
 
+  private composer: EffectComposer | null = null;
+  private renderPass: RenderPass | null = null;
+  private bloom: UnrealBloomPass | null = null;
+  glow = true;
+  glowStrength = 0.6;
+  private transparent = false;
+
+  /**
+   * Renders the frame. With glow on, a soft bloom pass makes highlights,
+   * eyes and sparkles shine like the reference VTuber reels. Bloom drops
+   * alpha, so transparent backgrounds fall back to the plain renderer.
+   */
+  render(camera: THREE.Camera) {
+    if (!this.glow || this.transparent || this.glowStrength <= 0) {
+      this.renderer.render(this.scene, camera);
+      return;
+    }
+    if (!this.composer) {
+      const size = this.renderer.getSize(new THREE.Vector2());
+      this.composer = new EffectComposer(this.renderer);
+      this.renderPass = new RenderPass(this.scene, camera);
+      this.bloom = new UnrealBloomPass(size, 0.6, 0.5, 0.88);
+      this.composer.addPass(this.renderPass);
+      this.composer.addPass(this.bloom);
+      this.composer.addPass(new OutputPass());
+      this.composer.setPixelRatio(this.renderer.getPixelRatio());
+      this.composer.setSize(size.x, size.y);
+    }
+    this.renderPass!.camera = camera;
+    this.bloom!.strength = this.glowStrength;
+    this.composer.render();
+  }
+
+  resize(w: number, h: number) {
+    this.renderer.setSize(w, h, false);
+    this.composer?.setPixelRatio(this.renderer.getPixelRatio());
+    this.composer?.setSize(w, h);
+  }
+
   setBackground(bg: Background, color: string) {
+    this.transparent = bg === 'transparent';
     this.renderer.setClearColor(0x000000, 0);
     switch (bg) {
       case 'transparent':
@@ -94,6 +138,11 @@ export class Stage {
     const dpr = window.devicePixelRatio || 1;
     const ratio = q === 'low' ? Math.min(dpr, 1) * 0.75 : q === 'medium' ? Math.min(dpr, 1.5) : Math.min(dpr, 2);
     this.renderer.setPixelRatio(ratio);
+    if (this.composer) {
+      const size = this.renderer.getSize(new THREE.Vector2());
+      this.composer.setPixelRatio(ratio);
+      this.composer.setSize(size.x, size.y);
+    }
     const shadows = q === 'high';
     if (this.renderer.shadowMap.enabled !== shadows) {
       this.renderer.shadowMap.enabled = shadows;
@@ -105,6 +154,7 @@ export class Stage {
   }
 
   dispose() {
+    this.composer?.dispose();
     this.gradient.dispose();
     this.renderer.dispose();
   }

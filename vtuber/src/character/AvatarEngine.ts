@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Stage } from './Stage';
 import { CameraRig } from './CameraRig';
 import { PlaceholderAvatar } from './PlaceholderAvatar';
+import { Sparkles } from './Sparkles';
 import type { AvatarRig } from './types';
 import { VRMAvatar } from '../vrm/VRMAvatar';
 import { loadVRM } from '../vrm/loadVRM';
@@ -41,6 +42,7 @@ export class AvatarEngine {
   avatar: AvatarRig | null = null;
 
   private lookTarget = new THREE.Object3D();
+  private sparkles = new Sparkles();
   private pointer = new THREE.Vector2();
   private raf = 0;
   private last = performance.now();
@@ -61,6 +63,7 @@ export class AvatarEngine {
     this.stage = new Stage(canvas);
     this.cam = new CameraRig(canvas);
     this.stage.scene.add(this.lookTarget);
+    this.stage.scene.add(this.sparkles.points);
 
     this.resizeObs = new ResizeObserver(() => this.resize());
     this.resizeObs.observe(container);
@@ -89,8 +92,9 @@ export class AvatarEngine {
   private resize() {
     const w = this.container.clientWidth;
     const h = this.container.clientHeight;
-    this.stage.renderer.setSize(w, h, false);
+    this.stage.resize(w, h);
     this.cam.resize(w, h);
+    this.sparkles.setViewport(this.stage.renderer.getDrawingBufferSize(new THREE.Vector2()).y, this.cam.camera.fov);
   }
 
   applySettings(s: Settings, prev: Settings | null) {
@@ -108,9 +112,17 @@ export class AvatarEngine {
     this.tracker.mirror = s.mirrorTracking;
     if (changed('quality')) this.stage.setQuality(s.quality);
     if (changed('background') || changed('bgColor')) this.refreshBackground();
-    if (changed('fov')) this.cam.setFov(s.fov);
+    if (changed('fov')) {
+      this.cam.setFov(s.fov);
+      this.sparkles.setViewport(this.stage.renderer.getDrawingBufferSize(new THREE.Vector2()).y, s.fov);
+    }
+    this.stage.glow = s.glow;
+    this.stage.glowStrength = s.glowStrength;
+    this.sparkles.points.visible = s.sparkles;
+    if (changed('quality')) this.sparkles.setViewport(this.stage.renderer.getDrawingBufferSize(new THREE.Vector2()).y, s.fov);
     if (changed('cameraPreset')) this.cam.frame(s.cameraPreset);
     if (this.avatar && changed('modelRotation')) this.avatar.root.rotation.y = THREE.MathUtils.degToRad(s.modelRotation);
+    if (prev && changed('avatarStyle') && this.avatar instanceof PlaceholderAvatar) this.usePlaceholder();
     if (this.avatar instanceof PlaceholderAvatar) {
       if (changed('hairColor')) this.avatar.setHairColor(s.hairColor);
       if (changed('eyeColor')) this.avatar.setEyeColor(s.eyeColor);
@@ -140,6 +152,7 @@ export class AvatarEngine {
     rig.update(0);
     this.anchors = rig.getAnchors();
     this.cam.setAnchors(this.anchors);
+    this.sparkles.points.position.copy(this.anchors.head);
     this.stage.setQuality(settings.get().quality);
     status.set({ model: rig.info });
   }
@@ -147,7 +160,7 @@ export class AvatarEngine {
   usePlaceholder() {
     this.loadToken++;
     const s = settings.get();
-    this.setAvatar(new PlaceholderAvatar(s.hairColor, s.eyeColor));
+    this.setAvatar(new PlaceholderAvatar(s.hairColor, s.eyeColor, s.avatarStyle));
   }
 
   async loadVRM(source: File | Blob | string, name: string): Promise<void> {
@@ -290,7 +303,8 @@ export class AvatarEngine {
     }
 
     this.cam.update(dt);
-    this.stage.renderer.render(this.stage.scene, this.cam.camera);
+    this.sparkles.update(this.time);
+    this.stage.render(this.cam.camera);
     // Same task as the render, so the WebGL buffer is still valid for copying.
     for (const fn of this.afterRender) fn(this.canvas);
   }
@@ -300,7 +314,7 @@ export class AvatarEngine {
 
   /** Capture the current frame as a PNG (respects transparency). */
   snapshot(): string {
-    this.stage.renderer.render(this.stage.scene, this.cam.camera);
+    this.stage.render(this.cam.camera);
     return this.canvas.toDataURL('image/png');
   }
 
@@ -314,6 +328,7 @@ export class AvatarEngine {
     this.tracker.stop();
     this.tts.stop();
     this.avatar?.dispose();
+    this.sparkles.dispose();
     this.cam.dispose();
     this.stage.dispose();
   }

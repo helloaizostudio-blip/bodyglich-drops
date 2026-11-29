@@ -40,6 +40,10 @@ export interface Settings {
   wsUrl: string;
   hairColor: string;
   eyeColor: string;
+  avatarStyle: 'miyu' | 'classic';
+  glow: boolean;
+  glowStrength: number;
+  sparkles: boolean;
   mirrorTracking: boolean;
 }
 
@@ -66,7 +70,7 @@ export const defaultSettings: Settings = {
   vadThreshold: 0.12,
   autoExpressionFromVoice: false,
 
-  streamTitle: 'Just chatting ♡',
+  streamTitle: 'Miyu ♡ just chatting',
   showLive: true,
   showStats: true,
   viewers: 128,
@@ -74,12 +78,16 @@ export const defaultSettings: Settings = {
   showMicStatus: true,
 
   wsUrl: 'ws://localhost:8787',
-  hairColor: '#5a3a2e',
-  eyeColor: '#3f8fe0',
+  hairColor: '#86c5f2',
+  eyeColor: '#4aa8ff',
+  avatarStyle: 'miyu',
+  glow: true,
+  glowStrength: 0.55,
+  sparkles: true,
   mirrorTracking: true,
 };
 
-const SETTINGS_KEY = 'vtuber-studio.settings.v1';
+const SETTINGS_KEY = 'vtuber-studio.settings.v2';
 
 function loadSettings(): Settings {
   try {
