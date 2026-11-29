@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { LegStyle, TopStyle } from './wardrobe';
 
 /** Parts of a VRoid-style avatar that can be recoloured. '' keeps the original. */
 export interface Look {
@@ -17,9 +18,16 @@ export interface Look {
   metallic: boolean;
   /** small, big-headed chibi body */
   chibi: boolean;
+  /** wardrobe: which separate pieces she is wearing */
+  wearCardigan: boolean;
+  wearShorts: boolean;
+  wearShoes: boolean;
+  /** wardrobe: garments painted onto her body ('original' = the model's own) */
+  paintTop: TopStyle;
+  paintLegs: LegStyle;
 }
 
-export const defaultLook: Look = { hair: '', eyes: '', top: '', bottom: '', shoes: '', skin: '', headphones: false, buns: false, choker: false, metallic: false, chibi: false };
+export const defaultLook: Look = { hair: '', eyes: '', top: '', bottom: '', shoes: '', skin: '', headphones: false, buns: false, choker: false, metallic: false, chibi: false, wearCardigan: true, wearShorts: true, wearShoes: true, paintTop: 'original', paintLegs: 'original' };
 /** The look a fresh install starts with: pale blue bob with buns, blue eyes, white outfit, headphones. */
 export const initialLook: Look = { ...defaultLook, hair: '#8cc3e6', eyes: '#3d86d8', top: '#f6f6fb', bottom: '#eceaf4', headphones: true, buns: true };
 export type LookPart = 'hair' | 'eyes' | 'top' | 'bottom' | 'shoes' | 'skin';

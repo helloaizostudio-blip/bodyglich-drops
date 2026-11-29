@@ -43,20 +43,21 @@ export class CameraRig {
     const a = this.anchors;
     if (!a) return;
     const fovScale = Math.tan(THREE.MathUtils.degToRad(30) / 2) / Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
+    const hs = a.headSize ?? 1;
     let target: THREE.Vector3;
     let dist: number;
     switch (preset) {
       case 'face':
-        target = a.head.clone().add(new THREE.Vector3(0, -0.02, 0));
-        dist = 0.62;
+        target = a.head.clone().add(new THREE.Vector3(0, -0.02 * hs, 0));
+        dist = 0.62 * hs;
         break;
       case 'bust':
-        target = a.head.clone().add(new THREE.Vector3(0, -0.13, 0));
-        dist = 1.05;
+        target = a.head.clone().add(new THREE.Vector3(0, -0.13 * hs, 0));
+        dist = 1.05 * hs;
         break;
       case 'upper':
         target = a.chest.clone().lerp(a.head, 0.35);
-        dist = 1.75;
+        dist = 1.75 * (hs > 1.01 ? hs * 0.72 : 1);
         break;
       case 'full':
         target = new THREE.Vector3(0, a.height * 0.52, 0);

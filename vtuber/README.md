@@ -61,9 +61,19 @@ can't be changed here.
 More in the same panel: a choker, a metallic sheen for clothes, the *Silver suit* and *Streetwear* presets, and a
 *Room* background (Camera → Background; `public/backgrounds/room.jpg`, an AI-generated room with no people).
 
+**Wardrobe** (*Model → Wardrobe*): real outfit changes, not just colours. The cardigan, shorts and shoes are
+separate pieces that can be taken off, and tight garments are painted onto her body by position
+(`src/vrm/wardrobe.ts`): tank top, crop top, long sleeve, halter bodysuit; fitted shorts, leggings, thigh-highs,
+bare legs. This works because a VRoid body mesh is complete under its clothes. Loose garments (hoodies, skirts,
+cargo trousers) need their own meshes and can't be generated this way.
+
+**Tell her what to do** (*Motion*, top card): plain words such as "wave and say hi, then turn chibi and blow a
+kiss" are matched to her gestures, expressions, camera moves and forms (`src/animation/describe.ts`). It is a
+keyword matcher, not an AI.
+
 **Chibi form:** *Motion → Transform* (or the *Chibi form* switch, `engine.transform()`, or `[chibi]` / `[tall]` /
-`[transform]` in a script) morphs her into a small, big-headed body and back. It scales bones rather than swapping
-models, so every gesture keeps working and it applies to any humanoid VRM.
+`[transform]` in a script) morphs her into a small, big-headed body and back, with larger eyes, puffier cheeks and a shorter chin
+(reshaped in the face's vertex shader). It scales bones rather than swapping models, so every gesture keeps working and it applies to any humanoid VRM.
 
 ## Motion, gestures and scripted reels
 

@@ -6,6 +6,7 @@ import { withEngine } from '../../hooks/engine';
 import { describeError } from '../../utils/errors';
 import { loadModelUrl, loadUserModel, resetToPlaceholder, SAMPLE_VRM_URL } from '../../vrm/modelLibrary';
 import { defaultLook, initialLook, type Look, type LookPart } from '../../vrm/recolor';
+import type { LegStyle, TopStyle } from '../../vrm/wardrobe';
 
 /** part, label, colour shown in the picker while the part is still original */
 const LOOK_PARTS: [LookPart, string, string][] = [
@@ -22,7 +23,14 @@ const BLUE = { hair: '#8cc3e6', eyes: '#3d86d8', headphones: true, buns: true, c
 const LOOK_PRESETS: { name: string; look: Partial<Look>; bg?: string; room?: boolean }[] = [
   { name: 'Original', look: {} },
   { name: 'Blue idol', look: initialLook, bg: '#d98fae' },
-  { name: 'Silver suit', look: { ...BLUE, top: '#aeb6c6', bottom: '#a7afc0', shoes: '#dfe3ea', metallic: true }, room: true },
+  {
+    name: 'Silver suit',
+    look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'halter', paintLegs: 'leggings', top: '#aeb6c6', bottom: '#a7afc0', shoes: '#dfe3ea', metallic: true },
+    room: true,
+  },
+  { name: 'Sporty', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'tank', paintLegs: 'shorts', top: '#f29bc1', bottom: '#3b4a7a', shoes: '#f3f3f6' }, room: true },
+  { name: 'Crop & thigh-highs', look: { ...BLUE, wearCardigan: false, paintTop: 'crop', paintLegs: 'thighhighs', top: '#f4f4f8', bottom: '#22222a' }, room: true },
+  { name: 'Camisole', look: { ...BLUE, wearCardigan: false }, room: true },
   { name: 'Streetwear', look: { ...BLUE, top: '#121216', bottom: '#101014', shoes: '#f3f3f6' }, room: true },
   { name: 'Blue-eyed brunette', look: { hair: '#6b4630', eyes: '#3f8fe0' } },
   { name: 'Blonde', look: { hair: '#e8c477', eyes: '#3fa6d9', top: '#cfe3f7' } },
@@ -177,6 +185,35 @@ export function CharacterPanel() {
           <Switch label="Choker" checked={look.choker} onChange={(v) => settings.set({ look: { ...look, choker: v } })} />
           <Switch label="Metallic clothes" checked={look.metallic} onChange={(v) => settings.set({ look: { ...look, metallic: v } })} />
           <p className="hint">Colours are repainted onto her textures, so shading and patterns are kept. Shapes (hairstyle, face, outfit) come from the VRM file.</p>
+        </Card>
+      )}
+
+      {model?.kind === 'vrm' && (
+        <Card title="Wardrobe">
+          <p className="hint">Take pieces off, or swap the garments painted on her body. Colours come from Top and Bottoms above.</p>
+          <Switch label="Cardigan" checked={look.wearCardigan} onChange={(v) => settings.set({ look: { ...look, wearCardigan: v } })} />
+          <Switch label="Shorts" checked={look.wearShorts} onChange={(v) => settings.set({ look: { ...look, wearShorts: v } })} />
+          <Switch label="Shoes" checked={look.wearShoes} onChange={(v) => settings.set({ look: { ...look, wearShoes: v } })} />
+          <div className="row">
+            <span className="grow">Top</span>
+            <select value={look.paintTop} onChange={(e) => settings.set({ look: { ...look, paintTop: e.target.value as TopStyle } })} aria-label="Top style">
+              <option value="original">Camisole (original)</option>
+              <option value="tank">Tank top</option>
+              <option value="crop">Crop top</option>
+              <option value="longsleeve">Long sleeve</option>
+              <option value="halter">Halter bodysuit</option>
+            </select>
+          </div>
+          <div className="row">
+            <span className="grow">Legs</span>
+            <select value={look.paintLegs} onChange={(e) => settings.set({ look: { ...look, paintLegs: e.target.value as LegStyle } })} aria-label="Leg style">
+              <option value="original">Tights (original)</option>
+              <option value="bare">Bare legs</option>
+              <option value="shorts">Fitted shorts</option>
+              <option value="leggings">Leggings</option>
+              <option value="thighhighs">Thigh-highs</option>
+            </select>
+          </div>
         </Card>
       )}
 

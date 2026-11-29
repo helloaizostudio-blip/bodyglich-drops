@@ -12,6 +12,8 @@ export interface FramingAnchors {
   chest: THREE.Vector3;
   hips: THREE.Vector3;
   height: number;
+  /** head size relative to a normal build (chibi form > 1); portrait framings scale with it */
+  headSize?: number;
 }
 
 /**

@@ -7,6 +7,7 @@ import { HAND_SHAPES, type Anchor, type Vec3 } from '../animation/gestures';
 import type { ModelInfo } from '../state/store';
 import { VISEMES, VRM_EMOTION_PRESETS } from '../expressions/presets';
 import { ORIGINAL_HAIR, PART_PATTERNS, recolorImage, textureFrom, type Look, type LookPart } from './recolor';
+import { buildBodyPaintMap, paintBody, type BodyLandmarks, type BodyPaintMap } from './wardrobe';
 import { buildBuns, buildChoker, buildHeadphones, bunMaterial, disposeGroup, metalMatcap, type HeadShape } from './accessories';
 
 const WANTED = [...VRM_EMOTION_PRESETS, ...VISEMES, 'blink', 'blinkLeft', 'blinkRight'];
@@ -24,6 +25,7 @@ type MToonLike = THREE.Material & {
   shadeColorFactor?: THREE.Color;
   matcapTexture?: THREE.Texture | null;
   matcapFactor?: THREE.Color;
+  rimMultiplyTexture?: THREE.Texture | null;
 };
 
 interface Arm {
@@ -101,6 +103,8 @@ export class VRMAvatar implements AvatarRig {
     };
 
     this.measureHead();
+    this.measureBody();
+    this.patchFaceMaterials();
     this.setupArms();
     // Natural A-pose instead of T-pose.
     this.captureRest();
@@ -356,7 +360,173 @@ export class VRMAvatar implements AvatarRig {
     }
   }
 
+  // --- wardrobe ---------------------------------------------------------------
+  private landmarks: BodyLandmarks | null = null;
+  private paintMap: BodyPaintMap | null = null;
+  private bodyTextures = new Map<string, { map: THREE.Texture; mask: THREE.Texture }>();
+
+  /** Measure the T-pose skeleton once (call before any pose is applied). */
+  private measureBody() {
+    this.root.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(this.root.matrixWorld).invert();
+    const at = (n: VRMHumanBoneName) => {
+      const b = this.bone(n);
+      return b ? b.getWorldPosition(new THREE.Vector3()).applyMatrix4(inv) : null;
+    };
+    const neck = at('neck');
+    const chest = at('upperChest') ?? at('chest') ?? at('spine');
+    const hips = at('hips');
+    const legTop = at('leftUpperLeg');
+    const knee = at('leftLowerLeg');
+    const ankle = at('leftFoot');
+    const shoulder = at('leftUpperArm');
+    const elbow = at('leftLowerArm');
+    const wrist = at('leftHand');
+    if (!neck || !chest || !hips || !legTop || !knee || !ankle || !shoulder || !elbow || !wrist) return;
+    this.landmarks = {
+      neckY: neck.y,
+      chestY: chest.y,
+      hipsY: hips.y,
+      legTopY: legTop.y,
+      kneeY: knee.y,
+      ankleY: ankle.y,
+      shoulderX: Math.abs(shoulder.x),
+      elbowX: Math.abs(elbow.x),
+      wristX: Math.abs(wrist.x),
+      front: this.flip,
+    };
+  }
+
+  /** Put pieces on or off and repaint the body texture with the chosen painted garments. */
+  private applyWardrobe(look: Look) {
+    if (!this.lookMats) return;
+    const worn: Partial<Record<LookPart, boolean>> = { top: look.wearCardigan, bottom: look.wearShorts, shoes: look.wearShoes };
+    for (const e of this.lookMats) if (e.part in worn) e.mat.visible = worn[e.part] !== false;
+
+    const body = this.lookMats.filter((e) => e.part === 'skin' && /body/i.test(e.mat.name));
+    const painting = look.paintTop !== 'original' || look.paintLegs !== 'original';
+    if (!body.length || !this.landmarks) return;
+    let painted: { map: THREE.Texture; mask: THREE.Texture } | undefined;
+    if (painting) {
+      const source = body[0].map;
+      const image = source?.image as (CanvasImageSource & { width: number; height: number }) | undefined;
+      if (source && image?.width) {
+        const topColor = look.top || '#f4f4f8';
+        const legColor = look.bottom || '#24242c';
+        const key = `${look.paintTop}|${look.paintLegs}|${topColor}|${legColor}`;
+        painted = this.bodyTextures.get(key);
+        if (!painted) {
+          if (!this.paintMap) {
+            const geos: THREE.BufferGeometry[] = [];
+            const bodyMats = new Set(body.map((e) => e.mat as THREE.Material));
+            this.root.traverse((obj) => {
+              const mesh = obj as THREE.Mesh;
+              if (!mesh.isMesh) return;
+              const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+              if (mats.some((m) => bodyMats.has(m))) geos.push(mesh.geometry);
+            });
+            this.paintMap = buildBodyPaintMap(geos);
+          }
+          const out = paintBody(image, this.paintMap, this.landmarks, { top: look.paintTop, legs: look.paintLegs, topColor, legColor });
+          const mask = new THREE.CanvasTexture(out.mask);
+          mask.flipY = source.flipY;
+          painted = { map: textureFrom(source, out.canvas), mask };
+          for (const old of this.bodyTextures.values()) {
+            old.map.dispose();
+            old.mask.dispose();
+          }
+          this.bodyTextures.clear();
+          this.bodyTextures.set(key, painted);
+        }
+      }
+    }
+    for (const e of body) {
+      e.mat.map = painted?.map ?? e.map;
+      if ('shadeMultiplyTexture' in e.mat) e.mat.shadeMultiplyTexture = painted?.map ?? e.shadeMap;
+      // Metallic sheen on the painted cloth only: the mask keeps it off her skin.
+      const shiny = !!painted && look.metallic;
+      if (e.matcapFactor) {
+        e.mat.matcapTexture = shiny ? metalMatcap() : e.matcap;
+        if (shiny) e.mat.matcapFactor!.setScalar(0.42);
+        else e.mat.matcapFactor!.copy(e.matcapFactor);
+        e.mat.rimMultiplyTexture = shiny ? painted!.mask : e.rimMask;
+      }
+      e.mat.needsUpdate = true;
+    }
+  }
+
   // --- chibi form -----------------------------------------------------------
+  /** Shared by every face material: drives the vertex-shader face reshaping. */
+  private faceUniforms = {
+    uChibi: { value: 0 },
+    /** eye centre in model space: |x|, y, and the z of the face front */
+    uEye: { value: new THREE.Vector3(0.031, 1.41, -0.1) },
+  };
+
+  /**
+   * Reshape the face in the vertex shader (after blend shapes, before
+   * skinning) so blinks and mouth shapes scale with it: larger eyes set a
+   * little lower, puffier cheeks and a shorter chin.
+   */
+  private patchFaceMaterials() {
+    const eye = this.vrm.humanoid.getRawBoneNode('leftEye');
+    const head = this.vrm.humanoid.getRawBoneNode('head');
+    if (!head) return;
+    this.root.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(this.root.matrixWorld).invert();
+    const c = (eye ?? head).getWorldPosition(new THREE.Vector3()).applyMatrix4(inv);
+    const face = new THREE.Box3();
+    const seen = new Set<THREE.Material>();
+    this.root.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh || !/face/i.test(mesh.name)) return;
+      mesh.geometry.computeBoundingBox();
+      face.union(mesh.geometry.boundingBox!);
+      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (!m || seen.has(m)) continue;
+        seen.add(m);
+        const prevKey = m.customProgramCacheKey.bind(m);
+        m.customProgramCacheKey = () => prevKey() + '|chibi-face';
+        const prevCompile = m.onBeforeCompile.bind(m);
+        m.onBeforeCompile = (shader, renderer) => {
+          prevCompile(shader, renderer);
+          shader.uniforms.uChibi = this.faceUniforms.uChibi;
+          shader.uniforms.uEye = this.faceUniforms.uEye;
+          shader.vertexShader = shader.vertexShader
+            .replace('#include <common>', '#include <common>\nuniform float uChibi;\nuniform vec3 uEye;')
+            .replace(
+              '#include <morphtarget_vertex>',
+              `#include <morphtarget_vertex>
+              if ( uChibi > 0.001 ) {
+                float fz = sign( uEye.z );
+                // only the front of the head
+                float front = smoothstep( 0.25, 0.7, transformed.z / uEye.z );
+                for ( int i = 0; i < 2; i ++ ) {
+                  float s = i == 0 ? 1.0 : -1.0;
+                  vec2 c = vec2( s * uEye.x, uEye.y );
+                  vec2 d = transformed.xy - c;
+                  float w = ( 1.0 - smoothstep( 0.016, 0.04, length( d * vec2( 1.0, 0.9 ) ) ) ) * front;
+                  transformed.xy = c + d * ( 1.0 + uChibi * 0.4 * w ) + vec2( s * 0.002, -0.007 ) * uChibi * w;
+                  // cheek
+                  vec2 dc = transformed.xy - vec2( s * 0.047, uEye.y - 0.05 );
+                  float wc = ( 1.0 - smoothstep( 0.0, 0.05, length( dc ) ) ) * front;
+                  transformed.x += s * 0.007 * uChibi * wc;
+                  transformed.z += fz * 0.004 * uChibi * wc;
+                }
+                // shorter chin
+                float mouthY = uEye.y - 0.058;
+                transformed.y += max( 0.0, mouthY - transformed.y ) * 0.32 * uChibi * front;
+              }`,
+            );
+        };
+        m.needsUpdate = true;
+      }
+    });
+    // Eyes sit a little outside the eyeball pivots; the face front is the box side the model faces.
+    const frontZ = this.flip < 0 ? face.min.z : face.max.z;
+    this.faceUniforms.uEye.value.set(Math.max(0.026, Math.abs(c.x) * 1.7), c.y, frontZ * 0.85);
+  }
+
   private chibi = 0;
   /** how much bigger the head is than normal (IK scales head-relative targets by this) */
   private headK = 1;
@@ -379,12 +549,14 @@ export class VRMAvatar implements AvatarRig {
       const foot = this.bone('leftFoot');
       this.legLength = (lower?.position.length() ?? 0.4) + (foot?.position.length() ?? 0.4);
     }
-    const body = mix(0.56);
+    this.faceUniforms.uChibi.value = Math.min(1, k);
+    const body = mix(0.5);
     const legY = mix(0.5);
     const legXZ = mix(1.3);
-    this.headK = mix(2.25);
+    this.headK = mix(2.6);
     this.root.scale.setScalar(body);
-    raw('head')?.scale.setScalar(this.headK);
+    // a touch wider than tall for a rounder head
+    raw('head')?.scale.set(this.headK * mix(1.05), this.headK * mix(0.98), this.headK);
     for (const side of ['left', 'right'] as const) {
       raw(`${side}UpperLeg`)?.scale.set(legXZ, legY, legXZ);
       // undo most of the squash on the feet so they stay shoe-shaped
@@ -402,7 +574,7 @@ export class VRMAvatar implements AvatarRig {
   }
 
   // --- appearance -----------------------------------------------------------
-  private lookMats: { part: LookPart; mat: MToonLike; map: THREE.Texture | null; shadeMap: THREE.Texture | null; color: THREE.Color; shade: THREE.Color | null; matcap: THREE.Texture | null; matcapFactor: THREE.Color | null }[] | null = null;
+  private lookMats: { part: LookPart; mat: MToonLike; map: THREE.Texture | null; shadeMap: THREE.Texture | null; color: THREE.Color; shade: THREE.Color | null; matcap: THREE.Texture | null; matcapFactor: THREE.Color | null; rimMask: THREE.Texture | null }[] | null = null;
   private lookTextures = new Map<string, THREE.Texture>();
   private appliedLook = '';
   private headphones: THREE.Group | null = null;
@@ -515,6 +687,7 @@ export class VRMAvatar implements AvatarRig {
           shade: mat.shadeColorFactor?.clone() ?? null,
           matcap: mat.matcapTexture ?? null,
           matcapFactor: mat.matcapFactor?.clone() ?? null,
+          rimMask: mat.rimMultiplyTexture ?? null,
         });
       }
     });
@@ -571,6 +744,7 @@ export class VRMAvatar implements AvatarRig {
       if ('shadeMultiplyTexture' in e.mat) e.mat.shadeMultiplyTexture = color ? tinted(e.shadeMap, color) : e.shadeMap;
       e.mat.needsUpdate = true;
     }
+    this.applyWardrobe(look);
     // Drop repainted textures that are no longer in use.
     const live = new Set<THREE.Texture>();
     for (const e of this.lookMats) {
@@ -623,14 +797,19 @@ export class VRMAvatar implements AvatarRig {
       return v;
     };
     this.root.updateMatrixWorld(true);
-    const head = pos('head', 1.4).add(new THREE.Vector3(0, 0.07, 0));
+    const headSize = this.headK * this.root.scale.y;
+    const head = pos('head', 1.4).add(new THREE.Vector3(0, 0.07 * headSize, 0));
     const box = new THREE.Box3().setFromObject(this.root);
     const height = Math.max(box.isEmpty() ? 0 : box.max.y, head.y + 0.12);
-    return { head, chest: pos('chest', 1.2), hips: pos('hips', 0.9), height };
+    return { head, chest: pos('chest', 1.2), hips: pos('hips', 0.9), height, headSize };
   }
 
   dispose() {
     for (const tex of this.lookTextures.values()) tex.dispose();
+    for (const t of this.bodyTextures.values()) {
+      t.map.dispose();
+      t.mask.dispose();
+    }
     if (this.headphones) disposeGroup(this.headphones);
     if (this.buns) disposeGroup(this.buns);
     if (this.choker) disposeGroup(this.choker);
