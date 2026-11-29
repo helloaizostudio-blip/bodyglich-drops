@@ -46,7 +46,7 @@
         <div id="w1" class="float" style="left:150px;top:250px;font-size:92px">the right</div>
         <div id="w2" class="float" style="left:170px;top:360px;font-size:92px">creator</div>
         <div id="w3" class="float" style="left:1440px;top:300px;font-size:92px">found</div>
-        <div id="w4" class="float" style="left:1410px;top:650px;font-size:80px">your brand</div>
+        <div id="w4" class="float" style="left:1400px;top:650px;font-size:72px">your brand</div>
         <div id="w5" class="float" style="left:160px;top:660px;font-size:70px">before your</div>
         <div id="w6" style="left:120px;top:730px;font:400 170px Brush;color:#FF5648;white-space:pre;text-shadow:0 4px 0 rgba(60,10,5,.55), 0 8px 30px rgba(0,0,0,.75);transform-origin:0 60%">competitor did?</div>
       </div>
@@ -151,7 +151,7 @@ const PH = [[0, 2.27, 'What if the right creator found your brand...'], [2.66, 3
   [24.44, 25.14, 'Two sides.'], [25.42, 26.63, 'One pixel in the middle.'], [27.03, 27.73, 'Busy Pixel.'], [28.05, 28.86, "Let's get busy."]]
   .map(([a, b, s]) => { const w = s.split(' '), tot = w.reduce((x, y) => x + y.length + 1, 0); let acc = a;
     return { a, b, w, tm: w.map(x => { const s0 = acc; acc += (b - a) * (x.length + 1) / tot; return [s0, acc]; }) }; });
-const NOCAP = [[0, 6.5], [6.5, 7.6], [11.0, 13.3], [24.3, 30]];    // where big type already says it
+const NOCAP = [[0, 6.5], [6.5, 7.76], [11.0, 13.3], [24.3, 30]];    // where big type already says it
 let shown = -1, spans = [];
 const drawCap = t => {
   const i = PH.findIndex((p, k) => t >= p.a - 0.05 && t < (PH[k + 1] ? PH[k + 1].a - 0.05 : p.b + 0.6));
@@ -246,8 +246,8 @@ window.seek = t => {
   $('w6').style.transform = `rotate(-4deg) scale(${tween(t, 3.05, 0.25, 1.8, 1, ease.outExpo)})`; $('w6').style.opacity = range(t, 3.05, 3.12) * (1 - range(dive, 0, 0.4));
   $('studio').style.transform = `scale(${1.08 - 0.08 * range(t, 1.0, 5.6)})`;
   // 0c · inside the studio: the line about followers
-  $('st1').style.opacity = range(t, 4.45, 4.7); $('st1').style.transform = `translateY(${tween(t, 4.45, 0.5, 40, 0)}px)`;
-  $('st2').style.transform = `rotate(-4deg) scale(${tween(t, 5.05, 0.25, 1.8, 1, ease.outExpo)})`; $('st2').style.opacity = range(t, 5.05, 5.12);
+  $('st1').style.opacity = range(t, 4.3, 4.5); $('st1').style.transform = `translateY(${tween(t, 4.3, 0.45, 40, 0)}px)`;
+  $('st2').style.transform = `rotate(-4deg) scale(${tween(t, 4.62, 0.25, 1.8, 1, ease.outExpo)})`; $('st2').style.opacity = range(t, 4.62, 4.69);
 
   // 1 · corkboard close-up: notes, red circle, the verdict; then pull out to the room
   const out = ease.inOutExpo(range(t, 7.45, 8.35));
