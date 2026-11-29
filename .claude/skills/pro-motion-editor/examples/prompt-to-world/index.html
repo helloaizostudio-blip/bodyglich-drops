@@ -1,0 +1,62 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Prompt to world</title>
+<!-- Example of three kit moves: typed prompt over a code wall, a voxel build, and a screen-in-screen pull-out. -->
+<style>
+  @font-face { font-family: Mono; src: url(assets/mono.woff2); }
+  html, body { margin:0; background:#000; overflow:hidden; }
+  #frame { position:relative; width:1920px; height:1080px; overflow:hidden; transform-origin:0 0; }
+  #outer { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0;
+           background:radial-gradient(ellipse 70% 80% at 50% 40%, #F7F0E2 0%, #E6DAC6 70%, #D2C3AA 100%); }
+  #outer * { position:absolute; }
+  #outer span { position:static; }
+  #screen { background:#120D12; overflow:hidden; }
+  #pill { left:560px; top:478px; width:800px; height:124px; border-radius:22px; background:#2A1C1B; border:2px solid #C9644F; box-sizing:border-box;
+          box-shadow:0 0 80px rgba(233,84,75,.35); }
+  #pill div { left:44px; top:34px; font:500 44px Mono, monospace; color:#F3E9DC; white-space:pre; }
+  #cap { left:0; width:1920px; top:890px; text-align:center; font:700 60px "Inter Display", Inter, sans-serif; letter-spacing:-.02em; color:#1C1412; }
+</style>
+<div id="frame"><div id="outer">
+  <!-- a monitor drawn in CSS; its screen is the inner scene -->
+  <div style="left:520px;top:150px;width:880px;height:535px;border-radius:26px;background:#17120F"></div>
+  <div style="left:900px;top:685px;width:120px;height:90px;background:#B9AC98"></div>
+  <div style="left:780px;top:770px;width:360px;height:22px;border-radius:11px;background:#A99B86"></div>
+  <div id="screen" style="left:540px;top:170px;width:840px;height:472.5px">
+    <div id="inner" style="left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(.4375)">
+      <div id="code" style="left:0;top:0;width:1920px;height:1080px"></div>
+      <canvas id="vox" width="1920" height="1080" style="left:0;top:0"></canvas>
+      <div id="pill"><div id="typed"></div></div>
+    </div>
+  </div>
+  <div id="cap">Typed, not filmed.</div>
+</div></div>
+
+<script type="module">
+import { ease, tween, range, split } from '/lib/motion.js';
+import { typeOn, zoomTo, drawVoxels, buildOrder, island, mountCode, mountGrain } from '/lib/kit.js';
+
+window.FILM = { duration: 7, fps: 30, width: 1920, height: 1080, shots: [{ still: 1.4 }, { still: 3.6 }, { still: 6.3 }] };
+const $ = id => document.getElementById(id);
+const SCREEN = { x: 540, y: 170, w: 840, h: 472.5 };
+const drift = mountCode($('code'), ['scene.add(island, voxels, 0.6)', 'camera.orbit(0.12)', 'export function frame(t) {', 'light.sun({ az: 210, el: 34 })', 'const t = env.beat("prompt")', 'render({ fps: 30, frames: 210 })', 'cubes.sort(byDepth)', 'ease.outExpo(p)']);
+const grain = mountGrain($('frame'));
+const ctx = $('vox').getContext('2d');
+const build = buildOrder(island(3), { start: 2.2, gap: 0.014 });
+const cap = split($('cap'), 'lines')[0];
+
+window.seek = t => {
+  drift(t); grain(t);
+  // 1. the prompt types, then shrinks up and out of the way
+  $('typed').textContent = typeOn('/build a tiny island', t, 0.3, 15);
+  const up = ease.inOutExpo(range(t, 1.9, 2.4));
+  $('pill').style.transform = `translateY(${-330 * up}px) scale(${1 - 0.45 * up})`;
+  $('pill').style.opacity = range(t, 0, 0.2);
+  // 2. the island builds cube by cube, with a slow bob once it stands
+  ctx.clearRect(0, 0, 1920, 1080);
+  drawVoxels(ctx, build(t), { ox: 960, oy: 600 + Math.sin(t * 1.6) * 8, size: 62 });
+  // 3. pull out: the scene was inside a monitor all along
+  $('outer').style.transform = zoomTo(SCREEN, ease.inOutExpo(range(t, 4.4, 5.4)));
+  cap.style.transform = `translateY(${tween(t, 5.3, 0.5, 118, 0)}%)`;
+};
+window.seek(0);
+</script>

@@ -15,7 +15,10 @@ Scripts live in `scripts/` next to this file. Call them by full path; they need 
 | `render.mjs <project>` | Renders `<project>/index.html` to `out/film.mp4`. `--contact`, `--at`, `--strip a,b` for stills |
 | `sound.mjs <project>` | Builds `sounds/audio.wav` from `sounds/cues.json` (synthesized SFX + the user's music) |
 | `lib/motion.js` | Easing, tween, keys, spring, stagger, split (mask reveals), seeded rng, noise, beat helpers |
+| `lib/kit.js` | Bigger moves: `whip` camera + `mountBlur`, `zoomTo` screen-in-screen, `typeOn`, `drawVoxels`/`buildOrder`/`island`, `mountCode` wall, `mountGrain` |
 | `template/` | A working 9s vertical film with sound. Copy it to start; render it first if anything breaks |
+| `examples/prompt-to-world/` | 7s landscape: typed prompt over a code wall, voxel island build, pull-out through a monitor |
+| `references/reel-playbook.md` | The fast captioned explainer-reel format (hook, dive, set pieces, collapse, inversion, ask): structure, style spec, move-to-helper map. **Read it when the user wants "that kind of video" or a tool/idea explainer** |
 
 ## 1. Get the reference onto disk first
 
@@ -69,6 +72,8 @@ window.seek = t => { /* paint the whole frame for time t, from scratch */ }
 - No CSS transitions or animations, no timers, no `requestAnimationFrame`, no `Math.random` (the renderer makes it throw; use `rng(seed)`). Nothing carried between frames.
 - Design at 1080 wide and scale the stage, so 4K is `SCALE = 2`, not an upscale.
 - Anything that moves must be `display:block` or `inline-block`. Transforms are ignored on inline elements.
+- Under a blanket `.scene * { position:absolute }` rule, add `.scene span { position:static }`, or `split()` reveals collapse and the text vanishes.
+- Measure nothing by guesswork: condensed display faces run wider than expected, so lay words out with flexbox and a `gap` instead of hard-coded `left` values.
 - Put every shot boundary in one `T = {...}` object, so retiming is one edit and the cue sheet can reference the same numbers.
 
 ### The move set (all in `lib/motion.js`)
@@ -86,6 +91,14 @@ window.seek = t => { /* paint the whole frame for time t, from scratch */ }
 | Camera push or drift | scale or translate the whole stage; `noise(t * 0.6, seed)` for handheld |
 | Motion blur | `speedBlur(fn, t)` as a `filter: blur()` on fast moves |
 | Pulse on the beat | `pulse(t, bpm, offset)`; `beat(bpm, n, offset)` for cut times |
+
+### Bigger moves (`lib/kit.js`)
+
+- **Whip-pan between scenes.** Lay scenes side by side at `i * 1920`. `const cam = whip([0, 2.4, 4.8])` takes the time the camera arrives at each; move the world by `-cam.x(t)`, feed `cam.blur(t)` to the setter from `mountBlur(stage)`, hide scenes where `!cam.near(t, i)`. Put the arrival times on beats.
+- **Screen-in-screen.** `outer.style.transform = zoomTo(rect, p)` where `rect` is the inner screen's box in the outer scene. p 0 to 1 pulls out to reveal the frame around it; 1 to 0 dives in. Render the inner scene at full size inside the rect with a `scale()`.
+- **Typed text.** `el.textContent = typeOn('make it pop', t, start, 15)`. Pair with a `click` cue every few characters.
+- **Voxels.** `const build = buildOrder(island(3), { start: 2 })`, then per frame `drawVoxels(ctx, build(t), { ox, oy, size })` on a cleared canvas. Any `[{x, y, z, color}]` list works.
+- **Grain** roughly doubles render time. Leave `mountGrain` out for drafts and stills.
 
 ### Craft rules
 
