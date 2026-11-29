@@ -1,0 +1,10 @@
+{
+  "clips": 1,
+  "min_len": 8,
+  "max_len": 20,
+  "min_score": 0,
+  "bg_music": false,
+  "title_hooks": [],
+  "required_hashtags": ["#GTA6"],
+  "campaign_focus": "Reaction compilation segment: the pick is set by hand."
+}

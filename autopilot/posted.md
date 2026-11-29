@@ -55,3 +55,4 @@
 | 2026-11-28 | clipgta6no4 | Boeshi steals a cop car and the cops give up (Buffer, paid) | https://youtube.com/shorts/DwdLkNZmekY | Boeshi |
 | 2026-11-28 | Vicegta609 | Chat roasted Boeshi's laugh (Zapier, paid) | https://youtube.com/shorts/PmE8aZD0HdU | Boeshi |
 | 2026-11-28 | clipgta6no3 | Chat begged Boeshi to use his real voice (Zapier, paid) | https://youtube.com/shorts/61VwO7EfQfo | Boeshi |
+| 2026-11-29 | Clipnourgta6 | Kai Cenat vs KreekCraft react to Niko Bellic, compilation test (Zapier) | https://youtube.com/shorts/DpU9BQkdbDI | (no campaign) |
