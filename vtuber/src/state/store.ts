@@ -70,7 +70,7 @@ export const defaultSettings: Settings = {
   vadThreshold: 0.12,
   autoExpressionFromVoice: false,
 
-  streamTitle: 'Miyu ♡ just chatting',
+  streamTitle: 'Aiko ♡ just chatting',
   showLive: true,
   showStats: true,
   viewers: 128,
@@ -92,7 +92,12 @@ const SETTINGS_KEY = 'vtuber-studio.settings.v2';
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) return { ...defaultSettings, ...JSON.parse(raw) };
+    if (raw) {
+      const saved = { ...defaultSettings, ...JSON.parse(raw) } as Settings;
+      // The avatar was renamed; carry over anyone still holding the old default title.
+      if (saved.streamTitle === 'Miyu ♡ just chatting') saved.streamTitle = defaultSettings.streamTitle;
+      return saved;
+    }
   } catch {
     /* storage unavailable */
   }
