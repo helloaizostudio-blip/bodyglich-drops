@@ -1,6 +1,7 @@
 # Blockheads: what we learned (read this before writing every new episode)
 
 Owner's standing rules
+- NEVER repost a story that is already on @blockheads_films. Before scheduling, list the profile's recent reels (vidiq_ig_profile_reels) and Buffer's sent posts and compare. (29 Nov: Ep24 was reposted by mistake although the 27 Nov post was still live.)
 - Post one new episode on Instagram @blockheads_films every day at 8:00 PM IST.
 - The owner's background track (`numbers_temporex.mp3`) plays under the WHOLE video, every time.
 - Every episode must try something NEW: a different niche, a different hook style, a different structure from the last ones.
