@@ -1,0 +1,221 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Hotel RK Palace</title>
+<style>
+  :root { --bg:#FBF5EA; --ink:#1E2420; --green:#1F7A4A; --gold:#F6C453; --soft:#7C766B; }
+  html, body { margin:0; background:var(--bg); overflow:hidden; }
+  #frame { position:relative; width:1080px; height:1920px; overflow:hidden; transform-origin:0 0;
+    background: radial-gradient(ellipse 90% 55% at 50% 38%, #FFFDF8 0%, #FBF5EA 55%, #F3E9D6 100%);
+    font-family:"Inter Display","Inter",sans-serif; color:var(--ink); }
+  #frame * { position:absolute; box-sizing:border-box; }
+  #frame span { position:static; }
+  .head { left:72px; top:262px; width:936px; font-weight:800; font-size:92px; letter-spacing:-.035em; line-height:1.12; }
+  .box { display:inline-block !important; background:var(--gold); padding:0 .2em; border-radius:.16em; margin-top:.08em; }
+  .card { border-radius:38px; overflow:hidden; background:#fff; border:12px solid #fff; box-shadow:0 30px 70px rgba(60,40,10,.18), 0 4px 14px rgba(60,40,10,.08); }
+  .card .img { left:0; top:0; width:100%; height:100%; background-size:cover; background-position:center; transform-origin:50% 50%; border-radius:26px; }
+  .chip { height:84px; padding:0 34px 0 26px; border-radius:42px; background:#fff; box-shadow:0 12px 30px rgba(60,40,10,.12);
+          font-weight:700; font-size:38px; letter-spacing:-.015em; line-height:84px; white-space:nowrap; }
+  #frame .chip i { display:inline-block !important; position:static; width:40px; height:40px; border-radius:50%; background:var(--green); margin-right:16px; vertical-align:-8px;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M11 20.5l6 6 12-13' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  #cap { left:72px; top:1430px; width:936px; padding:30px 40px; border-radius:34px; background:#fff; box-shadow:0 18px 44px rgba(60,40,10,.12);
+         font-weight:700; font-size:54px; letter-spacing:-.02em; line-height:1.35; text-align:center; }
+  #cap span.w { display:inline-block !important; padding:0 .14em; border-radius:.18em; }
+  #brand { left:72px; top:118px; height:64px; font-weight:800; font-size:34px; letter-spacing:.14em; color:var(--green); line-height:64px; white-space:nowrap; }
+  #frame #brand svg { position:static; vertical-align:-14px; margin-right:14px; }
+  #topnum { right:72px; top:118px; height:64px; line-height:64px; font-weight:700; font-size:30px; color:var(--soft); letter-spacing:.02em; white-space:nowrap; }
+</style>
+
+<div id="frame">
+  <svg id="swoosh" width="1080" height="1920" style="left:0;top:0"><path id="sw" d="M -40 1250 C 260 1150, 620 1330, 1120 1020" fill="none" stroke="#E9B949" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M -40 1250 C 260 1150, 620 1330, 1120 1020" fill="none" stroke="#F6C453" stroke-width="40" stroke-linecap="round" opacity=".12" id="sw2"/></svg>
+
+  <div id="brand"><svg width="54" height="44" viewBox="0 0 54 44"><path d="M4 38 L8 12 L18 24 L27 6 L36 24 L46 12 L50 38 Z" fill="#1F7A4A"/><rect x="4" y="38" width="46" height="5" rx="2" fill="#1F7A4A"/></svg>RK PALACE</div>
+  <div id="topnum">74648 02368</div>
+
+  <!-- headlines, one per scene -->
+  <div class="head" id="h0">Shehar aa rahe hain?</div>
+  <div class="head" id="h1">Hotel<br><span class="box">RK PALACE</span></div>
+  <div class="head" id="h2">Aaramdaayak<br><span class="box">ROOMS</span></div>
+  <div class="head" id="h3">Modern<br><span class="box">BATHROOM</span></div>
+  <div class="head" id="h4">Shaandaar<br><span class="box">LOBBY</span></div>
+  <div class="head" id="h5">Poore shehar ka<br><span class="box">NAZAARA</span></div>
+  <div class="head" id="h6">Rooftop pe<br><span class="box">DINNER</span></div>
+  <div class="head" id="h7">Ye sab, sirf</div>
+  <div class="head" id="h8">Abhi<br><span class="box">CALL</span> kijiye</div>
+
+  <!-- photo cards -->
+  <div class="card" id="cExt" style="left:90px;top:540px;width:900px;height:700px"><div class="img" style="background-image:url(assets/exterior.jpg)"></div></div>
+  <div class="card" id="cR1" style="left:90px;top:560px;width:600px;height:430px"><div class="img" style="background-image:url(assets/room1.jpg)"></div></div>
+  <div class="card" id="cR2" style="left:390px;top:860px;width:600px;height:430px"><div class="img" style="background-image:url(assets/room2.jpg)"></div></div>
+  <div class="card" id="cBath" style="left:250px;top:520px;width:580px;height:860px"><div class="img" style="background-image:url(assets/bath.jpg)"></div></div>
+  <div class="card" id="cLobby" style="left:90px;top:560px;width:900px;height:680px"><div class="img" style="background-image:url(assets/lobby.jpg)"></div></div>
+  <div class="card" id="cView" style="left:90px;top:560px;width:900px;height:740px"><div class="img" style="background-image:url(assets/view.jpg)"></div></div>
+  <div class="card" id="cRoof" style="left:140px;top:600px;width:800px;height:570px"><div class="img" style="background-image:url(assets/rooftop.jpg)"></div></div>
+
+  <div class="chip" id="k1" style="left:705px;top:640px"><i></i>Saaf-suthre</div>
+  <div class="chip" id="k2" style="left:90px;top:1060px"><i></i>Comfy beds</div>
+  <div class="chip" id="k3" style="left:90px;top:1250px"><i></i>Khula aasmaan</div>
+
+  <!-- price -->
+  <div id="thumbs" style="left:0;top:0"></div>
+  <div id="price" style="left:72px;top:640px;width:936px;height:330px;font-weight:800;font-size:300px;letter-spacing:-.05em;line-height:330px;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap"></div>
+  <div id="priceBox" style="left:72px;top:1000px;height:96px;padding:0 34px;border-radius:18px;background:var(--gold);font-weight:800;font-size:52px;line-height:96px;white-space:nowrap">Room rent</div>
+
+  <!-- phone dialer -->
+  <div id="phone" style="left:250px;top:590px;transform-origin:50% 0;width:580px;height:900px;border-radius:70px;background:#1E2420;padding:18px;box-shadow:0 40px 90px rgba(30,20,0,.28)">
+    <div style="left:18px;top:18px;width:544px;height:864px;border-radius:54px;background:#FFFDF8;overflow:hidden">
+      <div style="left:197px;top:22px;width:150px;height:38px;border-radius:19px;background:#1E2420"></div>
+      <div style="left:0;top:150px;width:544px;text-align:center;font-weight:600;font-size:30px;color:var(--soft);letter-spacing:.02em">Hotel RK Palace</div>
+      <div id="dial" style="left:0;top:210px;width:544px;text-align:center;font-weight:800;font-size:64px;letter-spacing:.02em;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums"></div>
+      <div id="keys" style="left:62px;top:340px;width:420px;height:400px"></div>
+      <div id="callBtn" style="left:222px;top:740px;width:100px;height:100px;border-radius:50%;background:#2DB35B">
+        <svg width="100" height="100" viewBox="0 0 100 100" style="left:0;top:0"><path d="M36 30c3-3 7-2 9 2l3 6c1 3 0 5-2 7l-3 2c2 5 6 9 11 11l2-3c2-2 4-3 7-2l6 3c4 2 5 6 2 9l-3 3c-4 4-11 4-18-1-8-5-15-12-19-20-4-7-4-13 0-17z" fill="#fff"/></svg>
+      </div>
+      <div id="ring" style="left:222px;top:740px;width:100px;height:100px;border-radius:50%;border:6px solid #2DB35B"></div>
+    </div>
+  </div>
+
+  <!-- end card -->
+  <div class="card" id="cEnd" style="left:190px;top:330px;width:700px;height:543px"><div class="img" style="background-image:url(assets/exterior.jpg)"></div></div>
+  <div id="endName" style="left:0;width:1080px;top:930px;text-align:center;font-weight:800;font-size:110px;letter-spacing:-.04em;line-height:1.05;white-space:nowrap">Hotel <span style="color:var(--green)">RK Palace</span></div>
+  <div id="endTag" style="left:0;width:1080px;top:1070px;text-align:center;font-weight:600;font-size:52px;color:var(--soft);letter-spacing:-.015em">Aapka doosra ghar</div>
+  <div id="endPill" style="left:190px;top:1180px;width:700px;height:120px;border-radius:60px;background:var(--green);color:#fff;font-weight:800;font-size:60px;line-height:120px;text-align:center;letter-spacing:.02em;white-space:nowrap">📞 74648 02368</div>
+  <div id="endRent" style="left:0;width:1080px;top:1330px;text-align:center;font-weight:700;font-size:42px;color:var(--ink)">Rooms sirf <span class="box" style="padding:0 .25em">₹1,599</span></div>
+
+  <div id="cap"></div>
+</div>
+
+<script type="module">
+import { ease, tween, range, spring, lerp, clamp, noise, count } from '/lib/motion.js';
+
+await document.fonts.ready;
+const $ = id => document.getElementById(id);
+window.FILM = { duration: 30, fps: 30, width: 1080, height: 1920,
+  shots: [1.5, 3.4, 5.8, 8.2, 11.0, 13.0, 15.8, 19.5, 24.0, 28.5].map(still => ({ still })) };
+
+// ---------- voiceover phrases (from the VO's pauses) -> karaoke captions ----------
+const P = [
+  [0.00, 1.00, 'Shehar aa rahe hain?'], [1.26, 2.00, 'Toh rukiye...'], [2.29, 4.02, 'Hotel RK Palace mein.'],
+  [4.36, 6.81, 'Aaramdaayak, saaf-suthre rooms.'], [6.98, 9.20, 'Chamchamaate modern bathroom.'],
+  [9.54, 11.87, 'Shaandaar lobby, aur khidki se'], [12.02, 13.38, 'poore shehar ka nazaara.'],
+  [13.72, 15.53, 'Shaam ko rooftop pe khaana...'], [15.84, 17.17, 'khule aasmaan ke neeche.'],
+  [17.45, 20.62, 'Aur ye sab... sirf ₹1599 mein!'], [20.95, 21.98, 'Abhi call kijiye...'],
+  [22.30, 25.42, '74648 02368'], [25.91, 27.38, 'Hotel RK Palace...'], [27.74, 29.30, 'aapka doosra ghar.']];
+const phrases = P.map(([a, b, text]) => {
+  const words = text.split(' '), tot = words.reduce((s, w) => s + w.length + 1, 0);
+  let acc = a; const times = words.map(w => { const s = acc; acc += (b - a) * (w.length + 1) / tot; return [s, acc]; });
+  return { a, b, words, times };
+});
+const cap = $('cap');
+const capFor = t => phrases.findIndex((p, i) => t >= p.a - 0.05 && t < (phrases[i + 1] ? phrases[i + 1].a - 0.05 : 30));
+let shown = -1, spans = [];
+const drawCap = t => {
+  const i = capFor(t);
+  if (i !== shown) { shown = i; cap.innerHTML = ''; spans = [];
+    if (i >= 0) phrases[i].words.forEach((w, k) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; cap.appendChild(s); if (k < phrases[i].words.length - 1) cap.appendChild(document.createTextNode(' ')); spans.push(s); }); }
+  if (i < 0) { cap.style.opacity = 0; return; }
+  const p = phrases[i];
+  cap.style.opacity = 1;
+  cap.style.transform = `translateY(${tween(t, p.a - 0.05, 0.3, 30, 0)}px) scale(${tween(t, p.a - 0.05, 0.3, 0.96, 1)})`;
+  spans.forEach((s, k) => { const [ws, we] = p.times[k];
+    const cur = t >= ws && t < we + 0.04, past = t >= we;
+    s.style.background = cur ? '#F6C453' : 'transparent';
+    s.style.color = past || cur ? '#1E2420' : 'rgba(30,36,32,.35)';
+    s.style.transform = `scale(${cur ? 1 + 0.06 * Math.exp(-(t - ws) * 10) : 1})`; });
+};
+
+// ---------- scene plan (seconds) ----------
+const S = { ext: [0, 4.3], rooms: [4.3, 6.95], bath: [6.95, 9.45], lobby: [9.45, 11.95], view: [11.95, 13.65],
+  roof: [13.65, 17.35], price: [17.35, 20.85], call: [20.85, 25.75], end: [25.75, 30.5] };
+const heads = [['h0', 0, 2.2], ['h1', 2.2, 4.3], ['h2', ...S.rooms], ['h3', ...S.bath], ['h4', ...S.lobby], ['h5', ...S.view], ['h6', ...S.roof], ['h7', ...S.price], ['h8', ...S.call]].map(([id, a, b]) => {
+  const el = $(id); const html = el.innerHTML; el.innerHTML = '';
+  const mask = document.createElement('div'); mask.style.cssText = 'position:relative;overflow:hidden;padding:.06em 0 .12em'; mask.innerHTML = `<div style="position:relative">${html}</div>`;
+  el.appendChild(mask); return { el, inner: mask.firstChild, a, b };
+});
+const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+// a card enters from the right with a tilt, holds with a slow Ken Burns push, leaves to the left
+const cardMove = (el, t, a, b, { from = 1, rot = 3, kb = 0.08, delay = 0 } = {}) => {
+  const on = t >= a + delay - 0.02 && t < b + 0.35; vis(el, on); if (!on) return;
+  const pin = ease.outExpo(range(t, a + delay, a + delay + 0.6)), pout = ease.inExpo(range(t, b - 0.05, b + 0.3));
+  const x = (1 - pin) * 900 * from - pout * 1000, r = (1 - pin) * rot * from - pout * 4;
+  el.style.transform = `translate(${x}px,${noise(t * 0.7, a) * 6}px) rotate(${r}deg)`;
+  el.firstChild.style.transform = `scale(${1 + kb * (1 - range(t, a, b + 0.3))})`;
+};
+const chip = (el, t, at, until) => { const on = t >= at && t < until + 0.3; vis(el, on); if (!on) return;
+  el.style.transform = `scale(${clamp(spring(t, at, { freq: 3, damp: 0.55 }), 0, 1.2) * (1 - ease.inCubic(range(t, until, until + 0.25)))})`; };
+
+// price thumbnails
+const TH = ['room1', 'bath', 'lobby', 'rooftop'].map((n, i) => { const d = document.createElement('div'); d.className = 'card';
+  d.style.cssText = `position:absolute;left:${72 + i * 238}px;top:470px;width:218px;height:150px;border-width:7px;border-radius:24px`;
+  d.innerHTML = `<div class="img" style="background-image:url(assets/${n}.jpg);border-radius:17px"></div>`; $('thumbs').appendChild(d); return d; });
+// dialer keys
+const KEYS = '123456789*0#';
+const keyEls = [...KEYS].map((k, i) => { const d = document.createElement('div');
+  d.style.cssText = `position:absolute;left:${(i % 3) * 150}px;top:${Math.floor(i / 3) * 96}px;width:110px;height:80px;border-radius:40px;background:#F1EADC;text-align:center;line-height:80px;font-weight:700;font-size:40px;color:#1E2420`;
+  d.textContent = k; $('keys').appendChild(d); return d; });
+const NUM = '7464802368';
+const digitTimes = [...NUM].map((_, i) => i < 5 ? lerp(22.3, 23.61, (i + 0.5) / 5) : lerp(23.87, 25.42, (i - 4.5) / 5));
+
+window.seek = t => {
+  // swoosh drifts
+  $('sw').setAttribute('d', `M -40 ${1250 + Math.sin(t * 0.6) * 30} C 260 ${1150 + Math.sin(t * 0.8) * 40}, 620 ${1330 + Math.cos(t * 0.7) * 40}, 1120 ${1020 + Math.sin(t * 0.5) * 30}`);
+  $('sw2').setAttribute('d', $('sw').getAttribute('d'));
+  $('brand').style.opacity = range(t, 0.1, 0.4) * (1 - range(t, 25.6, 25.9));
+  $('topnum').style.opacity = range(t, 0.2, 0.5) * (1 - range(t, 25.6, 25.9));
+
+  heads.forEach(({ el, inner, a, b }) => { const on = t >= a - 0.05 && t < b + 0.3; vis(el, on); if (!on) return;
+    inner.style.transform = `translateY(${tween(t, a + (a > 0 ? 0.16 : 0), 0.5, 110, 0) + tween(t, b - 0.18, 0.28, 0, -110, ease.inExpo)}%)`; });
+
+  // 1 · exterior: push in through the hook, swap headline to the name
+  cardMove($('cExt'), t, ...S.ext, { kb: 0.16 });
+  // 2 · rooms: two cards deal in, chips pop
+  cardMove($('cR1'), t, ...S.rooms, { rot: -4 }); cardMove($('cR2'), t, ...S.rooms, { delay: 0.12, rot: 5 });
+  chip($('k1'), t, 5.6, S.rooms[1] - 0.1); chip($('k2'), t, 4.9, S.rooms[1] - 0.1);
+  // 3 · bathroom (tall)
+  cardMove($('cBath'), t, ...S.bath, { kb: 0.1 });
+  // 4 · lobby, then the window view
+  cardMove($('cLobby'), t, ...S.lobby); cardMove($('cView'), t, ...S.view, { kb: 0.12 });
+  // 5 · rooftop
+  cardMove($('cRoof'), t, ...S.roof, { kb: 0.1 }); chip($('k3'), t, 15.9, S.roof[1] - 0.1);
+
+  // 6 · price
+  const [pa, pb] = S.price, pOn = t >= pa && t < pb + 0.3;
+  [$('price'), $('priceBox'), $('thumbs')].forEach(e => vis(e, pOn));
+  if (pOn) { const out = 1 - ease.inCubic(range(t, pb - 0.05, pb + 0.25));
+    TH.forEach((d, i) => { d.style.transform = `scale(${clamp(spring(t, pa + 0.1 + i * 0.07, { freq: 3, damp: 0.6 }), 0, 1.2) * out}) rotate(${(i % 2 ? 3 : -3)}deg)`; });
+    $('price').textContent = '₹' + count(t, 18.6, 1.6, 1599, v => Math.round(v).toLocaleString('en-IN'));
+    $('price').style.opacity = range(t, 18.5, 18.65) * out;
+    $('price').style.transform = `scale(${(1 + 0.08 * Math.exp(-Math.max(0, t - 20.2) * 7) * (t > 20.2 ? 1 : 0)) * lerp(0.9, 1, ease.outExpo(range(t, 18.5, 19)))})`; $('price').style.transformOrigin = '0 60%';
+    $('priceBox').style.transform = `scaleX(${tween(t, 19.0, 0.35, 0, 1) * out})`; $('priceBox').style.transformOrigin = '0 50%';
+  }
+
+  // 7 · call: phone rises, number types as it is spoken, call button rings
+  const [ca, cb] = S.call, cOn = t >= ca && t < cb + 0.35; vis($('phone'), cOn);
+  if (cOn) {
+    $('phone').style.transform = `translateY(${tween(t, ca, 0.6, 900, 0) + tween(t, cb - 0.05, 0.35, 0, 1300, ease.inExpo)}px) rotate(${tween(t, ca, 0.6, 6, 0)}deg) scale(.86)`;
+    const n = digitTimes.filter(d => t >= d).length;
+    $('dial').textContent = (NUM.slice(0, Math.min(n, 5)) + (n > 5 ? ' ' + NUM.slice(5, n) : '')) || ' ';
+    keyEls.forEach(k => { k.style.background = '#F1EADC'; k.style.transform = 'scale(1)'; });
+    const last = digitTimes.findLastIndex(d => t >= d && t < d + 0.18);
+    if (last >= 0) { const k = keyEls[KEYS.indexOf(NUM[last])]; k.style.background = '#F6C453'; k.style.transform = 'scale(1.08)'; }
+    const rp = ((t - 25.45) % 0.7) / 0.7;
+    $('callBtn').style.transform = `scale(${t > 25.45 ? 1 + 0.08 * Math.sin(t * 18) * Math.exp(-rp * 2) : spring(t, ca + 0.5, { freq: 3, damp: 0.6 })})`;
+    $('ring').style.transform = `scale(${t > 25.45 ? 1 + rp * 0.9 : 0})`; $('ring').style.opacity = t > 25.45 ? 1 - rp : 0;
+  }
+
+  // 8 · end card, held
+  const ea = S.end[0], eOn = t >= ea;
+  ['cEnd', 'endName', 'endTag', 'endPill', 'endRent'].forEach(id => vis($(id), eOn));
+  if (eOn) {
+    $('cEnd').style.transform = `scale(${clamp(spring(t, ea, { freq: 2.4, damp: 0.7 }), 0, 1.1)}) rotate(${lerp(-4, 0, ease.outExpo(range(t, ea, ea + 0.8)))}deg)`;
+    $('cEnd').firstChild.style.transform = `scale(${1.12 - 0.12 * range(t, ea, 30)})`;
+    $('endName').style.transform = `translateY(${tween(t, ea + 0.2, 0.55, 60, 0)}px)`; $('endName').style.opacity = range(t, ea + 0.2, ea + 0.4);
+    $('endTag').style.transform = `translateY(${tween(t, 27.75, 0.5, 40, 0)}px)`; $('endTag').style.opacity = range(t, 27.75, 27.95);
+    $('endPill').style.transform = `scale(${clamp(spring(t, ea + 0.6, { freq: 2.8, damp: 0.6 }), 0, 1.2) * (1 + 0.025 * Math.sin(t * 6) * (t > 27.5 ? 1 : 0))})`;
+    $('endRent').style.opacity = range(t, 28.2, 28.45); $('endRent').style.transform = `translateY(${tween(t, 28.2, 0.5, 30, 0)}px)`;
+  }
+  // captions hide on the end card once its own text is up
+  drawCap(t);
+  if (t > 25.75) cap.style.opacity = 0;
+};
+window.seek(0);
+</script>

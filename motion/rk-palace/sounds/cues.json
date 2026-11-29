@@ -1,0 +1,15 @@
+{ "duration": 30,
+  "music": { "file": "track.wav", "gain": -17, "fadeOut": 1.5 },
+  "cues": [
+    { "t": 0, "file": "vo.mp3", "gain": 3 },
+    { "t": 0.25, "sfx": "whoosh", "gain": -12 }, { "t": 2.25, "sfx": "shimmer", "gain": -18 },
+    { "t": 4.45, "sfx": "whoosh", "gain": -12 }, { "t": 4.9, "sfx": "pop", "gain": -13 }, { "t": 5.6, "sfx": "pop", "gain": -13 },
+    { "t": 7.1, "sfx": "whoosh", "gain": -12 }, { "t": 9.6, "sfx": "whoosh", "gain": -12 }, { "t": 12.1, "sfx": "whoosh", "gain": -12 },
+    { "t": 13.8, "sfx": "whoosh", "gain": -12 }, { "t": 15.9, "sfx": "pop", "gain": -13 },
+    { "t": 17.5, "sfx": "whoosh", "gain": -12 }, { "t": 17.6, "sfx": "pop", "gain": -15 }, { "t": 17.67, "sfx": "pop", "gain": -15 }, { "t": 17.74, "sfx": "pop", "gain": -15 }, { "t": 17.81, "sfx": "pop", "gain": -15 },
+    { "t": 20.2, "sfx": "hit", "gain": -10 }, { "t": 20.25, "sfx": "shimmer", "gain": -15 },
+    { "t": 21.0, "sfx": "whooshUp", "gain": -14 },
+    { "t": 22.43, "sfx": "click", "gain": -12 }, { "t": 22.69, "sfx": "click", "gain": -12 }, { "t": 22.96, "sfx": "click", "gain": -12 }, { "t": 23.22, "sfx": "click", "gain": -12 }, { "t": 23.48, "sfx": "click", "gain": -12 },
+    { "t": 24.03, "sfx": "click", "gain": -12 }, { "t": 24.34, "sfx": "click", "gain": -12 }, { "t": 24.65, "sfx": "click", "gain": -12 }, { "t": 24.96, "sfx": "click", "gain": -12 }, { "t": 25.27, "sfx": "click", "gain": -12 },
+    { "t": 25.8, "sfx": "whoosh", "gain": -11 }, { "t": 26.0, "sfx": "pop", "gain": -12 }, { "t": 26.4, "sfx": "pop", "gain": -13 }, { "t": 27.8, "sfx": "shimmer", "gain": -16 }
+  ] }
