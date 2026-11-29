@@ -1,0 +1,37 @@
+# Blockheads: what we learned (read this before writing every new episode)
+
+Owner's standing rules
+- Post one new episode on Instagram @blockheads_films every day at 8:00 PM IST.
+- The owner's background track (`numbers_temporex.mp3`) plays under the WHOLE video, every time.
+- Every episode must try something NEW: a different niche, a different hook style, a different structure from the last ones.
+  Never repeat the same template two days in a row. Learn from the numbers below.
+- Current Kokoro voices are approved (Zash = am_echo recipe). Clear voice, matte characters, shake on cuts, constant music.
+- Original designs only. Never copy a real person's or creator's voice.
+
+Numbers so far (Instagram, 26 Nov snapshot; avg watched / length)
+| Ep | Title | Niche / format | Hook style | Len | Views | Watched |
+|---|---|---|---|---|---|---|
+| 15 | The Odd One Out | flipped-world comedy, share-to-friend joke | "I'm the only guy who..." | 48s | 342K | 58% |
+| 7 | Never Let Mom In | horror | rule on the fridge | 70s | 6.1K | 51% |
+| 22 | Name On My Wrist | flipped world, wholesome | mystery rule | 32s | 10K | 51% |
+| 9 | Three Wishes | wish comedy | question | 49s | 2.6K | 56% |
+| 16 | Stinky Stone | sequel to the hit | sequel | 37s | 2.1K | 42% |
+| 17 | Job Thief | celebrity parody | joke | 44s | 1.9K | 32% |
+| 21 | Everyone's Playing | game-trend comedy, "huss" sound | trend sound | 49s | 1.6K | 22% |
+| 23 | Every Lie Makes You Old | flipped world, emotional mom | "In my world" | 39s | 1.9K | ? |
+| 24 | The Only Tall Guy | flipped world + wish | "In my world" | 33s | 2.7K (first post, no music) | ? |
+| 25 | The Only Topper | flipped world + wish (same template as 24) | "In my world" | 33s | ? | ? |
+
+Lessons
+- Sequels of the hit did not work. Long videos (>60s) lose people. 30-40s is the sweet spot.
+- The first joke has to land in the first 3 seconds.
+- Eps 22-25 all used the same "In my world... I'm the only..." template. The owner is tired of it: change format.
+
+Formats tried (most recent last) - do not reuse the last 2
+1. flipped world + wish backfires (ep15, 24, 25)
+2. emotional flipped world (ep22, 23)
+3. countdown / desi family comedy, on-screen timer (ep26 "10 Seconds")
+
+Ideas not tried yet: POV / first-person camera, "rate this" interactive, text-message story, fake documentary,
+ mini-horror with comedy twist, "things nobody tells you" list, game-show format, reverse chronology, silent visual gag
+ with one punch line, villain's point of view, parents vs kids role swap, school exam heist.
