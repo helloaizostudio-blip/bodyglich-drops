@@ -1,0 +1,327 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A whole crew</title>
+<style>
+  @font-face { font-family: Anton; src: url(assets/anton.woff2); }
+  @font-face { font-family: Mono; src: url(assets/mono.woff2); }
+  :root { --bg:#120A08; --cream:#EDE3D2; --ink:#1C1412; --coral:#E9544B; --teal:#2DB7B2; --amber:#E8A93B; --panel:#1E1512; --line:#3B2C25; }
+  html, body { margin:0; background:#000; overflow:hidden; }
+  #frame { position:relative; width:1920px; height:1080px; transform-origin:0 0; overflow:hidden; }
+  #stage { position:absolute; inset:0; overflow:hidden;
+    background: radial-gradient(ellipse 62% 95% at 50% -8%, #5A3520 0%, #2A1810 42%, #120A08 78%); }
+  #world { position:absolute; left:0; top:0; }
+  .sc { position:absolute; top:0; width:1920px; height:1080px; color:var(--cream); font-family:"Inter Display","Inter",sans-serif; }
+  .sc * { position:absolute; }
+  .sc span { position:static; }
+  .anton { font-family:Anton; text-transform:uppercase; line-height:1.1; white-space:pre; }
+  .mono { font-family:Mono; letter-spacing:.12em; text-transform:uppercase; white-space:pre; }
+  .cap { font-weight:600; font-size:46px; letter-spacing:-.015em; white-space:pre; }
+  .label { left:260px; top:126px; font-size:36px; color:var(--coral); }
+  .panel { left:260px; top:200px; width:1400px; height:640px; border-radius:28px; background:var(--panel); border:2px solid var(--line); overflow:hidden; box-sizing:border-box; }
+  .phrase { left:262px; top:872px; font-size:54px; }
+  .box { background:var(--coral); color:#FFF6EC; }
+  #vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(0,0,0,.62) 100%); }
+  #grain { position:absolute; inset:0; opacity:.13; mix-blend-mode:overlay; pointer-events:none; }
+</style>
+
+<div id="frame">
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="mb" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+      <feGaussianBlur id="mbk" stdDeviation="0 0" edgeMode="duplicate"/>
+    </filter>
+  </svg>
+  <div id="stage"><div id="world">
+
+    <!-- 0 · the wish -->
+    <div class="sc" id="s0">
+      <div id="bar0" style="left:310px;top:462px;width:1300px;height:156px;border-radius:78px;background:#261A15;border:2px solid #57433A;box-sizing:border-box">
+        <div style="left:56px;top:54px;width:46px;height:46px;border-radius:50%;background:var(--coral)"></div>
+        <div id="typed" style="left:136px;top:38px;font-weight:500;font-size:64px;letter-spacing:-.01em;white-space:pre"></div>
+      </div>
+      <div id="lab0" class="mono" style="left:366px;top:392px;font-size:34px;color:var(--coral)">The prompt</div>
+      <div id="stamp" class="anton" style="left:455px;top:378px;font-size:190px;color:var(--coral);border:12px solid var(--coral);padding:0 36px;border-radius:14px;background:rgba(18,10,8,.86)">That's a wish.</div>
+    </div>
+
+    <!-- 1 · the crew -->
+    <div class="sc" id="s1">
+      <div id="c1a" class="cap" style="left:206px;top:286px;font-size:58px">A video needs a</div>
+      <div id="c1b" class="anton" style="left:200px;top:372px;font-size:290px;color:var(--cream)">Whole</div>
+      <div id="c1box" class="box" style="left:950px;top:398px;width:790px;height:296px;border-radius:14px;transform-origin:0 50%"></div>
+      <div id="c1c" class="anton" style="left:982px;top:372px;font-size:290px;color:#FFF6EC">Crew.</div>
+    </div>
+
+    <!-- 2 · watch -->
+    <div class="sc" id="s2">
+      <div class="label mono">01 / Watch</div>
+      <div class="panel" id="p2"></div>
+      <div class="phrase cap">Reads the reference, frame by frame.</div>
+    </div>
+
+    <!-- 3 · board -->
+    <div class="sc" id="s3">
+      <div class="label mono">02 / Board</div>
+      <div class="panel" id="p3" style="background:var(--cream);border-color:#C9BCA8"></div>
+      <div class="phrase cap">Storyboards every shot.</div>
+    </div>
+
+    <!-- 4 · move -->
+    <div class="sc" id="s4">
+      <div class="label mono">03 / Move</div>
+      <div class="panel" id="p4">
+        <svg width="1400" height="640" style="left:0;top:0">
+          <g stroke="#34261F" stroke-width="2" id="grid4"></g>
+          <path id="curve" d="M 90 530 C 470 530, 430 110, 800 122 S 1120 205, 1310 150" fill="none" stroke="#E9544B" stroke-width="9" stroke-linecap="round"/>
+          <rect id="k0" x="78" y="518" width="24" height="24" fill="#EDE3D2" transform="rotate(45 90 530)"/>
+          <rect id="k1" x="1298" y="138" width="24" height="24" fill="#EDE3D2" transform="rotate(45 1310 150)"/>
+          <circle id="dot4" r="20" fill="#2DB7B2"/>
+        </svg>
+      </div>
+      <div class="phrase cap">Eases every move.</div>
+    </div>
+
+    <!-- 5 · type -->
+    <div class="sc" id="s5">
+      <div class="label mono">04 / Type</div>
+      <div class="panel" id="p5">
+        <div id="w5row" style="left:0;top:0;width:1400px;height:640px;display:flex;align-items:center;justify-content:center;gap:44px">
+          <div id="w5a" class="anton" style="position:static;font-size:168px">Words</div>
+          <div id="w5b" class="anton" style="position:static;font-size:168px">that</div>
+          <div style="position:relative;padding:0 26px">
+            <div id="w5box" class="box" style="left:0;top:18px;right:0;bottom:18px;border-radius:12px;transform-origin:0 50%"></div>
+            <div id="w5c" class="anton" style="position:relative;font-size:168px;color:#FFF6EC">Land.</div>
+          </div>
+        </div>
+      </div>
+      <div class="phrase cap">Sets type you can read on a phone.</div>
+    </div>
+
+    <!-- 6 · sound -->
+    <div class="sc" id="s6">
+      <div class="label mono">05 / Sound</div>
+      <div class="panel" id="p6"></div>
+      <div class="phrase cap">Puts every hit on the beat.</div>
+    </div>
+
+    <!-- 7 · one skill -->
+    <div class="sc" id="s7">
+      <div id="paper" style="left:690px;top:170px;width:540px;height:690px;background:var(--cream);border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.5)">
+        <div style="right:0;top:0;width:0;height:0;border-style:solid;border-width:0 70px 70px 0;border-color:transparent #2A1810 #C9BCA8 transparent"></div>
+        <div class="mono" style="left:54px;top:54px;font-size:30px;color:var(--coral);border-bottom:4px solid var(--coral);padding-bottom:8px">SKILL.md</div>
+        <div style="left:52px;top:146px;font-weight:800;font-size:54px;letter-spacing:-.035em;color:var(--ink);white-space:pre">pro-motion-editor</div>
+      </div>
+      <div id="chips"></div>
+      <div id="cap7" class="cap" style="left:0;width:1920px;top:912px;text-align:center">Five jobs. One skill.</div>
+    </div>
+
+    <!-- 8 · the claim -->
+    <div class="sc" id="s8">
+      <div id="wall" style="left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%"></div>
+      <div id="fc" class="mono" style="left:1330px;top:150px;font-size:30px;color:var(--coral)"></div>
+      <div id="l8a" class="anton" style="left:150px;top:214px;font-size:270px">Every frame</div>
+      <div id="l8b" class="anton" style="left:150px;top:500px;font-size:270px;color:var(--coral)">on purpose.</div>
+      <div id="rule8" style="left:156px;top:806px;width:1010px;height:14px;background:var(--coral);transform-origin:0 50%"></div>
+      <div id="cap8" class="cap" style="left:158px;top:858px;font-style:italic">Drawn, checked, then rendered.</div>
+    </div>
+
+    <!-- 9 · the ask -->
+    <div class="sc" id="s9" style="background:radial-gradient(ellipse 70% 80% at 50% 45%, #F7F0E2 0%, #E6DAC6 70%, #D5C7B0 100%);color:var(--ink)">
+      <div id="e1" class="anton" style="left:0;width:1920px;top:150px;font-size:330px;text-align:center;color:var(--ink)">Your idea</div>
+      <div id="plus" style="left:488px;top:592px;width:120px;height:120px"><div style="left:0;top:44px;width:120px;height:32px;background:var(--coral)"></div><div style="left:44px;top:0;width:32px;height:120px;background:var(--coral)"></div></div>
+      <div id="pill" style="left:668px;top:574px;width:780px;height:156px;border-radius:78px;background:var(--teal);transform-origin:0 50%"></div>
+      <div id="e2" class="anton" style="left:668px;width:780px;top:586px;font-size:112px;text-align:center;color:var(--ink)">a whole crew</div>
+      <div id="e3" class="cap" style="left:0;width:1920px;top:846px;text-align:center;color:var(--ink)">Say what you want to make.</div>
+    </div>
+
+  </div></div>
+  <div id="vig"></div>
+  <svg id="grain" width="1920" height="1080"><filter id="gf"><feTurbulence id="gt" type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1920" height="1080" filter="url(#gf)"/></svg>
+</div>
+
+<script type="module">
+import { ease, tween, range, split, stagger, spring, lerp, clamp, rng, noise, pulse } from '/lib/motion.js';
+
+const SCALE = 1;                                  // 2 for 4K
+const BPM = 100, B = 60 / BPM;                    // every cut sits on a beat (0.6s)
+// When the camera arrives at each scene.
+const C = [0, 2.4, 4.8, 6.0, 7.2, 8.4, 9.6, 10.8, 13.8, 17.4];
+const DUR = 21.6;
+window.FILM = { duration: DUR, fps: 30, width: 1920 * SCALE, height: 1080 * SCALE,
+  shots: [1.9, 4.2, 5.6, 6.8, 8.0, 9.2, 10.4, 13.2, 16.4, 20.6].map(still => ({ still })) };
+
+const $ = id => document.getElementById(id);
+$('frame').style.transform = `scale(${SCALE})`;
+const scenes = C.map((_, i) => $('s' + i));
+scenes.forEach((s, i) => { s.style.left = i * 1920 + 'px'; });
+const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const line = id => split($(id), 'lines')[0];
+const rise = (el, t, start, dur = 0.5) => { el.style.transform = `translateY(${tween(t, start, dur, 118, 0)}%)`; };
+const PAL = ['#E9544B', '#2DB7B2', '#E8A93B', '#EDE3D2', '#7A4A32', '#3D5A80', '#52303A', '#8FB339'];
+
+// ---------- build repeated pieces once ----------
+const labels = [...document.querySelectorAll('.label')].map(el => split(el, 'lines')[0]);
+const phrases = [...document.querySelectorAll('.phrase')].map(el => split(el, 'lines')[0]);
+const L = Object.fromEntries(['c1a', 'c1b', 'c1c', 'w5c', 'cap7', 'l8a', 'l8b', 'cap8', 'e1', 'e2', 'e3'].map(id => [id, line(id)]));
+
+// 2: contact-sheet tiles, scan line, cut markers
+const r2 = rng(11), tiles2 = [];
+for (let row = 0; row < 4; row++) for (let col = 0; col < 10; col++) {
+  const d = document.createElement('div');
+  d.style.cssText = `left:${40 + col * 133}px;top:${40 + row * 143}px;width:121px;height:131px;border-radius:10px;background:${PAL[Math.floor(r2() * PAL.length)]};opacity:${0.55 + r2() * 0.45}`;
+  $('p2').appendChild(d); tiles2.push({ d, col, row });
+}
+const scan = document.createElement('div');
+scan.style.cssText = 'top:0;width:6px;height:640px;background:#2DB7B2;box-shadow:0 0 40px 8px rgba(45,183,178,.55)';
+$('p2').appendChild(scan);
+const marks = [3, 6, 8].map(col => { const m = document.createElement('div');
+  m.style.cssText = `left:${40 + col * 133 - 9}px;top:20px;width:6px;height:600px;background:#E9544B;transform-origin:50% 0`;
+  $('p2').appendChild(m); return { m, x: 40 + col * 133 - 9 }; });
+
+// 3: storyboard panels
+const art = [
+  '<circle cx="210" cy="96" r="44" fill="#E9544B"/><path d="M110 236 Q210 120 310 236" fill="none" stroke="#1C1412" stroke-width="6"/>',
+  '<rect x="90" y="70" width="240" height="124" fill="#2DB7B2" stroke="#1C1412" stroke-width="5"/>',
+  '<path d="M90 132 H320 M270 86 L322 132 L270 178" fill="none" stroke="#1C1412" stroke-width="7"/>',
+  '<circle cx="210" cy="132" r="76" fill="none" stroke="#1C1412" stroke-width="6"/><circle cx="210" cy="132" r="30" fill="#E9544B"/>',
+  '<rect x="120" y="150" width="50" height="50" fill="#2DB7B2"/><rect x="186" y="110" width="50" height="90" fill="#2DB7B2"/><rect x="252" y="62" width="50" height="138" fill="#2DB7B2"/>',
+  '<text x="210" y="168" text-anchor="middle" font-family="Anton" font-size="104" fill="#1C1412" transform="rotate(-6 210 132)">CUT!</text>'];
+const boards = art.map((a, i) => { const d = document.createElement('div');
+  d.style.cssText = `left:${40 + (i % 3) * 450}px;top:${40 + Math.floor(i / 3) * 295}px;width:420px;height:265px;border:5px solid #1C1412;border-radius:8px;box-sizing:border-box;background:#F6EFE2`;
+  d.innerHTML = `<svg width="420" height="265" viewBox="0 0 420 265" style="left:-5px;top:-5px">${a}</svg><div class="mono" style="left:14px;top:8px;font-size:22px;color:#1C1412">0${i + 1}</div>`;
+  $('p3').appendChild(d); return d; });
+
+// 4: graph grid
+$('grid4').innerHTML = [...Array(13)].map((_, i) => `<line x1="${i * 110 + 40}" y1="0" x2="${i * 110 + 40}" y2="640"/>`).join('') + [...Array(6)].map((_, i) => `<line x1="0" y1="${i * 110 + 45}" x2="1400" y2="${i * 110 + 45}"/>`).join('');
+const curve = $('curve'), clen = curve.getTotalLength();
+curve.style.strokeDasharray = clen;
+
+// 6: waveform bars + playhead
+const bars6 = [...Array(60)].map((_, i) => { const d = document.createElement('div');
+  d.style.cssText = `left:${42 + i * 22}px;top:320px;width:12px;height:400px;margin-top:-200px;border-radius:6px;background:#2DB7B2`;
+  $('p6').appendChild(d); return d; });
+const head6 = document.createElement('div');
+head6.style.cssText = 'top:40px;width:6px;height:560px;background:#E9544B';
+$('p6').appendChild(head6);
+
+// 7: chips that become the bars on the paper
+const JOBS = ['watch', 'board', 'move', 'type', 'sound'], JCOL = ['#E9544B', '#E8A93B', '#2DB7B2', '#E9544B', '#2DB7B2'], JW = [340, 250, 310, 280, 230];
+const chips = JOBS.map((j, i) => { const d = document.createElement('div');
+  d.style.cssText = `background:${JCOL[i]};overflow:hidden`;
+  d.innerHTML = `<div class="mono" style="left:0;width:290px;top:17px;text-align:center;font-size:27px;color:#1C1412">0${i + 1} ${j}</div>`;
+  $('chips').appendChild(d);
+  const lab = document.createElement('div'); lab.className = 'mono'; lab.textContent = j;
+  lab.style.cssText = `left:${690 + 410}px;top:${418 + i * 78}px;font-size:21px;color:#6B5A4E`;
+  $('s7').appendChild(lab);
+  return { d, text: d.firstChild, lab }; });
+
+// 8: dim wall of frames
+const r8 = rng(4);
+for (let row = 0; row < 9; row++) for (let col = 0; col < 16; col++) { const d = document.createElement('div');
+  d.style.cssText = `left:${col * 124 - 30}px;top:${row * 124 - 16}px;width:108px;height:108px;border-radius:8px;background:${PAL[Math.floor(r8() * PAL.length)]};opacity:${0.06 + r8() * 0.13}`;
+  $('wall').appendChild(d); }
+
+// ---------- camera: whip-pan between scenes, blur from its own speed ----------
+const camX = t => { let p = 0; for (let i = 1; i < C.length; i++) p += ease.inOutExpo(range(t, C[i] - 0.3, C[i] + 0.2)); return p * 1920; };
+
+window.seek = t => {
+  const x = camX(t), dt = 1 / 120;
+  const speed = Math.abs(camX(t + dt) - camX(t - dt)) / (2 * dt);            // px per second
+  const blur = Math.min(150, speed * 0.0075);
+  // a little handheld life, plus a kick of shake when the stamp lands
+  const shake = Math.exp(-Math.max(0, t - 1.5) * 9) * (t >= 1.5 ? 16 : 0);
+  const hx = noise(t * 1.3, 2) * 3 + noise(t * 38, 5) * shake, hy = noise(t * 1.1, 7) * 3 + noise(t * 41, 9) * shake;
+  $('world').style.transform = `translate(${-x + hx}px,${hy}px)`;
+  $('mbk').setAttribute('stdDeviation', `${blur.toFixed(1)} 0`);
+  $('stage').style.filter = blur > 0.6 ? 'url(#mb)' : 'none';
+  $('gt').setAttribute('seed', Math.floor(t * 30) % 97 + 1);
+  $('vig').style.opacity = 1 - 0.8 * clamp((x - 8 * 1920) / 1920);
+  scenes.forEach((s, i) => {
+    const on = Math.abs(i * 1920 - x) < 1920; vis(s, on);
+    // slow push while the camera rests on a scene
+    if (on) s.style.transform = `scale(${1 + 0.035 * range(t, C[i], C[i + 1] ?? DUR)})`;
+  });
+  labels.forEach((el, k) => rise(el, t, C[k + 2] - 0.02, 0.45));
+  phrases.forEach((el, k) => rise(el, t, C[k + 2] + 0.22, 0.5));
+
+  // 0 · typed wish, then the stamp
+  const msg = 'make it go viral';
+  $('typed').textContent = msg.slice(0, Math.floor(range(t, 0.25, 1.25) * msg.length)) + (t < 1.5 && Math.floor(t * 4) % 2 === 0 ? '|' : '');
+  $('bar0').style.transform = `scale(${tween(t, 0, 0.5, 0.86, 1)})`;
+  $('bar0').style.opacity = range(t, 0, 0.18); $('lab0').style.opacity = range(t, 0.1, 0.3) * (t < 1.5 ? 1 : 0);
+  vis($('stamp'), t >= 1.5 && t < 3);
+  $('stamp').style.transform = `rotate(-5deg) scale(${tween(t, 1.5, 0.2, 2.6, 1, ease.outExpo)})`;
+  $('stamp').style.opacity = range(t, 1.5, 1.56);
+
+  // 1 · caption with the boxed word
+  rise(L.c1a, t, 2.5); rise(L.c1b, t, 2.82, 0.45);
+  $('c1box').style.transform = `scaleX(${tween(t, 3.3, 0.32, 0, 1, ease.outExpo)})`;
+  rise(L.c1c, t, 3.38, 0.4);
+  $('c1box').style.top = 398 - 10 * pulse(t, BPM, 0, 7) * (t > 3.7 ? 1 : 0) + 'px';
+
+  // 2 · watch
+  tiles2.forEach(({ d, col, row }) => { d.style.transform = `scale(${tween(t, C[2] + 0.02 + (col + row) * 0.022, 0.32, 0, 1, ease.outBack)})`; });
+  const sx = tween(t, C[2] + 0.3, 0.75, 20, 1380, ease.inOutCubic);
+  scan.style.left = sx + 'px';
+  marks.forEach(({ m, x: mx }) => { m.style.transform = `scaleY(${sx > mx ? spring(t, C[2] + 0.3 + 0.75 * 0.5, { freq: 3, damp: 0.6 }) * 0 + clamp((sx - mx) / 120) : 0})`; });
+
+  // 3 · board
+  boards.forEach((d, i) => { d.style.transform = `scale(${spring(t, stagger(C[3] + 0.02, i, 0.07), { freq: 2.8, damp: 0.6 })}) rotate(${lerp((i % 2 ? 5 : -5), 0, range(t, C[3], C[3] + 0.5))}deg)`; });
+
+  // 4 · move: the curve draws, the dot rides it
+  const cp = ease.inOutCubic(range(t, C[4] + 0.12, C[4] + 0.95));
+  curve.style.strokeDashoffset = clen * (1 - cp);
+  const pt = curve.getPointAtLength(clen * cp);
+  $('dot4').setAttribute('cx', pt.x); $('dot4').setAttribute('cy', pt.y);
+  $('k1').style.opacity = cp > 0.98 ? 1 : 0.25;
+
+  // 5 · type
+  $('w5a').style.transform = `scale(${spring(t, C[5] + 0.05, { freq: 3.2, damp: 0.55 })})`;
+  $('w5b').style.transform = `scale(${spring(t, C[5] + 0.2, { freq: 3.2, damp: 0.55 })})`;
+  $('w5box').style.transform = `scaleX(${tween(t, C[5] + 0.38, 0.28, 0, 1)})`;
+  rise(L.w5c, t, C[5] + 0.44, 0.36);
+
+  // 6 · sound
+  const hp = range(t, C[6] + 0.1, C[6] + 1.15);
+  head6.style.left = 42 + hp * 1316 + 'px';
+  bars6.forEach((d, i) => {
+    const base = 0.12 + 0.88 * Math.abs(noise(i * 0.37, 3)) * (0.45 + 0.55 * Math.sin((i / 59) * Math.PI));
+    const live = 0.7 + 0.3 * Math.sin(t * 11 + i * 0.6);
+    d.style.transform = `scaleY(${base * live * tween(t, stagger(C[6] - 0.05, i, 0.006), 0.35, 0, 1)})`;
+    d.style.opacity = i / 59 <= hp ? 1 : 0.32;
+  });
+
+  // 7 · chips fly onto the paper and become its bars
+  const pp = spring(t, 11.25, { freq: 2.2, damp: 0.7 });
+  $('paper').style.transform = `translateY(${lerp(120, 0, pp) + noise(t * 0.8, 3) * 5}px) scale(${lerp(0.7, 1, pp)})`;
+  $('paper').style.opacity = range(t, 11.25, 11.4);
+  chips.forEach(({ d, text, lab }, i) => {
+    const pop = spring(t, stagger(C[7] - 0.28, i, 0.04), { freq: 3, damp: 0.6 });
+    const p = ease.inOutExpo(range(t, 11.5 + i * 0.06, 12.05 + i * 0.06));
+    d.style.left = lerp(190 + i * 312, 744, p) + 'px';
+    d.style.top = lerp(505, 424 + i * 78, p) + 'px';
+    d.style.width = lerp(290, JW[i], p) + 'px';
+    d.style.height = lerp(70, 16, p) + 'px';
+    d.style.borderRadius = lerp(35, 8, p) + 'px';
+    d.style.transform = `scale(${p > 0 ? 1 : pop})`;
+    text.style.opacity = 1 - range(p, 0, 0.3);
+    lab.style.opacity = range(t, 12.1 + i * 0.06, 12.25 + i * 0.06);
+  });
+  rise(L.cap7, t, 12.3);
+
+  // 8 · the claim, with this film's own frame counter
+  $('wall').style.transform = `scale(${lerp(1.22, 1.04, range(t, C[8] - 0.3, C[9]))}) translateX(${lerp(40, -40, range(t, C[8] - 0.3, C[9]))}px)`;
+  $('fc').textContent = `FRAME ${String(Math.floor(t * 30)).padStart(4, '0')} / ${String(DUR * 30).padStart(4, '0')}`;
+  rise(L.l8a, t, C[8] + 0.12, 0.45); rise(L.l8b, t, C[8] + 0.6, 0.4);
+  $('l8b').style.transform = `scale(${1 + 0.06 * Math.exp(-Math.max(0, t - (C[8] + 0.8)) * 7) * (t > C[8] + 0.8 ? 1 : 0)})`;
+  $('l8b').style.transformOrigin = '0 60%';
+  $('rule8').style.transform = `scaleX(${tween(t, C[8] + 1.5, 0.5, 0, 1)})`;
+  rise(L.cap8, t, C[8] + 1.8);
+
+  // 9 · the ask (cream), held
+  rise(L.e1, t, C[9] + 0.1, 0.5);
+  $('plus').style.transform = `rotate(${lerp(-180, 0, spring(t, C[9] + 0.6, { freq: 2.4, damp: 0.6 }))}deg) scale(${spring(t, C[9] + 0.6, { freq: 2.4, damp: 0.6 })})`;
+  $('pill').style.transform = `scaleX(${tween(t, C[9] + 0.78, 0.4, 0, 1)}) scaleY(${1 + 0.04 * pulse(t, BPM, 0, 6) * (t > C[9] + 1.3 ? 1 : 0)})`;
+  rise(L.e2, t, C[9] + 0.92, 0.4);
+  rise(L.e3, t, C[9] + 1.5, 0.5);
+};
+window.seek(0);
+</script>

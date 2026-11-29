@@ -1,0 +1,20 @@
+{ "duration": 21.6,
+  "music": { "file": "track.wav", "gain": -9, "fadeOut": 1.2 },
+  "cues": [
+    { "t": 0.31, "sfx": "click", "gain": -12 }, { "t": 0.44, "sfx": "click", "gain": -13 }, { "t": 0.56, "sfx": "click", "gain": -12 },
+    { "t": 0.69, "sfx": "click", "gain": -13 }, { "t": 0.81, "sfx": "click", "gain": -12 }, { "t": 0.94, "sfx": "click", "gain": -13 },
+    { "t": 1.06, "sfx": "click", "gain": -12 }, { "t": 1.19, "sfx": "click", "gain": -13 },
+    { "t": 1.50, "sfx": "hit", "gain": -2 }, { "t": 1.50, "sfx": "sub", "gain": -4 },
+    { "t": 2.40, "sfx": "whoosh", "gain": -5 },
+    { "t": 2.95, "sfx": "pop", "gain": -9 }, { "t": 3.40, "sfx": "hit", "gain": -7 },
+    { "t": 4.80, "sfx": "whoosh", "gain": -6 }, { "t": 5.20, "sfx": "tick", "gain": -9 }, { "t": 5.42, "sfx": "tick", "gain": -9 }, { "t": 5.56, "sfx": "tick", "gain": -9 },
+    { "t": 6.00, "sfx": "whoosh", "gain": -6 }, { "t": 6.10, "sfx": "pop", "gain": -10 }, { "t": 6.17, "sfx": "pop", "gain": -11 }, { "t": 6.24, "sfx": "pop", "gain": -10 }, { "t": 6.31, "sfx": "pop", "gain": -11 }, { "t": 6.38, "sfx": "pop", "gain": -10 }, { "t": 6.45, "sfx": "pop", "gain": -11 },
+    { "t": 7.20, "sfx": "whoosh", "gain": -6 }, { "t": 7.75, "sfx": "whooshUp", "gain": -12 }, { "t": 8.15, "sfx": "tick", "gain": -8 },
+    { "t": 8.40, "sfx": "whoosh", "gain": -6 }, { "t": 8.50, "sfx": "pop", "gain": -9 }, { "t": 8.65, "sfx": "pop", "gain": -9 }, { "t": 8.84, "sfx": "hit", "gain": -8 },
+    { "t": 9.60, "sfx": "whoosh", "gain": -6 },
+    { "t": 10.80, "sfx": "whoosh", "gain": -6 }, { "t": 11.30, "sfx": "pop", "gain": -8 },
+    { "t": 12.00, "sfx": "tick", "gain": -9 }, { "t": 12.06, "sfx": "tick", "gain": -9 }, { "t": 12.12, "sfx": "tick", "gain": -9 }, { "t": 12.18, "sfx": "tick", "gain": -9 }, { "t": 12.24, "sfx": "tick", "gain": -9 },
+    { "t": 13.80, "sfx": "whoosh", "gain": -4 }, { "t": 14.45, "sfx": "hit", "gain": -3 }, { "t": 14.45, "sfx": "sub", "gain": -5 },
+    { "t": 17.20, "sfx": "riser", "gain": -12 }, { "t": 17.40, "sfx": "whoosh", "gain": -4 },
+    { "t": 17.60, "sfx": "sub", "gain": -5 }, { "t": 18.05, "sfx": "pop", "gain": -8 }, { "t": 18.25, "sfx": "whooshUp", "gain": -12 }, { "t": 18.40, "sfx": "shimmer", "gain": -14 }
+  ] }
