@@ -4,6 +4,7 @@ import { settings, status, toast } from '../state/store';
 import { createStore } from '../state/createStore';
 import { withEngine } from '../hooks/engine';
 import { describeError } from '../utils/errors';
+import { GESTURE_NAMES, type GestureName } from '../animation/gestures';
 
 export interface ChatLine {
   id: number;
@@ -43,6 +44,12 @@ function handle(msg: LiveMessage) {
       break;
     case 'camera':
       settings.set({ cameraPreset: msg.preset });
+      break;
+    case 'gesture':
+      if ((GESTURE_NAMES as string[]).includes(msg.name)) withEngine((en) => en.playGesture(msg.name as GestureName));
+      break;
+    case 'perform':
+      withEngine((en) => en.perform(String(msg.script).slice(0, 4000), typeof msg.seconds === 'number' ? { speechSeconds: msg.seconds } : {}));
       break;
     case 'chat': {
       const line = { id: ++chatId, user: msg.user.slice(0, 32), text: msg.text.slice(0, 280) };

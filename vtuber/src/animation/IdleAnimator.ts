@@ -15,8 +15,13 @@ export interface BodyPose {
   breath: number;
   /** vertical offset in metres (bounce/laugh) */
   bob: number;
-  /** arm sway radians */
+  /** arm sway radians (forward/back) */
   armSway: number;
+  /** arm swing radians (away from / towards the body) */
+  armSwing: number;
+  hips: Euler3;
+  /** sideways weight shift in metres */
+  hipShift: number;
 }
 
 export const zeroPose = (): BodyPose => ({
@@ -27,6 +32,9 @@ export const zeroPose = (): BodyPose => ({
   breath: 0,
   bob: 0,
   armSway: 0,
+  armSwing: 0,
+  hips: { x: 0, y: 0, z: 0 },
+  hipShift: 0,
 });
 
 /**
@@ -62,10 +70,19 @@ export class IdleAnimator {
     pose.head.z += fbm(t * 0.19, 4) * 0.045 * k;
     pose.neck.y += fbm(t * 0.11, 5) * 0.04 * k;
 
-    // Weight shift through the torso.
-    pose.spine.z += fbm(t * 0.07, 6) * 0.025 * k;
-    pose.spine.y += fbm(t * 0.09, 7) * 0.03 * k;
-    pose.armSway += fbm(t * 0.15, 8) * 0.04 * k + b * 0.01;
+    // Weight shift: the hips drift from one leg to the other and the torso
+    // counter-rotates, so the whole body stays alive rather than just the head.
+    const shift = fbm(t * 0.11, 6);
+    const turn = fbm(t * 0.08, 7);
+    pose.hipShift += shift * 0.014 * k;
+    pose.hips.z += shift * 0.035 * k;
+    pose.hips.y += turn * 0.05 * k;
+    pose.spine.z += -shift * 0.03 * k + fbm(t * 0.07, 9) * 0.012 * k;
+    pose.spine.y += -turn * 0.02 * k + fbm(t * 0.09, 10) * 0.025 * k * live;
+    pose.chest.z += -shift * 0.012 * k;
+    pose.chest.y += fbm(t * 0.13, 12) * 0.03 * k * live;
+    pose.armSway += fbm(t * 0.15, 8) * 0.06 * k + b * 0.012;
+    pose.armSwing += (fbm(t * 0.12, 13) * 0.035 + talking * 0.03) * k + b * 0.008;
 
     // Eye saccades — quick jumps between fixation points.
     this.saccadeTimer -= dt;

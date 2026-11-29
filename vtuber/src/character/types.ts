@@ -1,6 +1,7 @@
 import type * as THREE from 'three';
 import type { BodyPose } from '../animation/IdleAnimator';
 import type { ModelInfo } from '../state/store';
+import type { GestureFrame } from '../animation/GestureAnimator';
 
 /** Weights over VRM expression names (presets + custom). */
 export type FaceWeights = Record<string, number>;
@@ -29,5 +30,10 @@ export interface AvatarRig {
   setLookTarget(target: THREE.Object3D | null): void;
   update(dt: number): void;
   getAnchors(): FramingAnchors;
+  /** Hand targets and body offsets from the gesture layer (rigs with arms only). */
+  setGesture?(frame: GestureFrame | null): void;
+  /** World-space wind pushing hair and clothing physics. */
+  setWind?(wind: THREE.Vector3): void;
+  getHandPosition?(side: 'left' | 'right', out: THREE.Vector3): THREE.Vector3;
   dispose(): void;
 }

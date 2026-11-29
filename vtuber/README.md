@@ -49,6 +49,46 @@ define are skipped and listed under *Model info → Missing*.
 | Graphics | Low / medium / high (pixel ratio, soft shadows), 30 / 60 / unlimited FPS cap, PNG snapshot |
 | Stream | Fullscreen stream mode (S / Esc), pop-out window synced over BroadcastChannel, transparent / green / studio backgrounds, LIVE badge and timer, demo viewer and sub counters, mic status, title, chat lines |
 
+## Motion, gestures and scripted reels
+
+**Gestures** (*Motion → Gestures*): wave, flying kiss, peace, thumbs up, point, thinking, giggle, shy, cheer, clap,
+shrug, hands on hips, dance, nod, shake head, bow, cute tilt. They are defined by *where the hands go*
+(`src/animation/gestures.ts`), and the arms are solved live with two-bone IK in `VRMAvatar`, so they work on any
+humanoid VRM rather than only the bundled one. Add a gesture by adding an entry to that file.
+
+**Body life:** idle motion shifts weight through the hips, counter-rotates the torso and swings the arms, not just
+the head. Hair and clothing spring bones get a light breeze and a push whenever the view swings round her.
+
+**Scripts** (*Motion → Script*, or `engine.perform(...)`): write what she says and put stage directions in
+brackets. Each fires when the speech reaches it.
+
+```
+[upper][wave] Hi everyone! [bust][happy] Thank you for watching, I love you all! [kiss] Mwah!
+```
+
+| Tag | Does |
+|---|---|
+| a gesture name (`[wave]`, `[kiss]`, `[peace]`, `[think]`…) | plays that gesture; aliases such as `[flying kiss]`, `[hello]`, `[yay]` work too |
+| `[happy]` `[sad]` `[angry]` `[surprised]` `[excited]` `[confused]` `[laughing]` `[neutral]` | changes expression |
+| `[face]` `[bust]` `[upper]` `[full]` | moves the camera |
+| `[pause 0.6]` | waits |
+| `[kiss@3.2]` | pins any tag to an exact second |
+
+Over the bridge: `{"type":"gesture","name":"wave"}` and `{"type":"perform","script":"[wave] Hi!","seconds":2.5}`
+(`seconds` = length of audio you are already playing; omit it to use the browser voice).
+
+**Rendering a reel from a script** (smooth and in sync on any machine, because frames are stepped with a fixed clock):
+
+```bash
+npm run dev                      # terminal 1
+node scripts/render-reel.mjs \
+  --script "[wave] Hi everyone! [kiss] Mwah!" --audio voice.mp3 --out reel.mp4
+```
+
+Her mouth follows the loudness of `voice.mp3`. Needs `playwright` (with Chromium) and `ffmpeg` installed; neither is
+a dependency of the app. Options are listed at the top of the script. Tag timing is spread across the speech by
+position in the text, so pin a tag with `@seconds` when it must land on an exact word.
+
 ## OBS
 
 - **Browser source:** `http://localhost:5173/?mode=stream&transparent=1&model=/models/me.vrm`, 1920×1080.

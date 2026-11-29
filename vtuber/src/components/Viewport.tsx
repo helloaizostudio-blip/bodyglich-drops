@@ -30,6 +30,8 @@ export function Viewport() {
       return;
     }
     engineRef.current = engine;
+    // Handle for scripts and the offline reel renderer (scripts/render-reel.mjs).
+    (window as unknown as { __aiko?: unknown }).__aiko = engine;
     if (import.meta.env.DEV) (window as unknown as { __engine: AvatarEngine }).__engine = engine;
     void restoreInitialModel(engine);
     const onModelChanged = () => void restoreInitialModel(engine);

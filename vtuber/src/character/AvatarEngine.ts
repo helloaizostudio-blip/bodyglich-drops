@@ -11,6 +11,11 @@ import { VISEMES } from '../expressions/presets';
 import { BlinkController } from '../animation/BlinkController';
 import { IdleAnimator, zeroPose, type BodyPose } from '../animation/IdleAnimator';
 import { TalkAnimator } from '../animation/TalkAnimator';
+import { GestureAnimator } from '../animation/GestureAnimator';
+import type { GestureName } from '../animation/gestures';
+import { estimateSpeechSeconds, parseScript, scheduleCues, type TimedCue } from '../animation/Performer';
+import { Hearts } from './Hearts';
+import { fbm } from '../utils/math';
 import { LipSync } from '../audio/LipSync';
 import { audioEngine } from '../audio/AudioEngine';
 import { BrowserTTS } from '../audio/BrowserTTS';
@@ -36,6 +41,15 @@ export class AvatarEngine {
   readonly blink = new BlinkController();
   readonly idle = new IdleAnimator();
   readonly talk = new TalkAnimator();
+  readonly gestures = new GestureAnimator();
+  private hearts = new Hearts();
+  private wind = new THREE.Vector3();
+  private orbitWind = 0;
+  private lastAzimuth: number | null = null;
+  private show: { cues: TimedCue[]; t: number; next: number; duration: number; restore: Settings['expression'] } | null = null;
+  private mouthTrack: { levels: number[]; fps: number; t: number } | null = null;
+  /** When true the engine only advances through {@link step} (offline reel rendering). */
+  manual = false;
   readonly lipSync = new LipSync();
   readonly tracker = new FaceTracker();
   readonly tts = new BrowserTTS((v) => status.set({ ttsSpeaking: v }));
@@ -64,6 +78,12 @@ export class AvatarEngine {
     this.cam = new CameraRig(canvas);
     this.stage.scene.add(this.lookTarget);
     this.stage.scene.add(this.sparkles.points);
+    this.stage.scene.add(this.hearts.group);
+    this.gestures.onEvent = (type) => {
+      if (type !== 'hearts') return;
+      const origin = this.avatar?.getHandPosition?.('right', new THREE.Vector3()) ?? this.anchors?.head.clone() ?? new THREE.Vector3(0, 1.4, 0.2);
+      this.hearts.burst(origin, this.cam.camera);
+    };
 
     this.resizeObs = new ResizeObserver(() => this.resize());
     this.resizeObs.observe(container);
@@ -200,6 +220,10 @@ export class AvatarEngine {
     const maxFps = settings.get().maxFps;
     this.accum += dtRaw;
     this.last = now;
+    if (this.manual) {
+      this.accum = 0;
+      return;
+    }
     if (maxFps && this.accum < 1 / maxFps - 0.002) return;
     const dt = Math.min(0.1, this.accum);
     this.accum = 0;
@@ -220,7 +244,31 @@ export class AvatarEngine {
     const rig = this.avatar;
 
     // --- audio → lip-sync --------------------------------------------------
-    this.lipSync.setExternal(this.tts.frame(dt));
+    let scripted: { level: number; viseme: (typeof VISEMES)[number] } | null = null;
+    if (this.mouthTrack) {
+      const mt = this.mouthTrack;
+      mt.t += dt;
+      const i = Math.floor(mt.t * mt.fps);
+      if (i >= mt.levels.length) this.mouthTrack = null;
+      else scripted = { level: mt.levels[i], viseme: (['aa', 'oh', 'aa', 'ih', 'ee', 'aa', 'ou'] as const)[Math.floor(mt.t * 7.3) % 7] };
+    }
+    this.lipSync.setExternal(scripted ?? this.tts.frame(dt));
+
+    // --- scripted performance ---------------------------------------------
+    if (this.show) {
+      const sh = this.show;
+      sh.t += dt;
+      while (sh.next < sh.cues.length && sh.cues[sh.next].time <= sh.t) {
+        const { cue } = sh.cues[sh.next++];
+        if (cue.kind === 'gesture') this.gestures.play(cue.name);
+        else if (cue.kind === 'expression') settings.set({ expression: cue.name });
+        else if (cue.kind === 'camera') settings.set({ cameraPreset: cue.preset });
+      }
+      if (sh.t >= sh.duration) {
+        settings.set({ expression: sh.restore });
+        this.show = null;
+      }
+    }
     const ctx = audioEngine.ctx;
     const lip = this.lipSync.process(audioEngine.analyser, ctx?.sampleRate ?? 48000, dt);
     this.level = lip.level;
@@ -262,8 +310,11 @@ export class AvatarEngine {
     p.neck.x = p.neck.y = p.neck.z = 0;
     p.spine.x = p.spine.y = p.spine.z = 0;
     p.chest.x = p.chest.y = p.chest.z = 0;
+    p.hips.x = p.hips.y = p.hips.z = 0;
     p.bob = 0;
     p.armSway = 0;
+    p.armSwing = 0;
+    p.hipShift = 0;
     this.idle.update(dt, p, lip.speaking ? lip.level : 0);
     const t = this.talk.update(dt, lip.level, lip.speaking);
     const ho = this.expressions.headOffset;
@@ -272,6 +323,26 @@ export class AvatarEngine {
     p.head.y += t.y + ho.y + em.y;
     p.head.z += t.z + ho.z + em.z;
     p.bob += em.bob;
+
+    // --- gestures ----------------------------------------------------------
+    const g = this.gestures.update(dt);
+    if (g.active) {
+      p.head.x += g.head[0];
+      p.head.y += g.head[1];
+      p.head.z += g.head[2];
+      p.chest.x += g.chest[0];
+      p.chest.y += g.chest[1];
+      p.chest.z += g.chest[2];
+      p.hips.x += g.hips[0];
+      p.hips.y += g.hips[1];
+      p.hips.z += g.hips[2];
+      p.bob += g.bob;
+      const gf = g.face;
+      // A gesture that sets the eyelids (a wink, eyes closed for a kiss) replaces auto-blink.
+      const lids = clamp(Math.max(gf.blink ?? 0, gf.blinkLeft ?? 0, gf.blinkRight ?? 0) * 1.5);
+      if (w.blink != null) w.blink *= 1 - lids;
+      for (const k in gf) w[k] = Math.max(w[k] ?? 0, gf[k]);
+    }
     if (s.eyeMode === 'mouse') {
       p.head.y += this.pointer.x * 0.22;
       p.head.x += -this.pointer.y * 0.12;
@@ -299,16 +370,73 @@ export class AvatarEngine {
         const scale = (s.eyeMode === 'wander' ? 0.5 : 0.12) * d;
         this.lookTarget.position.set(base.x + eo.x * scale, base.y + eo.y * scale, base.z);
       }
+      // Hair and clothing: a light breeze, plus a push when the view swings round her.
+      const ct = this.cam.controls.target;
+      const cp = this.cam.camera.position;
+      const az = Math.atan2(cp.x - ct.x, cp.z - ct.z);
+      if (this.lastAzimuth != null && dt > 0) {
+        let d = az - this.lastAzimuth;
+        if (d > Math.PI) d -= Math.PI * 2;
+        else if (d < -Math.PI) d += Math.PI * 2;
+        this.orbitWind += clamp(d / dt, -6, 6) * 0.02;
+      }
+      this.lastAzimuth = az;
+      this.orbitWind *= Math.exp(-dt * 3.5);
+      const ow = clamp(this.orbitWind, -0.32, 0.32);
+      const breeze = 0.035 + 0.03 * fbm(this.time * 0.35, 21);
+      this.wind.set(
+        Math.cos(az) * ow + fbm(this.time * 0.5, 22) * breeze,
+        0,
+        -Math.sin(az) * ow + fbm(this.time * 0.43, 23) * breeze,
+      );
+      rig.setWind?.(this.wind);
       rig.setFace(w);
+      rig.setGesture?.(g.active ? g : null);
       rig.setPose(p);
       rig.update(dt);
     }
 
     this.cam.update(dt);
     this.sparkles.update(this.time);
+    this.hearts.update(dt);
     this.stage.render(this.cam.camera);
     // Same task as the render, so the WebGL buffer is still valid for copying.
     for (const fn of this.afterRender) fn(this.canvas);
+  }
+
+  /** Play a gesture from the library (queued if one is already running). */
+  playGesture(name: GestureName) {
+    this.gestures.play(name);
+  }
+
+  /**
+   * Perform a written script: `[wave] Hi! [kiss] Mwah!`. Gestures and
+   * expressions fire as the speech reaches them.
+   *
+   * - `speechSeconds` given: the speech is assumed to be playing already (an
+   *   audio file, the bridge, or a mouth track) and lasts that long.
+   * - otherwise the line is spoken with the browser's voice.
+   *
+   * Returns the performance length in seconds and any unknown tags.
+   */
+  perform(script: string, opts: { speechSeconds?: number; speechStart?: number; speak?: boolean } = {}) {
+    const parsed = parseScript(script);
+    const speak = opts.speak ?? opts.speechSeconds == null;
+    const seconds = opts.speechSeconds ?? estimateSpeechSeconds(parsed.text);
+    const { cues, duration } = scheduleCues(parsed, opts.speechStart ?? (speak ? 0.15 : 0), seconds);
+    this.show = { cues, t: 0, next: 0, duration, restore: this.show?.restore ?? settings.get().expression };
+    if (speak && parsed.text && this.tts.supported) this.tts.speak(parsed.text);
+    return { duration, text: parsed.text, unknown: parsed.unknown };
+  }
+
+  /** Drive the mouth from a loudness track (0..1 per frame) instead of live audio. */
+  setMouthTrack(levels: number[] | null, fps = 30) {
+    this.mouthTrack = levels ? { levels, fps, t: 0 } : null;
+  }
+
+  /** Advance exactly `dt` seconds and render (use with `manual = true`). */
+  step(dt: number) {
+    this.tick(dt);
   }
 
   /** Callbacks run right after each frame renders (used by the reel recorder). */
@@ -331,6 +459,7 @@ export class AvatarEngine {
     this.tts.stop();
     this.avatar?.dispose();
     this.sparkles.dispose();
+    this.hearts.dispose();
     this.cam.dispose();
     this.stage.dispose();
   }

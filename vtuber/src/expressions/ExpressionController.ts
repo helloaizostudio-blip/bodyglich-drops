@@ -1,4 +1,4 @@
-import { EXPRESSIONS, type ExpressionName } from './presets';
+import { EXPRESSIONS, VRM_EMOTION_PRESETS, type ExpressionName } from './presets';
 import { damp } from '../utils/math';
 
 /**
@@ -45,8 +45,10 @@ export class ExpressionController {
   private rebuildTarget() {
     const preset = EXPRESSIONS[this.active];
     const target: Record<string, number> = {};
-    // Prefer a model-provided custom clip with the same name.
-    if (this.active !== 'neutral' && this.supports(this.active)) {
+    // Prefer a model-provided custom clip with the same name ("excited", "laughing"…).
+    // Names that are standard VRM presets keep the tuned weights below instead.
+    const isStandard = (VRM_EMOTION_PRESETS as readonly string[]).includes(this.active);
+    if (this.active !== 'neutral' && !isStandard && this.supports(this.active)) {
       target[this.active] = 1;
     } else {
       let anySupported = false;

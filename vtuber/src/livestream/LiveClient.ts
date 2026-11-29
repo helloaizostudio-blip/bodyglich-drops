@@ -12,7 +12,10 @@ export type LiveMessage =
   | { type: 'stats'; viewers?: number; subscribers?: number }
   | { type: 'title'; text: string }
   | { type: 'camera'; preset: 'face' | 'bust' | 'upper' | 'full' }
-  | { type: 'chat'; user: string; text: string };
+  | { type: 'chat'; user: string; text: string }
+  | { type: 'gesture'; name: string }
+  /** A script with [tags]; `seconds` = length of speech already playing (omit to use the browser voice). */
+  | { type: 'perform'; script: string; seconds?: number };
 
 export interface LiveHandlers {
   onMessage(msg: LiveMessage): void;
