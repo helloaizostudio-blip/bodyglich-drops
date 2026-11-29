@@ -1,0 +1,15 @@
+{ "duration": 9,
+  "cues": [
+    { "t": 0.10, "sfx": "whoosh", "gain": -8 },
+    { "t": 0.60, "sfx": "tick", "gain": -10 },
+    { "t": 2.10, "sfx": "whoosh", "gain": -6 },
+    { "t": 2.35, "sfx": "sub", "gain": -4 },
+    { "t": 3.95, "sfx": "whooshUp", "gain": -10 },
+    { "t": 4.15, "sfx": "pop", "gain": -8 },
+    { "t": 4.24, "sfx": "pop", "gain": -9 },
+    { "t": 4.33, "sfx": "pop", "gain": -10 },
+    { "t": 5.80, "sfx": "whoosh", "gain": -7 },
+    { "t": 6.40, "sfx": "riser", "gain": -14 },
+    { "t": 6.75, "sfx": "hit", "gain": -3 },
+    { "t": 7.20, "sfx": "shimmer", "gain": -14 }
+  ] }

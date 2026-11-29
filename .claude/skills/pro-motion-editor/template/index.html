@@ -1,0 +1,147 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Starter film</title>
+<style>
+  /* One unit = 1/1080 of frame width, so the same page renders at 1080p or 4K. */
+  :root { --bg:#0B0B0E; --ink:#F3F1EA; --dim:#8A8A93; --accent:#C6FF3D; --card:#17171C; }
+  html, body { margin:0; background:var(--bg); overflow:hidden; }
+  #stage { position:relative; width:1080px; height:1920px; transform-origin:0 0; overflow:hidden;
+           font-family:"Inter Display","Inter",system-ui,sans-serif; color:var(--ink); }
+  #stage > * { position:absolute; }
+  .abs { position:absolute; }
+  .h1 { left:84px; font-weight:800; font-size:210px; line-height:.92; letter-spacing:-.045em; white-space:pre; }
+  .accent { color:var(--accent); }
+  #bar { left:84px; top:0; width:912px; height:28px; background:var(--accent); transform-origin:0 50%; border-radius:0; }
+  #card { left:84px; top:560px; width:912px; height:800px; background:var(--card); border-radius:56px; overflow:hidden; }
+  #num { left:64px; top:70px; font-weight:800; font-size:300px; letter-spacing:-.05em; line-height:1; font-variant-numeric:tabular-nums; }
+  #unit { left:72px; top:390px; font-weight:500; font-size:56px; color:var(--dim); letter-spacing:-.01em; }
+  #meter { left:72px; top:560px; width:768px; height:20px; background:#26262D; border-radius:10px; overflow:hidden; }
+  #fill { left:0; top:0; width:100%; height:100%; background:var(--accent); transform-origin:0 50%; }
+  .row { left:84px; width:912px; height:190px; border-radius:40px; background:var(--card); display:block; }
+  .row b { position:absolute; left:150px; top:58px; font-weight:700; font-size:64px; letter-spacing:-.025em; }
+  .row i { position:absolute; left:52px; top:67px; width:56px; height:56px; border-radius:50%; background:var(--accent); display:block; }
+  #dot { left:0; top:0; width:56px; height:56px; border-radius:50%; background:var(--accent); }
+  #end1 { top:760px; } #end2 { top:960px; }
+  #cta { left:84px; top:1260px; font-weight:500; font-size:58px; color:var(--dim); letter-spacing:-.01em; white-space:pre; }
+</style>
+
+<div id="stage">
+  <div id="l1" class="h1" style="top:520px">Motion</div>
+  <div id="l2" class="h1" style="top:720px">built in</div>
+  <div id="l3" class="h1 accent" style="top:920px">code.</div>
+  <div id="bar"></div>
+
+  <div id="card">
+    <div id="num" class="abs">0</div>
+    <div id="unit" class="abs">frames, each one drawn exactly</div>
+    <div id="meter" class="abs"><div id="fill" class="abs"></div></div>
+  </div>
+
+  <div class="row" id="r0" style="top:600px"><i></i><b>Kinetic type</b></div>
+  <div class="row" id="r1" style="top:820px"><i></i><b>Shape transforms</b></div>
+  <div class="row" id="r2" style="top:1040px"><i></i><b>Sound on the beat</b></div>
+
+  <div id="dot"></div>
+  <div id="end1" class="h1">Your idea</div>
+  <div id="end2" class="h1 accent">next.</div>
+  <div id="cta">Swap the words. Keep the moves.</div>
+</div>
+
+<script type="module">
+import { ease, tween, range, keys, split, place, stagger, spring, during, lerp, count } from '/lib/motion.js';
+
+const W = 1080, H = 1920;                    // design size. For 4K set SCALE = 2.
+const SCALE = 1;
+window.FILM = { duration: 9, fps: 30, width: W * SCALE, height: H * SCALE,
+  shots: [{ still: 1.1 }, { still: 2.9 }, { still: 4.7 }, { still: 6.1 }, { still: 8.2 }] };
+
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+stage.style.transform = `scale(${SCALE})`;
+const L = ['l1', 'l2', 'l3'].map(id => split($(id), 'lines')[0]);
+const E = ['end1', 'end2'].map(id => split($(id), 'lines')[0]);
+const cta = split($('cta'), 'lines')[0];
+const rows = ['r0', 'r1', 'r2'].map($);
+const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+
+// Shot times (seconds). Every transition reuses something already on screen.
+const T = { type: 0, card: 1.9, list: 3.7, collapse: 5.5, end: 6.4 };
+
+window.seek = t => {
+  // 1. Kinetic type: three lines rise through masks, then exit upward as the bar takes over.
+  show($('l1'), t < T.card + 0.5); show($('l2'), t < T.card + 0.5); show($('l3'), t < T.card + 0.5);
+  L.forEach((el, i) => {
+    const inY = tween(t, stagger(0.05, i, 0.09), 0.55, 115, 0, ease.outExpo);
+    const outY = tween(t, stagger(T.card - 0.28, i, 0.04), 0.4, 0, -115, ease.inExpo);
+    el.style.transform = `translateY(${inY + outY}%)`;
+  });
+
+  // The bar: underlines line 3, then drops and inflates into the card.
+  const barOn = t >= 0.55 && t < T.card + 0.45;
+  show($('bar'), barOn);
+  if (barOn) {
+    const grow = tween(t, 0.55, 0.5, 0, 1, ease.outExpo);
+    const p = ease.inOutExpo(range(t, T.card - 0.1, T.card + 0.45));
+    $('bar').style.top = lerp(1150, 560, p) + 'px';
+    $('bar').style.height = lerp(28, 800, p) + 'px';
+    $('bar').style.borderRadius = lerp(0, 56, p) + 'px';
+    $('bar').style.background = p > 0.5 ? `color-mix(in srgb, #C6FF3D ${(1 - p) * 200}%, #17171C)` : '#C6FF3D';
+    $('bar').style.transform = `scaleX(${grow})`;
+  }
+
+  // 2. Card: number counts up, meter fills. Card then shrinks into the first list row.
+  const cardOn = t >= T.card + 0.45 && t < T.list + 0.45;
+  show($('card'), cardOn);
+  if (cardOn) {
+    const p = ease.inOutExpo(range(t, T.list - 0.05, T.list + 0.45));
+    $('card').style.top = lerp(560, 600, p) + 'px';
+    $('card').style.height = lerp(800, 190, p) + 'px';
+    $('card').style.borderRadius = lerp(56, 40, p) + 'px';
+    $('num').textContent = count(t, T.card + 0.5, 1.0, 270);
+    const inner = 1 - range(t, T.list - 0.15, T.list + 0.1);
+    place($('num'), { y: tween(t, T.card + 0.45, 0.5, 60, 0), o: range(t, T.card + 0.45, T.card + 0.6) * inner });
+    place($('unit'), { y: tween(t, T.card + 0.55, 0.5, 40, 0), o: range(t, T.card + 0.55, T.card + 0.75) * inner });
+    $('meter').style.opacity = range(t, T.card + 0.6, T.card + 0.75) * inner;
+    $('fill').style.transform = `scaleX(${tween(t, T.card + 0.6, 1.0, 0, 1, ease.inOutCubic)})`;
+  }
+
+  // 3. List: row 0 is the card it came from; rows 1 and 2 deal out from underneath it.
+  rows.forEach((r, i) => {
+    const on = t >= T.list + (i ? 0.25 : 0.45) && t < T.end;
+    show(r, on);
+    if (!on) return;
+    const deal = i ? spring(t, T.list + 0.25 + i * 0.09, { freq: 2.6, damp: 0.62 }) : 1;
+    const gather = ease.inOutExpo(range(t, T.collapse + i * 0.04, T.collapse + 0.5 + i * 0.04));
+    const y = lerp(-220 * i, 0, deal) + lerp(0, (1 - i) * 220, gather);
+    const b = r.querySelector('b'), dot = r.querySelector('i');
+    b.style.opacity = range(t, T.list + 0.4 + i * 0.09, T.list + 0.6 + i * 0.09) * (1 - range(t, T.collapse, T.collapse + 0.2));
+    b.style.transform = `translateX(${tween(t, T.list + 0.4 + i * 0.09, 0.5, 50, 0)}px)`;
+    dot.style.transform = `scale(${spring(t, T.list + 0.45 + i * 0.09, { freq: 3.4, damp: 0.5 })})`;
+    // collapse: the row squeezes down to its own dot
+    const sq = ease.inOutExpo(range(t, T.collapse + 0.25, T.end));
+    r.style.transform = `translateY(${y}px)`;
+    r.style.left = lerp(84, 84 + 52, sq) + 'px';
+    r.style.top = lerp(600 + i * 220, 820 + 67, sq) - (sq > 0 ? y * sq : 0) + 'px';
+    r.style.width = lerp(912, 56, sq) + 'px';
+    r.style.height = lerp(190, 56, sq) + 'px';
+    r.style.borderRadius = lerp(40, 28, sq) + 'px';
+    r.style.background = `color-mix(in srgb, #C6FF3D ${range(sq, 0.3, 0.9) * 100}%, #17171C)`;
+    dot.style.left = lerp(52, 0, sq) + 'px'; dot.style.top = lerp(67, 0, sq) + 'px';
+  });
+
+  // 4/5. The dot that is left flies down and lands as the full stop's partner: end frame.
+  const dotOn = t >= T.end;
+  show($('dot'), dotOn); show($('end1'), dotOn); show($('end2'), dotOn); show($('cta'), dotOn);
+  if (dotOn) {
+    const p = ease.inOutExpo(range(t, T.end, T.end + 0.55));
+    $('dot').style.left = lerp(136, 84, p) + 'px';
+    $('dot').style.top = lerp(887, 640, p) + 'px';
+    $('dot').style.width = lerp(56, 220, p) + 'px';
+    $('dot').style.height = lerp(56, 28, p) + 'px';
+    $('dot').style.borderRadius = lerp(28, 0, p) + 'px';
+    E.forEach((el, i) => { el.style.transform = `translateY(${tween(t, T.end + 0.3 + i * 0.1, 0.6, 115, 0)}%)`; });
+    cta.style.transform = `translateY(${tween(t, T.end + 0.75, 0.6, 120, 0)}%)`;
+  }
+};
+window.seek(0);
+</script>
