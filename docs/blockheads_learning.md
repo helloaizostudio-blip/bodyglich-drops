@@ -35,3 +35,16 @@ Formats tried (most recent last) - do not reuse the last 2
 Ideas not tried yet: POV / first-person camera, "rate this" interactive, text-message story, fake documentary,
  mini-horror with comedy twist, "things nobody tells you" list, game-show format, reverse chronology, silent visual gag
  with one punch line, villain's point of view, parents vs kids role swap, school exam heist.
+
+## Research, 29 Nov (vidIQ outliers: 3D/animated comedy reels, India, last 30 days)
+What is blowing up right now (2-300x the creator's normal views, 0.2M-2.3M views):
+- 3D animated domestic or school SKITS in HINDI dialogue (snake/lizard husband-wife, lion dad in class, "Sanpwa").
+- No narrator: the first line of dialogue starts at second 0 ("Arey suno, aaj khane mein kya banaya hai?").
+- 10-45 s, one setting, 2-3 characters, banter -> escalation -> one punch line or reaction meme at the end.
+- Captions like "Tag that one", "Tag your ... friend"; Hindi/Hinglish hashtags.
+- Classroom / backbencher / topper / parents-vs-kid dynamics do very well with teens.
+
+What this means for Blockheads (to test, one at a time):
+1. A Hinglish dialogue skit (Kokoro has Hindi voices hf_alpha, hf_beta, hm_omega, hm_psi), no narrator, punch line at the end.
+2. Classroom "backbencher vs teacher" skit (Zash as the backbencher).
+3. Keep 20-30 s; start mid-conversation.
