@@ -6,6 +6,8 @@ import type { GestureFrame, HandGoal } from '../animation/GestureAnimator';
 import { HAND_SHAPES, type Anchor, type Vec3 } from '../animation/gestures';
 import type { ModelInfo } from '../state/store';
 import { VISEMES, VRM_EMOTION_PRESETS } from '../expressions/presets';
+import { ORIGINAL_HAIR, PART_PATTERNS, recolorImage, textureFrom, type Look, type LookPart } from './recolor';
+import { buildBuns, buildHeadphones, bunMaterial, disposeGroup, type HeadShape } from './accessories';
 
 const WANTED = [...VRM_EMOTION_PRESETS, ...VISEMES, 'blink', 'blinkLeft', 'blinkRight'];
 const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'] as const;
@@ -13,6 +15,14 @@ const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'] as const;
 const REF_ARM = 0.43;
 
 type Side = 'left' | 'right';
+
+/** The parts of an MToon (or standard) material the recolouring touches. */
+type MToonLike = THREE.Material & {
+  map?: THREE.Texture | null;
+  shadeMultiplyTexture?: THREE.Texture | null;
+  color: THREE.Color;
+  shadeColorFactor?: THREE.Color;
+};
 
 interface Arm {
   side: Side;
@@ -88,6 +98,7 @@ export class VRMAvatar implements AvatarRig {
       springBones: springCount,
     };
 
+    this.measureHead();
     this.setupArms();
     // Natural A-pose instead of T-pose.
     this.captureRest();
@@ -340,6 +351,149 @@ export class VRMAvatar implements AvatarRig {
     }
   }
 
+  // --- appearance -----------------------------------------------------------
+  private lookMats: { part: LookPart; mat: MToonLike; map: THREE.Texture | null; shadeMap: THREE.Texture | null; color: THREE.Color; shade: THREE.Color | null }[] | null = null;
+  private lookTextures = new Map<string, THREE.Texture>();
+  private appliedLook = '';
+  private headphones: THREE.Group | null = null;
+  private buns: THREE.Group | null = null;
+  private bunMat: ReturnType<typeof bunMaterial> | null = null;
+  private headShape: HeadShape | null = null;
+  private headMount: THREE.Group | null = null;
+
+  /** Measure the head from the face and hair meshes (rest pose) and make a mount that follows the head bone. */
+  private measureHead() {
+    const face = new THREE.Box3();
+    const hair = new THREE.Box3();
+    this.root.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(this.root.matrixWorld).invert();
+    this.root.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const isHair = /hair/i.test(mesh.name);
+      const isFace = /face/i.test(mesh.name);
+      if (!isHair && !isFace) return;
+      mesh.geometry.computeBoundingBox();
+      const b = mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld).applyMatrix4(inv);
+      (isHair ? hair : face).union(b);
+    });
+    const head = this.vrm.humanoid.getRawBoneNode('head');
+    if (!head || (face.isEmpty() && hair.isEmpty())) return;
+    const box = hair.isEmpty() ? face : hair;
+    const f = face.isEmpty() ? box : face;
+    // Model space → character space (+z forward): VRM 0.x models face -z.
+    const zc = ((box.min.z + box.max.z) / 2) * this.flip;
+    this.headShape = { halfWidth: (box.max.x - box.min.x) / 2, top: box.max.y, earY: f.min.y + (f.max.y - f.min.y) * 0.5, centerZ: zc };
+    const mount = new THREE.Group();
+    mount.name = 'HeadMount';
+    if (this.flip < 0) mount.rotation.y = Math.PI;
+    this.root.add(mount);
+    mount.updateMatrixWorld(true);
+    head.attach(mount); // keep its world transform, follow the head from now on
+    this.headMount = mount;
+  }
+
+  private setAccessories(look: Look) {
+    if (!this.headShape || !this.headMount) return;
+    if (look.headphones && !this.headphones) {
+      this.headphones = buildHeadphones(this.headShape);
+      this.headMount.add(this.headphones);
+    } else if (!look.headphones && this.headphones) {
+      disposeGroup(this.headphones);
+      this.headphones = null;
+    }
+    if (look.buns) {
+      const color = look.hair || ORIGINAL_HAIR;
+      if (!this.buns) {
+        this.bunMat = bunMaterial(color);
+        this.buns = buildBuns(this.headShape, this.bunMat);
+        this.headMount.add(this.buns);
+      } else if (this.bunMat) {
+        const fresh = bunMaterial(color);
+        this.bunMat.color.copy(fresh.color);
+        this.bunMat.shadeColorFactor.copy(fresh.shadeColorFactor);
+        this.bunMat.parametricRimColorFactor.copy(fresh.parametricRimColorFactor);
+        fresh.dispose();
+      }
+    } else if (this.buns) {
+      disposeGroup(this.buns);
+      this.buns = null;
+      this.bunMat = null;
+    }
+  }
+
+  private collectLookMaterials() {
+    const seen = new Set<THREE.Material>();
+    const out: NonNullable<VRMAvatar['lookMats']> = [];
+    this.root.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (!m || seen.has(m)) continue;
+        seen.add(m);
+        const part = (Object.keys(PART_PATTERNS) as LookPart[]).find((p) => PART_PATTERNS[p].test(m.name));
+        if (!part) continue;
+        const mat = m as MToonLike;
+        out.push({ part, mat, map: mat.map ?? null, shadeMap: mat.shadeMultiplyTexture ?? null, color: mat.color.clone(), shade: mat.shadeColorFactor?.clone() ?? null });
+      }
+    });
+    return out;
+  }
+
+  /** Recolour parts of the avatar. Shading and texture detail are preserved; '' restores a part. */
+  setLook(look: Look) {
+    const key = JSON.stringify(look);
+    if (key === this.appliedLook) return;
+    this.appliedLook = key;
+    this.lookMats ??= this.collectLookMaterials();
+    this.setAccessories(look);
+    const tinted = (source: THREE.Texture | null, color: string) => {
+      const image = source?.image as (CanvasImageSource & { width: number; height: number }) | undefined;
+      if (!source || !image?.width) return source;
+      const id = `${source.uuid}|${color}`;
+      let tex = this.lookTextures.get(id);
+      if (!tex) {
+        tex = textureFrom(source, recolorImage(image, color));
+        this.lookTextures.set(id, tex);
+      }
+      return tex;
+    };
+    for (const e of this.lookMats) {
+      const color = look[e.part];
+      if (e.part === 'skin') {
+        // Skin is tinted rather than repainted so blush and shading stay natural.
+        e.mat.color.copy(e.color);
+        if (e.shade) e.mat.shadeColorFactor!.copy(e.shade);
+        if (color) {
+          const tint = new THREE.Color(color);
+          e.mat.color.multiply(tint);
+          e.mat.shadeColorFactor?.multiply(tint);
+        }
+        continue;
+      }
+      // Repainted parts get a neutral shadow so the original (brownish) shade tint doesn't muddy them.
+      if (e.shade) {
+        if (color) e.mat.shadeColorFactor!.set(new THREE.Color(color).lerp(new THREE.Color('#8a8fb0'), 0.35).multiplyScalar(0.9).lerp(new THREE.Color('#ffffff'), 0.25));
+        else e.mat.shadeColorFactor!.copy(e.shade);
+      }
+      e.mat.map = color ? tinted(e.map, color) : e.map;
+      if ('shadeMultiplyTexture' in e.mat) e.mat.shadeMultiplyTexture = color ? tinted(e.shadeMap, color) : e.shadeMap;
+      e.mat.needsUpdate = true;
+    }
+    // Drop repainted textures that are no longer in use.
+    const live = new Set<THREE.Texture>();
+    for (const e of this.lookMats) {
+      if (e.mat.map) live.add(e.mat.map);
+      if (e.mat.shadeMultiplyTexture) live.add(e.mat.shadeMultiplyTexture);
+    }
+    for (const [id, tex] of this.lookTextures) {
+      if (!live.has(tex)) {
+        tex.dispose();
+        this.lookTextures.delete(id);
+      }
+    }
+  }
+
   /** World position of a hand (for effects such as hearts leaving the palm). */
   getHandPosition(side: Side, out: THREE.Vector3) {
     const node = this.vrm.humanoid.getRawBoneNode(`${side}MiddleProximal` as VRMHumanBoneName) ?? this.vrm.humanoid.getRawBoneNode(`${side}Hand`);
@@ -385,6 +539,9 @@ export class VRMAvatar implements AvatarRig {
   }
 
   dispose() {
+    for (const tex of this.lookTextures.values()) tex.dispose();
+    if (this.headphones) disposeGroup(this.headphones);
+    if (this.buns) disposeGroup(this.buns);
     this.root.removeFromParent();
     VRMUtils.deepDispose(this.root);
   }

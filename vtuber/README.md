@@ -49,6 +49,15 @@ define are skipped and listed under *Model info → Missing*.
 | Graphics | Low / medium / high (pixel ratio, soft shadows), 30 / 60 / unlimited FPS cap, PNG snapshot |
 | Stream | Fullscreen stream mode (S / Esc), pop-out window synced over BroadcastChannel, transparent / green / studio backgrounds, LIVE badge and timer, demo viewer and sub counters, mic status, title, chat lines |
 
+## Appearance
+
+*Model → Appearance* recolours the loaded VRM: hair, eyes, skin tint, top, bottoms and shoes, plus optional
+headphones and hair buns that follow her head. Colours are repainted onto the model's own textures
+(`src/vrm/recolor.ts`), so shading and patterns are kept; parts are found by VRoid's material names. Aiko starts
+with the *Blue idol* preset (pale blue hair, blue eyes, white outfit, headphones, buns); *Original* restores the
+model's own colours. Shapes (hairstyle, face, outfit, body) and the rendering style come from the VRM file and
+can't be changed here.
+
 ## Motion, gestures and scripted reels
 
 **Gestures** (*Motion → Gestures*): wave, flying kiss, peace, thumbs up, point, thinking, giggle, shy, cheer, clap,

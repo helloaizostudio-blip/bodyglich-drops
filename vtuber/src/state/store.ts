@@ -1,5 +1,6 @@
 import { createStore } from './createStore';
 import type { ExpressionName } from '../expressions/presets';
+import { defaultLook, initialLook, type Look } from '../vrm/recolor';
 
 export type Quality = 'low' | 'medium' | 'high';
 export type Background = 'gradient' | 'transparent' | 'green' | 'solid';
@@ -45,6 +46,8 @@ export interface Settings {
   glowStrength: number;
   sparkles: boolean;
   mirrorTracking: boolean;
+  /** Recolouring of the loaded VRM ('' = original colours). */
+  look: Look;
 }
 
 export const defaultSettings: Settings = {
@@ -85,6 +88,7 @@ export const defaultSettings: Settings = {
   glowStrength: 0.55,
   sparkles: true,
   mirrorTracking: true,
+  look: { ...initialLook },
 };
 
 const SETTINGS_KEY = 'vtuber-studio.settings.v2';
@@ -94,6 +98,7 @@ function loadSettings(): Settings {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (raw) {
       const saved = { ...defaultSettings, ...JSON.parse(raw) } as Settings;
+      saved.look = { ...defaultLook, ...(saved.look ?? initialLook) };
       // The avatar was renamed; carry over anyone still holding the old default title.
       if (saved.streamTitle === 'Miyu ♡ just chatting') saved.streamTitle = defaultSettings.streamTitle;
       return saved;

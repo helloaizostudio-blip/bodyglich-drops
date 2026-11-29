@@ -2,6 +2,7 @@ import type * as THREE from 'three';
 import type { BodyPose } from '../animation/IdleAnimator';
 import type { ModelInfo } from '../state/store';
 import type { GestureFrame } from '../animation/GestureAnimator';
+import type { Look } from '../vrm/recolor';
 
 /** Weights over VRM expression names (presets + custom). */
 export type FaceWeights = Record<string, number>;
@@ -34,6 +35,8 @@ export interface AvatarRig {
   setGesture?(frame: GestureFrame | null): void;
   /** World-space wind pushing hair and clothing physics. */
   setWind?(wind: THREE.Vector3): void;
+  /** Recolour hair, eyes, skin and clothes (VRM avatars). */
+  setLook?(look: Look): void;
   getHandPosition?(side: 'left' | 'right', out: THREE.Vector3): THREE.Vector3;
   dispose(): void;
 }

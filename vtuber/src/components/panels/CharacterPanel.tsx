@@ -1,15 +1,44 @@
 import { useRef, useState } from 'react';
-import { Card, Seg } from '../ui';
+import { Card, Seg, Switch } from '../ui';
 import { settings, status, toast } from '../../state/store';
 import { useStore } from '../../state/createStore';
 import { describeError } from '../../utils/errors';
 import { loadModelUrl, loadUserModel, resetToPlaceholder, SAMPLE_VRM_URL } from '../../vrm/modelLibrary';
+import { defaultLook, initialLook, type Look, type LookPart } from '../../vrm/recolor';
+
+/** part, label, colour shown in the picker while the part is still original */
+const LOOK_PARTS: [LookPart, string, string][] = [
+  ['hair', 'Hair', '#5a2f2a'],
+  ['eyes', 'Eyes', '#a8643c'],
+  ['skin', 'Skin tint', '#ffffff'],
+  ['top', 'Top', '#f3d9dc'],
+  ['bottom', 'Bottoms', '#2c2c36'],
+  ['shoes', 'Shoes', '#3a2a2a'],
+];
+
+const LOOK_PRESETS: { name: string; look: Partial<Look>; bg?: string }[] = [
+  { name: 'Original', look: {} },
+  { name: 'Blue idol', look: initialLook, bg: '#d98fae' },
+  { name: 'Blue-eyed brunette', look: { hair: '#6b4630', eyes: '#3f8fe0' } },
+  { name: 'Blonde', look: { hair: '#e8c477', eyes: '#3fa6d9', top: '#cfe3f7' } },
+  { name: 'Pink', look: { hair: '#f29bc1', eyes: '#c2409a', top: '#fff0f6', bottom: '#7a4a8c' } },
+  { name: 'Silver', look: { hair: '#c9cfe0', eyes: '#8a6fe0', top: '#2f3148', bottom: '#1c1c28' } },
+  { name: 'Black & red', look: { hair: '#1d1a22', eyes: '#d23a4a', top: '#2a2a33', bottom: '#8c1f2e' } },
+];
+
+let lookTimer = 0;
+/** Colour pickers fire continuously while dragging; repainting textures on every event would stutter. */
+function setLookSoon(part: LookPart, value: string) {
+  window.clearTimeout(lookTimer);
+  lookTimer = window.setTimeout(() => settings.set({ look: { ...settings.get().look, [part]: value } }), 120);
+}
 
 export function CharacterPanel() {
   const model = useStore(status, (s) => s.model);
   const hairColor = useStore(settings, (s) => s.hairColor);
   const eyeColor = useStore(settings, (s) => s.eyeColor);
   const avatarStyle = useStore(settings, (s) => s.avatarStyle);
+  const look = useStore(settings, (s) => s.look);
   const fileInput = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState('');
 
@@ -97,6 +126,43 @@ export function CharacterPanel() {
               </div>
             </>
           )}
+        </Card>
+      )}
+
+      {model?.kind === 'vrm' && (
+        <Card
+          title="Appearance"
+          right={
+            <button className="btn sm" onClick={() => settings.set({ look: { ...defaultLook } })}>
+              Reset
+            </button>
+          }
+        >
+          <div className="tags">
+            {LOOK_PRESETS.map((p) => (
+              <button
+                key={p.name}
+                className="btn sm"
+                onClick={() => settings.set({ look: { ...defaultLook, ...p.look }, ...(p.bg ? { background: 'solid' as const, bgColor: p.bg } : {}) })}
+              >
+                {p.name}
+              </button>
+            ))}
+          </div>
+          {LOOK_PARTS.map(([part, label, fallback]) => (
+            <div className="row" key={part}>
+              <span className="grow">{label}</span>
+              {look[part] && (
+                <button className="btn sm" onClick={() => settings.set({ look: { ...look, [part]: '' } })} aria-label={`Reset ${label}`}>
+                  ↺
+                </button>
+              )}
+              <input type="color" value={look[part] || fallback} onChange={(e) => setLookSoon(part, e.target.value)} aria-label={label} />
+            </div>
+          ))}
+          <Switch label="Headphones" checked={look.headphones} onChange={(v) => settings.set({ look: { ...look, headphones: v } })} />
+          <Switch label="Hair buns" checked={look.buns} onChange={(v) => settings.set({ look: { ...look, buns: v } })} />
+          <p className="hint">Colours are repainted onto her textures, so shading and patterns are kept. Shapes (hairstyle, face, outfit) come from the VRM file.</p>
         </Card>
       )}
 

@@ -142,6 +142,7 @@ export class AvatarEngine {
     if (changed('quality')) this.sparkles.setViewport(this.stage.renderer.getDrawingBufferSize(new THREE.Vector2()).y, s.fov);
     if (changed('cameraPreset')) this.cam.frame(s.cameraPreset);
     if (this.avatar && changed('modelRotation')) this.avatar.root.rotation.y = (this.avatar.baseYaw ?? 0) + THREE.MathUtils.degToRad(s.modelRotation);
+    if (this.avatar && changed('look')) this.avatar.setLook?.(s.look);
     if (prev && changed('avatarStyle') && this.avatar instanceof PlaceholderAvatar) this.usePlaceholder();
     if (this.avatar instanceof PlaceholderAvatar) {
       if (changed('hairColor')) this.avatar.setHairColor(s.hairColor);
@@ -167,6 +168,7 @@ export class AvatarEngine {
     this.stage.setLook(rig.kind);
     this.stage.scene.add(rig.root);
     this.expressions.setSupportCheck((n) => rig.supports(n));
+    rig.setLook?.(settings.get().look);
     rig.setLookTarget(this.lookTarget);
     // Settle one frame so bones/anchors are valid before framing.
     rig.setPose(this.pose);
