@@ -1,0 +1,289 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Busy Pixel</title>
+<style>
+  @font-face { font-family: Anton; src: url(assets/anton.woff2); }
+  @font-face { font-family: Mono; src: url(assets/mono.woff2); }
+  :root { --cream:#EDE3D2; --ink:#1C1412; --coral:#E9544B; --teal:#2DB7B2; --panel:#1E1512; --line:#3B2C25; --dim:#8C7B6E; }
+  html, body { margin:0; background:#000; overflow:hidden; }
+  #frame { position:relative; width:1920px; height:1080px; overflow:hidden; }
+  #stage { position:absolute; inset:0; overflow:hidden; background: radial-gradient(ellipse 62% 95% at 50% -8%, #5A3520 0%, #2A1810 42%, #120A08 78%); }
+  #world { position:absolute; left:0; top:0; }
+  .sc { position:absolute; top:0; width:1920px; height:1080px; color:var(--cream); font-family:"Inter Display","Inter",sans-serif; }
+  .sc * { position:absolute; box-sizing:border-box; }
+  .sc span { position:static; }
+  .anton { font-family:Anton; text-transform:uppercase; line-height:1.1; white-space:pre; }
+  .mono { font-family:Mono; letter-spacing:.12em; text-transform:uppercase; white-space:pre; }
+  .panel { border-radius:28px; background:var(--panel); border:2px solid var(--line); overflow:hidden; }
+  .plab { font-family:Mono; letter-spacing:.12em; text-transform:uppercase; font-size:26px; color:var(--dim); white-space:pre; }
+  #cap { position:absolute; left:0; width:1920px; top:968px; text-align:center; font:600 46px "Inter Display",Inter,sans-serif; letter-spacing:-.015em; color:#EDE3D2; white-space:pre; }
+  #cap span { display:inline-block; padding:0 .12em; border-radius:.16em; }
+  #vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(0,0,0,.6) 100%); }
+  #flash { position:absolute; inset:0; background:#FFF3DC; pointer-events:none; opacity:0; }
+  .wm-dark { filter:invert(1) sepia(.25); mix-blend-mode:screen; }
+  .wm-light { mix-blend-mode:multiply; }
+</style>
+
+<div id="frame">
+  <div id="stage"><div id="world">
+
+    <!-- 0 · hook: creator finds brand -->
+    <div class="sc" id="s0">
+      <div id="h0" class="anton" style="left:0;width:1920px;top:96px;font-size:120px;text-align:center">What if the right creator</div>
+      <div id="cCre" class="panel" style="left:330px;top:300px;width:440px;height:500px">
+        <div style="left:150px;top:56px;width:140px;height:140px;border-radius:50%;background:var(--teal)"></div>
+        <div style="left:190px;top:100px;width:16px;height:16px;background:#120A08"></div><div style="left:234px;top:100px;width:16px;height:16px;background:#120A08"></div>
+        <div style="left:186px;top:140px;width:68px;height:14px;border-radius:7px;background:#120A08"></div>
+        <div class="mono" style="left:0;width:440px;top:226px;text-align:center;font-size:30px;color:var(--cream)">@creator</div>
+        <div style="left:60px;top:300px;width:320px;height:16px;border-radius:8px;background:#3B2C25"></div>
+        <div style="left:60px;top:336px;width:240px;height:16px;border-radius:8px;background:#3B2C25"></div>
+        <div style="left:60px;top:396px;width:320px;height:58px;border-radius:29px;background:var(--teal);color:#120A08;font:700 26px Mono;letter-spacing:.1em;text-align:center;line-height:58px">CREATOR</div>
+      </div>
+      <div id="cBrand" class="panel" style="left:1150px;top:300px;width:440px;height:500px">
+        <div style="left:150px;top:56px;width:140px;height:140px;border-radius:30px;background:var(--coral)"></div>
+        <svg width="140" height="140" viewBox="0 0 140 140" style="left:150px;top:56px"><path d="M70 30 L80 58 L110 58 L86 76 L95 105 L70 88 L45 105 L54 76 L30 58 L60 58 Z" fill="#FFF6EC"/></svg>
+        <div class="mono" style="left:0;width:440px;top:226px;text-align:center;font-size:30px;color:var(--cream)">your brand</div>
+        <div style="left:60px;top:300px;width:320px;height:16px;border-radius:8px;background:#3B2C25"></div>
+        <div style="left:60px;top:336px;width:240px;height:16px;border-radius:8px;background:#3B2C25"></div>
+        <div style="left:60px;top:396px;width:320px;height:58px;border-radius:29px;background:var(--coral);color:#FFF6EC;font:700 26px Mono;letter-spacing:.1em;text-align:center;line-height:58px">BRAND</div>
+        <div id="tick0" style="left:360px;top:-26px;width:96px;height:96px;border-radius:50%;background:var(--teal);border:8px solid #120A08">
+          <svg width="80" height="80" viewBox="0 0 80 80" style="left:0;top:0"><path d="M22 41 L35 54 L59 28" fill="none" stroke="#120A08" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <svg width="1920" height="1080" style="left:0;top:0"><path id="link0" d="M 770 550 C 900 430, 1020 430, 1150 550" fill="none" stroke="#EDE3D2" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round" opacity=".7"/><circle id="dot0" r="16" fill="#E9544B"/></svg>
+      <div id="h0b" class="anton" style="left:0;width:1920px;top:820px;font-size:110px;text-align:center;color:var(--coral)">before your competitor did?</div>
+    </div>
+
+    <!-- 1 · brands chase followers -->
+    <div class="sc" id="s1">
+      <div id="l1" class="mono" style="left:260px;top:170px;font-size:34px;color:var(--coral)">Most brands chase</div>
+      <div id="n1" class="anton" style="left:250px;top:220px;font-size:330px;font-variant-numeric:tabular-nums">0</div>
+      <div id="f1" class="anton" style="left:262px;top:620px;font-size:110px;color:#8C7B6E">followers</div>
+      <div id="stamp1" class="anton" style="left:560px;top:420px;font-size:200px;color:var(--coral);border:14px solid var(--coral);padding:0 40px;border-radius:16px;background:rgba(18,10,8,.88)">Wrong metric.</div>
+    </div>
+
+    <!-- 2 · creators wait -->
+    <div class="sc" id="s2">
+      <div id="l2" class="mono" style="left:260px;top:150px;font-size:34px;color:var(--teal)">And most creators?</div>
+      <div id="inbox" class="panel" style="left:260px;top:220px;width:1400px;height:600px">
+        <div class="mono" style="left:56px;top:44px;font-size:30px;color:var(--cream)">Brand deals</div>
+        <div id="zero" class="mono" style="left:1080px;top:40px;width:270px;height:52px;border-radius:26px;background:#2E211C;font-size:26px;line-height:52px;text-align:center;color:var(--dim)">0 new</div>
+        <div id="rows2"></div>
+        <div id="spin" style="left:660px;top:380px;width:80px;height:80px;border-radius:50%;border:9px solid #3B2C25;border-top-color:var(--teal)"></div>
+      </div>
+    </div>
+
+    <!-- 3 · logo assembles -->
+    <div class="sc" id="s3">
+      <div id="cube3" style="left:740px;top:150px;width:440px;height:502px"></div>
+      <img id="wm3" src="assets/wordmark-light.png" style="left:560px;top:720px;width:800px;height:128px">
+      <div id="t3" class="anton" style="left:0;width:1920px;top:880px;font-size:72px;text-align:center;color:var(--coral)">works for both.</div>
+    </div>
+
+    <!-- 4 · for brands -->
+    <div class="sc" id="s4">
+      <div style="left:160px;top:96px;height:130px;overflow:hidden"><div id="h4" style="position:relative" class="anton"><span style="font-size:120px">For </span><span style="font-size:120px;background:var(--coral);color:#FFF6EC;padding:0 24px;border-radius:12px">brands</span></div></div>
+      <div id="p4a" class="panel" style="left:160px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--coral)">01 / Find</div><div id="grid4" style="left:60px;top:110px;width:380px;height:380px"></div></div>
+      <div id="p4b" class="panel" style="left:710px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--coral)">02 / Run</div><div id="gantt" style="left:40px;top:120px;width:420px;height:400px"></div></div>
+      <div id="p4c" class="panel" style="left:1260px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--coral)">03 / Track</div>
+        <svg width="500" height="480" style="left:0;top:80px"><g stroke="#34261F" stroke-width="2">
+          <line x1="40" y1="100" x2="460" y2="100"/><line x1="40" y1="200" x2="460" y2="200"/><line x1="40" y1="300" x2="460" y2="300"/><line x1="40" y1="400" x2="460" y2="400"/></g>
+          <path id="chart4" d="M 50 390 L 130 350 L 200 365 L 280 270 L 350 230 L 450 110" fill="none" stroke="#2DB7B2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle id="cdot4" r="16" fill="#E9544B"/></svg></div>
+    </div>
+
+    <!-- 5 · for creators -->
+    <div class="sc" id="s5">
+      <div style="left:160px;top:96px;height:130px;overflow:hidden"><div id="h5" style="position:relative" class="anton"><span style="font-size:120px">For </span><span style="font-size:120px;background:var(--teal);color:#120A08;padding:0 24px;border-radius:12px">creators</span></div></div>
+      <div id="p5a" class="panel" style="left:160px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--teal)">01 / Deals</div><div id="deals" style="left:0;top:0;width:500px;height:560px"></div></div>
+      <div id="p5b" class="panel" style="left:710px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--teal)">02 / Talks</div><div id="chat" style="left:0;top:0;width:500px;height:560px"></div></div>
+      <div id="p5c" class="panel" style="left:1260px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--teal)">03 / Grow</div><div id="bars5" style="left:0;top:0;width:500px;height:560px"></div></div>
+    </div>
+
+    <!-- 6 · two sides, one pixel (cream) -->
+    <div class="sc" id="s6" style="background:radial-gradient(ellipse 70% 80% at 50% 45%, #F7F0E2 0%, #E6DAC6 70%, #D5C7B0 100%);color:var(--ink)">
+      <div id="barL" style="left:120px;top:470px;width:780px;height:140px;border-radius:70px 0 0 70px;background:var(--coral);transform-origin:0 50%"><div class="anton" style="left:60px;top:18px;font-size:84px;color:#FFF6EC;line-height:1.2">Brands</div></div>
+      <div id="barR" style="left:1020px;top:470px;width:780px;height:140px;border-radius:0 70px 70px 0;background:var(--teal);transform-origin:100% 50%"><div class="anton" style="right:60px;top:18px;font-size:84px;color:#120A08;line-height:1.2">Creators</div></div>
+      <div id="cube6" style="left:740px;top:140px;width:440px;height:502px"></div>
+      <div id="c6" class="anton" style="left:0;width:1920px;top:250px;font-size:96px;text-align:center;color:var(--ink)">Two sides.</div>
+      <div id="c6b" class="anton" style="left:0;width:1920px;top:700px;font-size:96px;text-align:center;color:var(--ink)">One pixel in the middle.</div>
+      <img id="wm6" src="assets/wordmark-dark.png" style="left:560px;top:700px;width:800px;height:128px">
+      <div style="left:0;width:1920px;top:868px;height:120px;overflow:hidden"><div id="tag6" class="anton" style="position:relative;width:1920px;text-align:center;font-size:92px"><span style="background:var(--coral);color:#FFF6EC;padding:0 26px;border-radius:12px">Let's get busy.</span></div></div>
+    </div>
+
+  </div></div>
+  <div id="vig"></div>
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+
+<script type="module">
+import { ease, tween, range, split, stagger, spring, lerp, clamp, rng, noise, pulse, count } from '/lib/motion.js';
+import { whip, mountBlur, mountGrain } from '/lib/kit.js';
+
+await document.fonts.load('100px Anton'); await document.fonts.load('30px Mono');
+await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+const $ = id => document.getElementById(id);
+const C = [0, 4.2, 7.6, 11.1, 13.2, 19.6, 24.25], DUR = 30;
+window.FILM = { duration: DUR, fps: 30, width: 1920, height: 1080,
+  shots: [1.6, 3.6, 5.6, 7.2, 10.0, 12.6, 16.2, 19.0, 22.4, 24.9, 26.3, 29.4].map(still => ({ still })) };
+
+// fit text that runs wide
+const fit = (el, max) => { const w = el.scrollWidth; if (w > max) el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * max / w) + 'px'; };
+['h0', 'h0b', 'stamp1'].forEach(id => fit($(id), 1700));
+const line = id => split($(id), 'lines')[0];
+const L = Object.fromEntries(['h0', 'h0b', 'l1', 'f1', 'l2', 't3', 'c6', 'c6b'].map(id => [id, line(id)]));
+const rise = (el, t, start, dur = 0.5) => { el.style.transform = `translateY(${tween(t, start, dur, 118, 0)}%)`; };
+const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const pop = (el, t, at, k = {}) => { el.style.transform = `scale(${clamp(spring(t, at, { freq: 3, damp: 0.6, ...k }), 0, 1.2)})`; };
+
+// ---------- captions from the voiceover pauses ----------
+const PH = [[0, 2.27, 'What if the right creator found your brand...'], [2.66, 3.96, 'before your competitor did?'], [4.43, 6.34, 'Most brands chase follower counts.'],
+  [6.67, 7.46, 'Wrong metric.'], [7.80, 8.81, 'And most creators?'], [9.14, 10.95, 'Waiting for deals that never come.'], [11.36, 13.06, 'Busy Pixel works for both.'],
+  [13.45, 16.91, 'For brands, we find creators your audience actually trusts,'], [17.17, 19.44, 'run the campaign, and track what works.'],
+  [19.81, 20.55, 'For creators,'], [20.77, 21.93, 'we bring the brand deals,'], [22.10, 22.98, 'handle the talks,'], [23.15, 24.05, 'and help you grow.'],
+  [24.44, 25.14, 'Two sides.'], [25.42, 26.63, 'One pixel in the middle.'], [27.03, 27.73, 'Busy Pixel.'], [28.05, 28.86, "Let's get busy."]]
+  .map(([a, b, s]) => { const w = s.split(' '), tot = w.reduce((x, y) => x + y.length + 1, 0); let acc = a;
+    return { a, b, w, tm: w.map(x => { const s0 = acc; acc += (b - a) * (x.length + 1) / tot; return [s0, acc]; }) }; });
+const NOCAP = [[0, 4.3], [6.5, 7.6], [11.0, 13.3], [24.3, 30]];    // where big type already says it
+let shown = -1, spans = [];
+const drawCap = t => {
+  const i = PH.findIndex((p, k) => t >= p.a - 0.05 && t < (PH[k + 1] ? PH[k + 1].a - 0.05 : p.b + 0.6));
+  const cap = $('cap'), hide = NOCAP.some(([a, b]) => t >= a && t < b);
+  if (i !== shown) { shown = i; cap.innerHTML = ''; spans = [];
+    if (i >= 0) PH[i].w.forEach((w, k) => { const s = document.createElement('span'); s.textContent = w; cap.appendChild(s); if (k < PH[i].w.length - 1) cap.appendChild(document.createTextNode(' ')); spans.push(s); }); }
+  if (i < 0 || hide) { cap.style.opacity = 0; return; }
+  const p = PH[i]; cap.style.opacity = 1;
+  cap.style.transform = `translateY(${tween(t, p.a - 0.05, 0.3, 20, 0)}px)`;
+  spans.forEach((s, k) => { const [a, b] = p.tm[k], cur = t >= a && t < b + 0.04;
+    s.style.background = cur ? '#E9544B' : 'transparent'; s.style.color = cur ? '#FFF6EC' : t >= b ? '#EDE3D2' : 'rgba(237,227,210,.4)'; });
+};
+
+// ---------- pixel cube from the logo ----------
+const CUBE = await (await fetch('assets/cube.json')).json();
+const cells = CUBE.flatMap((r, y) => [...r].map((c, x) => (c === '#' ? { x, y } : null)).filter(Boolean));
+const makeCube = (host, color, cw = 40, ch = 26.4) => { const r = rng(host.id.length * 7);
+  return cells.map(p => { const d = document.createElement('div');
+    d.style.cssText = `left:${p.x * cw}px;top:${p.y * ch}px;width:${cw + 1.5}px;height:${ch + 1.5}px;background:${color}`;
+    host.appendChild(d); return { d, ...p, fx: (r() - 0.5) * 1600, fy: (r() - 0.5) * 900, fr: (r() - 0.5) * 360 }; }); };
+const cube3 = makeCube($('cube3'), '#EDE3D2'), cube6 = makeCube($('cube6'), '#1C1412');
+const assemble = (px, t, start, dur = 0.7) => px.forEach(({ d, x, y, fx, fy, fr }) => {
+  const p = ease.outExpo(range(t, start + (x + y) * 0.02, start + (x + y) * 0.02 + dur));
+  d.style.transform = `translate(${fx * (1 - p)}px,${fy * (1 - p)}px) rotate(${fr * (1 - p)}deg)`; d.style.opacity = range(p, 0, 0.15); });
+
+// ---------- scene pieces ----------
+const r2 = rng(3);
+const rows2 = [...Array(5)].map((_, i) => { const d = document.createElement('div');
+  d.style.cssText = `left:56px;top:${130 + i * 90}px;width:1288px;height:62px;border-radius:14px;background:#261B17`;
+  d.innerHTML = `<div style="left:22px;top:13px;width:36px;height:36px;border-radius:50%;background:#3B2C25"></div><div style="left:84px;top:22px;width:${200 + r2() * 360}px;height:18px;border-radius:9px;background:#3B2C25"></div>`;
+  $('rows2').appendChild(d); return d; });
+const PAL = ['#2DB7B2', '#E9544B', '#E8A93B', '#7A5A9A', '#3D7FA8', '#C97B4A', '#5E9E5A', '#B8577A', '#8C7B6E'];
+const avatars = PAL.map((c, i) => { const d = document.createElement('div');
+  d.style.cssText = `left:${(i % 3) * 130}px;top:${Math.floor(i / 3) * 130}px;width:112px;height:112px;border-radius:24px;background:${c}`;
+  d.innerHTML = `<div style="left:30px;top:38px;width:12px;height:12px;background:#120A08"></div><div style="left:70px;top:38px;width:12px;height:12px;background:#120A08"></div><div style="left:34px;top:70px;width:44px;height:10px;border-radius:5px;background:#120A08"></div>`;
+  $('grid4').appendChild(d); return d; });
+const PICK = [1, 4, 8];
+const gantt = [['Brief', 0, 0.45, '#E8A93B'], ['Shoot', 0.3, 0.8, '#E9544B'], ['Post', 0.65, 1, '#2DB7B2']].map(([n, a, b, c], i) => { const d = document.createElement('div');
+  d.style.cssText = `left:${a * 420}px;top:${40 + i * 120}px;width:${(b - a) * 420}px;height:76px;border-radius:14px;background:${c};transform-origin:0 50%`;
+  d.innerHTML = `<div class="mono" style="left:18px;top:22px;font-size:24px;color:#120A08">${n}</div>`; $('gantt').appendChild(d); return d; });
+const chart = $('chart4'), clen = chart.getTotalLength(); chart.style.strokeDasharray = clen;
+const deals = ['#E9544B', '#E8A93B', '#2DB7B2'].map((c, i) => { const d = document.createElement('div');
+  d.style.cssText = `left:${70 + i * 18}px;top:${130 + i * 30}px;width:340px;height:300px;border-radius:22px;background:#2A1E19;border:2px solid #4A372E`;
+  d.innerHTML = `<div style="left:30px;top:30px;width:80px;height:80px;border-radius:18px;background:${c}"></div><div style="left:130px;top:44px;width:160px;height:16px;border-radius:8px;background:#4A372E"></div><div style="left:130px;top:76px;width:110px;height:16px;border-radius:8px;background:#4A372E"></div><div style="left:30px;top:150px;width:280px;height:14px;border-radius:7px;background:#3B2C25"></div><div style="left:30px;top:180px;width:220px;height:14px;border-radius:7px;background:#3B2C25"></div>`;
+  $('deals').appendChild(d); return d; });
+const ok5 = document.createElement('div'); ok5.className = 'mono';
+ok5.style.cssText = 'left:150px;top:390px;height:70px;padding:0 28px;border-radius:35px;background:#2DB7B2;color:#120A08;font-size:28px;line-height:70px;font-weight:700';
+ok5.textContent = 'Deal signed ✓'; $('deals').appendChild(ok5);
+const bubbles = [[0, 230, 'Rate for 1 reel?'], [1, 200, 'Done. Sent.'], [0, 250, 'Shoot on Friday?'], [1, 150, 'Locked 👍']].map(([side, w, txt], i) => { const d = document.createElement('div');
+  d.style.cssText = `${side ? 'right:40px' : 'left:40px'};top:${110 + i * 100}px;height:74px;padding:0 28px;border-radius:${side ? '26px 26px 6px 26px' : '26px 26px 26px 6px'};background:${side ? '#2DB7B2' : '#2E211C'};color:${side ? '#120A08' : '#EDE3D2'};font:600 30px Inter;line-height:74px;white-space:nowrap;transform-origin:${side ? '100% 100%' : '0 100%'}`;
+  d.textContent = txt; $('chat').appendChild(d); return d; });
+const bars5 = [0.25, 0.38, 0.5, 0.7, 0.95].map((h, i) => { const d = document.createElement('div');
+  d.style.cssText = `left:${60 + i * 80}px;top:${490 - h * 330}px;width:56px;height:${h * 330}px;border-radius:10px;background:${i === 4 ? '#2DB7B2' : '#3B5C58'};transform-origin:50% 100%`;
+  $('bars5').appendChild(d); return d; });
+const arrow5 = document.createElement('div'); arrow5.innerHTML = '<svg width="140" height="140" viewBox="0 0 140 140"><path d="M20 110 L110 30 M70 30 L110 30 L110 70" fill="none" stroke="#E9544B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+arrow5.style.cssText = 'left:320px;top:96px;width:140px;height:140px'; $('bars5').appendChild(arrow5);
+
+// ---------- camera ----------
+const cam = whip(C), setBlur = mountBlur($('stage')), grain = mountGrain($('frame'));
+const scenes = C.map((_, i) => $('s' + i)); scenes.forEach((s, i) => { s.style.left = i * 1920 + 'px'; });
+const HITS = [[6.67, 22], [11.6, 10]];
+
+window.seek = t => {
+  const x = cam.x(t); let shake = 0; HITS.forEach(([a, k]) => { if (t >= a) shake += k * Math.exp(-(t - a) * 8); });
+  $('world').style.transform = `translate(${-x + noise(t * 1.2, 2) * 3 + noise(t * 40, 5) * shake}px,${noise(t * 1.1, 7) * 3 + noise(t * 43, 9) * shake}px)`;
+  setBlur(cam.blur(t)); grain(t);
+  $('vig').style.opacity = 1 - 0.85 * clamp((x - 5 * 1920) / 1920);
+  scenes.forEach((s, i) => { const on = cam.near(t, i); vis(s, on); if (on && i < 6) s.style.transform = `scale(${1 + 0.03 * range(t, C[i], C[i + 1] ?? DUR)})`; });
+
+  // 0 · hook
+  rise(L.h0, t, 0.05, 0.5);
+  pop($('cCre'), t, 0.25); pop($('cBrand'), t, 0.45);
+  const lp = ease.inOutCubic(range(t, 0.9, 2.1)), link = $('link0'), len = link.getTotalLength(), pt = link.getPointAtLength(len * lp);
+  link.style.strokeDashoffset = 0; link.style.opacity = 0.7 * range(t, 0.7, 0.9);
+  $('dot0').setAttribute('cx', pt.x); $('dot0').setAttribute('cy', pt.y); $('dot0').style.opacity = range(t, 0.85, 0.95);
+  pop($('tick0'), t, 2.1, { damp: 0.45 });
+  $('cBrand').style.boxShadow = t > 2.1 ? `0 0 0 ${8 * Math.exp(-(t - 2.1) * 3)}px rgba(45,183,178,.6)` : 'none';
+  rise(L.h0b, t, 2.66, 0.45);
+
+  // 1 · follower count, then the stamp
+  rise(L.l1, t, C[1] + 0.15);
+  $('n1').textContent = count(t, C[1] + 0.25, 1.9, 1200000);
+  $('n1').style.color = t > 6.67 ? '#5E4E44' : '#EDE3D2';
+  rise(L.f1, t, C[1] + 0.9);
+  vis($('stamp1'), t >= 6.67);
+  $('stamp1').style.transform = `rotate(-6deg) scale(${tween(t, 6.67, 0.2, 2.6, 1, ease.outExpo)})`; $('stamp1').style.opacity = range(t, 6.67, 6.73);
+
+  // 2 · empty inbox, waiting
+  rise(L.l2, t, C[2] + 0.1);
+  pop($('inbox'), t, C[2] - 0.1, { freq: 2.4, damp: 0.7 });
+  rows2.forEach((d, i) => { d.style.opacity = (0.35 + 0.25 * Math.sin(t * 5 - i * 0.7)) * range(t, C[2] + 0.2 + i * 0.06, C[2] + 0.4 + i * 0.06); });
+  $('spin').style.transform = `rotate(${t * 400}deg)`; $('spin').style.opacity = range(t, 9.1, 9.3);
+  $('zero').style.transform = `scale(${t > 9.6 ? 1 + 0.05 * Math.sin(t * 9) : 1})`;
+
+  // 3 · logo builds from flying pixels
+  assemble(cube3, t, C[3] + 0.05, 0.7);
+  $('wm3').style.opacity = range(t, 11.7, 12.0); $('wm3').style.transform = `translateY(${tween(t, 11.7, 0.5, 40, 0)}px)`;
+  rise(L.t3, t, 12.25, 0.45);
+
+  // 4 · for brands: find, run, track (on the words)
+  $('h4').style.transform = `translateY(${tween(t, C[4] + 0.05, 0.5, 110, 0)}%)`;
+  pop($('p4a'), t, 13.55); pop($('p4b'), t, 17.15); pop($('p4c'), t, 18.3);
+  avatars.forEach((d, i) => { pop(d, t, 13.75 + i * 0.05);
+    const pk = PICK.indexOf(i), on = pk >= 0 && t > 15.4 + pk * 0.35;
+    d.style.outline = on ? '6px solid #EDE3D2' : 'none'; d.style.outlineOffset = '4px';
+    d.style.opacity = t > 16.4 && pk < 0 ? 0.3 : 1; });
+  gantt.forEach((d, i) => { d.style.transform = `scaleX(${tween(t, 17.4 + i * 0.25, 0.6, 0, 1)})`; });
+  const cp = ease.inOutCubic(range(t, 18.55, 19.4)); chart.style.strokeDashoffset = clen * (1 - cp);
+  const cpt = chart.getPointAtLength(clen * cp); $('cdot4').setAttribute('cx', cpt.x); $('cdot4').setAttribute('cy', cpt.y);
+
+  // 5 · for creators: deals, talks, grow
+  $('h5').style.transform = `translateY(${tween(t, C[5] + 0.05, 0.5, 110, 0)}%)`;
+  pop($('p5a'), t, 20.7); pop($('p5b'), t, 22.0); pop($('p5c'), t, 23.05);
+  deals.forEach((d, i) => { d.style.transform = `translateY(${tween(t, 20.85 + i * 0.12, 0.5, 300, 0)}px) rotate(${(i - 1) * 4}deg)`; d.style.opacity = range(t, 20.85 + i * 0.12, 20.95 + i * 0.12); });
+  pop(ok5, t, 21.6, { damp: 0.45 });
+  bubbles.forEach((d, i) => pop(d, t, 22.15 + i * 0.22));
+  bars5.forEach((d, i) => { d.style.transform = `scaleY(${clamp(spring(t, 23.2 + i * 0.08, { freq: 2.6, damp: 0.6 }), 0, 1.15)})`; });
+  pop(arrow5, t, 23.65);
+
+  // 6 · cream: two bars meet at one pixel, then the pixel becomes the logo
+  const join = ease.inOutExpo(range(t, 26.75, 27.35));
+  $('barL').style.transform = `scaleX(${tween(t, 24.45, 0.55, 0, 1) * (1 - join)})`;
+  $('barR').style.transform = `scaleX(${tween(t, 24.6, 0.55, 0, 1) * (1 - join)})`;
+  rise(L.c6, t, 24.4, 0.45); L.c6.style.opacity = 1 - range(t, 26.6, 26.8);
+  rise(L.c6b, t, 25.45, 0.45); L.c6b.style.opacity = 1 - range(t, 26.6, 26.8);
+  // the cube: a single pixel in the gap between the bars, then it grows into the full mark
+  const pixOn = t >= 25.6;
+  vis($('cube6'), pixOn);
+  if (pixOn) {
+    const grow = ease.inOutExpo(range(t, 26.85, 27.45));
+    const s = lerp(0.24, 1, grow), y = lerp(540 - 251 - 140, 0, grow);
+    $('cube6').style.transform = `translateY(${y}px) scale(${s * clamp(spring(t, 25.6, { freq: 3, damp: 0.5 }), 0, 1.2)}) rotate(${(1 - grow) * 0}deg)`;
+    $('cube6').style.transformOrigin = '50% 50%';
+  }
+  $('wm6').style.opacity = range(t, 27.1, 27.4); $('wm6').style.transform = `translateY(${tween(t, 27.1, 0.5, 40, 0)}px)`;
+  $('tag6').style.transform = `translateY(${tween(t, 28.05, 0.45, 150, 0)}%)`;
+  $('tag6').firstChild.style.display = 'inline-block';
+  $('tag6').firstChild.style.transform = `scale(${1 + 0.03 * pulse(t, 100, 0.0, 6) * (t > 28.6 ? 1 : 0)})`;
+
+  drawCap(t);
+};
+window.seek(0);
+</script>
