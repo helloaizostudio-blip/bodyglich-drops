@@ -4,19 +4,28 @@
 <style>
   @font-face { font-family: Anton; src: url(assets/anton.woff2); }
   @font-face { font-family: Mono; src: url(assets/mono.woff2); }
+  @font-face { font-family: Brico; font-weight: 800; src: url(assets/brico-800.woff2); }
+  @font-face { font-family: Brico; font-weight: 600; src: url(assets/brico-600.woff2); }
+  @font-face { font-family: Serif; font-style: italic; src: url(assets/serif-italic.woff2); }
+  @font-face { font-family: Brush; src: url(assets/brush.woff2); }
   :root { --cream:#EDE3D2; --ink:#1C1412; --coral:#E9544B; --teal:#2DB7B2; --panel:#1E1512; --line:#3B2C25; --dim:#8C7B6E; }
   html, body { margin:0; background:#000; overflow:hidden; }
   #frame { position:relative; width:1920px; height:1080px; overflow:hidden; }
   #stage { position:absolute; inset:0; overflow:hidden; background: radial-gradient(ellipse 62% 95% at 50% -8%, #5A3520 0%, #2A1810 42%, #120A08 78%); }
   #world { position:absolute; left:0; top:0; }
-  .sc { position:absolute; top:0; width:1920px; height:1080px; color:var(--cream); font-family:"Inter Display","Inter",sans-serif; }
+  .sc { position:absolute; top:0; width:1920px; height:1080px; color:var(--cream); font-family:Brico,"Inter",sans-serif; }
   .sc * { position:absolute; box-sizing:border-box; }
   .sc span { position:static; }
-  .anton { font-family:Anton; text-transform:uppercase; line-height:1.1; white-space:pre; }
+  .anton { font-family:Brico; font-weight:800; letter-spacing:-.035em; line-height:1.1; white-space:pre; }
+  .float { font-family:Brico; font-weight:800; letter-spacing:-.03em; color:#fff; white-space:pre; text-shadow:0 6px 30px rgba(0,0,0,.45); }
+  .note { background:#F1E9DA; box-shadow:0 3px 8px rgba(0,0,0,.45); padding:7px 10px 8px; white-space:nowrap; }
+  .note b { display:block; position:static; font:500 7px Mono; color:#9A8F80; letter-spacing:.04em; margin-bottom:2px; }
+  .note i { display:block; position:static; font:600 13px Brico; font-style:normal; color:#1C1412; letter-spacing:-.01em; }
+  .pin { width:11px; height:11px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FF8A7E, #D5382E); box-shadow:0 2px 3px rgba(0,0,0,.5); }
   .mono { font-family:Mono; letter-spacing:.12em; text-transform:uppercase; white-space:pre; }
   .panel { border-radius:28px; background:var(--panel); border:2px solid var(--line); overflow:hidden; }
   .plab { font-family:Mono; letter-spacing:.12em; text-transform:uppercase; font-size:26px; color:var(--dim); white-space:pre; }
-  #cap { position:absolute; left:0; width:1920px; top:968px; text-align:center; font:600 46px "Inter Display",Inter,sans-serif; letter-spacing:-.015em; color:#EDE3D2; white-space:pre; }
+  #cap { position:absolute; left:0; width:1920px; top:968px; text-align:center; font:600 46px Brico,sans-serif; letter-spacing:-.02em; color:#EDE3D2; white-space:pre; }
   #cap span { display:inline-block; padding:0 .12em; border-radius:.16em; }
   #vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(0,0,0,.6) 100%); }
   #flash { position:absolute; inset:0; background:#FFF3DC; pointer-events:none; opacity:0; }
@@ -27,60 +36,59 @@
 <div id="frame">
   <div id="stage"><div id="world">
 
-    <!-- 0 · hook: creator finds brand -->
-    <div class="sc" id="s0">
-      <div id="h0" class="anton" style="left:0;width:1920px;top:96px;font-size:120px;text-align:center">What if the right creator</div>
-      <div id="cCre" class="panel" style="left:330px;top:300px;width:440px;height:500px">
-        <div style="left:150px;top:56px;width:140px;height:140px;border-radius:50%;background:var(--teal)"></div>
-        <div style="left:190px;top:100px;width:16px;height:16px;background:#120A08"></div><div style="left:234px;top:100px;width:16px;height:16px;background:#120A08"></div>
-        <div style="left:186px;top:140px;width:68px;height:14px;border-radius:7px;background:#120A08"></div>
-        <div class="mono" style="left:0;width:440px;top:226px;text-align:center;font-size:30px;color:var(--cream)">@creator</div>
-        <div style="left:60px;top:300px;width:320px;height:16px;border-radius:8px;background:#3B2C25"></div>
-        <div style="left:60px;top:336px;width:240px;height:16px;border-radius:8px;background:#3B2C25"></div>
-        <div style="left:60px;top:396px;width:320px;height:58px;border-radius:29px;background:var(--teal);color:#120A08;font:700 26px Mono;letter-spacing:.1em;text-align:center;line-height:58px">CREATOR</div>
+    <!-- 0 · sky -> desk by the sea -> into the monitor (voxel studio) -->
+    <div class="sc" id="s0" style="overflow:hidden">
+      <div id="desk" style="left:0;top:0;width:1920px;height:1080px;transform-origin:0 0">
+        <img src="assets/desk.jpg" style="left:0;top:0;width:1920px;height:1080px">
+        <div id="screen0" style="left:530px;top:152px;width:852px;height:460px;overflow:hidden;background:#000">
+          <img id="studio" src="assets/studio.jpg" style="left:0;top:-10px;width:852px;height:480px">
+        </div>
+        <div id="w1" class="float" style="left:150px;top:250px;font-size:92px">the right</div>
+        <div id="w2" class="float" style="left:170px;top:360px;font-size:92px">creator</div>
+        <div id="w3" class="float" style="left:1440px;top:300px;font-size:92px">found</div>
+        <div id="w4" class="float" style="left:1410px;top:650px;font-size:80px">your brand</div>
+        <div id="w5" class="float" style="left:160px;top:660px;font-size:70px">before your</div>
+        <div id="w6" style="left:120px;top:730px;font:400 170px Brush;color:#FF5648;white-space:pre;text-shadow:0 4px 0 rgba(60,10,5,.55), 0 8px 30px rgba(0,0,0,.75);transform-origin:0 60%">competitor did?</div>
       </div>
-      <div id="cBrand" class="panel" style="left:1150px;top:300px;width:440px;height:500px">
-        <div style="left:150px;top:56px;width:140px;height:140px;border-radius:30px;background:var(--coral)"></div>
-        <svg width="140" height="140" viewBox="0 0 140 140" style="left:150px;top:56px"><path d="M70 30 L80 58 L110 58 L86 76 L95 105 L70 88 L45 105 L54 76 L30 58 L60 58 Z" fill="#FFF6EC"/></svg>
-        <div class="mono" style="left:0;width:440px;top:226px;text-align:center;font-size:30px;color:var(--cream)">your brand</div>
-        <div style="left:60px;top:300px;width:320px;height:16px;border-radius:8px;background:#3B2C25"></div>
-        <div style="left:60px;top:336px;width:240px;height:16px;border-radius:8px;background:#3B2C25"></div>
-        <div style="left:60px;top:396px;width:320px;height:58px;border-radius:29px;background:var(--coral);color:#FFF6EC;font:700 26px Mono;letter-spacing:.1em;text-align:center;line-height:58px">BRAND</div>
-        <div id="tick0" style="left:360px;top:-26px;width:96px;height:96px;border-radius:50%;background:var(--teal);border:8px solid #120A08">
-          <svg width="80" height="80" viewBox="0 0 80 80" style="left:0;top:0"><path d="M22 41 L35 54 L59 28" fill="none" stroke="#120A08" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div id="st1" class="float" style="left:150px;top:400px;font-size:84px;line-height:1.15">Most brands<br>chase</div>
+      <div id="st2" style="left:140px;top:590px;font:400 190px Brush;color:#FF5648;white-space:pre;text-shadow:0 8px 30px rgba(0,0,0,.6);transform-origin:0 60%">followers</div>
+      <div id="sky" style="left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(#0E3A9A 0%, #1F5CC0 45%, #4F97E0 100%)">
+        <div style="left:120px;top:640px;width:900px;height:520px;border-radius:50%;background:radial-gradient(closest-side,#FFF2E2,rgba(255,236,214,.7) 45%,rgba(255,255,255,0));filter:blur(30px)" id="cl1"></div>
+        <div style="left:-200px;top:760px;width:640px;height:360px;border-radius:50%;background:radial-gradient(closest-side,#F3E6DA,rgba(255,255,255,0));filter:blur(34px)" id="cl2"></div>
+        <div style="left:1250px;top:820px;width:820px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));filter:blur(40px)" id="cl3"></div>
+        <div id="wi" class="float" style="left:0;width:1920px;top:430px;text-align:center;font-size:130px">What if...</div>
       </div>
-      <svg width="1920" height="1080" style="left:0;top:0"><path id="link0" d="M 770 550 C 900 430, 1020 430, 1150 550" fill="none" stroke="#EDE3D2" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round" opacity=".7"/><circle id="dot0" r="16" fill="#E9544B"/></svg>
-      <div id="h0b" class="anton" style="left:0;width:1920px;top:820px;font-size:110px;text-align:center;color:var(--coral)">before your competitor did?</div>
     </div>
 
-    <!-- 1 · brands chase followers -->
-    <div class="sc" id="s1">
-      <div id="l1" class="mono" style="left:260px;top:170px;font-size:34px;color:var(--coral)">Most brands chase</div>
-      <div id="n1" class="anton" style="left:250px;top:220px;font-size:330px;font-variant-numeric:tabular-nums">0</div>
-      <div id="f1" class="anton" style="left:262px;top:620px;font-size:110px;color:#8C7B6E">followers</div>
-      <div id="stamp1" class="anton" style="left:560px;top:420px;font-size:200px;color:var(--coral);border:14px solid var(--coral);padding:0 40px;border-radius:16px;background:rgba(18,10,8,.88)">Wrong metric.</div>
-    </div>
-
-    <!-- 2 · creators wait -->
-    <div class="sc" id="s2">
-      <div id="l2" class="mono" style="left:260px;top:150px;font-size:34px;color:var(--teal)">And most creators?</div>
-      <div id="inbox" class="panel" style="left:260px;top:220px;width:1400px;height:600px">
-        <div class="mono" style="left:56px;top:44px;font-size:30px;color:var(--cream)">Brand deals</div>
-        <div id="zero" class="mono" style="left:1080px;top:40px;width:270px;height:52px;border-radius:26px;background:#2E211C;font-size:26px;line-height:52px;text-align:center;color:var(--dim)">0 new</div>
-        <div id="rows2"></div>
-        <div id="spin" style="left:660px;top:380px;width:80px;height:80px;border-radius:50%;border:9px solid #3B2C25;border-top-color:var(--teal)"></div>
+    <!-- 1 · corkboard close-up, then pull out to the voxel room -->
+    <div class="sc" id="s1" style="overflow:hidden;background:#120A08">
+      <div id="room" style="left:0;top:0;width:1920px;height:1080px;transform-origin:0 0">
+        <img src="assets/room.jpg" style="left:0;top:0;width:1920px;height:1080px">
+        <div id="cork" style="left:680px;top:40px;width:790px;height:315px">
+          <svg width="790" height="315" style="left:0;top:0"><g id="strings" stroke="#D5382E" stroke-width="1.6" fill="none" opacity=".9"></g>
+            <ellipse id="circle1" cx="150" cy="96" rx="122" ry="50" fill="none" stroke="#E9544B" stroke-width="5" transform="rotate(-5 150 96)"/></svg>
+          <div id="notes"></div>
+          <div id="stampC" style="left:205px;top:150px;width:380px;height:104px;background:#F4EBDD;border:5px solid #E9544B;outline:3px solid #F4EBDD;box-shadow:0 8px 18px rgba(0,0,0,.5);text-align:center;font:800 41px Brico;letter-spacing:-.02em;color:#E9544B;line-height:92px;white-space:nowrap">WRONG METRIC</div>
+        </div>
+        <div id="mon" style="left:704px;top:428px;width:664px;height:296px;background:#17110F;overflow:hidden">
+          <div style="left:26px;top:20px;font:600 22px Brico;color:#EDE3D2;white-space:nowrap">Brand deals</div>
+          <div id="zero" style="left:520px;top:16px;width:118px;height:34px;border-radius:17px;background:#3A2A24;font:500 15px Mono;letter-spacing:.08em;line-height:34px;text-align:center;color:#C9B9A8">0 NEW</div>
+          <div id="rows2"></div>
+          <div id="spin" style="left:306px;top:150px;width:52px;height:52px;border-radius:50%;border:6px solid #3B2C25;border-top-color:#2DB7B2"></div>
+          <div style="left:0;width:664px;top:226px;text-align:center;font:500 15px Mono;letter-spacing:.1em;color:#8C7B6E">WAITING FOR DEALS...</div>
+        </div>
       </div>
     </div>
 
     <!-- 3 · logo assembles -->
-    <div class="sc" id="s3">
+    <div class="sc" id="s2">
       <div id="cube3" style="left:740px;top:150px;width:440px;height:502px"></div>
       <img id="wm3" src="assets/wordmark-light.png" style="left:560px;top:720px;width:800px;height:128px">
-      <div id="t3" class="anton" style="left:0;width:1920px;top:880px;font-size:72px;text-align:center;color:var(--coral)">works for both.</div>
+      <div id="t3" style="left:0;width:1920px;top:866px;font:italic 400 96px Serif;text-align:center;color:var(--coral);white-space:pre">works for both.</div>
     </div>
 
     <!-- 4 · for brands -->
-    <div class="sc" id="s4">
+    <div class="sc" id="s3">
       <div style="left:160px;top:96px;height:130px;overflow:hidden"><div id="h4" style="position:relative" class="anton"><span style="font-size:120px">For </span><span style="font-size:120px;background:var(--coral);color:#FFF6EC;padding:0 24px;border-radius:12px">brands</span></div></div>
       <div id="p4a" class="panel" style="left:160px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--coral)">01 / Find</div><div id="grid4" style="left:60px;top:110px;width:380px;height:380px"></div></div>
       <div id="p4b" class="panel" style="left:710px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--coral)">02 / Run</div><div id="gantt" style="left:40px;top:120px;width:420px;height:400px"></div></div>
@@ -91,7 +99,7 @@
     </div>
 
     <!-- 5 · for creators -->
-    <div class="sc" id="s5">
+    <div class="sc" id="s4">
       <div style="left:160px;top:96px;height:130px;overflow:hidden"><div id="h5" style="position:relative" class="anton"><span style="font-size:120px">For </span><span style="font-size:120px;background:var(--teal);color:#120A08;padding:0 24px;border-radius:12px">creators</span></div></div>
       <div id="p5a" class="panel" style="left:160px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--teal)">01 / Deals</div><div id="deals" style="left:0;top:0;width:500px;height:560px"></div></div>
       <div id="p5b" class="panel" style="left:710px;top:290px;width:500px;height:560px"><div class="plab" style="left:40px;top:34px;color:var(--teal)">02 / Talks</div><div id="chat" style="left:0;top:0;width:500px;height:560px"></div></div>
@@ -99,14 +107,14 @@
     </div>
 
     <!-- 6 · two sides, one pixel (cream) -->
-    <div class="sc" id="s6" style="background:radial-gradient(ellipse 70% 80% at 50% 45%, #F7F0E2 0%, #E6DAC6 70%, #D5C7B0 100%);color:var(--ink)">
+    <div class="sc" id="s5" style="background:radial-gradient(ellipse 70% 80% at 50% 45%, #F7F0E2 0%, #E6DAC6 70%, #D5C7B0 100%);color:var(--ink)">
       <div id="barL" style="left:120px;top:470px;width:780px;height:140px;border-radius:70px 0 0 70px;background:var(--coral);transform-origin:0 50%"><div class="anton" style="left:60px;top:18px;font-size:84px;color:#FFF6EC;line-height:1.2">Brands</div></div>
       <div id="barR" style="left:1020px;top:470px;width:780px;height:140px;border-radius:0 70px 70px 0;background:var(--teal);transform-origin:100% 50%"><div class="anton" style="right:60px;top:18px;font-size:84px;color:#120A08;line-height:1.2">Creators</div></div>
       <div id="cube6" style="left:740px;top:140px;width:440px;height:502px"></div>
       <div id="c6" class="anton" style="left:0;width:1920px;top:250px;font-size:96px;text-align:center;color:var(--ink)">Two sides.</div>
       <div id="c6b" class="anton" style="left:0;width:1920px;top:700px;font-size:96px;text-align:center;color:var(--ink)">One pixel in the middle.</div>
       <img id="wm6" src="assets/wordmark-dark.png" style="left:560px;top:700px;width:800px;height:128px">
-      <div style="left:0;width:1920px;top:868px;height:120px;overflow:hidden"><div id="tag6" class="anton" style="position:relative;width:1920px;text-align:center;font-size:92px"><span style="background:var(--coral);color:#FFF6EC;padding:0 26px;border-radius:12px">Let's get busy.</span></div></div>
+      <div style="left:0;width:1920px;top:862px;height:140px;overflow:hidden"><div id="tag6" class="anton" style="position:relative;width:1920px;text-align:center;font-size:92px"><span style="font:italic 400 104px Serif;letter-spacing:0;color:var(--coral)">Let's get busy.</span></div></div>
     </div>
 
   </div></div>
@@ -117,20 +125,20 @@
 
 <script type="module">
 import { ease, tween, range, split, stagger, spring, lerp, clamp, rng, noise, pulse, count } from '/lib/motion.js';
-import { whip, mountBlur, mountGrain } from '/lib/kit.js';
+import { whip, mountBlur, mountGrain, zoomTo } from '/lib/kit.js';
 
-await document.fonts.load('100px Anton'); await document.fonts.load('30px Mono');
+await Promise.all(['800 100px Brico', '600 40px Brico', 'italic 90px Serif', '100px Brush', '30px Mono'].map(f => document.fonts.load(f)));
 await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
 const $ = id => document.getElementById(id);
-const C = [0, 4.2, 7.6, 11.1, 13.2, 19.6, 24.25], DUR = 30;
+const C = [0, 5.3, 11.1, 13.2, 19.6, 24.25], DUR = 30;
 window.FILM = { duration: DUR, fps: 30, width: 1920, height: 1080,
-  shots: [1.6, 3.6, 5.6, 7.2, 10.0, 12.6, 16.2, 19.0, 22.4, 24.9, 26.3, 29.4].map(still => ({ still })) };
+  shots: [0.6, 2.2, 3.5, 4.9, 6.4, 7.2, 10.0, 12.6, 16.2, 19.0, 22.4, 24.9, 26.3, 29.4].map(still => ({ still })) };
 
 // fit text that runs wide
 const fit = (el, max) => { const w = el.scrollWidth; if (w > max) el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * max / w) + 'px'; };
-['h0', 'h0b', 'stamp1'].forEach(id => fit($(id), 1700));
+
 const line = id => split($(id), 'lines')[0];
-const L = Object.fromEntries(['h0', 'h0b', 'l1', 'f1', 'l2', 't3', 'c6', 'c6b'].map(id => [id, line(id)]));
+const L = Object.fromEntries(['t3', 'c6', 'c6b'].map(id => [id, line(id)]));
 const rise = (el, t, start, dur = 0.5) => { el.style.transform = `translateY(${tween(t, start, dur, 118, 0)}%)`; };
 const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
 const pop = (el, t, at, k = {}) => { el.style.transform = `scale(${clamp(spring(t, at, { freq: 3, damp: 0.6, ...k }), 0, 1.2)})`; };
@@ -143,7 +151,7 @@ const PH = [[0, 2.27, 'What if the right creator found your brand...'], [2.66, 3
   [24.44, 25.14, 'Two sides.'], [25.42, 26.63, 'One pixel in the middle.'], [27.03, 27.73, 'Busy Pixel.'], [28.05, 28.86, "Let's get busy."]]
   .map(([a, b, s]) => { const w = s.split(' '), tot = w.reduce((x, y) => x + y.length + 1, 0); let acc = a;
     return { a, b, w, tm: w.map(x => { const s0 = acc; acc += (b - a) * (x.length + 1) / tot; return [s0, acc]; }) }; });
-const NOCAP = [[0, 4.3], [6.5, 7.6], [11.0, 13.3], [24.3, 30]];    // where big type already says it
+const NOCAP = [[0, 6.5], [6.5, 7.6], [11.0, 13.3], [24.3, 30]];    // where big type already says it
 let shown = -1, spans = [];
 const drawCap = t => {
   const i = PH.findIndex((p, k) => t >= p.a - 0.05 && t < (PH[k + 1] ? PH[k + 1].a - 0.05 : p.b + 0.6));
@@ -171,10 +179,21 @@ const assemble = (px, t, start, dur = 0.7) => px.forEach(({ d, x, y, fx, fy, fr 
 
 // ---------- scene pieces ----------
 const r2 = rng(3);
-const rows2 = [...Array(5)].map((_, i) => { const d = document.createElement('div');
-  d.style.cssText = `left:56px;top:${130 + i * 90}px;width:1288px;height:62px;border-radius:14px;background:#261B17`;
-  d.innerHTML = `<div style="left:22px;top:13px;width:36px;height:36px;border-radius:50%;background:#3B2C25"></div><div style="left:84px;top:22px;width:${200 + r2() * 360}px;height:18px;border-radius:9px;background:#3B2C25"></div>`;
+const rows2 = [...Array(2)].map((_, i) => { const d = document.createElement('div');
+  d.style.cssText = `left:26px;top:${70 + i * 42}px;width:612px;height:30px;border-radius:8px;background:#221815`;
+  d.innerHTML = `<div style="left:10px;top:7px;width:16px;height:16px;border-radius:50%;background:#3B2C25"></div><div style="left:40px;top:10px;width:${120 + r2() * 220}px;height:10px;border-radius:5px;background:#3B2C25"></div>`;
   $('rows2').appendChild(d); return d; });
+// corkboard notes: [x, y, rotation, handle, text]
+const NOTES = [[60, 62, -5, '@brand.team', 'how many followers?'], [300, 26, 3, '@growth.lead', 'need 1M+ followers'], [560, 48, -3, '@cmo', 'followers??'],
+  [40, 196, 4, '@agency', 'bigger account pls'], [610, 150, 5, '@founder', 'only big pages'], [560, 240, -4, '@marketing', "what's the count?"], [330, 100, -2, '@brand', 'follower count?']];
+const notes = NOTES.map(([x, y, r, h, txt]) => { const d = document.createElement('div'); d.className = 'note';
+  d.style.cssText = `left:${x}px;top:${y}px;transform-origin:50% 0`; d.innerHTML = `<b>${h}</b><i>${txt}</i>`; $('notes').appendChild(d);
+  const pin = document.createElement('div'); pin.className = 'pin'; pin.style.cssText = `left:${x + 48}px;top:${y - 5}px`; $('notes').appendChild(pin);
+  return { d, pin, r, px: x + 53, py: y }; });
+$('strings').innerHTML = [[0, 1], [1, 2], [0, 3], [2, 4], [4, 5], [1, 6], [6, 3], [6, 5]].map(([a, b]) => `<line x1="${notes[a].px}" y1="${notes[a].py}" x2="${notes[b].px}" y2="${notes[b].py}"/>`).join('');
+const circ = $('circle1'), circLen = circ.getTotalLength(); circ.style.strokeDasharray = circLen;
+const SCREEN = { x: 530, y: 152, w: 852, h: 460 }, CORK = { x: 680, y: 40, w: 790, h: 315 };
+const floats = ['w1', 'w2', 'w3', 'w4', 'w5'].map($);
 const PAL = ['#2DB7B2', '#E9544B', '#E8A93B', '#7A5A9A', '#3D7FA8', '#C97B4A', '#5E9E5A', '#B8577A', '#8C7B6E'];
 const avatars = PAL.map((c, i) => { const d = document.createElement('div');
   d.style.cssText = `left:${(i % 3) * 130}px;top:${Math.floor(i / 3) * 130}px;width:112px;height:112px;border-radius:24px;background:${c}`;
@@ -204,47 +223,52 @@ arrow5.style.cssText = 'left:320px;top:96px;width:140px;height:140px'; $('bars5'
 // ---------- camera ----------
 const cam = whip(C), setBlur = mountBlur($('stage')), grain = mountGrain($('frame'));
 const scenes = C.map((_, i) => $('s' + i)); scenes.forEach((s, i) => { s.style.left = i * 1920 + 'px'; });
-const HITS = [[6.67, 22], [11.6, 10]];
+const HITS = [[3.05, 8], [6.67, 22], [11.6, 10]];
 
 window.seek = t => {
   const x = cam.x(t); let shake = 0; HITS.forEach(([a, k]) => { if (t >= a) shake += k * Math.exp(-(t - a) * 8); });
   $('world').style.transform = `translate(${-x + noise(t * 1.2, 2) * 3 + noise(t * 40, 5) * shake}px,${noise(t * 1.1, 7) * 3 + noise(t * 43, 9) * shake}px)`;
   setBlur(cam.blur(t)); grain(t);
-  $('vig').style.opacity = 1 - 0.85 * clamp((x - 5 * 1920) / 1920);
-  scenes.forEach((s, i) => { const on = cam.near(t, i); vis(s, on); if (on && i < 6) s.style.transform = `scale(${1 + 0.03 * range(t, C[i], C[i + 1] ?? DUR)})`; });
+  $('vig').style.opacity = 1 - 0.85 * clamp((x - 4 * 1920) / 1920);
+  scenes.forEach((s, i) => { const on = cam.near(t, i); vis(s, on); if (on && i > 1 && i < 5) s.style.transform = `scale(${1 + 0.03 * range(t, C[i], C[i + 1] ?? DUR)})`; });
 
-  // 0 · hook
-  rise(L.h0, t, 0.05, 0.5);
-  pop($('cCre'), t, 0.25); pop($('cBrand'), t, 0.45);
-  const lp = ease.inOutCubic(range(t, 0.9, 2.1)), link = $('link0'), len = link.getTotalLength(), pt = link.getPointAtLength(len * lp);
-  link.style.strokeDashoffset = 0; link.style.opacity = 0.7 * range(t, 0.7, 0.9);
-  $('dot0').setAttribute('cx', pt.x); $('dot0').setAttribute('cy', pt.y); $('dot0').style.opacity = range(t, 0.85, 0.95);
-  pop($('tick0'), t, 2.1, { damp: 0.45 });
-  $('cBrand').style.boxShadow = t > 2.1 ? `0 0 0 ${8 * Math.exp(-(t - 2.1) * 3)}px rgba(45,183,178,.6)` : 'none';
-  rise(L.h0b, t, 2.66, 0.45);
+  // 0a · sky: "What if..." then the sky lifts away
+  const lift = ease.inOutExpo(range(t, 0.75, 1.3));
+  $('sky').style.transform = `translateY(${-1100 * lift}px)`; vis($('sky'), lift < 1);
+  $('wi').style.opacity = range(t, 0.05, 0.3); $('wi').style.transform = `scale(${1 + 0.06 * range(t, 0, 1.2)})`;
+  ['cl1', 'cl2', 'cl3'].forEach((id, i) => { $(id).style.transform = `translateX(${t * (18 + i * 10)}px)`; });
+  // 0b · desk: words land around the monitor on the voiceover, then we dive into the screen
+  const dive = ease.inOutExpo(range(t, 3.75, 4.5));
+  $('desk').style.transform = zoomTo(SCREEN, 1 - dive) + ` scale(${1 + 0.05 * range(t, 1.0, 3.9) * (1 - dive)})`;
+  $('desk').style.transformOrigin = '0 0';
+  [0.95, 1.2, 1.5, 1.85, 2.66].forEach((at, i) => { const el = floats[i], k = clamp(spring(t, at, { freq: 2.6, damp: 0.65 }), 0, 1.15);
+    el.style.transform = `translateY(${(1 - k) * 40 + Math.sin(t * 1.3 + i) * 5}px) scale(${0.8 + 0.2 * k})`; el.style.opacity = range(t, at, at + 0.15) * (1 - range(dive, 0, 0.4)); });
+  $('w6').style.transform = `rotate(-4deg) scale(${tween(t, 3.05, 0.25, 1.8, 1, ease.outExpo)})`; $('w6').style.opacity = range(t, 3.05, 3.12) * (1 - range(dive, 0, 0.4));
+  $('studio').style.transform = `scale(${1.08 - 0.08 * range(t, 1.0, 5.6)})`;
+  // 0c · inside the studio: the line about followers
+  $('st1').style.opacity = range(t, 4.45, 4.7); $('st1').style.transform = `translateY(${tween(t, 4.45, 0.5, 40, 0)}px)`;
+  $('st2').style.transform = `rotate(-4deg) scale(${tween(t, 5.05, 0.25, 1.8, 1, ease.outExpo)})`; $('st2').style.opacity = range(t, 5.05, 5.12);
 
-  // 1 · follower count, then the stamp
-  rise(L.l1, t, C[1] + 0.15);
-  $('n1').textContent = count(t, C[1] + 0.25, 1.9, 1200000);
-  $('n1').style.color = t > 6.67 ? '#5E4E44' : '#EDE3D2';
-  rise(L.f1, t, C[1] + 0.9);
-  vis($('stamp1'), t >= 6.67);
-  $('stamp1').style.transform = `rotate(-6deg) scale(${tween(t, 6.67, 0.2, 2.6, 1, ease.outExpo)})`; $('stamp1').style.opacity = range(t, 6.67, 6.73);
-
-  // 2 · empty inbox, waiting
-  rise(L.l2, t, C[2] + 0.1);
-  pop($('inbox'), t, C[2] - 0.1, { freq: 2.4, damp: 0.7 });
-  rows2.forEach((d, i) => { d.style.opacity = (0.35 + 0.25 * Math.sin(t * 5 - i * 0.7)) * range(t, C[2] + 0.2 + i * 0.06, C[2] + 0.4 + i * 0.06); });
-  $('spin').style.transform = `rotate(${t * 400}deg)`; $('spin').style.opacity = range(t, 9.1, 9.3);
-  $('zero').style.transform = `scale(${t > 9.6 ? 1 + 0.05 * Math.sin(t * 9) : 1})`;
+  // 1 · corkboard close-up: notes, red circle, the verdict; then pull out to the room
+  const out = ease.inOutExpo(range(t, 7.45, 8.35));
+  $('room').style.transform = zoomTo(CORK, out) + ` rotate(${(1 - out) * (-1.2 + noise(t * 0.8, 4) * 0.6)}deg) scale(${1 + 0.03 * range(t, 8.3, 11.2)})`;
+  notes.forEach(({ d, pin, r }, i) => { const k = clamp(spring(t, C[1] - 0.15 + i * 0.07, { freq: 2.8, damp: 0.6 }), 0, 1.15);
+    d.style.transform = `rotate(${r + (1 - k) * 12}deg) scale(${k})`; pin.style.transform = `scale(${k})`; });
+  $('strings').style.opacity = range(t, C[1] + 0.4, C[1] + 0.7) * 0.9;
+  circ.style.strokeDashoffset = circLen * (1 - ease.inOutCubic(range(t, 5.75, 6.3)));
+  vis($('stampC'), t >= 6.67);
+  $('stampC').style.transform = `rotate(-4deg) scale(${tween(t, 6.67, 0.2, 2.6, 1, ease.outExpo)})`; $('stampC').style.opacity = range(t, 6.67, 6.72);
+  rows2.forEach((d, i) => { d.style.opacity = 0.5 + 0.3 * Math.sin(t * 5 - i * 0.7); });
+  $('spin').style.transform = `rotate(${t * 400}deg)`;
+  $('zero').style.transform = `scale(${t > 9.6 ? 1 + 0.06 * Math.sin(t * 9) : 1})`;
 
   // 3 · logo builds from flying pixels
-  assemble(cube3, t, C[3] + 0.05, 0.7);
+  assemble(cube3, t, C[2] + 0.05, 0.7);
   $('wm3').style.opacity = range(t, 11.7, 12.0); $('wm3').style.transform = `translateY(${tween(t, 11.7, 0.5, 40, 0)}px)`;
   rise(L.t3, t, 12.25, 0.45);
 
   // 4 · for brands: find, run, track (on the words)
-  $('h4').style.transform = `translateY(${tween(t, C[4] + 0.05, 0.5, 110, 0)}%)`;
+  $('h4').style.transform = `translateY(${tween(t, C[3] + 0.05, 0.5, 110, 0)}%)`;
   pop($('p4a'), t, 13.55); pop($('p4b'), t, 17.15); pop($('p4c'), t, 18.3);
   avatars.forEach((d, i) => { pop(d, t, 13.75 + i * 0.05);
     const pk = PICK.indexOf(i), on = pk >= 0 && t > 15.4 + pk * 0.35;
@@ -255,7 +279,7 @@ window.seek = t => {
   const cpt = chart.getPointAtLength(clen * cp); $('cdot4').setAttribute('cx', cpt.x); $('cdot4').setAttribute('cy', cpt.y);
 
   // 5 · for creators: deals, talks, grow
-  $('h5').style.transform = `translateY(${tween(t, C[5] + 0.05, 0.5, 110, 0)}%)`;
+  $('h5').style.transform = `translateY(${tween(t, C[4] + 0.05, 0.5, 110, 0)}%)`;
   pop($('p5a'), t, 20.7); pop($('p5b'), t, 22.0); pop($('p5c'), t, 23.05);
   deals.forEach((d, i) => { d.style.transform = `translateY(${tween(t, 20.85 + i * 0.12, 0.5, 300, 0)}px) rotate(${(i - 1) * 4}deg)`; d.style.opacity = range(t, 20.85 + i * 0.12, 20.95 + i * 0.12); });
   pop(ok5, t, 21.6, { damp: 0.45 });
