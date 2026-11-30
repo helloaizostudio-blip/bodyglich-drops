@@ -31,7 +31,8 @@ Lessons
 Formats tried (most recent last) - do not reuse the last 2
 1. flipped world + wish backfires (ep15, 24, 25)
 2. emotional flipped world (ep22, 23)
-3. countdown / desi family comedy, on-screen timer (ep26 "10 Seconds")
+3. countdown / desi family comedy, on-screen timer (ep26 "10 Seconds", posted 29 Nov)
+4. classroom dialogue skit, NO narrator, starts mid-scene, chalkboard visual gag, 'tag' CTA (ep27 "The Backbencher", 30 Nov) - chosen because the 29 Nov research showed 2-3 character skits that open on dialogue are what animated reels are winning with right now
 
 Ideas not tried yet: POV / first-person camera, "rate this" interactive, text-message story, fake documentary,
  mini-horror with comedy twist, "things nobody tells you" list, game-show format, reverse chronology, silent visual gag
