@@ -33,6 +33,7 @@ Formats tried (most recent last) - do not reuse the last 2
 2. emotional flipped world (ep22, 23)
 3. countdown / desi family comedy, on-screen timer (ep26 "10 Seconds", posted 29 Nov)
 4. classroom dialogue skit, NO narrator, starts mid-scene, chalkboard visual gag, 'tag' CTA (ep27 "The Backbencher", 30 Nov) - chosen because the 29 Nov research showed 2-3 character skits that open on dialogue are what animated reels are winning with right now
+5. long-form (82 s) emotional mystery with a twist: Zash suspects Dad of a "second family", follows him, finds he works a night-guard shift to pay coaching fees; comic first half, piano second half, "SEND THIS TO UR DAD" CTA (ep28 "2 AM", 1 Dec). Owner asked for a 1.5 min "very interesting story". Check whether the long length hurts watch % vs the 23-33 s episodes.
 
 Ideas not tried yet: POV / first-person camera, "rate this" interactive, text-message story, fake documentary,
  mini-horror with comedy twist, "things nobody tells you" list, game-show format, reverse chronology, silent visual gag
