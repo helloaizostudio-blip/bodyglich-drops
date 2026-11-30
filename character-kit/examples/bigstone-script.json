@@ -1,0 +1,38 @@
+{
+ "title": "The Biggest Kidney Stone Ever Removed",
+ "voice": "elevenlabs:TX3LPaxmHKxFdv7VOQHJ",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.12,
+ "music": "tension",
+ "sources": [
+  "Guinness World Records: largest kidney stone, 13.372 cm, and heaviest kidney stone, 800 g, removed from Canistus Coonge by surgeons at the Colombo Army Hospital, Sri Lanka, on 1 June 2023",
+  "Most kidney stones are a few millimetres across; small stones often pass on their own (NHS 'Kidney stones'; NIDDK)",
+  "Stones form when minerals in urine crystallise and build up in layers; not drinking enough water is a main risk factor (NHS; NIDDK)",
+  "A regulation size-5 soccer ball weighs 410-450 g (IFAB Laws of the Game)"
+ ],
+ "lines": [
+  {
+   "text": "Doctors pulled this out of one man's kidney. It weighed eight hundred grams, heavier than a soccer ball."
+  },
+  {
+   "text": "Most kidney stones are smaller than a pea."
+  },
+  {
+   "text": "But this one kept growing, layer by layer."
+  },
+  {
+   "text": "It was over thirteen centimeters long, about the length of your phone."
+  },
+  {
+   "text": "So surgeons had to cut it out, in one piece."
+  },
+  {
+   "text": "And here's the twist. It's an official world record, from Sri Lanka in twenty twenty-three."
+  },
+  {
+   "text": "How much water do you drink a day? Tell me below."
+  }
+ ]
+}
