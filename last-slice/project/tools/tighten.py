@@ -6,12 +6,13 @@ import numpy as np
 from scipy.io import wavfile
 
 P = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-F = 1.18                     # speed-up (atempo)
+import os
+F = float(os.environ.get('SPEED', '1.18'))   # speed-up (atempo)
 SR = 44100
 LEAD, TAIL = 0.15, 0.35
 DEFAULT_GAP = 0.16
-HOLDS = {'through.': 0.42, '1961.': 0.22, 'grandpa.': 0.28, 'away.': 0.22, 'elevator.': 0.3, 'hours.': 0.25, 'doors.': 0.18, 'week.': 0.32}
-BEFORE = {'oh': 0.5, 'not': 0.12}
+HOLDS = json.loads(os.environ['HOLDS']) if 'HOLDS' in os.environ else {'through.': 0.42, '1961.': 0.22, 'grandpa.': 0.28, 'away.': 0.22, 'elevator.': 0.3, 'hours.': 0.25, 'doors.': 0.18, 'week.': 0.32}
+BEFORE = json.loads(os.environ['BEFORE']) if 'BEFORE' in os.environ else {'oh': 0.5, 'not': 0.12}
 
 S = json.loads((P / 'script.json').read_text())
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(P / 'data/el_raw.mp3'), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
@@ -70,5 +71,5 @@ for i, ln in enumerate(S['lines']):
 (P / 'data/words.json').write_text(json.dumps(words, indent=1))
 (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur, 3), 'lines': lines}, indent=1))
 (P / 'data/words.txt').write_text('\n'.join(f"{w['s']:7.2f} {w['e']:7.2f}  L{w['line']:<2d} {w['w']}" for w in words))
-print(f'narration {dur:.2f} s (raw 58.64), {len(words)} words, {len(lines)} lines')
+print(f'narration {dur:.2f} s, {len(words)} words, {len(lines)} lines')
 for l in lines: print(f"{l['i']:2d} {l['start']:6.2f}-{l['end']:6.2f}  {l['text']}")
