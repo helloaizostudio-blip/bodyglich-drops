@@ -21,7 +21,13 @@ Numbers so far (Instagram, 26 Nov snapshot; avg watched / length)
 | 21 | Everyone's Playing | game-trend comedy, "huss" sound | trend sound | 49s | 1.6K | 22% |
 | 23 | Every Lie Makes You Old | flipped world, emotional mom | "In my world" | 39s | 1.9K | ? |
 | 24 | The Only Tall Guy | flipped world + wish | "In my world" | 33s | 2.7K (first post, no music) | ? |
-| 25 | The Only Topper | flipped world + wish (same template as 24) | "In my world" | 33s | ? | ? |
+| 25 | The Only Topper | flipped world + wish (same template as 24) | "In my world" | 33s | 1.6K, 10 shares | 15.5s avg |
+| 26 | 10 Seconds | countdown desi family | timer | 26s | 1.9K, 10 shares | 15.0s avg |
+| 27 | The Backbencher | classroom skit, no narrator | mid-dialogue | 23s | 1.8K, 0 shares | 13.3s avg |
+
+1 Dec metrics check (Buffer): shares are what separate hits from flops. Name On My Wrist = 642 shares -> 10.5K views;
+Tall Guy (27 Nov post) = 239 shares -> 2.7K; every comedy skit since = 0-10 shares and ~1.8K. Friendship / "send this to
+your friend" stories get shared; pure jokes do not. Lean on stories people send to a specific person.
 
 Lessons
 - Sequels of the hit did not work. Long videos (>60s) lose people. 30-40s is the sweet spot.
@@ -34,6 +40,7 @@ Formats tried (most recent last) - do not reuse the last 2
 3. countdown / desi family comedy, on-screen timer (ep26 "10 Seconds", posted 29 Nov)
 4. classroom dialogue skit, NO narrator, starts mid-scene, chalkboard visual gag, 'tag' CTA (ep27 "The Backbencher", 30 Nov) - chosen because the 29 Nov research showed 2-3 character skits that open on dialogue are what animated reels are winning with right now
 5. long-form (82 s) emotional mystery with a twist: Zash suspects Dad of a "second family", follows him, finds he works a night-guard shift to pay coaching fees; comic first half, piano second half, "SEND THIS TO UR DAD" CTA (ep28 "2 AM", 1 Dec). Owner asked for a 1.5 min "very interesting story". Check whether the long length hurts watch % vs the 23-33 s episodes.
+6. reverse-chronology friendship story with a DAY counter (Day 3,650 -> Day 1), comic hook, wholesome twist, "send this to the friend who owes you 20 rupees" CTA, 37 s (ep29 "20 Rupees", 2 Dec). Chosen because friendship + send-to-a-friend is our most-shared niche and the reverse timeline is a structure we never used.
 
 Ideas not tried yet: POV / first-person camera, "rate this" interactive, text-message story, fake documentary,
  mini-horror with comedy twist, "things nobody tells you" list, game-show format, reverse chronology, silent visual gag
