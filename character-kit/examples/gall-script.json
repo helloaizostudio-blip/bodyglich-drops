@@ -1,0 +1,34 @@
+{
+ "title": "23,530 Stones Inside One Woman",
+ "voice": "elevenlabs:TX3LPaxmHKxFdv7VOQHJ",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.12,
+ "music": "tension",
+ "sources": [
+  "Guinness World Records: most gallstones removed from a patient, 23,530, from an 85-year-old woman at Worthing Hospital, West Sussex, UK, 1987",
+  "The gallbladder is a small pouch under the liver that stores bile; gallstones form when substances in bile (mostly cholesterol) harden into stones (NHS 'Gallstones'; NIDDK)",
+  "Laparoscopic (keyhole) cholecystectomy removes the gallbladder through a few small cuts; you can lead a normal life without a gallbladder (NHS 'Gallbladder removal')"
+ ],
+ "lines": [
+  {
+   "text": "Doctors pulled twenty three thousand, five hundred and thirty stones out of one woman."
+  },
+  {
+   "text": "They were all packed inside her gallbladder, a tiny pouch under the liver."
+  },
+  {
+   "text": "Gallstones form when bile hardens into little pebbles."
+  },
+  {
+   "text": "Today, surgeons can take out the whole gallbladder through a few tiny cuts."
+  },
+  {
+   "text": "And here's the twist. You don't even need your gallbladder. Most people live normally without it."
+  },
+  {
+   "text": "Did you know that? Tell me below."
+  }
+ ]
+}
