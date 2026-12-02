@@ -12,7 +12,8 @@ import { BlinkController } from '../animation/BlinkController';
 import { IdleAnimator, zeroPose, type BodyPose } from '../animation/IdleAnimator';
 import { TalkAnimator } from '../animation/TalkAnimator';
 import { GestureAnimator } from '../animation/GestureAnimator';
-import type { GestureName } from '../animation/gestures';
+import { IDLE_GESTURES, type GestureName } from '../animation/gestures';
+import { rand } from '../utils/math';
 import { estimateSpeechSeconds, parseScript, scheduleCues, type TimedCue } from '../animation/Performer';
 import { Hearts } from './Hearts';
 import { fbm } from '../utils/math';
@@ -22,6 +23,27 @@ import { BrowserTTS } from '../audio/BrowserTTS';
 import { FaceTracker } from '../tracking/FaceTracker';
 import { settings, status, type Settings } from '../state/store';
 import { clamp, lerp } from '../utils/math';
+
+/** A soft dark blob on the floor that grounds her feet. */
+function makeBlobShadow(): THREE.Mesh {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  const grad = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(20,8,40,0.7)');
+  grad.addColorStop(0.55, 'rgba(20,8,40,0.3)');
+  grad.addColorStop(1, 'rgba(20,8,40,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false }),
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.scale.set(0.6, 0.6, 1);
+  mesh.renderOrder = -1;
+  return mesh;
+}
 
 /**
  * The real-time core. Owns the Three.js scene and runs a single
@@ -48,6 +70,8 @@ export class AvatarEngine {
   private lastAzimuth: number | null = null;
   private show: { cues: TimedCue[]; t: number; next: number; duration: number; restore: Settings['expression'] } | null = null;
   private mouthTrack: { levels: number[]; fps: number; t: number } | null = null;
+  private fidgetTimer = rand(6, 12);
+  private shadow = makeBlobShadow();
   private chibiAmount = 0;
   private chibiVelocity = 0;
   /** When true the engine only advances through {@link step} (offline reel rendering). */
@@ -81,6 +105,7 @@ export class AvatarEngine {
     this.stage.scene.add(this.lookTarget);
     this.stage.scene.add(this.sparkles.points);
     this.stage.scene.add(this.hearts.group);
+    this.stage.scene.add(this.shadow);
     this.gestures.onEvent = (type) => {
       if (type !== 'hearts') return;
       const origin = this.avatar?.getHandPosition?.('right', new THREE.Vector3()) ?? this.anchors?.head.clone() ?? new THREE.Vector3(0, 1.4, 0.2);
@@ -338,6 +363,19 @@ export class AvatarEngine {
     p.head.z += t.z + ho.z + em.z;
     p.bob += em.bob;
 
+    // --- idle life: now and then she does something small by herself -------
+    if (s.idleFidgets && !this.manual && !this.show && !this.gestures.playing && !lip.speaking && !track) {
+      this.fidgetTimer -= dt;
+      if (this.fidgetTimer <= 0 && IDLE_GESTURES.length) {
+        this.gestures.play(IDLE_GESTURES[Math.floor(Math.random() * IDLE_GESTURES.length)]);
+        this.fidgetTimer = rand(9, 22);
+      }
+    } else if (this.fidgetTimer < 4) {
+      this.fidgetTimer = rand(5, 10);
+    }
+    // a faint, drifting smile so a neutral face is never frozen
+    w.relaxed = Math.max(w.relaxed ?? 0, 0.07 + 0.06 * fbm(this.time * 0.18, 31));
+
     // --- gestures ----------------------------------------------------------
     const g = this.gestures.update(dt);
     if (g.active) {
@@ -420,6 +458,11 @@ export class AvatarEngine {
         this.cam.frame(s.cameraPreset);
         this.sparkles.points.position.copy(this.anchors.head);
       }
+      // soft contact shadow under her feet
+      const hipsPos = anchors.hips;
+      const size = Math.max(0.25, anchors.height * 0.42);
+      this.shadow.position.set(hipsPos.x, 0.003, hipsPos.z);
+      this.shadow.scale.set(size, size, 1);
       rig.setWind?.(this.wind);
       rig.setFace(w);
       rig.setGesture?.(g.active ? g : null);

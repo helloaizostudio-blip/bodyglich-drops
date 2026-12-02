@@ -257,7 +257,9 @@ export class VRMAvatar implements AvatarRig {
       const goal = g?.[side] ?? null;
       const relaxed = HAND_SHAPES.relaxed;
       if (!goal) {
-        this.setFingers(side, relaxed);
+        // relaxed fingers drift slightly instead of staying frozen
+        const t = this.time * 0.7 + (side === 'left' ? 0 : 1.7);
+        this.setFingers(side, relaxed.map((c, i) => c + Math.sin(t + i * 0.9) * 0.05));
         continue;
       }
       this.setFingers(side, goal.curl.map((c, i) => relaxed[i] + (c - relaxed[i]) * goal.weight));
@@ -557,7 +559,14 @@ export class VRMAvatar implements AvatarRig {
   private shape: BodyShape = { ...defaultShape };
   /** arm length relative to normal (shorter in chibi form) */
   private armK = 1;
-  private bustJoints: { settings: { stiffness: number }; base: number }[] | null = null;
+  private bustDetached = false;
+  private bustSwayAmount = 0.55;
+  private bustSway = 0;
+  private bustSwayVel = 0;
+  private chestPrev: THREE.Vector3 | null = null;
+  private chestVel = 0;
+  private lateralWind = 0;
+  private time = 0;
   private bustNodes: THREE.Object3D[] | null = null;
 
   /**
@@ -611,13 +620,26 @@ export class VRMAvatar implements AvatarRig {
       });
       return found;
     })();
-    const bust = h(sh.chest, 0.8, 1.25);
+    const bust = h(sh.chest, 0.8, 1.7);
     for (const n of this.bustNodes) n.scale.setScalar(bust);
     // Chest physics: the model's own spring bones, loosened as the chest gets larger so it moves naturally.
-    this.bustJoints ??= [...(this.vrm.springBoneManager?.joints ?? [])]
-      .filter((j) => /bust/i.test(j.bone.name))
-      .map((j) => ({ settings: j.settings, base: j.settings.stiffness }));
-    for (const j of this.bustJoints) j.settings.stiffness = j.base * (0.7 - 0.4 * Math.max(0, sh.chest));
+    // The model's own spring bones let the chest fold into the body when loosened. Take them out
+    // of that simulation once; update() sways them side to side instead.
+    if (!this.bustDetached) {
+      this.bustDetached = true;
+      const mgr = this.vrm.springBoneManager;
+      for (const j of [...(mgr?.joints ?? [])]) {
+        if (!/bust/i.test(j.bone.name)) continue;
+        mgr!.deleteJoint(j);
+      }
+      for (const n of this.bustNodes) {
+        n.userData.restQuat = n.quaternion.clone();
+        // The spring system switches off automatic matrix updates on its bones; turn them back on
+        // or our scale and sway would never reach the mesh.
+        n.traverse((o) => (o.matrixAutoUpdate = true));
+      }
+    }
+    this.bustSwayAmount = 0.55 + Math.max(0, sh.chest) * 0.9;
 
     for (const side of ['left', 'right'] as const) {
       raw(`${side}Shoulder`)?.scale.set(1 / shoulders, 1, 1);
@@ -1043,6 +1065,8 @@ export class VRMAvatar implements AvatarRig {
    * (≈ m/s² scale; 0 = calm). Works by biasing each joint's gravity.
    */
   setWind(wind: THREE.Vector3) {
+    this.root.getWorldQuaternion(this.q3);
+    this.lateralWind = this.v2.set(1, 0, 0).applyQuaternion(this.q3).dot(wind);
     for (const s of this.springs) {
       const g = s.joint.settings;
       this.v1.copy(s.dir).multiplyScalar(s.power).add(wind);
@@ -1059,8 +1083,46 @@ export class VRMAvatar implements AvatarRig {
   }
 
   update(dt: number) {
+    this.time += dt;
+    this.swayChest(dt);
     this.vrm.update(dt);
   }
+
+  /**
+   * Chest secondary motion, side to side only: a damped spring driven by how
+   * sharply her torso moves sideways (and by the wind when the view swings
+   * round her). It turns each side about its vertical axis, so it can never
+   * sink into the body.
+   */
+  private swayChest(dt: number) {
+    const nodes = this.bustNodes;
+    const chest = this.vrm.humanoid.getRawBoneNode('upperChest') ?? this.vrm.humanoid.getRawBoneNode('chest');
+    if (!nodes?.length || !chest || dt <= 0) return;
+    const pos = chest.getWorldPosition(this.v1);
+    // character-right axis in world space
+    this.root.getWorldQuaternion(this.q3);
+    const right = this.v2.set(1, 0, 0).applyQuaternion(this.q3);
+    let accel = 0;
+    if (this.chestPrev) {
+      const vel = (pos.dot(right) - this.chestPrev.dot(right)) / dt;
+      accel = (vel - this.chestVel) / dt;
+      this.chestVel = vel;
+    } else {
+      this.chestPrev = new THREE.Vector3();
+    }
+    this.chestPrev.copy(pos);
+    const drive = Math.max(-40, Math.min(40, accel)) * 0.02 + this.lateralWind * 1.4;
+    const h = Math.min(dt, 1 / 30);
+    this.bustSwayVel += (-this.bustSway * 140 - this.bustSwayVel * 9 - drive * 60) * h;
+    this.bustSway += this.bustSwayVel * h;
+    const angle = Math.max(-0.2, Math.min(0.2, this.bustSway)) * this.bustSwayAmount;
+    for (const n of nodes) {
+      const rest = n.userData.restQuat as THREE.Quaternion | undefined;
+      if (!rest) continue;
+      n.quaternion.copy(rest).multiply(this.q1.setFromAxisAngle(VRMAvatar.UP, angle));
+    }
+  }
+  private static readonly UP = new THREE.Vector3(0, 1, 0);
 
   getAnchors(): FramingAnchors {
     const pos = (n: VRMHumanBoneName, fallbackY: number) => {

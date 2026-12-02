@@ -13,6 +13,8 @@ export interface Settings {
   expressionIntensity: number;
   transitionSpeed: number;
   autoBlink: boolean;
+  /** small natural actions by herself (glances, touching her hair, a stretch) */
+  idleFidgets: boolean;
   idleMotion: boolean;
   idleIntensity: number;
   breathing: boolean;
@@ -55,6 +57,7 @@ export const defaultSettings: Settings = {
   expressionIntensity: 1,
   transitionSpeed: 6,
   autoBlink: true,
+  idleFidgets: true,
   idleMotion: true,
   idleIntensity: 1,
   breathing: true,

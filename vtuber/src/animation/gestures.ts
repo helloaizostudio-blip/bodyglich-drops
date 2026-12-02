@@ -57,6 +57,8 @@ export interface Gesture {
   events?: GestureEvent[];
   /** seconds to ease the arms in and out (default 0.45 / 0.6) */
   ease?: [number, number];
+  /** a small natural action she may do by herself while idle */
+  idle?: boolean;
 }
 
 const UP: Vec3 = [0, 1, 0];
@@ -279,6 +281,60 @@ export const GESTURES = define({
       { t: 3.5, head: [0, 0, 0.12], chest: [0, 0, 0.06], hips: [0, 0, -0.07], bob: 0.01, face: { happy: 0.8 } },
     ],
   },
+  glance: {
+    label: 'Glance away',
+    emoji: '👀',
+    duration: 2.8,
+    idle: true,
+    body: [
+      { t: 0.5, head: [0.02, 0.3, 0.05], chest: [0, 0.06, 0] },
+      { t: 1.5, head: [0.02, 0.3, 0.05], chest: [0, 0.06, 0] },
+      { t: 2.2, head: [0, 0, 0], face: { happy: 0.3 } },
+    ],
+  },
+  hairTouch: {
+    label: 'Touch hair',
+    emoji: '💇',
+    duration: 3.2,
+    idle: true,
+    ease: [0.6, 0.7],
+    right: [
+      { t: 0.7, anchor: 'head', pos: [0.115, -0.02, 0.07], fingers: [-0.35, 0.9, -0.1], palm: [-0.9, 0, -0.3], shape: 'relaxed' },
+      { t: 1.4, anchor: 'head', pos: [0.118, -0.07, 0.065], fingers: [-0.3, 0.9, -0.1], palm: [-0.9, 0, -0.3], shape: 'relaxed' },
+      { t: 2.1, anchor: 'head', pos: [0.115, -0.02, 0.07], fingers: [-0.35, 0.9, -0.1], palm: [-0.9, 0, -0.3], shape: 'relaxed' },
+    ],
+    body: [
+      { t: 0.7, head: [0.04, -0.08, -0.12] },
+      { t: 2.1, head: [0.04, -0.08, -0.12], face: { happy: 0.25 } },
+    ],
+  },
+  stretch: {
+    label: 'Stretch',
+    emoji: '🙆',
+    duration: 3.8,
+    idle: true,
+    ease: [0.8, 0.9],
+    ...both([
+      { t: 0.9, anchor: 'shoulder', pos: [0.05, 0.4, -0.02], fingers: [-0.2, 1, 0], palm: [0, 0.3, 1], shape: 'relaxed', elbow: [1, 0, -0.3] },
+      { t: 2.3, anchor: 'shoulder', pos: [0.04, 0.42, -0.04], fingers: [-0.2, 1, 0], palm: [0, 0.3, 1], shape: 'open', elbow: [1, 0, -0.3] },
+    ]),
+    body: [
+      { t: 0.9, head: [-0.14, 0, 0], chest: [-0.07, 0, 0], bob: 0.008, face: { blink: 1, aa: 0.25 } },
+      { t: 2.3, head: [-0.16, 0, 0.05], chest: [-0.08, 0, 0], bob: 0.012, face: { blink: 1, aa: 0.3 } },
+      { t: 3.1, head: [0, 0, 0], face: { happy: 0.35 } },
+    ],
+  },
+  lookDown: {
+    label: 'Shy look',
+    emoji: '☺️',
+    duration: 2.8,
+    idle: true,
+    body: [
+      { t: 0.6, head: [0.2, -0.1, 0.06], face: { happy: 0.3 } },
+      { t: 1.5, head: [0.2, -0.1, 0.06], face: { happy: 0.4 } },
+      { t: 2.2, head: [-0.02, 0, 0], face: { happy: 0.3 } },
+    ],
+  },
   nod: {
     label: 'Nod',
     emoji: '🙂',
@@ -325,6 +381,8 @@ export const GESTURES = define({
 
 export type GestureName = keyof typeof GESTURES;
 export const GESTURE_NAMES = Object.keys(GESTURES) as GestureName[];
+/** Gestures she may play by herself while idle. */
+export const IDLE_GESTURES = GESTURE_NAMES.filter((n) => (GESTURES[n] as Gesture).idle);
 
 /** Finger curl in radians per shape: [thumb, index, middle, ring, little]. */
 export const HAND_SHAPES: Record<HandShape, [number, number, number, number, number]> = {
