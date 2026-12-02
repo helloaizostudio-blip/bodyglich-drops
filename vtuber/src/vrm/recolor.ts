@@ -25,11 +25,21 @@ export interface Look {
   /** wardrobe: garments painted onto her body ('original' = the model's own) */
   paintTop: TopStyle;
   paintLegs: LegStyle;
+  /** colours of the painted top, painted legwear and skirt ('' = a default that stands out from her skin) */
+  paintTopColor: string;
+  paintLegsColor: string;
+  skirtColor: string;
   /** a skirt worn over her legs (a real mesh, generated to fit her waist) */
   skirt: SkirtStyle;
+  /** an oversized hoodie worn over everything (generated meshes on her torso and arms) */
+  hoodie: boolean;
+  hoodieColor: string;
   /** body and face proportions; every value is -1..1 with 0 = the model's own shape */
   shape: BodyShape;
 }
+
+/** Defaults chosen to read clearly against skin and a pale backdrop. */
+export const WARDROBE_DEFAULTS = { top: '#e85a94', legs: '#26262e', skirt: '#2c3558', hoodie: '#8f7ad6' };
 
 export type SkirtStyle = 'none' | 'mini' | 'pleated' | 'long';
 
@@ -52,7 +62,7 @@ export interface BodyShape {
 
 export const defaultShape: BodyShape = { height: 0, head: 0, shoulders: 0, chest: 0, hips: 0, legs: 0, limbs: 0, eyes: 0, eyeGap: 0, cheeks: 0, chin: 0, faceWidth: 0, soft: 0 };
 
-export const defaultLook: Look = { hair: '', eyes: '', top: '', bottom: '', shoes: '', skin: '', headphones: false, buns: false, choker: false, metallic: false, chibi: false, wearCardigan: true, wearShorts: true, wearShoes: true, paintTop: 'original', paintLegs: 'original', skirt: 'none', shape: { ...defaultShape } };
+export const defaultLook: Look = { hair: '', eyes: '', top: '', bottom: '', shoes: '', skin: '', headphones: false, buns: false, choker: false, metallic: false, chibi: false, wearCardigan: true, wearShorts: true, wearShoes: true, paintTop: 'original', paintLegs: 'original', paintTopColor: '', paintLegsColor: '', skirtColor: '', skirt: 'none', hoodie: false, hoodieColor: '', shape: { ...defaultShape } };
 /** The look a fresh install starts with: pale blue bob with buns, blue eyes, white outfit, headphones. */
 export const initialLook: Look = { ...defaultLook, hair: '#8cc3e6', eyes: '#3d86d8', top: '#f6f6fb', bottom: '#eceaf4', headphones: true, buns: true };
 export type LookPart = 'hair' | 'eyes' | 'top' | 'bottom' | 'shoes' | 'skin';

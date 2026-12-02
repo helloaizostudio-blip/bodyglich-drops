@@ -101,7 +101,10 @@ export function buildBodyPaintMap(geometries: THREE.BufferGeometry[], size = 102
 }
 
 /** Inside-ness in metres → 0..1 coverage with a soft 4 mm edge. */
-const cover = (d: number) => Math.min(1, Math.max(0, d / 0.004 + 0.5));
+const cover = (d: number) => Math.min(1, Math.max(0, d / 0.007 + 0.5));
+
+/** A darker band right at a garment's edge (a hem line), so pale clothes still read against skin. */
+const trim = (coverage: number) => (coverage < 0.999 ? 0.62 : 1);
 
 /** How much of a body point the chosen top covers (0..1). `d` > 0 means inside. */
 function topCoverage(style: TopStyle, L: BodyLandmarks, x: number, y: number, z: number): number {
@@ -239,16 +242,18 @@ export function paintBody(image: CanvasImageSource & { width: number; height: nu
       b = skin[2];
       const { garment, briefs } = legCoverage(opts.legs, L, x, y);
       const c = Math.max(garment, briefs);
-      r += (legRgb[0] - r) * c;
-      g += (legRgb[1] - g) * c;
-      b += (legRgb[2] - b) * c;
+      const k = trim(c);
+      r += (legRgb[0] * k - r) * c;
+      g += (legRgb[1] * k - g) * c;
+      b += (legRgb[2] * k - b) * c;
       cloth = c;
     }
     if (repaintTop && y < L.neckY + 0.06) {
       const c = topCoverage(opts.top, L, x, y, z);
-      r += (topRgb[0] - r) * c;
-      g += (topRgb[1] - g) * c;
-      b += (topRgb[2] - b) * c;
+      const k = trim(c);
+      r += (topRgb[0] * k - r) * c;
+      g += (topRgb[1] * k - g) * c;
+      b += (topRgb[2] * k - b) * c;
       cloth = Math.max(cloth, c);
     }
     d[o] = r;

@@ -6,9 +6,9 @@ import type { GestureFrame, HandGoal } from '../animation/GestureAnimator';
 import { HAND_SHAPES, type Anchor, type Vec3 } from '../animation/gestures';
 import type { ModelInfo } from '../state/store';
 import { VISEMES, VRM_EMOTION_PRESETS } from '../expressions/presets';
-import { ORIGINAL_HAIR, PART_PATTERNS, defaultShape, recolorImage, textureFrom, type BodyShape, type Look, type LookPart } from './recolor';
+import { ORIGINAL_HAIR, PART_PATTERNS, WARDROBE_DEFAULTS, defaultShape, recolorImage, textureFrom, type BodyShape, type Look, type LookPart } from './recolor';
 import { buildBodyPaintMap, paintBody, type BodyLandmarks, type BodyPaintMap } from './wardrobe';
-import { buildBuns, buildSkirt, buildChoker, buildHeadphones, bunMaterial, disposeGroup, metalMatcap, type HeadShape } from './accessories';
+import { buildBuns, buildHoodie, buildSkirt, buildChoker, buildHeadphones, bunMaterial, disposeGroup, metalMatcap, type HeadShape } from './accessories';
 
 const WANTED = [...VRM_EMOTION_PRESETS, ...VISEMES, 'blink', 'blinkLeft', 'blinkRight'];
 const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'] as const;
@@ -298,8 +298,8 @@ export class VRMAvatar implements AvatarRig {
     this.root.getWorldQuaternion(this.qChar);
     if (this.flip < 0) this.qChar.multiply(VRMAvatar.Y_PI);
     const s = this.scale * this.root.getWorldScale(this.v1).y;
-    const l1 = arm.l1 * s / this.scale;
-    const l2 = arm.l2 * s / this.scale;
+    const l1 = (arm.l1 * s * this.armK) / this.scale;
+    const l2 = (arm.l2 * s * this.armK) / this.scale;
 
     const S = arm.upper.getWorldPosition(this.vS);
     // Target wrist position (blend of two anchored offsets).
@@ -403,7 +403,7 @@ export class VRMAvatar implements AvatarRig {
   /** Put pieces on or off and repaint the body texture with the chosen painted garments. */
   private applyWardrobe(look: Look) {
     if (!this.lookMats) return;
-    const worn: Partial<Record<LookPart, boolean>> = { top: look.wearCardigan, bottom: look.wearShorts, shoes: look.wearShoes };
+    const worn: Partial<Record<LookPart, boolean>> = { top: look.wearCardigan && !look.hoodie, bottom: look.wearShorts, shoes: look.wearShoes };
     for (const e of this.lookMats) if (e.part in worn) e.mat.visible = worn[e.part] !== false;
 
     const body = this.lookMats.filter((e) => e.part === 'skin' && /body/i.test(e.mat.name));
@@ -414,8 +414,8 @@ export class VRMAvatar implements AvatarRig {
       const source = body[0].map;
       const image = source?.image as (CanvasImageSource & { width: number; height: number }) | undefined;
       if (source && image?.width) {
-        const topColor = look.top || '#f4f4f8';
-        const legColor = look.bottom || '#24242c';
+        const topColor = look.paintTopColor || WARDROBE_DEFAULTS.top;
+        const legColor = look.paintLegsColor || WARDROBE_DEFAULTS.legs;
         const key = `${look.paintTop}|${look.paintLegs}|${topColor}|${legColor}`;
         painted = this.bodyTextures.get(key);
         if (!painted) {
@@ -555,6 +555,9 @@ export class VRMAvatar implements AvatarRig {
   }
 
   private shape: BodyShape = { ...defaultShape };
+  /** arm length relative to normal (shorter in chibi form) */
+  private armK = 1;
+  private bustJoints: { settings: { stiffness: number }; base: number }[] | null = null;
   private bustNodes: THREE.Object3D[] | null = null;
 
   /**
@@ -577,11 +580,16 @@ export class VRMAvatar implements AvatarRig {
     this.faceUniforms.uFaceA.value.set(0.4 * kc + 0.35 * sh.eyes, 0.002 * kc + 0.006 * sh.eyeGap, -0.007 * kc, kc + sh.cheeks * 1.2);
     this.faceUniforms.uFaceB.value.set(0.32 * kc - 0.3 * sh.chin, 0.07 * sh.faceWidth, 0, 0);
 
-    const body = mix(0.5) * h(sh.height, 0.82, 1.15);
+    const body = mix(0.56) * h(sh.height, 0.82, 1.15);
+    // Chibi legs are short but keep their shape (not squashed flat).
     const legY = mix(0.5) * h(sh.legs, 0.85, 1.18);
     const limb = h(sh.limbs, 0.82, 1.28);
-    const legXZ = mix(1.3) * limb;
-    this.headK = mix(2.6) * h(sh.head, 0.85, 1.3);
+    const legXZ = mix(0.82) * limb;
+    this.headK = mix(2.3) * h(sh.head, 0.85, 1.3);
+    // Chibi arms are short and a little chubby; IK uses the same factor so hands still land.
+    this.armK = mix(0.66);
+    const armThick = mix(1.12) * limb;
+    const handSize = mix(1.08);
     this.root.scale.setScalar(body);
     // a touch wider than tall for a rounder chibi head
     raw('head')?.scale.set(this.headK * mix(1.05), this.headK * mix(0.98), this.headK);
@@ -605,14 +613,31 @@ export class VRMAvatar implements AvatarRig {
     })();
     const bust = h(sh.chest, 0.8, 1.25);
     for (const n of this.bustNodes) n.scale.setScalar(bust);
+    // Chest physics: the model's own spring bones, loosened as the chest gets larger so it moves naturally.
+    this.bustJoints ??= [...(this.vrm.springBoneManager?.joints ?? [])]
+      .filter((j) => /bust/i.test(j.bone.name))
+      .map((j) => ({ settings: j.settings, base: j.settings.stiffness }));
+    for (const j of this.bustJoints) j.settings.stiffness = j.base * (0.7 - 0.4 * Math.max(0, sh.chest));
 
     for (const side of ['left', 'right'] as const) {
       raw(`${side}Shoulder`)?.scale.set(1 / shoulders, 1, 1);
       raw(`${side}UpperLeg`)?.scale.set(legXZ, legY, legXZ);
       // undo most of the squash on the feet so they stay shoe-shaped
-      raw(`${side}Foot`)?.scale.set(mix(1.15) / legXZ, mix(0.8) / legY, mix(1.15) / legXZ);
-      raw(`${side}UpperArm`)?.scale.set(1, mix(1.25) * limb, mix(1.25) * limb);
-      raw(`${side}Hand`)?.scale.setScalar(mix(1.3) / Math.sqrt(limb));
+      raw(`${side}Foot`)?.scale.set(mix(1.12) / legXZ, mix(0.9) / legY, mix(1.12) / legXZ);
+      // Arms: scale along the bone for length and across it for thickness; the hand undoes both.
+      const upper = raw(`${side}UpperArm`);
+      const lower = raw(`${side}LowerArm`);
+      if (upper && lower) {
+        const p = lower.position;
+        const axis = Math.abs(p.x) >= Math.abs(p.y) && Math.abs(p.x) >= Math.abs(p.z) ? 'x' : Math.abs(p.y) >= Math.abs(p.z) ? 'y' : 'z';
+        upper.scale.set(armThick, armThick, armThick);
+        upper.scale[axis] = this.armK;
+        const hand = raw(`${side}Hand`);
+        if (hand) {
+          hand.scale.setScalar(handSize / armThick);
+          hand.scale[axis] = handSize / this.armK;
+        }
+      }
     }
     // Leg length changes where her feet are: move the figure so they stay on the floor.
     this.root.position.y = -this.legLength * (1 - legY) * body;
@@ -645,12 +670,113 @@ export class VRMAvatar implements AvatarRig {
     }
   }
 
+  // --- hoodie -----------------------------------------------------------------
+  private hoodie: THREE.Object3D[] = [];
+  private hoodieKey = '';
+
+  /** Her girth at the waist and at the widest point of the hips, from the body mesh (model space). */
+  private measureGirth() {
+    const L = this.landmarks;
+    if (!L) return null;
+    const waistY = L.hipsY + 0.075;
+    let rx = 0;
+    let zMin = Infinity;
+    let zMax = -Infinity;
+    let hipRx = 0;
+    let hipZMin = Infinity;
+    let hipZMax = -Infinity;
+    for (const e of this.lookMats ?? []) {
+      if (e.part !== 'skin' || !/body/i.test(e.mat.name)) continue;
+      this.root.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        if (!mats.includes(e.mat)) return;
+        const P = mesh.geometry.attributes.position as THREE.BufferAttribute;
+        for (let i = 0; i < P.count; i++) {
+          const y = P.getY(i);
+          const x = Math.abs(P.getX(i));
+          if (x > L.shoulderX + 0.08) continue;
+          if (y < waistY && y > L.legTopY - 0.02) {
+            hipRx = Math.max(hipRx, x);
+            hipZMin = Math.min(hipZMin, P.getZ(i));
+            hipZMax = Math.max(hipZMax, P.getZ(i));
+          }
+          if (Math.abs(y - waistY) > 0.02) continue;
+          rx = Math.max(rx, x);
+          zMin = Math.min(zMin, P.getZ(i));
+          zMax = Math.max(zMax, P.getZ(i));
+        }
+      });
+    }
+    if (!rx || !isFinite(zMin)) return null;
+    return {
+      waistY,
+      rx,
+      rz: (zMax - zMin) / 2,
+      cz: (zMax + zMin) / 2,
+      hipRx: Math.max(hipRx, rx),
+      hipRz: Math.max((hipZMax - hipZMin) / 2, (zMax - zMin) / 2),
+    };
+  }
+
+  private applyHoodie(look: Look) {
+    const color = look.hoodieColor || WARDROBE_DEFAULTS.hoodie;
+    const key = look.hoodie ? color : '';
+    if (key === this.hoodieKey) return;
+    this.hoodieKey = key;
+    for (const o of this.hoodie) disposeGroup(o);
+    this.hoodie = [];
+    const L = this.landmarks;
+    const girth = this.measureGirth();
+    const raw = (n: VRMHumanBoneName) => this.vrm.humanoid.getRawBoneNode(n);
+    const spine = raw('spine');
+    const chest = raw('upperChest') ?? raw('chest');
+    if (!key || !L || !girth || !spine || !chest) return;
+    // Heights relative to the spine bone, from the rest skeleton.
+    const spineY = L.hipsY + spine.position.y;
+    const spineZ = (raw('hips')?.position.z ?? 0) + spine.position.z;
+    const dirs = (child: 'LowerArm' | 'Hand') =>
+      Object.fromEntries((['left', 'right'] as const).map((side) => [side, (raw(`${side}${child}`)?.position ?? new THREE.Vector3(side === 'left' ? 0.2 : -0.2, 0, 0)).clone()])) as Record<
+        'left' | 'right',
+        THREE.Vector3
+      >;
+    // Neck base in the chest bone's frame.
+    const neckBone = raw('neck');
+    const neck = neckBone && neckBone.parent === chest ? neckBone.position.clone() : new THREE.Vector3(0, L.neckY - (L.chestY ?? L.neckY - 0.1), 0);
+    const parts = buildHoodie(
+      {
+        bottom: L.legTopY - 0.07 - spineY,
+        top: L.neckY + 0.012 - spineY,
+        rx: girth.hipRx,
+        rz: girth.hipRz,
+        cz: girth.cz - spineZ,
+        shoulderX: L.shoulderX,
+        front: this.flip,
+        upperArm: dirs('LowerArm'),
+        lowerArm: dirs('Hand'),
+        neck,
+      },
+      color,
+    );
+    spine.add(parts.torso);
+    chest.add(parts.hood);
+    this.hoodie.push(parts.torso, parts.hood);
+    for (const [name, group] of Object.entries(parts.arms)) {
+      const bone = raw(name as VRMHumanBoneName);
+      if (!bone) continue;
+      bone.add(group);
+      this.hoodie.push(group);
+    }
+  }
+
   // --- skirt ------------------------------------------------------------------
   private skirt: THREE.Mesh | null = null;
   private skirtKey = '';
 
   private applySkirt(look: Look) {
-    const key = look.skirt === 'none' ? '' : `${look.skirt}|${look.bottom || '#2b2b36'}`;
+    const skirtColor = look.skirtColor || WARDROBE_DEFAULTS.skirt;
+    const key = look.skirt === 'none' ? '' : `${look.skirt}|${skirtColor}`;
     if (key === this.skirtKey) return;
     this.skirtKey = key;
     if (this.skirt) {
@@ -702,7 +828,7 @@ export class VRMAvatar implements AvatarRig {
         hipRz: Math.max((hipZMax - hipZMin) / 2, (zMax - zMin) / 2),
         legTopY: L.legTopY,
         kneeY: L.kneeY,
-      }, look.bottom || '#2b2b36');
+      }, skirtColor);
     // Built in model space at rest; hang it from the hips so it follows her.
     this.root.add(skirt);
     this.root.updateMatrixWorld(true);
@@ -888,6 +1014,7 @@ export class VRMAvatar implements AvatarRig {
     }
     this.applyWardrobe(look);
     this.applySkirt(look);
+    this.applyHoodie(look);
     this.shape = { ...defaultShape, ...look.shape };
     this.applyShape();
     this.applySoftness(Math.min(1, Math.max(0, this.shape.soft)));
@@ -958,6 +1085,7 @@ export class VRMAvatar implements AvatarRig {
     }
     if (this.headphones) disposeGroup(this.headphones);
     if (this.buns) disposeGroup(this.buns);
+    for (const o of this.hoodie) disposeGroup(o);
     if (this.choker) disposeGroup(this.choker);
     this.root.removeFromParent();
     VRMUtils.deepDispose(this.root);

@@ -5,7 +5,7 @@ import { useStore } from '../../state/createStore';
 import { withEngine } from '../../hooks/engine';
 import { describeError } from '../../utils/errors';
 import { loadModelUrl, loadUserModel, resetToPlaceholder, SAMPLE_VRM_URL } from '../../vrm/modelLibrary';
-import { defaultLook, defaultShape, initialLook, type BodyShape, type Look, type LookPart, type SkirtStyle } from '../../vrm/recolor';
+import { defaultLook, defaultShape, initialLook, type BodyShape, type Look, type LookPart, type SkirtStyle, WARDROBE_DEFAULTS } from '../../vrm/recolor';
 import type { LegStyle, TopStyle } from '../../vrm/wardrobe';
 
 /** part, label, colour shown in the picker while the part is still original */
@@ -25,19 +25,20 @@ const LOOK_PRESETS: { name: string; look: Partial<Look>; bg?: string; room?: boo
   { name: 'Blue idol', look: initialLook, bg: '#d98fae' },
   {
     name: 'Silver suit',
-    look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'halter', paintLegs: 'leggings', top: '#aeb6c6', bottom: '#a7afc0', shoes: '#dfe3ea', metallic: true },
+    look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'halter', paintLegs: 'leggings', paintTopColor: '#aeb6c6', paintLegsColor: '#a7afc0', shoes: '#dfe3ea', metallic: true },
     room: true,
   },
-  { name: 'Sporty', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'tank', paintLegs: 'shorts', top: '#f29bc1', bottom: '#3b4a7a', shoes: '#f3f3f6' }, room: true },
-  { name: 'Crop & thigh-highs', look: { ...BLUE, wearCardigan: false, paintTop: 'crop', paintLegs: 'thighhighs', top: '#f4f4f8', bottom: '#22222a' }, room: true },
+  { name: 'Sporty', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'tank', paintLegs: 'shorts', paintTopColor: '#f06aa0', paintLegsColor: '#3b4a7a', shoes: '#f3f3f6' }, room: true },
+  { name: 'Crop & thigh-highs', look: { ...BLUE, wearCardigan: false, paintTop: 'crop', paintLegs: 'thighhighs', paintTopColor: '#ffffff', paintLegsColor: '#22222a' }, room: true },
   { name: 'Camisole', look: { ...BLUE, wearCardigan: false }, room: true },
-  { name: 'Sundress', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'tank', paintLegs: 'bare', skirt: 'long', top: '#f7c6d9', bottom: '#f7c6d9', shoes: '#f3f3f6' }, room: true },
+  { name: 'Sundress', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'tank', paintLegs: 'bare', skirt: 'long', paintTopColor: '#ef7fae', paintLegsColor: '#ef7fae', skirtColor: '#ef7fae', shoes: '#f3f3f6' }, room: true },
   {
     name: 'Preppy',
-    look: { ...BLUE, wearShorts: false, paintLegs: 'thighhighs', skirt: 'pleated', top: '#f4f4f8', bottom: '#2c3558', shoes: '#2a2a33' },
+    look: { ...BLUE, wearShorts: false, paintLegs: 'thighhighs', skirt: 'pleated', top: '#f4f4f8', paintLegsColor: '#2c3558', skirtColor: '#2c3558', shoes: '#2a2a33' },
     room: true,
   },
-  { name: 'Party dress', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'halter', paintLegs: 'bare', skirt: 'mini', top: '#1b1b21', bottom: '#1b1b21', shoes: '#1b1b21' }, room: true },
+  { name: 'Cosy hoodie', look: { ...BLUE, hoodie: true, hoodieColor: '#8f7ad6', paintLegs: 'thighhighs', paintLegsColor: '#f4f4f8' }, room: true },
+  { name: 'Party dress', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'halter', paintLegs: 'bare', skirt: 'mini', paintTopColor: '#1b1b21', paintLegsColor: '#1b1b21', skirtColor: '#1b1b21', shoes: '#1b1b21' }, room: true },
   { name: 'Streetwear', look: { ...BLUE, top: '#121216', bottom: '#101014', shoes: '#f3f3f6' }, room: true },
   { name: 'Blue-eyed brunette', look: { hair: '#6b4630', eyes: '#3f8fe0' } },
   { name: 'Blonde', look: { hair: '#e8c477', eyes: '#3fa6d9', top: '#cfe3f7' } },
@@ -64,7 +65,7 @@ const SHAPE_SLIDERS: [keyof BodyShape, string][] = [
 
 let lookTimer = 0;
 /** Colour pickers fire continuously while dragging; repainting textures on every event would stutter. */
-function setLookSoon(part: LookPart, value: string) {
+function setLookSoon(part: LookPart | 'paintTopColor' | 'paintLegsColor' | 'skirtColor' | 'hoodieColor', value: string) {
   window.clearTimeout(lookTimer);
   lookTimer = window.setTimeout(() => settings.set({ look: { ...settings.get().look, [part]: value } }), 120);
 }
@@ -213,12 +214,18 @@ export function CharacterPanel() {
 
       {model?.kind === 'vrm' && (
         <Card title="Wardrobe">
-          <p className="hint">Take pieces off, or swap the garments painted on her body. Colours come from Top and Bottoms above.</p>
+          <p className="hint">Take pieces off, swap the garments painted on her body, or add a skirt or hoodie. Each has its own colour here.</p>
           <Switch label="Cardigan" checked={look.wearCardigan} onChange={(v) => settings.set({ look: { ...look, wearCardigan: v } })} />
           <Switch label="Shorts" checked={look.wearShorts} onChange={(v) => settings.set({ look: { ...look, wearShorts: v } })} />
           <Switch label="Shoes" checked={look.wearShoes} onChange={(v) => settings.set({ look: { ...look, wearShoes: v } })} />
           <div className="row">
+            <span className="grow">Oversized hoodie</span>
+            <input type="color" value={look.hoodieColor || WARDROBE_DEFAULTS.hoodie} onChange={(e) => setLookSoon('hoodieColor', e.target.value)} aria-label="Hoodie colour" />
+          </div>
+          <Switch label="Wear hoodie" checked={look.hoodie} onChange={(v) => settings.set({ look: { ...look, hoodie: v } })} />
+          <div className="row">
             <span className="grow">Top</span>
+            <input type="color" value={look.paintTopColor || WARDROBE_DEFAULTS.top} onChange={(e) => setLookSoon('paintTopColor', e.target.value)} aria-label="Top colour" />
             <select value={look.paintTop} onChange={(e) => settings.set({ look: { ...look, paintTop: e.target.value as TopStyle } })} aria-label="Top style">
               <option value="original">Camisole (original)</option>
               <option value="tank">Tank top</option>
@@ -229,6 +236,7 @@ export function CharacterPanel() {
           </div>
           <div className="row">
             <span className="grow">Skirt</span>
+            <input type="color" value={look.skirtColor || WARDROBE_DEFAULTS.skirt} onChange={(e) => setLookSoon('skirtColor', e.target.value)} aria-label="Skirt colour" />
             <select value={look.skirt} onChange={(e) => settings.set({ look: { ...look, skirt: e.target.value as SkirtStyle } })} aria-label="Skirt style">
               <option value="none">None</option>
               <option value="mini">Mini skirt</option>
@@ -238,6 +246,7 @@ export function CharacterPanel() {
           </div>
           <div className="row">
             <span className="grow">Legs</span>
+            <input type="color" value={look.paintLegsColor || WARDROBE_DEFAULTS.legs} onChange={(e) => setLookSoon('paintLegsColor', e.target.value)} aria-label="Legwear colour" />
             <select value={look.paintLegs} onChange={(e) => settings.set({ look: { ...look, paintLegs: e.target.value as LegStyle } })} aria-label="Leg style">
               <option value="original">Tights (original)</option>
               <option value="bare">Bare legs</option>
@@ -258,6 +267,17 @@ export function CharacterPanel() {
             </button>
           }
         >
+          <div className="tags">
+            <button
+              className="btn sm"
+              onClick={() => settings.set({ look: { ...look, shape: { ...defaultShape, head: -0.55, eyes: -0.6, chin: 0.5, faceWidth: -0.35, legs: 0.35, shoulders: 0.2, soft: 0.85 } } })}
+            >
+              More realistic
+            </button>
+            <button className="btn sm" onClick={() => settings.set({ look: { ...look, shape: { ...defaultShape, head: 0.5, eyes: 0.5, cheeks: 0.5, legs: -0.3 } } })}>
+              More anime
+            </button>
+          </div>
           {SHAPE_SLIDERS.map(([key, label]) => (
             <Slider
               key={key}
