@@ -16,7 +16,8 @@
  * Options: --framing face|bust|upper|full (bust)  --fps 30  --width 1080
  *          --height 1920  --lead 0.4  --tail 0.9  --title "text"
  *          --url http://localhost:5173  --model /models/aiko.vrm
- *          --no-glow  --no-sparkles
+ *          --no-glow  --no-sparkles  --background gradient|room|solid|green
+ *          --seconds 10 (exact length)  --look '{"hoodie":true}' (appearance overrides)
  */
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -101,6 +102,9 @@ try {
       showMicStatus: false,
       streamTitle: typeof args.title === 'string' ? args.title : '',
       expression: 'neutral',
+      idleFidgets: false,
+      ...(typeof args.background === 'string' ? { background: args.background } : {}),
+      ...(typeof args.look === 'string' ? { look: JSON.parse(args.look) } : {}),
     },
   );
   const model = typeof args.model === 'string' ? `&model=${encodeURIComponent(args.model)}` : '';
@@ -122,7 +126,7 @@ try {
     { script, track, lead, fps },
   );
   if (info.unknown.length) console.warn('Unknown tags ignored:', info.unknown.join(', '));
-  const seconds = Math.max(info.duration, track ? lead + track.seconds : 0) + tail;
+  const seconds = args.seconds ? Number(args.seconds) : Math.max(info.duration, track ? lead + track.seconds : 0) + tail;
   const total = Math.round(seconds * fps);
   console.log(`Rendering ${total} frames (${seconds.toFixed(1)} s)…`);
   for (let f = 0; f < total; f++) {
