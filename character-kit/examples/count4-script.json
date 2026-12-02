@@ -1,0 +1,35 @@
+{
+ "title": "4 Insane Things Your Body Is Doing Right Now",
+ "voice": "elevenlabs:TX3LPaxmHKxFdv7VOQHJ",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.12,
+ "music": "tension",
+ "sources": [
+  "Heart: about 100,000 beats a day (American Heart Association)",
+  "Kidneys: filter about 150 quarts (~140 litres) of blood a day (NIDDK, 'Your Kidneys & How They Work')",
+  "Breathing: adults breathe about 12-20 times a minute, i.e. roughly 17,000-29,000 breaths a day (American Lung Association; Cleveland Clinic vital signs)",
+  "Bone marrow makes about 2 million red blood cells every second (Cleveland Clinic, 'Red Blood Cells')"
+ ],
+ "lines": [
+  {
+   "text": "Right now, your body is doing four insane things."
+  },
+  {
+   "text": "Four. Your heart beats about a hundred thousand times a day."
+  },
+  {
+   "text": "Three. Your kidneys clean about a hundred and forty liters of blood."
+  },
+  {
+   "text": "Two. You breathe over twenty thousand times."
+  },
+  {
+   "text": "And one. Your bone marrow makes two million new blood cells, every second."
+  },
+  {
+   "text": "Did you know that one? Yes or no. Part two tomorrow, because right now..."
+  }
+ ]
+}
