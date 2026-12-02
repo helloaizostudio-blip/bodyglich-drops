@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
-import { Card, Seg, Switch } from '../ui';
+import { Card, Seg, Slider, Switch } from '../ui';
 import { settings, status, toast } from '../../state/store';
 import { useStore } from '../../state/createStore';
 import { withEngine } from '../../hooks/engine';
 import { describeError } from '../../utils/errors';
 import { loadModelUrl, loadUserModel, resetToPlaceholder, SAMPLE_VRM_URL } from '../../vrm/modelLibrary';
-import { defaultLook, initialLook, type Look, type LookPart } from '../../vrm/recolor';
+import { defaultLook, defaultShape, initialLook, type BodyShape, type Look, type LookPart, type SkirtStyle } from '../../vrm/recolor';
 import type { LegStyle, TopStyle } from '../../vrm/wardrobe';
 
 /** part, label, colour shown in the picker while the part is still original */
@@ -31,12 +31,35 @@ const LOOK_PRESETS: { name: string; look: Partial<Look>; bg?: string; room?: boo
   { name: 'Sporty', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'tank', paintLegs: 'shorts', top: '#f29bc1', bottom: '#3b4a7a', shoes: '#f3f3f6' }, room: true },
   { name: 'Crop & thigh-highs', look: { ...BLUE, wearCardigan: false, paintTop: 'crop', paintLegs: 'thighhighs', top: '#f4f4f8', bottom: '#22222a' }, room: true },
   { name: 'Camisole', look: { ...BLUE, wearCardigan: false }, room: true },
+  { name: 'Sundress', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'tank', paintLegs: 'bare', skirt: 'long', top: '#f7c6d9', bottom: '#f7c6d9', shoes: '#f3f3f6' }, room: true },
+  {
+    name: 'Preppy',
+    look: { ...BLUE, wearShorts: false, paintLegs: 'thighhighs', skirt: 'pleated', top: '#f4f4f8', bottom: '#2c3558', shoes: '#2a2a33' },
+    room: true,
+  },
+  { name: 'Party dress', look: { ...BLUE, wearCardigan: false, wearShorts: false, paintTop: 'halter', paintLegs: 'bare', skirt: 'mini', top: '#1b1b21', bottom: '#1b1b21', shoes: '#1b1b21' }, room: true },
   { name: 'Streetwear', look: { ...BLUE, top: '#121216', bottom: '#101014', shoes: '#f3f3f6' }, room: true },
   { name: 'Blue-eyed brunette', look: { hair: '#6b4630', eyes: '#3f8fe0' } },
   { name: 'Blonde', look: { hair: '#e8c477', eyes: '#3fa6d9', top: '#cfe3f7' } },
   { name: 'Pink', look: { hair: '#f29bc1', eyes: '#c2409a', top: '#fff0f6', bottom: '#7a4a8c' } },
   { name: 'Silver', look: { hair: '#c9cfe0', eyes: '#8a6fe0', top: '#2f3148', bottom: '#1c1c28' } },
   { name: 'Black & red', look: { hair: '#1d1a22', eyes: '#d23a4a', top: '#2a2a33', bottom: '#8c1f2e' } },
+];
+
+const SHAPE_SLIDERS: [keyof BodyShape, string][] = [
+  ['height', 'Height'],
+  ['head', 'Head size'],
+  ['shoulders', 'Shoulder width'],
+  ['chest', 'Chest'],
+  ['hips', 'Hip width'],
+  ['legs', 'Leg length'],
+  ['limbs', 'Arm & leg thickness'],
+  ['eyes', 'Eye size'],
+  ['eyeGap', 'Eye spacing'],
+  ['cheeks', 'Cheeks'],
+  ['chin', 'Chin length'],
+  ['faceWidth', 'Face width'],
+  ['soft', 'Soft shading'],
 ];
 
 let lookTimer = 0;
@@ -205,6 +228,15 @@ export function CharacterPanel() {
             </select>
           </div>
           <div className="row">
+            <span className="grow">Skirt</span>
+            <select value={look.skirt} onChange={(e) => settings.set({ look: { ...look, skirt: e.target.value as SkirtStyle } })} aria-label="Skirt style">
+              <option value="none">None</option>
+              <option value="mini">Mini skirt</option>
+              <option value="pleated">Pleated skirt</option>
+              <option value="long">Long skirt</option>
+            </select>
+          </div>
+          <div className="row">
             <span className="grow">Legs</span>
             <select value={look.paintLegs} onChange={(e) => settings.set({ look: { ...look, paintLegs: e.target.value as LegStyle } })} aria-label="Leg style">
               <option value="original">Tights (original)</option>
@@ -214,6 +246,34 @@ export function CharacterPanel() {
               <option value="thighhighs">Thigh-highs</option>
             </select>
           </div>
+        </Card>
+      )}
+
+      {model?.kind === 'vrm' && (
+        <Card
+          title="Body & face"
+          right={
+            <button className="btn sm" onClick={() => settings.set({ look: { ...look, shape: { ...defaultShape } } })}>
+              Reset
+            </button>
+          }
+        >
+          {SHAPE_SLIDERS.map(([key, label]) => (
+            <Slider
+              key={key}
+              label={label}
+              value={look.shape[key]}
+              min={key === 'soft' ? 0 : -1}
+              max={1}
+              step={0.02}
+              format={(v) => (key === 'soft' ? `${Math.round(v * 100)}%` : v === 0 ? '0' : (v > 0 ? '+' : '') + Math.round(v * 100))}
+              onChange={(v) => settings.set({ look: { ...look, shape: { ...look.shape, [key]: v } } })}
+            />
+          ))}
+          <p className="hint">
+            Sliders reshape her by scaling her skeleton and reshaping her face in the shader, so they combine with the chibi form and every gesture. Soft shading
+            smooths the toon shadows and removes the outlines; it does not make her photorealistic.
+          </p>
         </Card>
       )}
 

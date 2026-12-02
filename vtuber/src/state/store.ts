@@ -1,6 +1,6 @@
 import { createStore } from './createStore';
 import type { ExpressionName } from '../expressions/presets';
-import { defaultLook, initialLook, type Look } from '../vrm/recolor';
+import { defaultLook, defaultShape, initialLook, type Look } from '../vrm/recolor';
 
 export type Quality = 'low' | 'medium' | 'high';
 export type Background = 'gradient' | 'transparent' | 'green' | 'solid' | 'room';
@@ -99,6 +99,7 @@ function loadSettings(): Settings {
     if (raw) {
       const saved = { ...defaultSettings, ...JSON.parse(raw) } as Settings;
       saved.look = { ...defaultLook, ...(saved.look ?? initialLook) };
+      saved.look.shape = { ...defaultShape, ...(saved.look.shape ?? {}) };
       // The avatar was renamed; carry over anyone still holding the old default title.
       if (saved.streamTitle === 'Miyu ♡ just chatting') saved.streamTitle = defaultSettings.streamTitle;
       return saved;

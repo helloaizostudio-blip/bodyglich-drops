@@ -67,6 +67,15 @@ separate pieces that can be taken off, and tight garments are painted onto her b
 bare legs. This works because a VRoid body mesh is complete under its clothes. Loose garments (hoodies, skirts,
 cargo trousers) need their own meshes and can't be generated this way.
 
+**Skirts and dresses:** the Wardrobe also has mini, pleated and long skirts. These are real meshes generated to
+fit her measured waist and hips and hung from the hip bone (`buildSkirt` in `src/vrm/accessories.ts`); pair one with
+a painted top in the same colour for a dress (see the *Sundress* and *Party dress* presets).
+
+**Body & face sliders** (*Model → Body & face*): height, head size, shoulder and hip width, chest, leg length,
+limb thickness, eye size and spacing, cheeks, chin length, face width, and *Soft shading* (smooths the toon
+shadows and removes outlines). Body sliders scale bones; face sliders drive the same vertex-shader reshaping the
+chibi form uses, so everything combines.
+
 **Tell her what to do** (*Motion*, top card): plain words such as "wave and say hi, then turn chibi and blow a
 kiss" are matched to her gestures, expressions, camera moves and forms (`src/animation/describe.ts`). It is a
 keyword matcher, not an AI.

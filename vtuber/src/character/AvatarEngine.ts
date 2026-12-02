@@ -144,7 +144,14 @@ export class AvatarEngine {
     if (changed('quality')) this.sparkles.setViewport(this.stage.renderer.getDrawingBufferSize(new THREE.Vector2()).y, s.fov);
     if (changed('cameraPreset')) this.cam.frame(s.cameraPreset);
     if (this.avatar && changed('modelRotation')) this.avatar.root.rotation.y = (this.avatar.baseYaw ?? 0) + THREE.MathUtils.degToRad(s.modelRotation);
-    if (this.avatar && changed('look')) this.avatar.setLook?.(s.look);
+    if (this.avatar && changed('look')) {
+      this.avatar.setLook?.(s.look);
+      // Shape sliders move her head and height: keep the framing on her.
+      if (prev && JSON.stringify(prev.look.shape) !== JSON.stringify(s.look.shape)) {
+        this.anchors = this.avatar.getAnchors();
+        this.cam.setAnchors(this.anchors);
+      }
+    }
     if (prev && changed('avatarStyle') && this.avatar instanceof PlaceholderAvatar) this.usePlaceholder();
     if (this.avatar instanceof PlaceholderAvatar) {
       if (changed('hairColor')) this.avatar.setHairColor(s.hairColor);

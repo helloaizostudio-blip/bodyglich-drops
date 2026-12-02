@@ -129,6 +129,67 @@ export function buildBuns(h: HeadShape, material: THREE.Material): THREE.Group {
   return g;
 }
 
+export interface WaistShape {
+  /** waist height and the body's half-width / half-depth / depth centre there (model space) */
+  y: number;
+  rx: number;
+  rz: number;
+  cz: number;
+  /** the same at her widest point between waist and leg tops */
+  hipRx: number;
+  hipRz: number;
+  /** how far down the skirt may go for each style */
+  legTopY: number;
+  kneeY: number;
+}
+
+/** A skirt generated to fit her waist: a flared, pleated shell hanging from the hips. */
+export function buildSkirt(style: 'mini' | 'pleated' | 'long', w: WaistShape, color: string): THREE.Mesh {
+  const spec = {
+    mini: { hem: w.legTopY - 0.17, flare: 0.5, pleats: 12, amp: 0.035 },
+    pleated: { hem: w.legTopY - 0.24, flare: 0.72, pleats: 18, amp: 0.07 },
+    long: { hem: w.kneeY - 0.2, flare: 0.85, pleats: 10, amp: 0.03 },
+  }[style];
+  const around = 96;
+  const rows = 14;
+  const pos: number[] = [];
+  const idx: number[] = [];
+  const top = w.y + 0.012;
+  for (let r = 0; r <= rows; r++) {
+    const t = r / rows;
+    const y = top + (spec.hem - top) * t;
+    // Snug at the waist, easing out over the hips, then flaring to the hem.
+    const overHips = Math.min(1, (top - y) / Math.max(0.02, top - w.legTopY));
+    const ease = overHips * overHips * (3 - 2 * overHips);
+    const below = Math.max(0, (w.legTopY - y) / Math.max(0.02, w.legTopY - spec.hem));
+    const flare = 1 + spec.flare * 0.5 * ease + spec.flare * Math.pow(below, 0.9);
+    const rx = (w.rx * 1.03 + (w.hipRx * 1.05 - w.rx * 1.03) * ease) * flare;
+    const rz = (w.rz * 1.06 + (w.hipRz * 1.1 - w.rz * 1.06) * ease) * flare;
+    for (let a = 0; a <= around; a++) {
+      const th = (a / around) * Math.PI * 2;
+      const pleat = 1 + spec.amp * Math.sin(th * spec.pleats) * Math.min(1, t * 1.6);
+      pos.push(Math.sin(th) * rx * pleat, y, w.cz + Math.cos(th) * rz * pleat);
+    }
+  }
+  for (let r = 0; r < rows; r++) {
+    for (let a = 0; a < around; a++) {
+      const i = r * (around + 1) + a;
+      idx.push(i, i + around + 1, i + 1, i + 1, i + around + 1, i + around + 2);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const c = new THREE.Color(color);
+  const mat = toon('#' + c.getHexString(), '#' + c.clone().multiplyScalar(0.62).getHexString());
+  mat.side = THREE.DoubleSide;
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.name = 'Skirt';
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
 export function bunMaterial(color: string): MToonMaterial {
   const c = new THREE.Color(color).multiplyScalar(0.82);
   const m = toon('#' + c.getHexString(), '#' + c.clone().multiplyScalar(0.55).getHexString());
