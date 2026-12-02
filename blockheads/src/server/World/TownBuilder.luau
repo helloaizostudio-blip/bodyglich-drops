@@ -20,6 +20,8 @@ local Theme = require(Shared.Config.Theme)
 local GameConfig = require(Shared.Config.GameConfig)
 local Characters = require(Shared.Config.Characters)
 local BlockheadBuilder = require(Shared.Modules.BlockheadBuilder)
+local PetBuilder = require(Shared.Modules.PetBuilder)
+local Pets = require(Shared.Config.Pets)
 local Build = require(script.Parent.Build)
 
 local TownBuilder = {}
@@ -28,6 +30,7 @@ local GROUND_Y = 0.2 -- top surface of every walkable pad
 local PLAZA_RADIUS = 58
 local DISTRICT_DISTANCE = 140
 local DISTRICT_RADIUS = 38
+local PET_PARK_CENTER = Vector3.new(140, 0, 140)
 
 local STREET_START_Z = -58
 local PLOT_FIRST_Z = -98
@@ -148,10 +151,10 @@ local function buildGround(town: Instance)
 	while placed < 46 do
 		local x, z = rng:NextNumber(-250, 250), rng:NextNumber(-300, 250)
 		local onStreet = z < STREET_START_Z + 10 and math.abs(x) < PLOT_X + PLOT_SIZE / 2 + 8
-		local onCross = math.abs(x) < 14 or (math.abs(z) < 14 and z > -40)
+		local onCross = math.abs(x) < 14 or (math.abs(z) < 14 and z > -40) or (x > 30 and z > 30 and math.abs(x - z) < 16)
 		local nearCenter = Vector3.new(x, 0, z).Magnitude < PLAZA_RADIUS + 8
 		local nearDistrict = false
-		for _, center in { Vector3.new(DISTRICT_DISTANCE, 0, 0), Vector3.new(-DISTRICT_DISTANCE, 0, 0), Vector3.new(0, 0, DISTRICT_DISTANCE) } do
+		for _, center in { Vector3.new(DISTRICT_DISTANCE, 0, 0), Vector3.new(-DISTRICT_DISTANCE, 0, 0), Vector3.new(0, 0, DISTRICT_DISTANCE), PET_PARK_CENTER } do
 			if (Vector3.new(x, 0, z) - center).Magnitude < DISTRICT_RADIUS + 8 then
 				nearDistrict = true
 			end
@@ -254,7 +257,12 @@ local function buildPlaza(town: Instance, result)
 	portal(plaza, around(-20, 44), "Character Center", Theme.Pink, east)
 	portal(plaza, around(200, 44), "Arena", Theme.Red, west)
 	portal(plaza, around(108, 44), "Upgrade District", Theme.Green, south)
-	result.Arrivals = { East = east, West = west, South = south, North = north }
+	local park = CFrame.lookAt(
+		PET_PARK_CENTER + Vector3.new(-20, GROUND_Y + 3.5, -20),
+		PET_PARK_CENTER + Vector3.new(0, GROUND_Y + 3.5, 0)
+	)
+	portal(plaza, around(-45, 44), "🐾 Pet Park", Theme.Pink, park)
+	result.Arrivals = { East = east, West = west, South = south, North = north, Park = park }
 end
 
 local function buildStreet(town: Instance, result)
@@ -499,6 +507,129 @@ local function buildUpgradeDistrict(town: Instance, result)
 	portal(model, CFrame.lookAt(Vector3.new(-24, GROUND_Y, center.Z - 18), Vector3.new(0, GROUND_Y, center.Z)), "Main Plaza", Theme.Blue, result.PlazaArrival)
 end
 
+-- An egg on a stand: an ellipsoid with spots and a prompt that opens the egg shop.
+local function eggStand(parent: Instance, cframe: CFrame, egg)
+	local model = Make("Model", { Name = egg.Name, Parent = parent })
+	Build.disc(cframe.Position + Vector3.new(0, 1, 0), 3.6, 2, { Name = "Stand", Color = Theme.White, Parent = model })
+	Build.disc(cframe.Position + Vector3.new(0, 2.05, 0), 3.2, 0.2, { Name = "Cushion", Color = Theme.Pink, Parent = model })
+	local eggCenter = cframe.Position + Vector3.new(0, 5.4, 0)
+	local shell = Build.part({
+		Name = "Egg",
+		Size = Vector3.new(4.6, 6, 4.6),
+		CFrame = CFrame.new(eggCenter),
+		Color = egg.Color,
+		Parent = model,
+	})
+	Make("SpecialMesh", { MeshType = Enum.MeshType.Sphere, Parent = shell })
+	local rng = Random.new(#egg.Name * 97)
+	for _ = 1, 9 do
+		local theta = rng:NextNumber(0, math.pi * 2)
+		local phi = rng:NextNumber(0.5, 2.4)
+		local offset = Vector3.new(2.3 * math.sin(phi) * math.cos(theta), 3 * math.cos(phi), 2.3 * math.sin(phi) * math.sin(theta))
+		Build.part({
+			Name = "Spot",
+			Size = Vector3.new(0.9, 0.9, 0.9),
+			Shape = Enum.PartType.Ball,
+			CFrame = CFrame.new(eggCenter + offset * 0.97),
+			Color = egg.Spots,
+			CanCollide = false,
+			Parent = model,
+		})
+	end
+	Make("PointLight", { Color = egg.Spots, Range = 10, Brightness = 0.6, Parent = shell })
+	Build.billboard(shell, `{egg.Name}\n🪙 {egg.Price}`, Vector3.new(0, 5, 0), UDim2.fromScale(8, 2.6))
+	local prompt = Make("ProximityPrompt", {
+		ActionText = "Hatch",
+		ObjectText = egg.Name,
+		HoldDuration = 0,
+		MaxActivationDistance = 12,
+		RequiresLineOfSight = false,
+		Parent = shell,
+	})
+	prompt:SetAttribute("OpenPanel", "Pets:Eggs")
+end
+
+local function flower(parent: Instance, position: Vector3, color: Color3)
+	Build.part({ Name = "Stem", Size = Vector3.new(0.2, 1, 0.2), CFrame = CFrame.new(position + Vector3.new(0, 0.5, 0)), Color = Color3.fromRGB(80, 170, 80), CanCollide = false, Parent = parent })
+	Build.part({ Name = "Bloom", Size = Vector3.new(0.8, 0.8, 0.8), Shape = Enum.PartType.Ball, CFrame = CFrame.new(position + Vector3.new(0, 1.1, 0)), Color = color, CanCollide = false, Parent = parent })
+end
+
+local function buildPetPark(town: Instance, result)
+	local center = PET_PARK_CENTER
+	local pathFrom = Vector3.new(PLAZA_RADIUS - 4, 0, PLAZA_RADIUS - 4) * math.cos(math.rad(45))
+	local model = districtBase(town, "PetPark", center, Color3.fromRGB(150, 222, 120), pathFrom)
+	model:SetAttribute("Center", center)
+	model:SetAttribute("Radius", DISTRICT_RADIUS - 6)
+
+	-- Everything faces the entrance, which points back towards the plaza.
+	local toPlaza = (Vector3.new(0, 0, 0) - center).Unit
+	local entranceAngle = math.atan2(toPlaza.Z, toPlaza.X)
+	local function onRing(angleOffset: number, radius: number): Vector3
+		local angle = entranceAngle + angleOffset
+		return center + Vector3.new(math.cos(angle) * radius, GROUND_Y, math.sin(angle) * radius)
+	end
+
+	-- White picket fence with a gap at the entrance.
+	local fence = Make("Folder", { Name = "Fence", Parent = model })
+	for step = 0, 35 do
+		local offset = math.rad(step * 10)
+		if offset > math.rad(20) and offset < math.rad(340) then
+			local position = onRing(offset, DISTRICT_RADIUS - 2)
+			Build.part({ Name = "Picket", Size = Vector3.new(0.6, 3, 0.6), CFrame = CFrame.new(position + Vector3.new(0, 1.5, 0)), Color = Theme.White, Parent = fence })
+		end
+	end
+
+	-- Entrance arch.
+	local gate = CFrame.lookAt(onRing(0, DISTRICT_RADIUS - 2), center)
+	for _, x in { -6, 6 } do
+		Build.part({ Name = "GatePost", Size = Vector3.new(1.2, 11, 1.2), CFrame = gate * CFrame.new(x, 5.5, 0), Color = Theme.Pink, Parent = model })
+	end
+	local sign = Build.part({ Name = "Sign", Size = Vector3.new(15, 3.2, 0.8), CFrame = gate * CFrame.new(0, 11.5, 0), Color = Theme.White, Parent = model })
+	Build.label(sign, Enum.NormalId.Back, "🐾 PET PARK 🐾", { TextColor3 = Theme.Pink })
+	Build.label(sign, Enum.NormalId.Front, "🐾 PET PARK 🐾", { TextColor3 = Theme.Pink })
+
+	-- Pond with lily pads.
+	local pondCenter = onRing(math.rad(90), 16)
+	Build.disc(pondCenter + Vector3.new(0, -0.15, 0), 7, 0.4, { Name = "PondEdge", Color = Color3.fromRGB(200, 190, 170), Parent = model })
+	Build.disc(pondCenter + Vector3.new(0, -0.05, 0), 6.2, 0.4, { Name = "Pond", Color = Color3.fromRGB(110, 200, 255), Material = Enum.Material.Glass, Transparency = 0.15, Parent = model })
+	for index, offset in { Vector3.new(2, 0, 1), Vector3.new(-2.5, 0, -1.5), Vector3.new(0.5, 0, -3) } do
+		Build.disc(pondCenter + offset + Vector3.new(0, 0.2, 0), 1.1, 0.1, { Name = "LilyPad" .. index, Color = Color3.fromRGB(90, 180, 80), CanCollide = false, Parent = model })
+	end
+
+	-- Three egg stands along the back, facing the entrance.
+	for index, egg in Pets.Eggs do
+		local angle = math.rad(180 + (index - 2) * 38)
+		local position = onRing(angle, 21)
+		eggStand(model, CFrame.lookAt(position, center), egg)
+	end
+
+	Build.kiosk(model, CFrame.lookAt(onRing(math.rad(-60), 14), center), "🐾 My Pets", "Pets:My Pets", Theme.Pink)
+	Build.kiosk(model, CFrame.lookAt(onRing(math.rad(-110), 22), center), "🥚 Egg Shop", "Pets:Eggs", Theme.Yellow)
+
+	-- Friendly display pets lounging around the pond.
+	local display = Make("Folder", { Name = "DisplayPets", Parent = model })
+	for index, key in { "Bunny", "Panda", "Penguin", "Unicorn", "Kitten", "Puppy" } do
+		local angle = math.rad(index * 60)
+		local position = pondCenter + Vector3.new(math.cos(angle) * 9, GROUND_Y, math.sin(angle) * 9)
+		local pet = PetBuilder.build(key, CFrame.lookAt(position, Vector3.new(pondCenter.X, position.Y, pondCenter.Z)))
+		if pet then
+			pet.Parent = display
+		end
+	end
+
+	-- Flowers everywhere.
+	local flowers = Make("Folder", { Name = "Flowers", Parent = model })
+	local palette = { Theme.Pink, Theme.Yellow, Theme.Purple, Theme.White, Theme.Orange }
+	local rng = Random.new(77)
+	for index = 1, 36 do
+		local position = onRing(rng:NextNumber(math.rad(40), math.rad(320)), rng:NextNumber(26, 33))
+		flower(flowers, position, palette[(index - 1) % #palette + 1])
+	end
+
+	portal(model, CFrame.lookAt(onRing(math.rad(-25), 30), center), "Main Plaza", Theme.Blue, result.PlazaArrival)
+	result.PetPark = model
+end
+
 ---------------------------------------------------------------------------------------
 
 function TownBuilder.build()
@@ -527,6 +658,7 @@ function TownBuilder.build()
 	buildCharacterCenter(town, result)
 	buildArena(town, result)
 	buildUpgradeDistrict(town, result)
+	buildPetPark(town, result)
 	town.Parent = Workspace
 
 	result.Town = town

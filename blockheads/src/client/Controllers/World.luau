@@ -11,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Make = require(Shared.Modules.Make)
 local Theme = require(Shared.Config.Theme)
+local Pets = require(Shared.Config.Pets)
 local State = require(script.Parent.State)
 local Hud = require(script.Parent.Hud)
 
@@ -107,7 +108,11 @@ end
 local function updateGuide()
 	local profile = State.Profile
 	local step = if profile then profile.Tutorial else 0
-	Hud.setHint(TUTORIAL_TEXT[step])
+	local hint = TUTORIAL_TEXT[step]
+	if not hint and profile and profile.Stats.Hatched == 0 and profile.Coins >= Pets.Eggs[1].Price then
+		hint = "🥚 You can afford a pet egg! Tap 🐾 Pets, or visit the Pet Park from the plaza."
+	end
+	Hud.setHint(hint)
 
 	local character = player.Character
 	local rootPart = character and character:FindFirstChild("HumanoidRootPart")

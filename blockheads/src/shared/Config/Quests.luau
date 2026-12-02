@@ -17,6 +17,7 @@ local Pool: { QuestDef } = {
 	{ Id = "Fast", Text = "Earn %d fast-service tips", Event = "FastServe", Goals = { 10, 15 }, RewardServes = 12, Xp = 40 },
 	{ Id = "Upgrade", Text = "Buy %d upgrades", Event = "Upgrade", Goals = { 2, 3 }, RewardServes = 10, Xp = 30 },
 	{ Id = "Rush", Text = "Score %d points in Customer Rushes", Event = "RushPoints", Goals = { 100, 200 }, RewardServes = 20, Xp = 60 },
+	{ Id = "Hatch", Text = "Hatch %d pet eggs", Event = "Hatch", Goals = { 1, 2 }, RewardServes = 15, Xp = 40 },
 	{ Id = "Hungry", Text = "Serve %d Hungry customers", Event = "ServedHungry", Goals = { 4, 6 }, RewardServes = 12, Xp = 40 },
 }
 

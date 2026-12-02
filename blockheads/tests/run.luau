@@ -49,6 +49,11 @@ local Client = game:GetService("StarterPlayer").StarterPlayerScripts.Client
 local GameConfig = Harness.require(Shared.Config.GameConfig)
 local RushConfig = Harness.require(Shared.Config.Rush)
 local Formulas = Harness.require(Shared.Modules.Formulas)
+local PetsConfig = Harness.require(Shared.Config.Pets)
+PetsConfig.FindInterval = 1
+for rarity in PetsConfig.FindChance do
+	PetsConfig.FindChance[rarity] = 0 -- turned on later, in the pet-find check
+end
 GameConfig.BaseSpawnInterval = 0.5
 GameConfig.AutosaveInterval = 4
 RushConfig.FirstDelay = 99999
@@ -62,7 +67,7 @@ check(Harness.runScript(Server.Main), "server Main runs without error")
 local town = Workspace:FindFirstChild("Town")
 local plots = Workspace:FindFirstChild("ShopPlots")
 check(town ~= nil, "Workspace.Town exists")
-for _, name in { "MainPlaza", "BusinessStreet", "CharacterCenter", "Arena", "UpgradeDistrict" } do
+for _, name in { "MainPlaza", "BusinessStreet", "CharacterCenter", "Arena", "UpgradeDistrict", "PetPark" } do
 	check(town and town:FindFirstChild(name) ~= nil, "district built: " .. name)
 end
 check(plots and #plots:GetChildren() == 8, "8 shop plots", plots and #plots:GetChildren())
@@ -130,11 +135,11 @@ local Hud = Harness.require(Client.Controllers.Hud)
 check(waitFor(3, function()
 	return State.Profile
 end) ~= nil, "client received its profile")
-for _, name in { "Shop", "Upgrades", "Characters", "Quests", "Daily", "Rush", "Settings" } do
+for _, name in { "Shop", "Upgrades", "Characters", "Quests", "Daily", "Rush", "Settings", "Pets" } do
 	local ok, err = pcall(Hud.open, name)
 	check(ok and Hud.OpenName == name, "panel opens and refreshes: " .. name, err)
 end
-for _, target in { "Shop:Business", "Shop:Style", "Characters:Collection" } do
+for _, target in { "Shop:Business", "Shop:Style", "Characters:Collection", "Pets:Eggs" } do
 	local ok, err = pcall(Hud.open, target)
 	check(ok, "panel tab opens: " .. target, err)
 end
@@ -143,6 +148,21 @@ check(Hud.OpenName == nil, "panel closes")
 local shopScroll = gui.Root.ShopPanel.Content.Products:FindFirstChildOfClass("ScrollingFrame")
 task.wait(0.1)
 check(shopScroll.CanvasSize.Y.Offset > 400, "scroll canvas is sized from its rows", shopScroll.CanvasSize.Y.Offset)
+
+---------------------------------------------------------------------------------------
+section("Pets - starter pet")
+check(profile.Pets.Chick == 1 and profile.EquippedPets[1] == "Chick", "new players get a starter Chick that follows them")
+check(waitFor(2, function()
+	return alice:GetAttribute("Pets") == "Chick"
+end), "equipped pets are published as a player attribute", alice:GetAttribute("Pets"))
+check(waitFor(2, function()
+	local clientPets = Workspace:FindFirstChild("ClientPets")
+	return clientPets and clientPets:FindFirstChild("Alice_Chick")
+end), "client builds the pet model next to its owner")
+local petModel = Workspace.ClientPets:FindFirstChild("Alice_Chick")
+check(petModel and petModel:FindFirstChild("Root") and #petModel.Root:GetChildren() > 6, "pet is made of welded parts")
+check(Workspace.Town.PetPark:FindFirstChild("DisplayPets") and #Workspace.Town.PetPark.DisplayPets:GetChildren() == 6, "Pet Park has display pets")
+check(#Workspace.ClientPets:GetChildren() > 20, "ambient butterflies and park animals are spawned", #Workspace.ClientPets:GetChildren())
 
 ---------------------------------------------------------------------------------------
 section("Phase 2 - customers and serving")
@@ -320,6 +340,114 @@ ok = State.action("ClaimQuest", 1)
 check(not ok, "quest cannot be claimed twice")
 
 ---------------------------------------------------------------------------------------
+section("Pets - hatching, equipping, golden, selling")
+task.wait(0.2)
+profile.Coins = 100
+ok = State.action("HatchEgg", "Meadow")
+check(not ok, "cannot hatch without enough coins")
+task.wait(0.2)
+ok = State.action("HatchEgg", "Nope")
+check(not ok, "unknown egg rejected")
+profile.Coins = 1000000
+local hatchedBefore = profile.Stats.Hatched
+for _ = 1, 6 do
+	task.wait(0.15)
+	State.action("HatchEgg", "Meadow")
+end
+local petTotal = 0
+for _, count in profile.Pets do
+	petTotal += count
+end
+check(profile.Stats.Hatched == hatchedBefore + 6 and petTotal == 7, "hatched 6 Meadow eggs", petTotal)
+check(profile.Coins == 1000000 - 6 * PetsConfig.Eggs[1].Price, "egg price deducted exactly")
+check(#profile.EquippedPets == PetsConfig.MaxEquipped, "new pets fill free follow slots", #profile.EquippedPets)
+local hatchView = gui.Root:FindFirstChild("HatchView")
+check(hatchView and hatchView.Visible, "hatch animation shows")
+task.wait(0.15)
+ok = State.action("EquipPet", "Kitten")
+check(not ok, "cannot bring more than " .. PetsConfig.MaxEquipped .. " pets")
+task.wait(0.15)
+ok = State.action("UnequipPet", profile.EquippedPets[1])
+check(ok and #profile.EquippedPets == PetsConfig.MaxEquipped - 1, "UnequipPet")
+check(waitFor(1, function()
+	local text = alice:GetAttribute("Pets")
+	return typeof(text) == "string" and #string.split(text, ",") == PetsConfig.MaxEquipped - 1
+end), "attribute updates when pets are put away")
+
+-- Golden pets: needs GoldenCost copies.
+profile.Pets.Bunny = PetsConfig.GoldenCost + 1
+task.wait(0.15)
+ok = State.action("MakeGolden", "Bunny")
+check(ok and profile.Pets.Bunny == 1 and profile.Pets.Bunny_Gold == 1, "5 Bunnies -> 1 Golden Bunny")
+task.wait(0.15)
+ok = State.action("MakeGolden", "Bunny")
+check(not ok, "cannot make golden without enough copies")
+task.wait(0.15)
+ok = State.action("MakeGolden", "Bunny_Gold")
+check(not ok, "golden pets cannot be made golden again")
+local goldBonus = Formulas.petBonus("Bunny_Gold").Patience
+check(goldBonus and math.abs(goldBonus - 0.03 * PetsConfig.GoldenMultiplier) < 1e-9, "golden pet bonus is multiplied", goldBonus)
+task.wait(0.15)
+profile.EquippedPets = {}
+ok = State.action("EquipPet", "Bunny_Gold")
+check(ok and profile.EquippedPets[1] == "Bunny_Gold", "golden pet can be equipped")
+local patienceBefore = Formulas.bonuses(profile).Patience
+task.wait(0.15)
+ok = State.action("EquipPet", "Bunny_Gold")
+check(not ok, "cannot equip more copies than you own")
+check(Formulas.bonuses(profile).Patience == patienceBefore, "bonus counts each owned copy once")
+
+-- Selling.
+coinsBefore = profile.Coins
+task.wait(0.15)
+ok = State.action("SellPet", "Bunny_Gold")
+check(ok and profile.Pets.Bunny_Gold == nil and profile.Coins > coinsBefore, "sell pet pays coins")
+check(table.find(profile.EquippedPets, "Bunny_Gold") == nil, "sold pet stops following")
+task.wait(0.15)
+ok = State.action("SellPet", "Dragon")
+check(not ok, "cannot sell a pet you do not have")
+local alicePetPanel = gui.Root:FindFirstChild("PetsPanel")
+Hud.open("Pets")
+task.wait(0.2)
+local petRowCount = 0
+for _, child in alicePetPanel.Content["My Pets"]:FindFirstChildOfClass("ScrollingFrame"):GetChildren() do
+	if child:IsA("Frame") then
+		petRowCount += 1
+	end
+end
+local ownedKinds = 0
+for _ in profile.Pets do
+	ownedKinds += 1
+end
+check(petRowCount == ownedKinds, "My Pets shows one row per kind of pet", `{petRowCount} vs {ownedKinds}`)
+Hud.close()
+local hatchClose = nil
+for _, child in hatchView:GetChildren() do
+	if child:IsA("TextButton") then
+		hatchClose = child
+	end
+end
+for _ = 1, 10 do
+	task.wait(0.3)
+	if hatchClose and hatchClose.Visible then
+		Harness.signal(hatchClose, "Activated"):Fire()
+	end
+end
+
+-- Pet finds: forced to happen every second in this test.
+for rarity in PetsConfig.FindChance do
+	PetsConfig.FindChance[rarity] = 1
+end
+coinsBefore = profile.Coins
+profile.EquippedPets = { "Chick" }
+check(waitFor(3, function()
+	return profile.Coins > coinsBefore
+end), "an equipped pet digs up coins")
+for rarity in PetsConfig.FindChance do
+	PetsConfig.FindChance[rarity] = 0
+end
+
+---------------------------------------------------------------------------------------
 section("Phase 2 - staff and cash register")
 profile.Upgrades.Staff = 6
 Harness.moveCharacter(alice, CFrame.new(0, 3, 0)) -- walk away to the plaza
@@ -397,6 +525,7 @@ local reloaded = waitFor(3, function()
 end)
 check(reloaded ~= nil and reloaded.Coins == finalCoins, "rejoining restores coins", reloaded and reloaded.Coins)
 check(reloaded and reloaded.BusinessTier == 2 and reloaded.Characters.Lemmy == true and reloaded.Cosmetics.Gold == true, "rejoining restores business, characters and cosmetics")
+check(reloaded and reloaded.Stats.Hatched >= 6 and reloaded.Pets.Bunny == 1, "rejoining restores pets")
 check(plotOf(101) ~= nil, "rejoining player gets a plot again")
 
 ---------------------------------------------------------------------------------------

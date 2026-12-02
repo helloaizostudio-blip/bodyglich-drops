@@ -22,6 +22,7 @@ local GameConfig = require(Shared.Config.GameConfig)
 local Businesses = require(Shared.Config.Businesses)
 local Characters = require(Shared.Config.Characters)
 local Cosmetics = require(Shared.Config.Cosmetics)
+local Pets = require(Shared.Config.Pets)
 local Formulas = require(Shared.Modules.Formulas)
 local Signal = require(Shared.Modules.Signal)
 local Remotes = require(script.Parent.Remotes)
@@ -55,6 +56,8 @@ local function defaultProfile()
 		Befriend = {}, -- characterId -> visits served
 		Cosmetics = { [Cosmetics.Default] = true },
 		EquippedCosmetic = Cosmetics.Default,
+		Pets = { [Pets.StarterPet] = 1 }, -- pet key -> how many the player has
+		EquippedPets = { Pets.StarterPet }, -- pet keys following the player
 		Register = 0, -- coins waiting in the cash register (staff sales)
 		Stats = {
 			Served = 0,
@@ -64,6 +67,7 @@ local function defaultProfile()
 			RushWins = 0,
 			RushesPlayed = 0,
 			PlayTime = 0,
+			Hatched = 0,
 		},
 		Daily = { LastDay = 0, Streak = 0 },
 		Quests = { Day = 0, List = {} },
@@ -88,15 +92,19 @@ local function deepCopy(value: any): any
 	return copy
 end
 
+-- Collections the player owns. Missing ones are filled in, but defaults are never merged
+-- INTO an existing one: that would hand back a starter pet the player already sold.
+local OWNED_COLLECTIONS = { Pets = true, Products = true, Characters = true, Befriend = true, Cosmetics = true }
+
 -- Fills in any fields that are missing from an older save.
-local function reconcile(data: any, template: any)
+local function reconcile(data: any, template: any, nested: boolean?)
 	for key, default in template do
 		if data[key] == nil then
 			data[key] = deepCopy(default)
-		elseif typeof(default) == "table" and typeof(data[key]) == "table" then
+		elseif not (not nested and OWNED_COLLECTIONS[key]) and typeof(default) == "table" and typeof(data[key]) == "table" then
 			local firstKey = next(default)
 			if typeof(firstKey) == "string" then
-				reconcile(data[key], default)
+				reconcile(data[key], default, true)
 			end
 		end
 	end
@@ -127,6 +135,23 @@ local function sanitize(data: any)
 		table.remove(team)
 	end
 	data.Equipped = team
+
+	-- Pets: drop unknown keys and bad counts; equip only pets the player has enough of.
+	for key, count in data.Pets do
+		if not Pets.resolve(key) or typeof(count) ~= "number" or count < 1 then
+			data.Pets[key] = nil
+		else
+			data.Pets[key] = math.floor(count)
+		end
+	end
+	local equipped, used = {}, {}
+	for _, key in data.EquippedPets do
+		if #equipped < Pets.MaxEquipped and (data.Pets[key] or 0) > (used[key] or 0) then
+			used[key] = (used[key] or 0) + 1
+			table.insert(equipped, key)
+		end
+	end
+	data.EquippedPets = equipped
 
 	if not Cosmetics.ById[data.EquippedCosmetic] or not data.Cosmetics[data.EquippedCosmetic] then
 		data.EquippedCosmetic = Cosmetics.Default

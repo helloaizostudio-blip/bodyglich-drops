@@ -6,6 +6,7 @@ local GameConfig = require(Config.GameConfig)
 local Products = require(Config.Products)
 local Upgrades = require(Config.Upgrades)
 local Characters = require(Config.Characters)
+local Pets = require(Config.Pets)
 
 local Formulas = {}
 
@@ -28,13 +29,35 @@ function Formulas.productUpgradeCost(productId: string, currentLevel: number): n
 	return math.floor(base * Products.UpgradeCostGrowth ^ (currentLevel - 1) + 0.5)
 end
 
--- Sum of the bonuses of all equipped characters, e.g. { Sales = 0.08, Speed = 0.03 }.
+-- Pet bonus for one pet key ("Bunny" or "Bunny_Gold"), e.g. { Patience = 0.03 }.
+function Formulas.petBonus(key: string): { [string]: number }
+	local pet, golden = Pets.resolve(key)
+	local result = {}
+	if pet then
+		for kind, amount in pet.Bonus do
+			result[kind] = amount * (if golden then Pets.GoldenMultiplier else 1)
+		end
+	end
+	return result
+end
+
+-- Sum of the bonuses of all equipped characters and pets, e.g. { Sales = 0.08, Speed = 0.03 }.
 function Formulas.bonuses(profile): { [string]: number }
 	local totals = { Sales = 0, Speed = 0, Patience = 0, Staff = 0, Xp = 0, Rush = 0 }
 	for _, characterId in profile.Equipped do
 		local character = Characters.ById[characterId]
 		if character and profile.Characters[characterId] then
 			for kind, amount in character.Bonus do
+				totals[kind] = (totals[kind] or 0) + amount
+			end
+		end
+	end
+	local petCounts = {}
+	for _, key in profile.EquippedPets or {} do
+		-- Only count pets the player actually owns (enough copies for every equip).
+		petCounts[key] = (petCounts[key] or 0) + 1
+		if ((profile.Pets or {})[key] or 0) >= petCounts[key] then
+			for kind, amount in Formulas.petBonus(key) do
 				totals[kind] = (totals[kind] or 0) + amount
 			end
 		end

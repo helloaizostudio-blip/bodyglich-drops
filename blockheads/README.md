@@ -64,7 +64,13 @@ ScreenGui in each player's PlayerGui (this replaces hand-made StarterGui screens
 ## What is in the game
 
 - **Town**: Main Plaza (spawn, welcome/events/Top Tycoons boards, daily kiosks, portals),
-  Business Street (8 plots), Character Center, Competition Arena, Upgrade District.
+  Business Street (8 plots), Character Center, Competition Arena, Upgrade District,
+  and the **Pet Park** (egg stands, pond, display pets, butterflies, hopping critters).
+- **Animal pets**: 13 cute blocky pets (Chick, Bunny, Kitten, Puppy, Piglet, Froggy, Fox,
+  Panda, Penguin, Owl, Unicorn, Baby Dragon, Cosmic Cat). Everyone starts with a Chick.
+  Hatch more from 3 eggs bought with in-game coins (odds shown in the shop), bring up to
+  3 along, combine 5 of a kind into a **Golden** pet, or sell extras. Pets follow you,
+  hop and throw hearts when you serve well, sometimes dig up coins, and give small bonuses.
 - **Business loop**: customers arrive at bus stops, queue, order, lose patience, pay.
   Hold to serve. Combos and fast-service tips reward good play.
 - **5 businesses, 21 products**, each product with 10 levels.
@@ -96,6 +102,7 @@ Edit the files in `src/shared/Config`:
 | `Rush.luau` | Rush timing, intensity and prizes |
 | `Quests.luau` | Daily quest pool and login rewards |
 | `Cosmetics.luau` | Awning styles |
+| `Pets.luau` | Pets, egg prices and odds, golden pets, pet coin finds |
 | `Theme.luau` | UI colours, fonts, sounds, music |
 
 ## Using your real Blockheads characters
@@ -124,12 +131,15 @@ The ten characters in `Characters.luau` are **placeholders**. To replace them:
    upgrades and characters are still there.
 7. **Multiplayer**: Test > Start with 2 players; each gets a different plot and only
    the owner can serve at a shop.
+8. **Pets**: a Chick follows you from the start. Take the "Pet Park" portal in the plaza,
+   walk up to an egg and hatch it (Meadow Egg costs 400). The egg wobbles and cracks, then
+   your new pet follows you. Open 🐾 Pets to bring, put away, make golden or sell pets.
 
 ## Automated checks
 
 ```
 rojo build -o build/Blockheads.rbxlx
-lune run tests/run.luau      # 116 checks, about 100 seconds
+lune run tests/run.luau      # 147 checks, about 2 minutes
 selene src                   # lint
 ```
 

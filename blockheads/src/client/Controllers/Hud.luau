@@ -5,7 +5,7 @@
 -- Layout (kept clear of the mobile thumbstick and jump button):
 --   top centre    coins, level + XP, combo, rush banner, toasts
 --   top left      Quests, Daily, Rush, My Shop, Settings
---   bottom centre Shop, Team, Upgrades, Collection
+--   bottom centre Shop, Team, Upgrades, Pets
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -15,6 +15,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Theme = require(Shared.Config.Theme)
 local Format = require(Shared.Modules.Format)
 local Formulas = require(Shared.Modules.Formulas)
+local Pets = require(Shared.Config.Pets)
 local Kit = require(script.Parent.Parent.UI.Kit)
 local State = require(script.Parent.State)
 
@@ -460,8 +461,8 @@ local function build()
 	menuButton(bottom, 3, "⬆️", "Upgrades", Theme.Green, function()
 		Hud.toggle("Upgrades")
 	end)
-	menuButton(bottom, 4, "📖", "Collection", Theme.Pink, function()
-		Hud.toggle("Characters:Collection")
+	menuButton(bottom, 4, "🐾", "Pets", Theme.Pink, function()
+		Hud.toggle("Pets:My Pets")
 	end)
 
 	-- Tutorial hint.
@@ -563,6 +564,7 @@ local function refresh(profile)
 	end
 	Hud.setBadge("Quests", questReady)
 	Hud.setBadge("Daily", profile.Daily.LastDay < Formulas.dayNumber(os.time()))
+	Hud.setBadge("Pets", profile.Stats.Hatched == 0 and profile.Coins >= Pets.Eggs[1].Price)
 
 	local open = Hud.OpenName and Hud.Panels[Hud.OpenName]
 	if open and open.Refresh then

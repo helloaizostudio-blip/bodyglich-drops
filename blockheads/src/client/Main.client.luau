@@ -10,6 +10,7 @@ local Hud = require(Controllers.Hud)
 local CustomerRenderer = require(Controllers.CustomerRenderer)
 local Effects = require(Controllers.Effects)
 local World = require(Controllers.World)
+local PetRenderer = require(Controllers.PetRenderer)
 
 local InfoPanels = require(UI.InfoPanels)
 
@@ -23,7 +24,10 @@ Hud.registerPanel("Quests", InfoPanels.createQuests(Hud))
 Hud.registerPanel("Daily", InfoPanels.createDaily(Hud))
 Hud.registerPanel("Rush", InfoPanels.createRush(Hud))
 Hud.registerPanel("Settings", InfoPanels.createSettings(Hud))
+Hud.registerPanel("Pets", require(UI.PetsPanel).create(Hud))
+require(UI.HatchView).create(Hud)
 
 CustomerRenderer.Start()
+PetRenderer.Start()
 Effects.Start()
 World.Start()

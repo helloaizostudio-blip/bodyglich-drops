@@ -12,6 +12,8 @@ local Format = require(Shared.Modules.Format)
 local Kit = require(script.Parent.Parent.UI.Kit)
 local State = require(script.Parent.State)
 local Hud = require(script.Parent.Hud)
+local PetRenderer = require(script.Parent.PetRenderer)
+local HatchView = require(script.Parent.Parent.UI.HatchView)
 
 local Effects = {}
 
@@ -68,6 +70,9 @@ function handlers.Sale(data)
 	floatText(data.Position, text, if special then Theme.Orange else Theme.Yellow, if special then 1.3 else 1)
 	-- The coin sound climbs in pitch with the combo.
 	Kit.playSound("Coin", 1 + math.min(data.Combo or 0, 12) * 0.04)
+	-- Your pets cheer you on: a hop for every sale, hearts for great ones.
+	local great = data.Fast or special or ((data.Combo or 0) > 0 and data.Combo % 5 == 0)
+	PetRenderer.react(nil, if great then nil else false)
 end
 
 function handlers.Lost(data)
@@ -100,6 +105,18 @@ function handlers.RushResult(data)
 	local medal = if data.Rank == 1 then "🥇 1st place!" elseif data.Rank == 2 then "🥈 2nd place!" elseif data.Rank == 3 then "🥉 3rd place!" else `#{data.Rank}`
 	local prize = if data.Coins > 0 then `  +{Format.coins(data.Coins)}` else ""
 	Hud.banner("Rush over - " .. medal, `{data.Points} points{prize}`, Theme.Orange, "LevelUp", 3.4)
+end
+
+function handlers.Hatched(data)
+	HatchView.show(data.Pet, data.Egg, data.Golden)
+	task.delay(3, function()
+		PetRenderer.react(nil)
+	end)
+end
+
+function handlers.PetFind(data)
+	PetRenderer.react(data.Slot, "🐾 +" .. Format.coins(data.Coins), Theme.Yellow)
+	Kit.playSound("Coin", 1.3)
 end
 
 function handlers.CharacterUnlocked(data)

@@ -3,24 +3,70 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
-      "Shared": { "$path": "src/shared" },
+      "Shared": {
+        "$path": "src/shared"
+      },
       "Assets": {
         "$className": "Folder",
-        "Characters": { "$className": "Folder" }
+        "Characters": {
+          "$className": "Folder"
+        }
       }
     },
     "ServerScriptService": {
-      "Server": { "$path": "src/server" }
+      "Server": {
+        "$path": "src/server"
+      }
     },
     "StarterPlayer": {
       "StarterPlayerScripts": {
-        "Client": { "$path": "src/client" }
+        "Client": {
+          "$path": "src/client"
+        }
       }
     },
     "Workspace": {
       "$properties": {
         "FilteringEnabled": true,
         "StreamingEnabled": false
+      },
+      "StartPad": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Transparency": 1,
+          "Size": [
+            24,
+            1,
+            24
+          ],
+          "CFrame": {
+            "CFrame": {
+              "position": [
+                0,
+                -0.6,
+                30
+              ],
+              "orientation": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        }
       }
     },
     "SoundService": {

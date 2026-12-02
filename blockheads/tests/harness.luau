@@ -324,6 +324,9 @@ local function install()
 	roblox.implementMethod("DataModel", "BindToClose", function(_, callback)
 		table.insert(state.closeCallbacks, callback)
 	end)
+	roblox.implementMethod("Workspace", "Raycast", function()
+		return nil -- no physics here; callers fall back to their own ground height
+	end)
 	roblox.implementMethod("Workspace", "GetServerTimeNow", function()
 		return os.clock() + 1000
 	end)
@@ -427,6 +430,11 @@ local function makeEnvironment(scriptInstance: any)
 		print("[warn]", ...)
 	end
 	env.tick = os.clock
+	env.RaycastParams = {
+		new = function()
+			return { FilterType = nil, FilterDescendantsInstances = {} }
+		end,
+	}
 	env.TweenInfo = {
 		new = function(...)
 			return { ... }

@@ -12,6 +12,7 @@ local EconomyService = require(script.Parent.EconomyService)
 local BusinessService = require(script.Parent.BusinessService)
 local CustomerService = require(script.Parent.CustomerService)
 local RushService = require(script.Parent.RushService)
+local PetService = require(script.Parent.PetService)
 local Remotes = require(script.Parent.Remotes)
 
 local QuestService = {}
@@ -142,6 +143,9 @@ function QuestService.Start()
 			QuestService.progress(player, "FastServe", 1)
 		end
 		QuestService.progress(player, "Combo", info.Combo, true)
+	end)
+	PetService.Hatched:Connect(function(player)
+		QuestService.progress(player, "Hatch", 1)
 	end)
 	RushService.Scored:Connect(function(player, points)
 		QuestService.progress(player, "RushPoints", points)
