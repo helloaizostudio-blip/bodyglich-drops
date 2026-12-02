@@ -2,21 +2,6 @@
   "_note": "Finished clips already in uploads/ on branch ccr-5b710d78-d8tir0, waiting to be posted (Zapier daily cap hit). Post these before cutting new clips for the same channel, then remove the entry and the file.",
   "pending": [
     {
-      "file": "uploads/lacy-beats.mp4",
-      "channel": "gta9clipsstream",
-      "zapier_connection": "02da9ebd-7095-85cb-a1ed-f9a25e05ca19",
-      "paid": false,
-      "title": "Lacy Finally BEATS GTA 6 🏆 #Shorts",
-      "description": "After the whole marathon, Lacy finally did it. How long did it take you? Credit: Lacy on Twitch.\n#Lacy #GTA6 #GrandTheftAutoVI #gaming #shorts\n\nSource: Lacy on Twitch, VOD 2937465519 at 5:18:45\n#Shorts",
-      "tags": [
-        "Lacy",
-        "GTA6",
-        "GTA 6",
-        "Grand Theft Auto VI",
-        "Shorts"
-      ]
-    },
-    {
       "file": "uploads/patricia-impact.mp4",
       "channel": "prodcatclipai",
       "make_connection": 13394361,
@@ -45,6 +30,24 @@
       "title": "Why top employees HATE average coworkers #Shorts",
       "description": "Ricardo, founder of Patricia, on why A players leave teams full of B and C players. Have you seen this happen?\n\nPatricia is the AI coworker for agencies, inside Slack and Teams: https://www.patricia.app/\n\n#ai #podcast #business #patricia #Shorts",
       "paused": "User stopped Patricia posting on 2026-11-26; do not post."
+    },
+    {
+      "file": "uploads/boeshi-iguana.mp4",
+      "channel": "clipgta6no3",
+      "zapier_connection": "0243e0a4-c25d-894c-a546-8db88dbcecbf",
+      "paid": true,
+      "campaign": "Boeshi",
+      "title": "Boeshi runs over an IGUANA in GTA 6 and holds a funeral 😭 twitch.tv/darealboeshi #Boeshi",
+      "description": "Boeshi hit an iguana in GTA 6, then stopped the car to lay it to rest 😭 Would you have stopped? Full stream at twitch.tv/darealboeshi\n#Boeshi #GTA6 #GrandTheftAutoVI #Shorts #Gaming\n\nSource: Boeshi on Twitch, VOD 2946899875 at 2:57:18\n#Shorts",
+      "tags": [
+        "Boeshi",
+        "darealboeshi",
+        "GTA6",
+        "GTA 6",
+        "Grand Theft Auto VI",
+        "Shorts"
+      ],
+      "note": "Zapier throttled on the 4th upload of 2026-12-02 UTC (new account). Post next day; set paid flag after."
     }
   ]
 }
