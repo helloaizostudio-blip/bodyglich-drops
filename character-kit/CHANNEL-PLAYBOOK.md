@@ -153,3 +153,8 @@ Phones: 56% stayed. Tablets 59%, desktop 64%, TV 50%.
    - Never the same organ or topic two days running.
 6. **Follow line:** keep "FOLLOW FOR DAILY GLITCHES". Add a reason on the countdown days: "Part 2 tomorrow".
 7. **Comment question:** either/or about the viewer ("Would you rather…?"). It must be answerable in one word.
+
+### Next up (3 Dec)
+- **Make "4 More Insane Things Your Body Is Doing Right Now (Part 2)".** "4 Insane Things" (2 Dec, https://youtube.com/shorts/aEp2ulJO4Jg) promised a Part 2. Use different organs: e.g. liver, skin, brain, stomach lining. Keep the same countdown/loop style.
+- **Use Kokoro am_puck at speed 1.15.** The ElevenLabs monthly budget is used up (1,744 of 1,800 characters) until about 28 Dec.
+- **The gallstones Short (f5Ljl7lEiWk) is stuck at 4 views.** Avoid stone or gallbladder topics for a while.
