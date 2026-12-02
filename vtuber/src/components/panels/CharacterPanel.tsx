@@ -278,6 +278,12 @@ export function CharacterPanel() {
               More anime
             </button>
           </div>
+          <Switch
+            label="Realistic rendering (experimental)"
+            hint="Real light, shadows and reflections instead of anime shading"
+            checked={look.realistic}
+            onChange={(v) => settings.set({ look: { ...look, realistic: v } })}
+          />
           {SHAPE_SLIDERS.map(([key, label]) => (
             <Slider
               key={key}

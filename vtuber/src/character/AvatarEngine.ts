@@ -171,6 +171,7 @@ export class AvatarEngine {
     if (this.avatar && changed('modelRotation')) this.avatar.root.rotation.y = (this.avatar.baseYaw ?? 0) + THREE.MathUtils.degToRad(s.modelRotation);
     if (this.avatar && changed('look')) {
       this.avatar.setLook?.(s.look);
+      this.stage.setLook(this.avatar.kind === 'vrm' && s.look.realistic ? 'realistic' : this.avatar.kind);
       // Shape sliders move her head and height: keep the framing on her.
       if (prev && JSON.stringify(prev.look.shape) !== JSON.stringify(s.look.shape)) {
         this.anchors = this.avatar.getAnchors();
@@ -199,7 +200,7 @@ export class AvatarEngine {
     this.avatar?.dispose();
     this.avatar = rig;
     rig.root.rotation.y = (rig.baseYaw ?? 0) + THREE.MathUtils.degToRad(settings.get().modelRotation);
-    this.stage.setLook(rig.kind);
+    this.stage.setLook(rig.kind === 'vrm' && settings.get().look.realistic ? 'realistic' : rig.kind);
     this.stage.scene.add(rig.root);
     this.expressions.setSupportCheck((n) => rig.supports(n));
     rig.setLook?.(settings.get().look);

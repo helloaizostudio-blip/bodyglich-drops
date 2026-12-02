@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { MToonMaterial } from '@pixiv/three-vrm';
 
 /**
  * Wardrobe: real outfit changes for VRoid-style avatars.
@@ -265,4 +266,295 @@ export function paintBody(image: CanvasImageSource & { width: number; height: nu
   ctx.putImageData(img, 0, 0);
   mctx.putImageData(mimg, 0, 0);
   return { canvas, mask: maskCanvas };
+}
+
+/**
+ * Grow a soft garment from her own body: copy the part of the skin mesh the
+ * garment covers, weld its seams, push it outward, widen it for an oversized
+ * fit and relax it so it drapes instead of clinging. The copy keeps the
+ * body's skin weights, so it is bound to the same skeleton and bends with
+ * her like real clothing (no stiff pieces, no gaps at the joints).
+ */
+export function buildHoodieShell(sources: THREE.SkinnedMesh[], L: BodyLandmarks, color: string): THREE.SkinnedMesh | null {
+  // End at the hips: below that her body splits into two legs and the cloth would too.
+  const hem = L.legTopY - 0.035;
+  const collar = L.neckY + 0.004;
+  const cuff = L.wristX + 0.012;
+  const onArm = (x: number, y: number) => Math.abs(x) > L.shoulderX + 0.02 && y > L.chestY - 0.04;
+  const inside = (x: number, y: number) => (onArm(x, y) ? Math.abs(x) < cuff : y > hem && y < collar);
+
+  const pos: number[] = [];
+  const skinIndex: number[] = [];
+  const skinWeight: number[] = [];
+  const index: number[] = [];
+  const weld: number[] = []; // vertex → welded id
+  const weldKey = new Map<string, number>();
+  let src: THREE.SkinnedMesh | null = null;
+
+  for (const mesh of sources) {
+    const g = mesh.geometry;
+    const P = g.attributes.position as THREE.BufferAttribute;
+    const SI = g.attributes.skinIndex as THREE.BufferAttribute | undefined;
+    const SW = g.attributes.skinWeight as THREE.BufferAttribute | undefined;
+    if (!g.index || !SI || !SW) continue;
+    src ??= mesh;
+    const remap = new Map<number, number>();
+    const take = (i: number) => {
+      let n = remap.get(i);
+      if (n != null) return n;
+      n = pos.length / 3;
+      const x = P.getX(i);
+      const y = P.getY(i);
+      const z = P.getZ(i);
+      pos.push(x, y, z);
+      skinIndex.push(SI.getX(i), SI.getY(i), SI.getZ(i), SI.getW(i));
+      skinWeight.push(SW.getX(i), SW.getY(i), SW.getZ(i), SW.getW(i));
+      const key = `${Math.round(x * 5000)},${Math.round(y * 5000)},${Math.round(z * 5000)}`;
+      let w = weldKey.get(key);
+      if (w == null) {
+        w = weldKey.size;
+        weldKey.set(key, w);
+      }
+      weld.push(w);
+      remap.set(i, n);
+      return n;
+    };
+    for (let t = 0; t < g.index.count; t += 3) {
+      const a = g.index.getX(t);
+      const b = g.index.getX(t + 1);
+      const c = g.index.getX(t + 2);
+      // Take every triangle that touches the garment; points outside are pulled back to the edge
+      // below, which gives a straight hem, cuffs and collar instead of a ragged one.
+      if (!inside(P.getX(a), P.getY(a)) && !inside(P.getX(b), P.getY(b)) && !inside(P.getX(c), P.getY(c))) continue;
+      // skip the hands and anything far outside
+      if ([a, b, c].some((i) => Math.abs(P.getX(i)) > cuff + 0.03 || P.getY(i) > collar + 0.03 || (!onArm(P.getX(i), P.getY(i)) && P.getY(i) < hem - 0.05))) continue;
+      index.push(take(a), take(b), take(c));
+    }
+  }
+  if (!src || !index.length) return null;
+
+  // Work on welded points so UV seams don't open up when the surface moves.
+  const W = weldKey.size;
+  const wp = new Float32Array(W * 3);
+  const rest = new Float32Array(W * 3);
+  for (let i = 0; i < weld.length; i++) {
+    const w = weld[i] * 3;
+    let x = pos[i * 3];
+    let y = pos[i * 3 + 1];
+    // clamp to the garment's edges
+    if (onArm(x, y)) x = Math.sign(x) * Math.min(Math.abs(x), cuff);
+    else y = Math.min(collar, Math.max(hem, y));
+    wp[w] = rest[w] = x;
+    wp[w + 1] = rest[w + 1] = y;
+    wp[w + 2] = rest[w + 2] = pos[i * 3 + 2];
+  }
+  const neighbours: Set<number>[] = Array.from({ length: W }, () => new Set<number>());
+  for (let t = 0; t < index.length; t += 3) {
+    const a = weld[index[t]];
+    const b = weld[index[t + 1]];
+    const c = weld[index[t + 2]];
+    neighbours[a].add(b).add(c);
+    neighbours[b].add(a).add(c);
+    neighbours[c].add(a).add(b);
+  }
+  const normals = new Float32Array(W * 3);
+  const e1 = new THREE.Vector3();
+  const e2 = new THREE.Vector3();
+  const fn = new THREE.Vector3();
+  const computeNormals = () => {
+    normals.fill(0);
+    for (let t = 0; t < index.length; t += 3) {
+      const a = weld[index[t]] * 3;
+      const b = weld[index[t + 1]] * 3;
+      const c = weld[index[t + 2]] * 3;
+      e1.set(wp[b] - wp[a], wp[b + 1] - wp[a + 1], wp[b + 2] - wp[a + 2]);
+      e2.set(wp[c] - wp[a], wp[c + 1] - wp[a + 1], wp[c + 2] - wp[a + 2]);
+      fn.crossVectors(e1, e2);
+      for (const v of [a, b, c]) {
+        normals[v] += fn.x;
+        normals[v + 1] += fn.y;
+        normals[v + 2] += fn.z;
+      }
+    }
+    for (let i = 0; i < W; i++) {
+      const l = Math.hypot(normals[i * 3], normals[i * 3 + 1], normals[i * 3 + 2]) || 1;
+      normals[i * 3] /= l;
+      normals[i * 3 + 1] /= l;
+      normals[i * 3 + 2] /= l;
+    }
+  };
+
+  // Depth centre of the torso, to widen the body around.
+  let zSum = 0;
+  let zN = 0;
+  for (let i = 0; i < W; i++) {
+    if (!onArm(rest[i * 3], rest[i * 3 + 1])) {
+      zSum += rest[i * 3 + 2];
+      zN++;
+    }
+  }
+  const cz = zN ? zSum / zN : 0;
+  const torsoSpan = Math.max(0.05, collar - hem);
+
+  computeNormals();
+  for (let i = 0; i < W; i++) {
+    const o = i * 3;
+    const arm = onArm(rest[o], rest[o + 1]);
+    // looser towards the hem and the cuffs
+    const down = arm ? Math.min(1, Math.max(0, (Math.abs(rest[o]) - L.shoulderX) / Math.max(0.05, cuff - L.shoulderX))) : Math.min(1, Math.max(0, (collar - rest[o + 1]) / torsoSpan));
+    const puff = arm ? 0.024 + 0.02 * down : 0.034 + 0.03 * down;
+    wp[o] += normals[o] * puff;
+    wp[o + 1] += normals[o + 1] * puff;
+    wp[o + 2] += normals[o + 2] * puff;
+    if (!arm) {
+      wp[o] *= 1 + 0.17 * down;
+      wp[o + 2] = cz + (wp[o + 2] - cz) * (1 + 0.26 * down);
+    } else {
+      // sleeves hang a little: widen across the arm, not along it
+      wp[o + 1] -= 0.006 * down;
+    }
+  }
+  // Relax: average each point with its neighbours so the cloth drapes over her shape.
+  const tmp = new Float32Array(W * 3);
+  for (let pass = 0; pass < 26; pass++) {
+    for (let i = 0; i < W; i++) {
+      const nb = neighbours[i];
+      let x = 0;
+      let y = 0;
+      let z = 0;
+      for (const j of nb) {
+        x += wp[j * 3];
+        y += wp[j * 3 + 1];
+        z += wp[j * 3 + 2];
+      }
+      const n = nb.size || 1;
+      const o = i * 3;
+      // keep open edges (hem, cuffs, collar) from shrinking inward too far
+      const k = nb.size < 5 ? 0.15 : 0.5;
+      tmp[o] = wp[o] + (x / n - wp[o]) * k;
+      tmp[o + 1] = wp[o + 1] + (y / n - wp[o + 1]) * k;
+      tmp[o + 2] = wp[o + 2] + (z / n - wp[o + 2]) * k;
+    }
+    wp.set(tmp);
+  }
+  // Drape: real cloth hangs from the widest point above it instead of following every curve.
+  // Per height slice, find how far the cloth reaches (side, front, back), carry the largest
+  // reach downward, and push the torso out to that smooth outline.
+  {
+    const bins = 64;
+    const binOf = (y: number) => Math.min(bins - 1, Math.max(0, Math.floor(((collar - y) / torsoSpan) * bins)));
+    const reachX = new Float32Array(bins);
+    const reachF = new Float32Array(bins);
+    const reachB = new Float32Array(bins);
+    for (let i = 0; i < W; i++) {
+      const o = i * 3;
+      if (onArm(rest[o], rest[o + 1])) continue;
+      const b = binOf(wp[o + 1]);
+      const dz = (wp[o + 2] - cz) * L.front;
+      reachX[b] = Math.max(reachX[b], Math.abs(wp[o]));
+      if (dz > 0) reachF[b] = Math.max(reachF[b], dz);
+      else reachB[b] = Math.max(reachB[b], -dz);
+    }
+    for (const reach of [reachX, reachF, reachB]) {
+      for (let b = 1; b < bins; b++) reach[b] = Math.max(reach[b], reach[b - 1] * 0.995); // hang straight down
+      for (let pass = 0; pass < 3; pass++) for (let b = 1; b < bins - 1; b++) reach[b] = (reach[b - 1] + reach[b] * 2 + reach[b + 1]) / 4;
+    }
+    for (let i = 0; i < W; i++) {
+      const o = i * 3;
+      if (onArm(rest[o], rest[o + 1])) continue;
+      const y = wp[o + 1];
+      const b = binOf(y);
+      // fade the effect out towards the collar so the neckline stays fitted
+      const fade = Math.min(1, Math.max(0, (collar - 0.025 - y) / 0.09));
+      if (fade <= 0) continue;
+      const dz = (wp[o + 2] - cz) * L.front;
+      const rx = reachX[b] + 0.012;
+      const rz = (dz > 0 ? reachF[b] : reachB[b]) + 0.012;
+      // a rounded-box outline (flatter front and back than an ellipse) so nothing pokes through
+      const q = Math.pow(Math.pow(Math.abs(wp[o]) / rx, 4) + Math.pow(Math.abs(dz) / rz, 4), 0.25);
+      if (q >= 1 || q < 1e-4) continue;
+      const k = 1 + (1 / q - 1) * fade;
+      wp[o] *= k;
+      wp[o + 2] = cz + dz * k * L.front;
+    }
+    // soften the result a little
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 0; i < W; i++) {
+        const nb = neighbours[i];
+        let x = 0;
+        let y = 0;
+        let z = 0;
+        for (const j of nb) {
+          x += wp[j * 3];
+          y += wp[j * 3 + 1];
+          z += wp[j * 3 + 2];
+        }
+        const n = nb.size || 1;
+        const o = i * 3;
+        const k = nb.size < 5 ? 0.1 : 0.35;
+        tmp[o] = wp[o] + (x / n - wp[o]) * k;
+        tmp[o + 1] = wp[o + 1] + (y / n - wp[o + 1]) * k;
+        tmp[o + 2] = wp[o + 2] + (z / n - wp[o + 2]) * k;
+      }
+      wp.set(tmp);
+    }
+  }
+  // Relaxing shrinks the surface: push it back out so it never dips under her skin.
+  computeNormals();
+  for (let i = 0; i < W; i++) {
+    const o = i * 3;
+    const arm = onArm(rest[o], rest[o + 1]);
+    const d = (wp[o] - rest[o]) * normals[o] + (wp[o + 1] - rest[o + 1]) * normals[o + 1] + (wp[o + 2] - rest[o + 2]) * normals[o + 2];
+    if (!arm) continue; // the torso is already outside her body from the drape step
+    const want = 0.02;
+    if (d < want) {
+      wp[o] += normals[o] * (want - d);
+      wp[o + 1] += normals[o + 1] * (want - d);
+      wp[o + 2] += normals[o + 2] * (want - d);
+    }
+  }
+  // Straight edges: hem and cuffs end on a clean line.
+  for (let i = 0; i < W; i++) {
+    const o = i * 3;
+    if (onArm(rest[o], rest[o + 1])) {
+      if (Math.abs(rest[o]) >= cuff - 1e-5) wp[o] = Math.sign(rest[o]) * (cuff + 0.004);
+    } else if (rest[o + 1] <= hem + 1e-5) {
+      wp[o + 1] = hem;
+    }
+  }
+  computeNormals();
+
+  const count = weld.length;
+  const outPos = new Float32Array(count * 3);
+  const outNor = new Float32Array(count * 3);
+  const outCol = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const w = weld[i] * 3;
+    outPos.set([wp[w], wp[w + 1], wp[w + 2]], i * 3);
+    outNor.set([normals[w], normals[w + 1], normals[w + 2]], i * 3);
+    // ribbed bands at the hem, cuffs and collar
+    const arm = onArm(rest[w], rest[w + 1]);
+    const edge = arm ? cuff - Math.abs(rest[w]) : Math.min(rest[w + 1] - hem, collar - rest[w + 1]);
+    const shade = edge < 0.028 ? 0.74 : 1;
+    outCol.set([shade, shade, shade], i * 3);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(outPos, 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(outNor, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(outCol, 3));
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(skinIndex, 4));
+  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skinWeight, 4));
+  geo.setIndex(index);
+
+  const c = new THREE.Color(color);
+  const mat = new MToonMaterial({ color: c, shadeColorFactor: c.clone().multiplyScalar(0.68) });
+  mat.shadingToonyFactor = 0.45;
+  mat.shadingShiftFactor = -0.05;
+  mat.vertexColors = true;
+  mat.side = THREE.DoubleSide;
+  const mesh = new THREE.SkinnedMesh(geo, mat);
+  mesh.name = 'Hoodie';
+  mesh.frustumCulled = false;
+  mesh.bind(src.skeleton, src.bindMatrix);
+  return mesh;
 }

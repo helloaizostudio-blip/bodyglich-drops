@@ -71,9 +71,14 @@ cargo trousers) need their own meshes and can't be generated this way.
 fit her measured waist and hips and hung from the hip bone (`buildSkirt` in `src/vrm/accessories.ts`); pair one with
 a painted top in the same colour for a dress (see the *Sundress* and *Party dress* presets).
 
-**Hoodie:** *Wear hoodie* adds an oversized hoodie built from simple pieces that ride on her bones (torso shell,
-a sleeve per arm bone, hood); it hides the cardigan while on. Painted garments, the skirt and the hoodie each have
+**Hoodie:** *Wear hoodie* grows a loose garment from her own body mesh (`buildHoodieShell` in
+`src/vrm/wardrobe.ts`): the covered skin is copied, pushed out, draped and bound to the same skeleton, so it bends
+with her. It hides the cardigan while on. Painted garments, the skirt and the hoodie each have
 their own colour picker, and painted garments get a darker hem line so pale colours still read against skin.
+
+**Realistic rendering (experimental):** swaps the toon materials for physically-based ones with a studio light
+rig and room reflections (`setRealistic` in `VRMAvatar`). Same textures and shapes, so she becomes a smooth 3D
+figure rather than a lifelike person.
 
 **Body & face sliders** (*Model → Body & face*): height, head size, shoulder and hip width, chest, leg length,
 limb thickness, eye size and spacing, cheeks, chin length, face width, and *Soft shading* (smooths the toon

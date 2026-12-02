@@ -16,6 +16,12 @@ const toon = (color: string, shade: string) => {
   return m;
 };
 
+const toonNamed = (name: string, color: string, shade: string) => {
+  const m = toon(color, shade);
+  m.name = name;
+  return m;
+};
+
 /** Over-ear headphones: white shells, a grey ring and a glowing pink light on each cup. */
 export function buildHeadphones(h: HeadShape): THREE.Group {
   const g = new THREE.Group();
@@ -131,111 +137,24 @@ export function buildBuns(h: HeadShape, material: THREE.Material): THREE.Group {
   return g;
 }
 
-export interface HoodieSpec {
-  /** torso shell, in the spine bone's frame: bottom/top heights, half-widths, depth centre */
-  bottom: number;
-  top: number;
-  rx: number;
-  rz: number;
-  cz: number;
-  shoulderX: number;
-  /** +1 if she faces +z, -1 if -z */
-  front: number;
-  /** each arm bone's direction and length, in that bone's frame */
-  upperArm: Record<'left' | 'right', THREE.Vector3>;
-  lowerArm: Record<'left' | 'right', THREE.Vector3>;
-  /** neck base in the chest bone's frame */
-  neck: THREE.Vector3;
-}
-
-/**
- * An oversized hoodie built from simple pieces that ride on her bones: a
- * roomy torso shell on the spine, a tapered sleeve on each arm bone with
- * rounded shoulders and elbows, wide cuffs past the wrists, and a hood
- * resting behind her neck.
- */
-export function buildHoodie(spec: HoodieSpec, color: string) {
+/** A hood resting behind the neck, with two drawstrings at the front. Built in the chest bone's frame. */
+export function buildHood(neck: THREE.Vector3, front: number, color: string): THREE.Group {
   const c = new THREE.Color(color);
   const cloth = toon('#' + c.getHexString(), '#' + c.clone().multiplyScalar(0.66).getHexString());
-  cloth.side = THREE.DoubleSide;
-  const rib = toon('#' + c.clone().multiplyScalar(0.82).getHexString(), '#' + c.clone().multiplyScalar(0.55).getHexString());
   const cord = toon('#f6f6fb', '#c3c6d6');
-
-  // --- torso
-  const around = 48;
-  const rows = 16;
-  const pos: number[] = [];
-  const idx: number[] = [];
-  for (let r = 0; r <= rows; r++) {
-    const t = r / rows; // 0 hem → 1 collar
-    const y = spec.bottom + (spec.top - spec.bottom) * t;
-    // hem tucks in, body balloons out, shoulders slope in to the collar
-    const hem = 0.86 + 0.14 * Math.min(1, t / 0.12);
-    const shoulder = t > 0.72 ? 1 - Math.pow((t - 0.72) / 0.28, 1.7) * 0.72 : 1;
-    const wide = (spec.rx * 1.3 + (spec.shoulderX * 1.12 - spec.rx * 1.3) * Math.max(0, (t - 0.5) / 0.5)) * hem * shoulder;
-    const deep = spec.rz * 1.5 * hem * (t > 0.72 ? 1 - Math.pow((t - 0.72) / 0.28, 1.7) * 0.6 : 1);
-    for (let a = 0; a <= around; a++) {
-      const th = (a / around) * Math.PI * 2;
-      pos.push(Math.sin(th) * wide, y, spec.cz + Math.cos(th) * deep);
-    }
-  }
-  for (let r = 0; r < rows; r++) {
-    for (let a = 0; a < around; a++) {
-      const i = r * (around + 1) + a;
-      idx.push(i, i + around + 1, i + 1, i + 1, i + around + 1, i + around + 2);
-    }
-  }
-  const torsoGeo = new THREE.BufferGeometry();
-  torsoGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  torsoGeo.setIndex(idx);
-  torsoGeo.computeVertexNormals();
-  const torso = new THREE.Group();
-  torso.add(new THREE.Mesh(torsoGeo, cloth));
-  const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.016, 10, 48), rib);
-  band.rotation.x = Math.PI / 2;
-  band.scale.set(spec.rx * 1.3 * 0.86, spec.rz * 1.5 * 0.86, 1);
-  band.position.set(0, spec.bottom, spec.cz);
-  torso.add(band);
-  // kangaroo pocket and drawstrings on the front
-  const pocket = new THREE.Mesh(new THREE.BoxGeometry(spec.rx * 1.3, 0.07, 0.012), rib);
-  pocket.position.set(0, spec.bottom + (spec.top - spec.bottom) * 0.26, spec.cz + spec.front * spec.rz * 1.45);
-  torso.add(pocket);
+  const g = new THREE.Group();
+  g.name = 'Hood';
+  const hood = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.034, 14, 32, Math.PI * 1.25), cloth);
+  hood.rotation.set(Math.PI / 2 + front * 0.5, 0, Math.PI * 0.875);
+  hood.position.copy(neck).add(new THREE.Vector3(0, -0.012, -front * 0.045));
+  g.add(hood);
   for (const s of [-1, 1]) {
-    const string = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.09, 6), cord);
-    string.position.set(s * 0.022, spec.top - 0.1, spec.cz + spec.front * spec.rz * 1.32);
-    torso.add(string);
+    const string = new THREE.Mesh(new THREE.CylinderGeometry(0.0026, 0.0026, 0.085, 6), cord);
+    string.position.copy(neck).add(new THREE.Vector3(s * 0.02, -0.085, front * 0.085));
+    string.rotation.x = -front * 0.18;
+    g.add(string);
   }
-
-  // --- sleeves: a tapered tube along each arm bone, with a ball at the joint
-  const up = new THREE.Vector3(0, 1, 0);
-  const sleeve = (dir: THREE.Vector3, r0: number, r1: number, extend: number, ball: number, cuff: boolean) => {
-    const g = new THREE.Group();
-    const len = dir.length() * extend;
-    const tube = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, len, 20, 1, true), cloth);
-    tube.position.y = len / 2;
-    g.add(tube);
-    const joint = new THREE.Mesh(new THREE.SphereGeometry(ball, 18, 14), cloth);
-    g.add(joint);
-    if (cuff) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r1, 0.011, 8, 22), rib);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.y = len;
-      g.add(ring);
-    }
-    g.quaternion.setFromUnitVectors(up, dir.clone().normalize());
-    return g;
-  };
-  const arms = {} as Record<'leftUpperArm' | 'rightUpperArm' | 'leftLowerArm' | 'rightLowerArm', THREE.Group>;
-  for (const side of ['left', 'right'] as const) {
-    arms[`${side}UpperArm`] = sleeve(spec.upperArm[side], 0.058, 0.05, 1.02, 0.06, false);
-    arms[`${side}LowerArm`] = sleeve(spec.lowerArm[side], 0.05, 0.056, 1.1, 0.052, true);
-  }
-
-  // --- hood resting behind the neck
-  const hood = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.036, 14, 32, Math.PI * 1.3), cloth);
-  hood.rotation.set(Math.PI / 2 + spec.front * 0.45, 0, Math.PI * 0.85);
-  hood.position.copy(spec.neck).add(new THREE.Vector3(0, -0.005, -spec.front * 0.04));
-  return { torso, arms, hood };
+  return g;
 }
 
 export interface WaistShape {
@@ -301,7 +220,7 @@ export function buildSkirt(style: 'mini' | 'pleated' | 'long', w: WaistShape, co
 
 export function bunMaterial(color: string): MToonMaterial {
   const c = new THREE.Color(color).multiplyScalar(0.82);
-  const m = toon('#' + c.getHexString(), '#' + c.clone().multiplyScalar(0.55).getHexString());
+  const m = toonNamed('Buns_HAIR', '#' + c.getHexString(), '#' + c.clone().multiplyScalar(0.55).getHexString());
   m.parametricRimColorFactor = c.clone().lerp(new THREE.Color('#ffffff'), 0.5).multiplyScalar(0.6);
   m.parametricRimFresnelPowerFactor = 3;
   m.parametricRimLiftFactor = 0;

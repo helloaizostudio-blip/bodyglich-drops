@@ -7,8 +7,8 @@ import { HAND_SHAPES, type Anchor, type Vec3 } from '../animation/gestures';
 import type { ModelInfo } from '../state/store';
 import { VISEMES, VRM_EMOTION_PRESETS } from '../expressions/presets';
 import { ORIGINAL_HAIR, PART_PATTERNS, WARDROBE_DEFAULTS, defaultShape, recolorImage, textureFrom, type BodyShape, type Look, type LookPart } from './recolor';
-import { buildBodyPaintMap, paintBody, type BodyLandmarks, type BodyPaintMap } from './wardrobe';
-import { buildBuns, buildHoodie, buildSkirt, buildChoker, buildHeadphones, bunMaterial, disposeGroup, metalMatcap, type HeadShape } from './accessories';
+import { buildBodyPaintMap, buildHoodieShell, paintBody, type BodyLandmarks, type BodyPaintMap } from './wardrobe';
+import { buildBuns, buildHood, buildSkirt, buildChoker, buildHeadphones, bunMaterial, disposeGroup, metalMatcap, type HeadShape } from './accessories';
 
 const WANTED = [...VRM_EMOTION_PRESETS, ...VISEMES, 'blink', 'blinkLeft', 'blinkRight'];
 const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'] as const;
@@ -16,6 +16,16 @@ const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'] as const;
 const REF_ARM = 0.43;
 
 type Side = 'left' | 'right';
+
+/** What the realistic stand-ins read from a toon material. */
+type PbrSource = THREE.Material & {
+  isMToonMaterial?: boolean;
+  isOutline?: boolean;
+  map?: THREE.Texture | null;
+  normalMap?: THREE.Texture | null;
+  color?: THREE.Color;
+  matcapTexture?: THREE.Texture | null;
+};
 
 /** The toon-shading knobs softness adjusts. */
 type SoftMat = THREE.Material & { shadingToonyFactor: number; shadingShiftFactor?: number; outlineWidthFactor?: number };
@@ -427,7 +437,7 @@ export class VRMAvatar implements AvatarRig {
             this.root.traverse((obj) => {
               const mesh = obj as THREE.Mesh;
               if (!mesh.isMesh) return;
-              const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+              const mats = this.matsOf(mesh);
               if (mats.some((m) => bodyMats.has(m))) geos.push(mesh.geometry);
             });
             this.paintMap = buildBodyPaintMap(geos);
@@ -490,9 +500,24 @@ export class VRMAvatar implements AvatarRig {
       if (!mesh.isMesh || !/face/i.test(mesh.name)) return;
       mesh.geometry.computeBoundingBox();
       face.union(mesh.geometry.boundingBox!);
-      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      for (const m of this.matsOf(mesh)) {
         if (!m || seen.has(m)) continue;
         seen.add(m);
+        this.faceMats.add(m);
+        this.injectFaceShape(m);
+      }
+    });
+    // Eyes sit a little outside the eyeball pivots; the face front is the box side the model faces.
+    const frontZ = this.flip < 0 ? face.min.z : face.max.z;
+    this.faceUniforms.uEye.value.set(Math.max(0.026, Math.abs(c.x) * 1.7), c.y, frontZ * 0.85);
+  }
+
+  private faceMats = new Set<THREE.Material>();
+
+  /** Add the face-reshaping code to a material's vertex shader (toon or realistic). */
+  private injectFaceShape(m: THREE.Material) {
+    {
+      {
         const prevKey = m.customProgramCacheKey.bind(m);
         m.customProgramCacheKey = () => prevKey() + '|chibi-face';
         const prevCompile = m.onBeforeCompile.bind(m);
@@ -532,10 +557,7 @@ export class VRMAvatar implements AvatarRig {
         };
         m.needsUpdate = true;
       }
-    });
-    // Eyes sit a little outside the eyeball pivots; the face front is the box side the model faces.
-    const frontZ = this.flip < 0 ? face.min.z : face.max.z;
-    this.faceUniforms.uEye.value.set(Math.max(0.026, Math.abs(c.x) * 1.7), c.y, frontZ * 0.85);
+    }
   }
 
   private chibi = 0;
@@ -665,6 +687,109 @@ export class VRMAvatar implements AvatarRig {
     this.root.position.y = -this.legLength * (1 - legY) * body;
   }
 
+  // --- realistic rendering ----------------------------------------------------
+  /** The toon materials a mesh was loaded with (even while realistic materials are swapped in). */
+  private matsOf(mesh: THREE.Mesh): THREE.Material[] {
+    const kept = mesh.userData.toonMaterials as THREE.Material[] | undefined;
+    return kept ?? (Array.isArray(mesh.material) ? mesh.material : [mesh.material]);
+  }
+
+  private realistic = false;
+  private pbrOf = new Map<THREE.Material, THREE.Material>();
+  private static readonly HIDDEN = new THREE.MeshBasicMaterial({ visible: false });
+  private static readonly SKIN_TINT = new THREE.Color('#fbe3d6');
+
+  /** A physically-based stand-in for one toon material, tuned by what the material is. */
+  private pbrFor(src: THREE.Material): THREE.Material {
+    let out = this.pbrOf.get(src);
+    if (out) return out;
+    const t = src as PbrSource;
+    if (t.isOutline) {
+      out = VRMAvatar.HIDDEN; // realistic rendering has no ink outlines
+    } else {
+      const name = src.name.toLowerCase();
+      const p = new THREE.MeshPhysicalMaterial({ name: src.name, roughness: 0.75, metalness: 0 });
+      if (/skin|face_00/.test(name)) {
+        p.roughness = 0.52;
+        p.sheen = 0.35;
+        p.sheenRoughness = 0.5;
+        p.sheenColor = new THREE.Color('#ff9c8a');
+        p.emissive = new THREE.Color('#6b2a22');
+        p.emissiveIntensity = 0.05; // a hint of warmth under the skin
+        p.userData.skin = true;
+      } else if (/hair/.test(name)) {
+        p.roughness = 0.38;
+        p.sheen = 0.5;
+        p.sheenRoughness = 0.3;
+        p.clearcoat = 0.25;
+        p.clearcoatRoughness = 0.4;
+      } else if (/eyeiris|eyehighlight|eyewhite|eyeextra/.test(name)) {
+        p.roughness = 0.12;
+        p.clearcoat = 1;
+        p.clearcoatRoughness = 0.05;
+      } else if (/cloth/.test(name)) {
+        p.roughness = 0.82;
+        p.sheen = 0.25;
+      }
+      out = p;
+      if (this.faceMats.has(src)) this.injectFaceShape(p);
+    }
+    this.pbrOf.set(src, out);
+    return out;
+  }
+
+  /** Copy whatever the wardrobe and recolouring set on the toon materials onto their realistic stand-ins. */
+  private syncRealistic() {
+    for (const [src, dst] of this.pbrOf) {
+      if (dst === VRMAvatar.HIDDEN) continue;
+      const t = src as PbrSource;
+      const p = dst as THREE.MeshPhysicalMaterial;
+      p.map = t.map ?? null;
+      p.color.copy(t.color ?? p.color);
+      // Toon skin gets its warmth from the shade colour; under real lighting, tint the skin itself.
+      if (p.userData.skin) p.color.multiply(VRMAvatar.SKIN_TINT);
+      p.normalMap = t.normalMap ?? null;
+      p.transparent = src.transparent;
+      p.alphaTest = src.alphaTest;
+      p.side = src.side;
+      p.depthWrite = src.depthWrite;
+      p.vertexColors = src.vertexColors;
+      p.visible = src.visible;
+      // metallic outfits: real metal on the clothes
+      const shiny = !!t.matcapTexture && /cloth/i.test(src.name);
+      if (/cloth/i.test(src.name)) {
+        p.metalness = shiny ? 0.85 : 0;
+        p.roughness = shiny ? 0.28 : 0.82;
+      }
+      p.needsUpdate = true;
+    }
+  }
+
+  /**
+   * Swap between the model's toon shading and physically-based materials
+   * (real light response, soft shadows, reflections, no outlines). It uses
+   * the same textures, so she becomes a smooth figure rather than a photo.
+   */
+  setRealistic(on: boolean) {
+    this.realistic = on;
+    this.root.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const current = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      const toon = (mesh.userData.toonMaterials as THREE.Material[] | undefined) ?? current;
+      if (!toon.some((m) => (m as PbrSource).isMToonMaterial)) return;
+      if (on) {
+        mesh.userData.toonMaterials = toon;
+        const swapped = toon.map((m) => ((m as PbrSource).isMToonMaterial ? this.pbrFor(m) : m));
+        mesh.material = Array.isArray(mesh.material) ? swapped : swapped[0];
+      } else if (mesh.userData.toonMaterials) {
+        mesh.material = Array.isArray(mesh.material) ? toon : toon[0];
+        delete mesh.userData.toonMaterials;
+      }
+    });
+    if (on) this.syncRealistic();
+  }
+
   // --- shading softness -------------------------------------------------------
   private toonMats: { mat: SoftMat; toony: number; shift: number; outline: number }[] | null = null;
 
@@ -676,7 +801,7 @@ export class VRMAvatar implements AvatarRig {
       this.root.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
         if (!mesh.isMesh) return;
-        for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        for (const m of this.matsOf(mesh)) {
           const mat = m as SoftMat;
           if (!m || seen.has(m) || typeof mat.shadingToonyFactor !== 'number') continue;
           seen.add(m);
@@ -712,7 +837,7 @@ export class VRMAvatar implements AvatarRig {
       this.root.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
         if (!mesh.isMesh) return;
-        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        const mats = this.matsOf(mesh);
         if (!mats.includes(e.mat)) return;
         const P = mesh.geometry.attributes.position as THREE.BufferAttribute;
         for (let i = 0; i < P.count; i++) {
@@ -750,46 +875,27 @@ export class VRMAvatar implements AvatarRig {
     for (const o of this.hoodie) disposeGroup(o);
     this.hoodie = [];
     const L = this.landmarks;
-    const girth = this.measureGirth();
-    const raw = (n: VRMHumanBoneName) => this.vrm.humanoid.getRawBoneNode(n);
-    const spine = raw('spine');
-    const chest = raw('upperChest') ?? raw('chest');
-    if (!key || !L || !girth || !spine || !chest) return;
-    // Heights relative to the spine bone, from the rest skeleton.
-    const spineY = L.hipsY + spine.position.y;
-    const spineZ = (raw('hips')?.position.z ?? 0) + spine.position.z;
-    const dirs = (child: 'LowerArm' | 'Hand') =>
-      Object.fromEntries((['left', 'right'] as const).map((side) => [side, (raw(`${side}${child}`)?.position ?? new THREE.Vector3(side === 'left' ? 0.2 : -0.2, 0, 0)).clone()])) as Record<
-        'left' | 'right',
-        THREE.Vector3
-      >;
-    // Neck base in the chest bone's frame.
-    const neckBone = raw('neck');
-    const neck = neckBone && neckBone.parent === chest ? neckBone.position.clone() : new THREE.Vector3(0, L.neckY - (L.chestY ?? L.neckY - 0.1), 0);
-    const parts = buildHoodie(
-      {
-        bottom: L.legTopY - 0.07 - spineY,
-        top: L.neckY + 0.012 - spineY,
-        rx: girth.hipRx,
-        rz: girth.hipRz,
-        cz: girth.cz - spineZ,
-        shoulderX: L.shoulderX,
-        front: this.flip,
-        upperArm: dirs('LowerArm'),
-        lowerArm: dirs('Hand'),
-        neck,
-      },
-      color,
-    );
-    spine.add(parts.torso);
-    chest.add(parts.hood);
-    this.hoodie.push(parts.torso, parts.hood);
-    for (const [name, group] of Object.entries(parts.arms)) {
-      const bone = raw(name as VRMHumanBoneName);
-      if (!bone) continue;
-      bone.add(group);
-      this.hoodie.push(group);
-    }
+    const chest = this.vrm.humanoid.getRawBoneNode('upperChest') ?? this.vrm.humanoid.getRawBoneNode('chest');
+    if (!key || !L || !chest) return;
+    // The body's skin meshes are what the garment is grown from.
+    const bodyMats = new Set((this.lookMats ?? []).filter((e) => e.part === 'skin' && /body/i.test(e.mat.name)).map((e) => e.mat as THREE.Material));
+    const sources: THREE.SkinnedMesh[] = [];
+    this.root.traverse((obj) => {
+      const mesh = obj as THREE.SkinnedMesh;
+      if (!mesh.isSkinnedMesh) return;
+      const mats = this.matsOf(mesh);
+      if (mats.some((m) => bodyMats.has(m))) sources.push(mesh);
+    });
+    const shell = buildHoodieShell(sources, L, color);
+    if (!shell) return;
+    (sources[0].parent ?? this.root).add(shell);
+    this.hoodie.push(shell);
+    // A hood resting behind her neck, on the chest bone.
+    const neckBone = this.vrm.humanoid.getRawBoneNode('neck');
+    const neck = neckBone && neckBone.parent === chest ? neckBone.position.clone() : new THREE.Vector3(0, 0.1, 0);
+    const hood = buildHood(neck, this.flip, color);
+    chest.add(hood);
+    this.hoodie.push(hood);
   }
 
   // --- skirt ------------------------------------------------------------------
@@ -808,50 +914,13 @@ export class VRMAvatar implements AvatarRig {
     const L = this.landmarks;
     const hips = this.vrm.humanoid.getRawBoneNode('hips');
     if (!key || !L || !hips || look.skirt === 'none') return;
-    // Measure her waist from the body mesh.
-    const waistY = L.hipsY + 0.075;
-    let rx = 0;
-    let zMin = Infinity;
-    let zMax = -Infinity;
-    let hipRx = 0;
-    let hipZMin = Infinity;
-    let hipZMax = -Infinity;
-    for (const e of this.lookMats ?? []) {
-      if (e.part !== 'skin' || !/body/i.test(e.mat.name)) continue;
-      this.root.traverse((obj) => {
-        const mesh = obj as THREE.Mesh;
-        if (!mesh.isMesh) return;
-        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        if (!mats.includes(e.mat)) return;
-        const P = mesh.geometry.attributes.position as THREE.BufferAttribute;
-        for (let i = 0; i < P.count; i++) {
-          const y = P.getY(i);
-          const x = Math.abs(P.getX(i));
-          if (x > L.shoulderX + 0.08) continue;
-          if (y < waistY && y > L.legTopY - 0.02) {
-            hipRx = Math.max(hipRx, x);
-            hipZMin = Math.min(hipZMin, P.getZ(i));
-            hipZMax = Math.max(hipZMax, P.getZ(i));
-          }
-          if (Math.abs(y - waistY) > 0.02) continue;
-          rx = Math.max(rx, x);
-          zMin = Math.min(zMin, P.getZ(i));
-          zMax = Math.max(zMax, P.getZ(i));
-        }
-      });
-    }
-    if (!rx || !isFinite(zMin)) return;
-    const skirt = buildSkirt(look.skirt, {
-        y: waistY,
-        rx,
-        rz: (zMax - zMin) / 2,
-        cz: (zMax + zMin) / 2,
-        hipRx: Math.max(hipRx, rx),
-        hipRz: Math.max((hipZMax - hipZMin) / 2, (zMax - zMin) / 2),
-        legTopY: L.legTopY,
-        kneeY: L.kneeY,
-      }, skirtColor);
-    // Built in model space at rest; hang it from the hips so it follows her.
+    const girth = this.measureGirth();
+    if (!girth) return;
+    const skirt = buildSkirt(
+      look.skirt,
+      { y: girth.waistY, rx: girth.rx, rz: girth.rz, cz: girth.cz, hipRx: girth.hipRx, hipRz: girth.hipRz, legTopY: L.legTopY, kneeY: L.kneeY },
+      skirtColor,
+    );
     this.root.add(skirt);
     this.root.updateMatrixWorld(true);
     hips.attach(skirt);
@@ -962,7 +1031,7 @@ export class VRMAvatar implements AvatarRig {
     this.root.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
-      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      for (const m of this.matsOf(mesh)) {
         if (!m || seen.has(m)) continue;
         seen.add(m);
         const part = (Object.keys(PART_PATTERNS) as LookPart[]).find((p) => PART_PATTERNS[p].test(m.name));
@@ -1040,6 +1109,7 @@ export class VRMAvatar implements AvatarRig {
     this.shape = { ...defaultShape, ...look.shape };
     this.applyShape();
     this.applySoftness(Math.min(1, Math.max(0, this.shape.soft)));
+    if (look.realistic || this.realistic) this.setRealistic(look.realistic);
     // Drop repainted textures that are no longer in use.
     const live = new Set<THREE.Texture>();
     for (const e of this.lookMats) {

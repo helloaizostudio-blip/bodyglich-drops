@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { makeRoomTexture } from './roomBackground';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -72,11 +73,25 @@ export class Stage {
    * albedo and skip filmic tone mapping (it greys out anime skin tones).
    * The PBR placeholder keeps the brighter studio rig.
    */
-  setLook(kind: 'vrm' | 'placeholder') {
+  setLook(kind: 'vrm' | 'placeholder' | 'realistic') {
     const vrmRig = [0.3, 1.0, 0.15, 0.35, 0.15]; // hemi, key, fill, rim, rim2
-    this.lights.forEach(({ light, base }, i) => (light.intensity = kind === 'vrm' ? vrmRig[i] : base));
+    // Physically-based avatars: a softer studio rig plus reflections from a neutral room.
+    const realRig = [0.22, 1.05, 0.3, 0.75, 0.35];
+    this.lights.forEach(({ light, base }, i) => (light.intensity = kind === 'vrm' ? vrmRig[i] : kind === 'realistic' ? realRig[i] : base));
     this.renderer.toneMapping = kind === 'vrm' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+    if (kind === 'realistic') {
+      if (!this.envMap) {
+        const pmrem = new THREE.PMREMGenerator(this.renderer);
+        this.envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        pmrem.dispose();
+      }
+      this.scene.environment = this.envMap;
+      this.scene.environmentIntensity = 0.28;
+    } else {
+      this.scene.environment = null;
+    }
   }
+  private envMap: THREE.Texture | null = null;
 
   private makeGradient() {
     const c = document.createElement('canvas');

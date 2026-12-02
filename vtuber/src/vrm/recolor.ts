@@ -18,6 +18,8 @@ export interface Look {
   metallic: boolean;
   /** small, big-headed chibi body */
   chibi: boolean;
+  /** physically-based materials and lighting instead of toon shading */
+  realistic: boolean;
   /** wardrobe: which separate pieces she is wearing */
   wearCardigan: boolean;
   wearShorts: boolean;
@@ -62,7 +64,7 @@ export interface BodyShape {
 
 export const defaultShape: BodyShape = { height: 0, head: 0, shoulders: 0, chest: 0, hips: 0, legs: 0, limbs: 0, eyes: 0, eyeGap: 0, cheeks: 0, chin: 0, faceWidth: 0, soft: 0 };
 
-export const defaultLook: Look = { hair: '', eyes: '', top: '', bottom: '', shoes: '', skin: '', headphones: false, buns: false, choker: false, metallic: false, chibi: false, wearCardigan: true, wearShorts: true, wearShoes: true, paintTop: 'original', paintLegs: 'original', paintTopColor: '', paintLegsColor: '', skirtColor: '', skirt: 'none', hoodie: false, hoodieColor: '', shape: { ...defaultShape } };
+export const defaultLook: Look = { hair: '', eyes: '', top: '', bottom: '', shoes: '', skin: '', headphones: false, buns: false, choker: false, metallic: false, chibi: false, realistic: false, wearCardigan: true, wearShorts: true, wearShoes: true, paintTop: 'original', paintLegs: 'original', paintTopColor: '', paintLegsColor: '', skirtColor: '', skirt: 'none', hoodie: false, hoodieColor: '', shape: { ...defaultShape } };
 /** The look a fresh install starts with: pale blue bob with buns, blue eyes, white outfit, headphones. */
 export const initialLook: Look = { ...defaultLook, hair: '#8cc3e6', eyes: '#3d86d8', top: '#f6f6fb', bottom: '#eceaf4', headphones: true, buns: true };
 export type LookPart = 'hair' | 'eyes' | 'top' | 'bottom' | 'shoes' | 'skin';
