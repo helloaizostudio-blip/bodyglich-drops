@@ -113,3 +113,43 @@ First Short in this style: "How Doctors Unblock Your Heart Without Opening Your 
   - Check `account_get_usage` before and after each Short.
 - **Fallback:** Kokoro (am_puck / am_michael) when the budget is short.
 - **Judge it:** compare stayed-to-watch on the ElevenLabs Shorts with the Kokoro ones after 48 h.
+
+## 2 Dec: what's working and what isn't (35 Shorts, Oct–Dec data)
+
+| Short | Length | Views | Stayed to watch | Avg % watched | Retention vs similar Shorts | Subs |
+|---|---|---|---|---|---|---|
+| This Man Didn't Eat for 382 Days | **19 s** | **5,387** | 55% | **99%** | **0.73–0.84 (top quarter)** | 0 |
+| How Doctors Smash a Kidney Stone | 31 s | 4,297 | 59% | 75% | 0.33–0.54 (bottom half) | 1 |
+| How Long Can You Live Without Each Organ (countdown) | 41 s | 2,979 | 54% | 108% | — | **6** |
+| Can You Roll Your Tongue? | 22 s | 2,449 | 52% | 126% | — | 1 |
+| How Doctors Pull a Clot Out of Your Brain | 31 s | 2,122 | 62% | 63% | — | 0 |
+| How Doctors Unblock Your Heart | 37 s | 1,427 | 55% | 61% | — | 0 |
+| The Biggest Kidney Stone Ever Removed | 30 s | 1,271 (day 1) | — | — | — | — |
+| 23,530 Stones Inside One Woman | 26 s | **4 (19 h after upload)** | — | — | — | — |
+
+Phones: 56% stayed. Tablets 59%, desktop 64%, TV 50%.
+
+**Working**
+- **Extreme number + real person or record titles**, e.g. "382 Days", "800 g", "23,530". These are the channel's best topics.
+- **Inside-the-body opening plus a real procedure.** Since the switch, every Short gets 1.3–5.4k views, up from about 1k before.
+- **The ElevenLabs voice.** Stayed-to-watch rose from 52–55% to 59–62% on the kidney-stone and clot Shorts.
+- **Countdown/list Shorts bring subscribers.** The organ countdown got 6 subs; the procedure Shorts got 0–1.
+
+**Not working**
+- **Length.** The 30–37 s procedure Shorts lose viewers steadily through the middle; the watch ratio falls from 1.2 to 0.66. Over the same stretch the 19 s "382 days" Short stays above 0.9 and beats similar Shorts. The 4–11 s explanation block ("it's jammed in the tube…") is where people leave.
+- **The ending doesn't loop.** The best Shorts (99–126% average watched) loop: the last line hands back into the first frame. The procedure Shorts end on a separate question card, and viewing drops to 14% in the last 5%.
+- **Almost no subscribers.** About 1 a day over the last week. Nothing gives a reason to follow.
+- **"23,530 Stones" was barely shown: 4 views in 19 h.** The channel's previous low was about 1k. Possible causes: a third "stones" topic in a row (YouTube may treat it as repetitive), or an emoji-heavy title. Don't run the same topic three days in a row.
+
+### Rules from now on
+1. **18–22 seconds, at most about 55 words** (~330 characters). That also stretches the ElevenLabs budget to about 5 Shorts a month.
+2. **Payoff in the first 1.5 s:** the extreme number plus the inside-body visual already moving. Allow one line of setup at most, then go straight to the procedure or reveal.
+3. **One fact per 2 s cut.** Drop any line that only explains location ("the tube that drains your kidney").
+4. **Loop ending:** the final line flows back into the first line, e.g. "…and that's why doctors had to pull out → [frame 1] 23,530 stones."
+5. **Rotate formats:**
+   - Day A: real record or case (382 days, 800 g stone).
+   - Day B: real procedure.
+   - Day C: countdown or list (organs, "5 things your body does…"), for subscribers.
+   - Never the same organ or topic two days running.
+6. **Follow line:** keep "FOLLOW FOR DAILY GLITCHES". Add a reason on the countdown days: "Part 2 tomorrow".
+7. **Comment question:** either/or about the viewer ("Would you rather…?"). It must be answerable in one word.
