@@ -59,3 +59,5 @@
 | 2026-12-03 | Clipnourgta6 | Boeshi's music video turns into a fight (Zapier, paid); NO LONGER ON YOUTUBE as of 3 Dec afternoon, not deleted by us, cause unknown | https://youtube.com/shorts/68eQEtcmyfc | Boeshi |
 | 2026-12-03 | clipgta6no4 | Boeshi punched a grandma by accident (Zapier, paid) | https://youtube.com/shorts/FtF8jJYO_i8 | Boeshi |
 | 2026-12-03 | Vicegta609 | KreekCraft finds a Jason clone in the secret bunker (Zapier) | https://youtube.com/shorts/RyQtjFR3FJ0 | (no campaign) |
+| 2026-12-03 | clipgta6no4 | Asmongold's drive turns into Final Destination (Buffer, AutoFeed, paid flag NOT set) | https://youtube.com/shorts/bXcyIrSIw-g | AutoFeed |
+| 2026-12-03 | Clipnourgta6 | Night-vision soldier hunts KreekCraft (Make, AutoFeed, paid flag NOT set) | https://youtube.com/shorts/KnpE2onxepI | AutoFeed |

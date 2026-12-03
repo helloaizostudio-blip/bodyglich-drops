@@ -84,49 +84,6 @@
     "autofeed"
    ],
    "note": "DO NOT POST for now: uses Boeshi footage; a Boeshi clip was removed from Clipnourgta6 on 3 Dec for an unknown reason. Spare only."
-  },
-  {
-   "file": "uploads/autofeed-soldier-4mb.mp4",
-   "channel": "Clipnourgta6",
-   "zapier_connection": "02d6459f-bd5e-87bf-b0a2-175e10864998",
-   "paid": true,
-   "campaign": "AutoFeed GTA 6",
-   "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
-   "title": "A night-vision soldier HUNTS him in GTA 6 💀 #GTA6 #ad",
-   "description": "No ammo and a night-vision soldier closing in on GTA 6's secret island. Would you have run or fought?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Gaming #Shorts\n\nClip: KreekCraft on Twitch, VOD 2944924498 at 23:48",
-   "tags": [
-    "GTA6",
-    "GTA 6",
-    "Grand Theft Auto VI",
-    "KreekCraft",
-    "gaming",
-    "Shorts",
-    "autofeed"
-   ],
-   "note": "HOLD until manager sends hour. Public. Paid flag via Zapier YouTube #2 (02d6459f...) only if the day's Zapier budget allows; otherwise the user ticks it in Studio.",
-   "route": "Make scenario 8773043, channel Clipnourgta6 (3.3 MB copy; full-quality original is uploads/autofeed-soldier.mp4)"
-  },
-  {
-   "file": "uploads/autofeed-asmon.mp4",
-   "channel": "clipgta6no4",
-   "route": "Buffer channel 6b0555098541f09ecb870059, customScheduled 21:00 IST",
-   "zapier_connection": "02f5cb33-43c6-872a-a16a-690304123e3a",
-   "paid": true,
-   "campaign": "AutoFeed GTA 6",
-   "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
-   "title": "Asmongold's GTA 6 drive turns into Final Destination 😭 #GTA6 #ad",
-   "description": "Trucks, medians and red lights: every road in GTA 6 tried to take Asmongold out on one delivery. Would you have made it?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Asmongold #Gaming #Shorts\n\nClip: zackrawrr on Twitch, VOD 2947285747 at 5:45:56",
-   "tags": [
-    "GTA6",
-    "GTA 6",
-    "Grand Theft Auto VI",
-    "Asmongold",
-    "zackrawrr",
-    "gaming",
-    "Shorts",
-    "autofeed"
-   ],
-   "note": "READY for 3 Dec 21:00 IST. No Boeshi footage. Checked: captions clean, watermark through the GTA part, full promo at the end."
   }
  ]
 }
