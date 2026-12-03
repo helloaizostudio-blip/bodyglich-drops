@@ -3,3 +3,4 @@ dist
 public/mediapipe/wasm
 *.local
 .netlify
+public/models/_qa.vrm

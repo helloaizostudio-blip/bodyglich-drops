@@ -17,6 +17,7 @@
  *          --height 1920  --lead 0.4  --tail 0.9  --title "text"
  *          --url http://localhost:5173  --model /models/aiko.vrm
  *          --no-glow  --no-sparkles  --background gradient|room|solid|green
+ *          --bgcolor '#f4eef6' (with --background solid)
  *          --seconds 10 (exact length)  --look '{"hoodie":true}' (appearance overrides)
  */
 import { createRequire } from 'node:module';
@@ -104,6 +105,7 @@ try {
       expression: 'neutral',
       idleFidgets: false,
       ...(typeof args.background === 'string' ? { background: args.background } : {}),
+      ...(typeof args.bgcolor === 'string' ? { bgColor: args.bgcolor } : {}),
       ...(typeof args.look === 'string' ? { look: JSON.parse(args.look) } : {}),
     },
   );
