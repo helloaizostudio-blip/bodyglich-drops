@@ -2,6 +2,22 @@ import { motion } from 'framer-motion';
 
 // Shown when the server has no AI key. Honest about it — no fake edit is ever shown.
 export default function SetupNotice({ unreachable, onSkip }) {
+  if (unreachable && window.location.protocol === 'file:') {
+    // Opened as a single file (e.g. from WhatsApp): there is no server, so no AI. Say so sweetly.
+    return (
+      <motion.div className="card setup" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+        <div className="setup-emoji" aria-hidden="true">🧶🔗</div>
+        <h3 className="hand">The sweater magic lives online</h3>
+        <p>
+          Putting a real sweater on your photo needs the online version of this gift, so this little
+          file can't do that part. Ask me for the link and I'll knit it for you there ♡
+        </p>
+        <button type="button" className="btn btn-primary" onClick={onSkip}>
+          Read my little note ♡
+        </button>
+      </motion.div>
+    );
+  }
   return (
     <motion.div className="card setup" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
       <div className="setup-emoji" aria-hidden="true">🧶✂️</div>
