@@ -56,8 +56,10 @@ export function dataUrlToFile(dataUrl, name) {
 }
 
 // Share sheet on phones (save to Photos / send), plain download elsewhere.
-export async function saveImage(dataUrl, name = 'my-sweater.jpg') {
-  const file = dataUrlToFile(dataUrl, name);
+export async function saveImage(src, name = 'my-sweater.jpg') {
+  const file = src.startsWith('data:')
+    ? dataUrlToFile(src, name)
+    : new File([await (await fetch(src)).blob()], name, { type: 'image/jpeg' });
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: 'My little sweater ♡' });
