@@ -1,0 +1,25 @@
+# Misprint episode log
+
+Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTube connection `0258718b-a7e0-861d-96d4-fc8e087e9297`. Always pass it explicitly: the default connection is someone else's channel.
+
+| # | Title | Folder | Posted (IST) | Link |
+|---|---|---|---|---|
+| 1 | Grandpa has held this door since 1961 🚪 | `grandpa-door/` | 2 Dec 2026, 11:03 PM (posted outside this session) | https://youtube.com/shorts/ceqJmZ-FJl4 |
+| 2 | Nobody in my family will eat the last slice 🍰 | `last-slice/` | 3 Dec 2026, 9:08 PM | https://youtube.com/shorts/ii2T13i_aS4 |
+
+## Topic bank (unused)
+- Grandpa waved back at someone waving at the person behind him in 1979 and has never stopped.
+- Grandma replies "you too" to everything: the waiter, the pilot, the dentist, the priest at her own wedding.
+- The grandson said "see you later" and they walked the same way. He moved house to escape.
+- Grandma's "quick trip to the shop" is in its fourth year.
+- Grandpa said "I'm fine" to a doctor in 1988. They're still checking.
+- Nobody in the family will hang up first. The phone call started in 1997.
+- Grandma brought a "small" dish to a potluck. It needed planning permission.
+- Grandpa still returns every pen he's ever borrowed. By post. With a letter.
+
+## Recipe (keep identical every episode)
+- Riso-boil 2D engine: copy `last-slice/project/` as the starting point; cast in `src/core/chars.js` (grandpa, grandma, kid, plus the dog from `src/core/ep2.js`).
+- Script: about 80–110 words, ~25–40 s, payoff image in the first 2 s, a number joke, 3 escalation gags, a twist, a 1–4 word last line that calls back to the opening.
+- Voice: ElevenLabs `eleven_v4`, voice Rai `Cx1u6YPIa1SPiAbYj3gJ`, one take only, `[deadpan]`. Word times from Scribe (`eleven_scribe_v1`, connect to the speech node), then `tools/tighten.py` (SPEED/HOLDS env vars).
+- QA every frame with `node tools/capture.mjs sheet review/all.jpg 0.5 10` before the final render; share copy at 7 Mbps.
+- Upload: commit and push the mp4 to branch `ccr-91fe0269-bxs7xl`, then Zapier `youtube_upload_video` with `video` = the raw.githubusercontent.com URL of that file, category 23, public, not made for kids, `connection_id` = the Misprint one above.
