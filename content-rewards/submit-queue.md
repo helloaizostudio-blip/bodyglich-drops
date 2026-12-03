@@ -10,3 +10,5 @@ campaign_id | video_url | channel | posted_at_IST | status=pending
 Writers: pull --rebase before appending, append only (never edit other lines), commit, push; retry on conflict.
 
 ---
+c8a1a319-b1c9-4196-a6b4-e906df70f531 | https://youtube.com/shorts/bXcyIrSIw-g | clipgta6no4 | 2026-12-03 21:04 IST | status=pending
+c8a1a319-b1c9-4196-a6b4-e906df70f531 | https://youtube.com/shorts/KnpE2onxepI | Clipnourgta6 | 2026-12-03 21:04 IST | status=pending
