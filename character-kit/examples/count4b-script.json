@@ -1,0 +1,35 @@
+{
+ "title": "4 More Insane Things Your Body Is Doing Right Now (Part 2)",
+ "voice": "am_puck",
+ "speed": 1.15,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "Gut lining: the cells lining the intestine are replaced every 3-5 days (Cleveland Clinic; Darwich et al. 2014, Gastroenterology research)",
+  "Liver: performs more than 500 vital functions (Johns Hopkins Medicine, 'Liver: Anatomy and Functions')",
+  "Skin: you shed about 30,000-40,000 dead skin cells every minute (American Academy of Dermatology)",
+  "Nerves: the fastest myelinated nerve fibres conduct at about 120 m/s, roughly 430 km/h (standard physiology; e.g. Purves, Neuroscience)"
+ ],
+ "lines": [
+  {
+   "text": "Part two. Four more insane things your body is doing right now."
+  },
+  {
+   "text": "Four. Your gut lining rebuilds itself every few days."
+  },
+  {
+   "text": "Three. Your liver is doing over five hundred jobs."
+  },
+  {
+   "text": "Two. You shed about thirty thousand skin cells every minute."
+  },
+  {
+   "text": "And one. Your nerves fire signals at over four hundred kilometers an hour."
+  },
+  {
+   "text": "Did you know that one? Yes or no. Part three soon, because right now..."
+  }
+ ]
+}
