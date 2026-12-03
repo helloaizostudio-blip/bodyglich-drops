@@ -1,5 +1,5 @@
 {
-  "_note": "Finished clips already in uploads/ on branch ccr-5b710d78-d8tir0, waiting to be posted (Zapier daily cap hit). Post these before cutting new clips for the same channel, then remove the entry and the file.",
+  "_note": "Finished clips hosted in uploads/ on branch ccr-5b710d78-d8tir0, waiting to be posted. As of 2026-12-03 ALL uploads are on HOLD until the manager session sends posting hours (Content Rewards needs submission within 30 min of posting). Campaign uploads go live at HH:00-HH:05.",
   "pending": [
     {
       "file": "uploads/patricia-impact.mp4",
@@ -47,7 +47,85 @@
         "Grand Theft Auto VI",
         "Shorts"
       ],
-      "note": "Zapier throttled on the 4th upload of 2026-12-02 UTC (new account). Post next day; set paid flag after."
+      "note": "On hold: clipgta6no3 is not linked to Content Rewards yet. 3 MB copy for Make: uploads/boeshi-iguana-3mb.mp4. Set paid flag after posting."
+    },
+    {
+      "file": "uploads/boeshi-keys.mp4",
+      "channel": null,
+      "paid": true,
+      "campaign": "Boeshi",
+      "title": "Boeshi SNATCHES the keys and runs in GTA 6 😭 twitch.tv/darealboeshi #Boeshi",
+      "description": "Boeshi grabs the keys in GTA 6 and sprints through the crowd with security behind him. Clean getaway or pure panic? Full stream at twitch.tv/darealboeshi\n#Boeshi #GTA6 #GrandTheftAutoVI #Shorts #Gaming\n\nSource: Boeshi on Twitch, VOD 2946899875 at 1:26:25\n#Shorts",
+      "tags": [
+        "Boeshi",
+        "darealboeshi",
+        "GTA6",
+        "GTA 6",
+        "Grand Theft Auto VI",
+        "Shorts"
+      ],
+      "note": "Spare Boeshi clip, no channel assigned. On hold."
+    },
+    {
+      "file": "uploads/autofeed-truck.mp4",
+      "channel": "clipgta6no4",
+      "route": "Buffer channel 6b0555098541f09ecb870059",
+      "paid": true,
+      "campaign": "AutoFeed GTA 6",
+      "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
+      "title": "A random TRUCK just saved his GTA 6 police chase 😳 #GTA6 #ad",
+      "description": "Mid-shootout chase in GTA 6 and a random truck takes out the car chasing him. Best assist ever?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Gaming #Shorts\n\nClip: Boeshi on Twitch (twitch.tv/darealboeshi), VOD 2946899875 at 2:22:04",
+      "tags": [
+        "GTA6",
+        "GTA 6",
+        "Grand Theft Auto VI",
+        "gaming",
+        "Shorts",
+        "autofeed"
+      ],
+      "note": "HOLD until manager sends hour. Public. Set paid flag via Zapier YouTube #5 after posting. Then add line to content-rewards/submit-queue.md."
+    },
+    {
+      "file": "uploads/autofeed-soldier.mp4",
+      "channel": "Clipnourgta6",
+      "zapier_connection": "02d6459f-bd5e-87bf-b0a2-175e10864998",
+      "paid": true,
+      "campaign": "AutoFeed GTA 6",
+      "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
+      "title": "A night-vision soldier HUNTS him in GTA 6 💀 #GTA6 #ad",
+      "description": "No ammo and a night-vision soldier closing in on GTA 6's secret island. Would you have run or fought?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Gaming #Shorts\n\nClip: KreekCraft on Twitch, VOD 2944924498 at 23:48",
+      "tags": [
+        "GTA6",
+        "GTA 6",
+        "Grand Theft Auto VI",
+        "KreekCraft",
+        "gaming",
+        "Shorts",
+        "autofeed"
+      ],
+      "note": "HOLD until manager sends hour. Public. Set paid flag after posting."
+    },
+    {
+      "file": "uploads/gtaclipper-a-3mb.mp4",
+      "channel": "Vicegta609",
+      "route": "Make scenario 8773043, channel Vicegta609",
+      "paid": true,
+      "campaign": "GTA 6 x GTA Clipper Tool",
+      "campaign_id": "de2b2ee3-bb22-453e-ae1a-c07bf89c5ef4",
+      "title": "Still scrubbing 10-hour GTA 6 streams for one clip? #gta6 #gtaclipper",
+      "description": "Get paid making GTA 6 clips: gtaclipper.com\n\nGTA Clipper watches GTA 6 streams live, cuts the best moments into ready-to-post clips, and lists GTA 6 campaigns that pay clippers.\n\n#gta6 #gta6clipping #clipping #makemoney #gtaclipper #Shorts",
+      "note": "HOLD until manager sends hour. Keep up 60 days. Set paid flag via Zapier YouTube #3 after posting."
+    },
+    {
+      "file": "uploads/gtaclipper-b.mp4",
+      "channel": "clipboygta6",
+      "route": "Buffer channel 6b05547a8541f09ecb86f9b7",
+      "paid": true,
+      "campaign": "GTA 6 x GTA Clipper Tool",
+      "campaign_id": "de2b2ee3-bb22-453e-ae1a-c07bf89c5ef4",
+      "title": "I let a tool watch Kai's GTA 6 stream for me #gta6 #gtaclipper",
+      "description": "Get paid making GTA 6 clips: gtaclipper.com\n\nGTA Clipper watched the stream live and clipped the big moments, each one vertical with captions and a hook. Then you pick a GTA 6 campaign and post.\n\n#gta6 #gta6clipping #clipping #makemoney #gtaclipper #Shorts",
+      "note": "HOLD until manager sends hour. Keep up 60 days. No Zapier connection for this channel on the new account, so the paid flag can't be set by API: user must tick it in YouTube Studio."
     }
   ]
 }
