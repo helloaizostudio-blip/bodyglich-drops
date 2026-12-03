@@ -1,0 +1,346 @@
+{
+ "duration": 8,
+ "fps": 30,
+ "sets": [
+  {
+   "t": 0,
+   "id": "home"
+  },
+  {
+   "t": 2,
+   "id": "classroom",
+   "params": {
+    "board": [
+     "RULE 1:",
+     "NO COLOURS!"
+    ]
+   }
+  },
+  {
+   "t": 4,
+   "id": "checkpoint"
+  },
+  {
+   "t": 6,
+   "id": "street"
+  }
+ ],
+ "actors": [
+  {
+   "id": "mom",
+   "pos": [
+    -3,
+    -6.5
+   ],
+   "facing": 0,
+   "expr": "worried",
+   "actions": [
+    {
+     "type": "sit",
+     "t0": 0,
+     "t1": 2,
+     "seatY": 1.9,
+     "stay": true
+    }
+   ]
+  },
+  {
+   "id": "dad",
+   "pos": [
+    3,
+    -1
+   ],
+   "facing": -30,
+   "expr": "angry",
+   "actions": [
+    {
+     "type": "point",
+     "t0": 0.3,
+     "t1": 1.9,
+     "target": "mom"
+    }
+   ]
+  },
+  {
+   "id": "zash",
+   "pos": [
+    0,
+    2
+   ],
+   "facing": 0,
+   "expr": "crying",
+   "actions": [
+    {
+     "type": "place",
+     "t": 2,
+     "pos": [
+      0,
+      0
+     ],
+     "facing": 0
+    },
+    {
+     "type": "wave",
+     "t0": 2.2,
+     "t1": 3.9
+    },
+    {
+     "type": "place",
+     "t": 4,
+     "pos": [
+      1,
+      6
+     ],
+     "facing": 180
+    },
+    {
+     "type": "place",
+     "t": 6,
+     "pos": [
+      0,
+      0
+     ],
+     "facing": 0
+    },
+    {
+     "type": "jump",
+     "t0": 6.2,
+     "t1": 7.2
+    }
+   ]
+  },
+  {
+   "id": "teacher",
+   "pos": [
+    -6,
+    -6
+   ],
+   "facing": 20,
+   "expr": "suspicious",
+   "show": [
+    2,
+    4
+   ],
+   "actions": [
+    {
+     "type": "gesture",
+     "style": "hips",
+     "t0": 2,
+     "t1": 4
+    }
+   ]
+  },
+  {
+   "id": "guard1",
+   "look": {
+    "preset": "guard"
+   },
+   "pos": [
+    3,
+    3
+   ],
+   "facing": 200,
+   "expr": "angry",
+   "show": [
+    4,
+    6
+   ],
+   "actions": [
+    {
+     "type": "gesture",
+     "style": "stop",
+     "t0": 4,
+     "t1": 6
+    }
+   ]
+  },
+  {
+   "id": "guard2",
+   "look": {
+    "preset": "guard",
+    "seed": 1
+   },
+   "pos": [
+    -2,
+    1
+   ],
+   "facing": 160,
+   "expr": "neutral",
+   "show": [
+    4,
+    6
+   ],
+   "actions": [
+    {
+     "type": "fall",
+     "t0": 4.5,
+     "t1": 6,
+     "stay": true
+    }
+   ]
+  },
+  {
+   "id": "leo",
+   "pos": [
+    3,
+    -1
+   ],
+   "facing": -20,
+   "expr": "scared",
+   "show": [
+    6,
+    8
+   ],
+   "actions": [
+    {
+     "type": "gesture",
+     "style": "cover",
+     "t0": 6,
+     "t1": 8
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "rainbow",
+   "type": "rainbow",
+   "pos": [
+    0,
+    0,
+    -30
+   ],
+   "pop": true,
+   "show": [
+    6,
+    8
+   ],
+   "params": {
+    "radius": 10
+   }
+  },
+  {
+   "id": "crayons",
+   "type": "crayonBox",
+   "pos": [
+    0,
+    1.6,
+    -1.2
+   ],
+   "pop": true,
+   "show": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "can",
+   "type": "paintCan",
+   "pos": [
+    2,
+    0,
+    3
+   ],
+   "pop": true,
+   "show": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "balloon",
+   "type": "balloon",
+   "pos": [
+    -2,
+    0,
+    4
+   ],
+   "pop": true,
+   "show": [
+    4,
+    6
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "actor": "dad",
+   "t0": 0.2,
+   "t1": 1.8
+  }
+ ],
+ "faces": [
+  {
+   "actor": "zash",
+   "t0": 2,
+   "expr": "happy"
+  },
+  {
+   "actor": "zash",
+   "t0": 6,
+   "expr": "laugh"
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 2,
+   "type": "static",
+   "pos": [
+    4,
+    6,
+    9.5
+   ],
+   "target": [
+    -1,
+    2.5,
+    -4
+   ],
+   "fov": 60
+  },
+  {
+   "t0": 2,
+   "t1": 4,
+   "type": "orbit",
+   "target": [
+    0,
+    3,
+    -2
+   ],
+   "radius": 12,
+   "height": 4,
+   "from": -20,
+   "to": 20,
+   "fov": 55
+  },
+  {
+   "t0": 4,
+   "t1": 6,
+   "type": "overShoulder",
+   "actor": "zash",
+   "look": "guard1",
+   "fov": 50
+  },
+  {
+   "t0": 6,
+   "t1": 8,
+   "type": "crane",
+   "from": [
+    0,
+    2,
+    14
+   ],
+   "to": [
+    0,
+    9,
+    18
+   ],
+   "target": [
+    0,
+    5,
+    -10
+   ],
+   "fov": 55
+  }
+ ]
+}
