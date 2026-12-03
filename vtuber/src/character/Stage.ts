@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { makeRoomTexture } from './roomBackground';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -58,8 +60,38 @@ export class Stage {
     rim2.position.set(1.8, 1.6, -1.8);
     this.scene.add(rim2);
 
+    this.lights = [hemi, this.key, fill, rim, rim2].map((light) => ({ light, base: light.intensity }));
+
     this.gradient = this.makeGradient();
   }
+
+  private lights: { light: THREE.Light; base: number }[] = [];
+
+  /**
+   * VRM avatars use MToon, which is authored for un-tonemapped output and adds
+   * every light at full strength: give them a rig that sums to roughly 1x
+   * albedo and skip filmic tone mapping (it greys out anime skin tones).
+   * The PBR placeholder keeps the brighter studio rig.
+   */
+  setLook(kind: 'vrm' | 'placeholder' | 'realistic') {
+    const vrmRig = [0.3, 1.0, 0.15, 0.35, 0.15]; // hemi, key, fill, rim, rim2
+    // Physically-based avatars: a softer studio rig plus reflections from a neutral room.
+    const realRig = [0.22, 1.05, 0.3, 0.75, 0.35];
+    this.lights.forEach(({ light, base }, i) => (light.intensity = kind === 'vrm' ? vrmRig[i] : kind === 'realistic' ? realRig[i] : base));
+    this.renderer.toneMapping = kind === 'vrm' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+    if (kind === 'realistic') {
+      if (!this.envMap) {
+        const pmrem = new THREE.PMREMGenerator(this.renderer);
+        this.envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        pmrem.dispose();
+      }
+      this.scene.environment = this.envMap;
+      this.scene.environmentIntensity = 0.28;
+    } else {
+      this.scene.environment = null;
+    }
+  }
+  private envMap: THREE.Texture | null = null;
 
   private makeGradient() {
     const c = document.createElement('canvas');
@@ -110,7 +142,49 @@ export class Stage {
     this.composer.render();
   }
 
+  private room: THREE.Texture | null = null;
+  private roomPhoto: THREE.Texture | null = null;
+  private viewAspect = 16 / 9;
+
+  /** The streamer-room backdrop: a painted stand-in at once, replaced by the photo when it has loaded. */
+  private roomTexture(): THREE.Texture {
+    if (!this.room) {
+      this.room = makeRoomTexture();
+      new THREE.TextureLoader().load(
+        '/backgrounds/room.jpg',
+        (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          this.roomPhoto = tex;
+          if (this.scene.background === this.room) this.scene.background = tex;
+          this.fitRoom();
+        },
+        undefined,
+        () => undefined, // photo missing: keep the painted room
+      );
+    }
+    return this.roomPhoto ?? this.room;
+  }
+
+  /** Crop the 16:9 backdrop to cover the view instead of stretching it. */
+  private fitRoom() {
+    for (const tex of [this.room, this.roomPhoto]) {
+      if (!tex) continue;
+      const img = tex.image as { width?: number; height?: number } | undefined;
+      const ia = img?.width && img.height ? img.width / img.height : 16 / 9;
+      if (this.viewAspect > ia) {
+        tex.repeat.set(1, ia / this.viewAspect);
+        tex.offset.set(0, (1 - ia / this.viewAspect) / 2);
+      } else {
+        tex.repeat.set(this.viewAspect / ia, 1);
+        // Tall views would only see the bare middle of the wall: lean towards the shelves on the left.
+        tex.offset.set((1 - this.viewAspect / ia) * (this.viewAspect < 1 ? 0.14 : 0.5), 0);
+      }
+    }
+  }
+
   resize(w: number, h: number) {
+    this.viewAspect = w / Math.max(1, h);
+    this.fitRoom();
     this.renderer.setSize(w, h, false);
     this.composer?.setPixelRatio(this.renderer.getPixelRatio());
     this.composer?.setSize(w, h);
@@ -128,6 +202,10 @@ export class Stage {
         break;
       case 'solid':
         this.scene.background = new THREE.Color(color);
+        break;
+      case 'room':
+        this.scene.background = this.roomTexture();
+        this.fitRoom();
         break;
       default:
         this.scene.background = this.gradient;
@@ -156,6 +234,8 @@ export class Stage {
   dispose() {
     this.composer?.dispose();
     this.gradient.dispose();
+    this.room?.dispose();
+    this.roomPhoto?.dispose();
     this.renderer.dispose();
   }
 }

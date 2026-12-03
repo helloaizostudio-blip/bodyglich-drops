@@ -35,11 +35,11 @@ export interface ExpressionPreset {
 
 export const EXPRESSIONS: Record<ExpressionName, ExpressionPreset> = {
   neutral: { label: 'Neutral', emoji: '😐', weights: {} },
-  happy: { label: 'Happy', emoji: '😊', weights: { happy: 0.75 }, head: { z: 0.04, x: -0.02 } },
+  happy: { label: 'Happy', emoji: '😊', weights: { happy: 0.42 }, head: { z: 0.04, x: -0.02 } },
   excited: {
     label: 'Excited',
     emoji: '🤩',
-    weights: { happy: 0.9, surprised: 0.3, aa: 0.15 },
+    weights: { happy: 0.6, surprised: 0.3, aa: 0.2 },
     head: { x: -0.05 },
     motion: 'bounce',
   },

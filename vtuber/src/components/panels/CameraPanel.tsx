@@ -34,6 +34,7 @@ export function CameraPanel() {
           onChange={(v) => settings.set({ background: v })}
           options={[
             { value: 'gradient', label: 'Studio' },
+            { value: 'room', label: 'Room' },
             { value: 'transparent', label: 'Transparent' },
             { value: 'green', label: 'Green' },
             { value: 'solid', label: 'Solid' },

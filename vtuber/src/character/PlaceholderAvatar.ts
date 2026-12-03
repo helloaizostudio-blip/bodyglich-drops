@@ -7,6 +7,7 @@ import { buildHairGeometry, createHairMaterial, createOutlineMaterial, type Stra
 import { clamp, rand, Spring } from '../utils/math';
 
 const R = 0.1; // head radius (m)
+const ARM_REST = 0.17; // arms hang slightly away from the body
 
 /** 'miyu' = blue bob with buns, white fluffy hoodie, heart eyes. 'classic' = long hair, halter top. */
 export type PlaceholderStyle = 'miyu' | 'classic';
@@ -102,8 +103,8 @@ export class PlaceholderAvatar implements AvatarRig {
         sheen: 0.5,
         sheenColor: new THREE.Color('#ff9fb0'),
         sheenRoughness: 0.6,
-        emissive: new THREE.Color('#3a1612'),
-        emissiveIntensity: 0.25,
+        emissive: new THREE.Color('#ffb9a6'),
+        emissiveIntensity: 0.3,
       }),
     );
     const cloth = this.track(
@@ -144,14 +145,14 @@ export class PlaceholderAvatar implements AvatarRig {
 
     const miyu = this.style === 'miyu';
     const fluffy = this.track(
-      new THREE.MeshPhysicalMaterial({ color: '#fbf8ff', roughness: 0.95, sheen: 1, sheenColor: new THREE.Color('#ffe4f2'), sheenRoughness: 0.8 }),
+      new THREE.MeshPhysicalMaterial({ color: '#e6deef', roughness: 0.95, sheen: 1, sheenColor: new THREE.Color('#ffd9ec'), sheenRoughness: 0.8 }),
     );
     const sleeve = miyu ? fluffy : skin;
 
     if (miyu) {
       // Oversized fluffy hoodie with a hood resting behind the neck.
       const hoodieProfile = [
-        [0.0, 0.86], [0.15, 0.86], [0.152, 0.95], [0.148, 1.05], [0.152, 1.13], [0.156, 1.2], [0.145, 1.255], [0.11, 1.295], [0.06, 1.315], [0.0, 1.32],
+        [0.0, 0.86], [0.146, 0.86], [0.15, 0.89], [0.148, 0.95], [0.143, 1.03], [0.143, 1.1], [0.145, 1.18], [0.132, 1.245], [0.094, 1.29], [0.055, 1.315], [0.0, 1.32],
       ].map(([r, y]) => new THREE.Vector2(r, y));
       const hoodie = new THREE.Mesh(this.track(new THREE.LatheGeometry(hoodieProfile, 48)), fluffy);
       hoodie.scale.z = 0.74;
@@ -196,22 +197,27 @@ export class PlaceholderAvatar implements AvatarRig {
 
     // Shoulders and arms
     for (const s of [-1, 1]) {
-      const shoulder = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.042 : 0.032, 0.08, 6, 16)), sleeve);
-      shoulder.rotation.z = Math.PI / 2 + s * 0.22;
+      const shoulder = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.038 : 0.03, 0.06, 6, 16)), sleeve);
+      shoulder.rotation.z = Math.PI / 2 + s * 0.48;
       shoulder.scale.set(1, 1, 0.85);
-      shoulder.position.set(s * 0.1, 0, 0);
-      add(this.chest, shoulder, 1.268, 1.14);
+      shoulder.position.set(s * 0.085, 0, 0);
+      add(this.chest, shoulder, 1.258, 1.14);
       const arm = s < 0 ? this.armR : this.armL;
-      arm.position.set(s * 0.165, 1.255 - 1.14, 0);
+      arm.position.set(s * 0.128, 1.238 - 1.14, 0);
       this.chest.add(arm);
-      const upper = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.042 : 0.03, 0.2, 6, 16)), sleeve);
+      const upper = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.037 : 0.028, 0.2, 6, 16)), sleeve);
       upper.position.set(0, -0.12, 0);
       arm.add(upper);
-      const fore = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.038 : 0.025, 0.2, 6, 16)), sleeve);
-      fore.position.set(0, -0.36, 0.02);
+      const fore = new THREE.Mesh(this.track(new THREE.CapsuleGeometry(miyu ? 0.036 : 0.024, 0.19, 6, 16)), sleeve);
+      fore.position.set(0, -0.35, 0.02);
       fore.rotation.x = -0.15;
       arm.add(fore);
-      arm.rotation.z = s * 0.1;
+      // Hand peeking out of the sleeve.
+      const hand = new THREE.Mesh(this.track(new THREE.SphereGeometry(0.027, 20, 16)), skin);
+      hand.scale.set(0.8, 1.25, 0.6);
+      hand.position.set(0, miyu ? -0.485 : -0.5, 0.04);
+      arm.add(hand);
+      arm.rotation.z = s * ARM_REST;
     }
 
     // Neck + choker
@@ -330,20 +336,25 @@ export class PlaceholderAvatar implements AvatarRig {
     const strands: StrandSpec[] = [];
     const jitter = (v: number) => v + rand(-1, 1) * 0.004;
 
-    // Bangs: fall over the forehead with a central parting gap.
-    const bangCount = 28;
+    // Bangs: a few clean clumps that stop at the brows over the eyes and run
+    // longer outside them to frame the face.
+    const bangCount = 15;
     for (let i = 0; i < bangCount; i++) {
       const u = i / (bangCount - 1) * 2 - 1; // -1..1
-      const az = u * 0.95;
-      const len = 0.4 + Math.abs(u) * 0.15 + rand(0, 0.025) + (Math.abs(u) < 0.2 ? -0.02 : 0);
+      const a = Math.abs(u);
+      const az = u * 1.02;
+      const overEyes = a < 0.62;
+      const zig = i % 2 === 0 ? 0 : 0.022; // alternate lengths for the classic zig-zag fringe
+      const len = overEyes ? 0.405 + zig + a * 0.03 : 0.47 + (a - 0.62) * 0.42 + zig;
+      const curl = u === 0 ? 0 : u > 0 ? -0.05 : 0.05; // tips sweep toward the centre
       const pts = [
-        sph(az * 0.6, 0.12 * Math.PI, R * 1.07),
-        sph(az * 0.85, 0.3 * Math.PI, R * 1.14),
-        sph(az, 0.4 * Math.PI, R * 1.13),
-        sph(az * 1.03 + u * 0.03, (len - 0.02) * Math.PI, R * 1.085),
-        sph(az * 1.06 + (u > 0 ? -0.06 : 0.06), len * Math.PI + 0.06, R * 1.05),
-      ].map((p) => p.set(jitter(p.x), p.y, p.z));
-      strands.push({ points: pts, width: 0.026 + rand(0, 0.008), thickness: 0.005, outward: new THREE.Vector3(Math.sin(az), 0.2, Math.cos(az)) });
+        sph(az * 0.55, 0.1 * Math.PI, R * 1.07),
+        sph(az * 0.85, 0.26 * Math.PI, R * 1.135),
+        sph(az, (len - 0.09) * Math.PI, R * 1.125),
+        sph(az + curl * 0.5, (len - 0.03) * Math.PI, R * 1.1),
+        sph(az + curl, len * Math.PI, R * 1.07),
+      ];
+      strands.push({ points: pts, width: overEyes ? 0.03 : 0.027, thickness: 0.006, outward: new THREE.Vector3(Math.sin(az), 0.2, Math.cos(az)) });
     }
 
     if (this.style === 'miyu') {
@@ -456,8 +467,8 @@ export class PlaceholderAvatar implements AvatarRig {
     const br = p.breath;
     this.torsoMesh.scale.set(1 + br * 0.012, 1, 0.7 * (1 + br * 0.02));
     this.chest.position.y = 0.18 + br * 0.003;
-    this.armL.rotation.set(p.armSway, 0, 0.1 + br * 0.01);
-    this.armR.rotation.set(-p.armSway, 0, -0.1 - br * 0.01);
+    this.armL.rotation.set(p.armSway, 0, ARM_REST + br * 0.01);
+    this.armR.rotation.set(-p.armSway, 0, -ARM_REST - br * 0.01);
     this.hips.position.y = 0.92 + p.bob;
   }
 

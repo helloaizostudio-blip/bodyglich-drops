@@ -1,8 +1,9 @@
 import { createStore } from './createStore';
 import type { ExpressionName } from '../expressions/presets';
+import { defaultLook, defaultShape, initialLook, type Look } from '../vrm/recolor';
 
 export type Quality = 'low' | 'medium' | 'high';
-export type Background = 'gradient' | 'transparent' | 'green' | 'solid';
+export type Background = 'gradient' | 'transparent' | 'green' | 'solid' | 'room';
 export type CameraPreset = 'face' | 'bust' | 'upper' | 'full';
 export type EyeMode = 'camera' | 'mouse' | 'wander';
 
@@ -12,6 +13,8 @@ export interface Settings {
   expressionIntensity: number;
   transitionSpeed: number;
   autoBlink: boolean;
+  /** small natural actions by herself (glances, touching her hair, a stretch) */
+  idleFidgets: boolean;
   idleMotion: boolean;
   idleIntensity: number;
   breathing: boolean;
@@ -45,6 +48,8 @@ export interface Settings {
   glowStrength: number;
   sparkles: boolean;
   mirrorTracking: boolean;
+  /** Recolouring of the loaded VRM ('' = original colours). */
+  look: Look;
 }
 
 export const defaultSettings: Settings = {
@@ -52,6 +57,7 @@ export const defaultSettings: Settings = {
   expressionIntensity: 1,
   transitionSpeed: 6,
   autoBlink: true,
+  idleFidgets: true,
   idleMotion: true,
   idleIntensity: 1,
   breathing: true,
@@ -70,7 +76,7 @@ export const defaultSettings: Settings = {
   vadThreshold: 0.12,
   autoExpressionFromVoice: false,
 
-  streamTitle: 'Miyu ♡ just chatting',
+  streamTitle: 'Aiko ♡ just chatting',
   showLive: true,
   showStats: true,
   viewers: 128,
@@ -85,6 +91,7 @@ export const defaultSettings: Settings = {
   glowStrength: 0.55,
   sparkles: true,
   mirrorTracking: true,
+  look: { ...initialLook },
 };
 
 const SETTINGS_KEY = 'vtuber-studio.settings.v2';
@@ -92,7 +99,14 @@ const SETTINGS_KEY = 'vtuber-studio.settings.v2';
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) return { ...defaultSettings, ...JSON.parse(raw) };
+    if (raw) {
+      const saved = { ...defaultSettings, ...JSON.parse(raw) } as Settings;
+      saved.look = { ...defaultLook, ...(saved.look ?? initialLook) };
+      saved.look.shape = { ...defaultShape, ...(saved.look.shape ?? {}) };
+      // The avatar was renamed; carry over anyone still holding the old default title.
+      if (saved.streamTitle === 'Miyu ♡ just chatting') saved.streamTitle = defaultSettings.streamTitle;
+      return saved;
+    }
   } catch {
     /* storage unavailable */
   }

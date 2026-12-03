@@ -1,0 +1,107 @@
+MIYU - STORE LISTING (Booth.pm and Gumroad)
+===========================================
+Before publishing: check VRoid Studio's current terms on selling models
+made with it, and replace anything in [brackets].
+
+
+TITLE (both stores)
+-------------------
+Miyu - Original Anime VTuber Model (VRM) | Ready to Stream
+
+Booth title with Japanese (helps search on Booth):
+【VRM】Miyu / 美羽 - オリジナル3D VTuberモデル | Original Anime VTuber Model
+
+
+SHORT TAGLINE
+-------------
+A cosy, ready-to-stream anime VTuber. Load her, turn on your webcam, go live.
+
+
+DESCRIPTION
+-----------
+Meet Miyu, a calm, cosy streamer girl with long chestnut hair that fades to
+honey-gold tips, big sky-blue eyes, an oversized cream knit sweater and
+pastel-pink cat-ear headphones.
+
+She is an original character, built from scratch in VRoid Studio, and she is
+ready to use the moment you download her. No rigging, no setup, no Unity.
+
+Works with: VSeeFace, Warudo, VNyan, VMagicMirror, 3tene and other apps
+that load VRM models.
+Does not work with: VTube Studio (that app is Live2D only).
+
+FEATURES
+- Full expression set: happy, angry, sad, relaxed, surprised
+- Blinking (both eyes, left, right) and eye tracking
+- Lip-sync mouth shapes: A, I, U, E, O
+- Hair and skirt physics
+- Full humanoid rig with fingers, for webcam or iPhone tracking
+- Commercial use allowed: stream, monetise, post videos
+
+WHAT YOU GET
+- Miyu.vrm
+- Licence (LICENSE.txt)
+- Setup guide for VSeeFace, Warudo and VNyan (README.txt)
+
+SPECS
+- Format: VRM [0.x / 1.0]
+- Triangles: [from QA report]
+- Materials: [from QA report]
+- Textures: up to [2048] px
+- Height: about 160 cm
+
+LICENCE IN SHORT
+You may: use Miyu for streaming and videos, including monetised and
+commercial content, and adjust settings for your own use.
+You may not: resell, share or redistribute the files (edited or not), claim
+you made her, use her for NSFW, hateful or political content, or use the
+model or its images to train AI.
+Credit ("Model: Miyu by Zash") is appreciated but not required.
+One purchase is for one person or one channel.
+
+
+PRICING
+-------
+Basic - $19 (non-exclusive)
+  Miyu.vrm (headphones around her neck), licence, setup guide.
+
+Plus - $[29] (non-exclusive)      <- price is a suggestion; set your own
+  Everything in Basic, plus a second model file with the cat-ear
+  headphones worn on her head.
+
+Exclusive - from $199 (one owner)
+  Message me before buying. You become the only person who can use Miyu
+  from then on: I take the listing down and stop selling her. People who
+  bought her earlier keep their licence. [Say here how many copies have
+  been sold so far, so the buyer knows.]
+
+Digital product: no refunds once downloaded. If a file is broken, message
+me and I will fix it.
+
+
+TAGS
+----
+Gumroad: vtuber, vrm, vroid, anime avatar, vtuber model, streaming, vseeface, warudo, 3d model
+Booth:   VRM, VTuber, VRoid, 3Dモデル, オリジナル3Dモデル, アバター, 配信, VSeeFace
+
+
+BOOTH SHORT DESCRIPTION (Japanese + English)
+--------------------------------------------
+[Please have a Japanese speaker check this before publishing.]
+オリジナル3D VTuberモデル「美羽(Miyu)」のVRMファイルです。
+VSeeFace / Warudo / VNyan などVRM対応アプリですぐに使えます。
+表情・リップシンク・髪とスカートの揺れに対応。商用利用OK、再配布は禁止です。
+
+Original 3D VTuber model "Miyu" in VRM format. Ready for VSeeFace, Warudo,
+VNyan and other VRM apps. Expressions, lip sync, hair and skirt physics.
+Commercial use OK, redistribution not allowed.
+
+
+IMAGES TO UPLOAD (in this order)
+--------------------------------
+1. screenshots/01-front-bust.png   (cover)
+2. screenshots/05-full-body.png
+3. screenshots/02-smile.png
+4. screenshots/03-surprised.png
+5. screenshots/04-side-angle.png
+6. Miyu-preview.mp4                (Gumroad: upload as cover video)
