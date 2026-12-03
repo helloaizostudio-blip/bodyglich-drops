@@ -1,63 +1,79 @@
-# Paste this into a new Claude Code session on your laptop
+# Miyu: prompt for normal Claude (desktop app chat)
 
-Open the Claude desktop app, go to **Code**, start a new session in `C:\MiyuStudio`, turn **Computer use** on, then paste everything below the line.
+**Before you paste:**
+1. Install **VRoid Studio** (free, vroid.com or Steam) and open it once.
+2. In the Claude desktop app, open **Settings** and turn on **Computer use**, if you see it. With it on, Claude clicks for you. Without it, Claude guides you step by step and you click.
+3. Make the folder `C:\MiyuStudio\release`.
+4. Start a new chat and paste everything below the line.
 
 ---
 
-You are building and packaging **Miyu**, an original 3D anime VTuber avatar that I will sell online. Work on this Windows laptop: you can use the terminal and you can see and click the screen with Computer use. Ask me before you install anything, buy anything or upload anything.
-
-## Goal
-Make a sellable `Miyu.vrm` model in VRoid Studio, test it in my VTuber app, record preview material, and put the finished sale package in `C:\MiyuStudio\release\`.
+Help me build and package **Miyu**, an original 3D anime VTuber avatar that I'll sell on Booth.pm and Gumroad. I'm on a Windows laptop with VRoid Studio installed. If you have Computer use, operate VRoid and Windows yourself and show me progress. If you don't, guide me one small step at a time and wait for my screenshot after each step. Don't buy, upload or publish anything.
 
 ## Who Miyu is
-- An adult anime woman (clearly adult, around 22), friendly and cosy streamer vibe.
+- An adult anime woman (clearly adult, about 22). Friendly, cosy streamer vibe.
 - Long brown hair, soft layered, with a side fringe. Light brown with warm highlights.
 - Big blue eyes with a soft highlight. Light, natural skin.
-- Outfit: an oversized cream knit sweater over a pleated dark-blue skirt, black tights and white sneakers. Optional extra: cat-ear headphones in pastel pink.
-- Height around 160 cm. Modest outfit, no NSFW elements.
-- Original design: do not copy any existing anime, game or VTuber character. Use only VRoid Studio's built-in presets and edits you make; never import someone else's model, texture or hair preset from Booth, VRoid Hub or elsewhere.
+- Outfit: an oversized cream knit sweater, a pleated dark-blue skirt, black tights and white sneakers. Optional: pastel-pink cat-ear headphones.
+- About 160 cm tall. Modest outfit, nothing NSFW.
+- **Original only:** use VRoid Studio's built-in presets and my own edits. Don't copy any existing anime, game or VTuber character. Don't import anyone else's model, texture or hair from Booth, VRoid Hub or anywhere else.
 
 ## Steps
+1. **Build her in VRoid Studio:** New model, female base. Do the face, then the eyes, the hair, the body and the outfit. After each part, show me a screenshot and wait for my OK. Save often as `C:\MiyuStudio\Miyu.vroid`.
+2. **Check expressions:** in the Face tab, make sure these look good: neutral, joy, angry, sorrow, fun, surprised, blink, blink left, blink right, and the mouth shapes A, I, U, E, O. Fix anything that clips or looks broken.
+3. **Export:**
+   - File, then Export as VRM. Use VRM 1.0, or VRM 0.x if 1.0 fails. Keep VRoid's default reduction settings.
+   - Metadata:
+     - Title: Miyu
+     - Author: Zash
+     - Allowed users: Everyone
+     - Violence: not allowed
+     - Sexual: not allowed
+     - Commercial use: allowed
+     - Redistribution or modification: not allowed
+   - Save as `C:\MiyuStudio\release\Miyu.vrm`.
+4. **Screenshots:** use VRoid's **Photo Booth** for 5 PNGs: front bust, smiling, surprised, side angle, full body. Use a plain soft-colour background, and save them in `release\screenshots\`.
+5. **Preview video, 20–30 s:**
+   - In Photo Booth, play poses and animations and switch between expressions.
+   - Record the VRoid window with the Windows **Game Bar** (Win + Alt + R to start and stop).
+   - Move the video into `release\` as `Miyu-preview.mp4`.
+6. **Quick test (optional):** load `Miyu.vrm` in VSeeFace, which is free from vseeface.icu. Check that she loads, blinks and moves her mouth with the mic. If VSeeFace isn't installed, ask me first.
+7. **Package:**
+   - Create `release\LICENSE.txt` with the licence text below.
+   - Zip `Miyu.vrm` and `LICENSE.txt` together into `release\Miyu-VRM-v1.zip`.
+   - Create `release\README.txt` explaining how to use her in VSeeFace or VTube Studio: load the VRM, then use webcam tracking.
+8. **Listing:** polish the listing draft below into final Booth and Gumroad text, and save it as `release\listing.txt`.
+9. **Report:**
+   - Show me what's in `release\`.
+   - Remind me to check on vroid.com that selling VRoid exports is allowed before I publish.
 
-1. **Set up**
-   - Check if VRoid Studio is installed. If not, tell me and wait. It's free from vroid.com or Steam; I'll install it.
-   - Check Git and Node.js. If they're missing, ask me before installing them.
-   - Clone `https://github.com/helloaizostudio-blip/bodyglich-drops`, branch `ccr-37fd77a3-zzwzsk`, into `C:\MiyuStudio\repo`. If GitHub asks me to sign in, wait for me.
-   - Read `repo/vtuber/README.md`. If the folder `repo/vtuber/sales/` exists, read all of it, especially `vroid-build-guide.md`, and follow it where it's more detailed than this prompt.
+## Licence text (for LICENSE.txt)
+```
+Miyu VRM Model v1 by Zash
+You MAY: use Miyu for streaming, YouTube, TikTok and other videos, including monetised and commercial content; adjust settings for your own use.
+You MAY NOT: resell, share or redistribute the model files (edited or not); claim you made Miyu; use Miyu for NSFW, hateful or political content; use the model or its images to train AI/ML.
+Credit "Model: Miyu by Zash" is appreciated but not required.
+```
 
-2. **Build Miyu in VRoid Studio** (Computer use)
-   - New model, female base. Shape the face, eyes, hair, body and outfit to match the description above.
-   - Save the project often as `C:\MiyuStudio\Miyu.vroid`.
-   - Take a screenshot after each major part (face, hair, outfit) and show me. Wait for my OK or my changes before moving on.
+## Listing draft
+**Title:** Miyu – Original Anime VTuber Model (VRM) | Ready to Stream
 
-3. **Export as VRM**
-   - Export as **VRM 1.0** to `C:\MiyuStudio\release\Miyu.vrm`. If VRM 1.0 fails, use VRM 0.x.
-   - Keep polygons and materials reasonable for streaming, around VRoid's default reduction.
-   - Metadata: Name "Miyu", Author "Zash", "Allowed user: Everyone", violence and sexual use not allowed, commercial use allowed, redistribution not allowed.
-   - Make sure these expressions export: neutral, happy (joy), angry, sad (sorrow), relaxed (fun), surprised, blink, blink left, blink right, plus mouth shapes **aa, ih, ou, ee, oh** for lip-sync.
+**Description:**
+Meet Miyu, a cosy, friendly anime VTuber with long brown hair and big blue eyes, ready for your stream. She's built fully original in VRoid and works with VSeeFace, VTube Studio (VRM), Warudo and any VRM app.
 
-4. **Test it in my app**
-   - In `repo/vtuber`, run `npm install`, then `npm run dev`, and open http://localhost:5173 in Chrome.
-   - Drag `Miyu.vrm` onto the stage. Check Model info for a "Missing" list, and fix anything missing in VRoid, then re-export.
-   - Test keys 1–8 for expressions, the mic lip-sync and face tracking. Tell me what works and what doesn't.
+**Features:**
+- Full expressions: happy, angry, sad, relaxed, surprised, blinks
+- Lip-sync mouth shapes (A, I, U, E, O)
+- Hair and skirt physics
+- Webcam tracking ready
 
-5. **Preview material**
-   - Using the app (studio background), take 5 PNG screenshots: front bust, smiling, surprised, side angle, full body. Save them in `release\screenshots\`.
-   - Use the **Record reel** button to record a 20–30 s preview: idle and blinking, then cycle through the expressions, then talk using a short audio clip or text-to-speech. Save it as `release\Miyu-preview.webm`, plus an MP4 copy if ffmpeg is available.
+**Includes:**
+- Miyu.vrm
+- Licence
+- Setup guide
 
-6. **Package**
-   - Copy `repo/vtuber/sales/LICENSE-Miyu.txt` into `release\`. If it isn't there, write a simple one: streaming, YouTube and VTuber use OK, including commercial; no resale or redistribution; no AI or ML training; no NSFW use.
-   - Zip `Miyu.vrm` and the licence into `release\Miyu-VRM-v1.zip`.
-   - Write `release\README.txt` with how to use the model in VSeeFace, VTube Studio (VRM) or my app.
-   - Copy the listing text from `repo/vtuber/sales/listing.md` into `release\listing.txt`, ready for me to paste.
+**Prices:**
+- Basic, non-exclusive: $19
+- One-owner exclusive: DM me, from $199. If someone buys the exclusive, I stop selling her.
 
-7. **Stop and report**
-   - List the files in `release\`, show me the screenshots, and give me a short checklist of what I must do myself:
-     - Confirm on vroid.com that VRoid's terms allow selling exported models.
-     - Create the Booth.pm or Gumroad listing.
-     - Upload the zip, preview video and screenshots.
-   - Don't publish or upload anything yourself.
-
-## Rules
-- Free only: don't spend money or paid credits.
-- If something is stuck for more than 10 minutes (a VRoid crash, a blocked install), stop and tell me what happened and what you need.
+**Tags:** vtuber, vrm, vroid, anime avatar, streaming, vtuber model, vseeface
