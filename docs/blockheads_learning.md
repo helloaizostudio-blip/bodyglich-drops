@@ -46,6 +46,12 @@ Formats tried (most recent last) - do not reuse the last 2
 
 7. parents-vs-kid ROLE SWAP skit, no narrator, starts mid-scolding: Zash scolds Dad for his phone with parent lines, changes the WiFi password, "finish your vegetables"; "SEND THIS TO UR PARENTS" CTA, 23 s (ep30 "Role Swap", 3 Dec). Chosen because ep28's long format got 0 shares and ep29 was rejected; short relatable family skit aimed at shares.
 
+8. owner's own script, 3 Dec: "In This World, Your Shadow Leaves When You Lie" (ep31, ~52 s): rule in the first 2 s, first-person narrator, big centre captions with key words in RED, deadly rule takes people, mom twist, Leo pays the price, ending loops to the opening. Built from the owner's study of the top 'In This World' shorts (11M / 9.8M views) and our own best ('ghost In mom' 6.2K). If it beats 3K views, make Part 2 (Leo in the shadow world).
+
+3 Dec: owner PAUSED Instagram. Ep30 'Role Swap' is in Buffer drafts. YouTube Shorts continue daily at 8:15 PM IST via Make.
+
+On YouTube so far (Blockheads channel, via Make): (none yet; Ep30 Role Swap scheduled 3 Dec 8:15 PM)
+
 Ideas not tried yet: POV / first-person camera, "rate this" interactive, text-message story, fake documentary,
  mini-horror with comedy twist, "things nobody tells you" list, game-show format, reverse chronology, silent visual gag
  with one punch line, villain's point of view, parents vs kids role swap, school exam heist.
