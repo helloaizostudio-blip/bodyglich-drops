@@ -1,117 +1,117 @@
 {
- "_note": "One GTA 6 creator per YouTube channel. zapier_connection = Zapier YouTube connection id for that channel. campaign = preset in .claude/skills/stream-clips/campaigns/.",
- "channels": [
-  {
-   "channel": "vicecityHQclip",
-   "channel_id": "UCS5ybMYlj1cV4XBlXTRH-cg",
-   "zapier_connection": null,
-   "creator": "Boeshi",
-   "twitch": "darealboeshi",
-   "campaign": "boeshi-gta6",
-   "paid": true,
-   "make_connection": 13398939,
-   "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
+  "_note": "One GTA 6 creator per YouTube channel. zapier_connection = Zapier YouTube connection id for that channel. campaign = preset in .claude/skills/stream-clips/campaigns/.",
+  "channels": [
+    {
+      "channel": "vicecityHQclip",
+      "channel_id": "UCS5ybMYlj1cV4XBlXTRH-cg",
+      "zapier_connection": null,
+      "creator": "Boeshi",
+      "twitch": "darealboeshi",
+      "campaign": "boeshi-gta6",
+      "paid": true,
+      "make_connection": 13398939,
+      "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
+    },
+    {
+      "channel": "clipboygta6",
+      "channel_id": "UCvSwjht_iDoOgAVO7vHXoQw",
+      "zapier_connection": null,
+      "creator": "Kai Cenat",
+      "twitch": "kaicenat",
+      "campaign": "kaicenat-gta6",
+      "paid": true,
+      "buffer_channel": "6b05547a8541f09ecb86f9b7",
+      "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
+    },
+    {
+      "channel": "clipnoir_gta6",
+      "channel_id": "UCRT54Fx719BwCBg4c_nen-w",
+      "zapier_connection": null,
+      "creator": "AsianJeff",
+      "twitch": "asianjeff",
+      "campaign": "asianjeff-gta6",
+      "paid": true,
+      "make_connection": 13363005,
+      "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
+    },
+    {
+      "channel": "clipgta6no3",
+      "channel_id": "UCl4FTOpenxG7m-evKlK5vwg",
+      "zapier_connection": "0243e0a4-c25d-894c-a546-8db88dbcecbf",
+      "creator": "IShowSpeed",
+      "twitch": "ishowspeed",
+      "campaign": "speed-gta6",
+      "paid": false,
+      "make_connection": 13398980
+    },
+    {
+      "channel": "clipgta6no4",
+      "channel_id": "UCnBdVRbPl6wIbSbOBw8sGsQ",
+      "zapier_connection": "02f5cb33-43c6-872a-a16a-690304123e3a",
+      "creator": "xQc",
+      "twitch": "xqc",
+      "campaign": "xqc-gta6",
+      "paid": false,
+      "buffer_channel": "6b0555098541f09ecb870059"
+    },
+    {
+      "channel": "gta9clipsstream",
+      "channel_id": "UCh9KOXoMM1nD_kOt7P9xerA",
+      "zapier_connection": null,
+      "creator": "Lacy",
+      "twitch": "lacy",
+      "campaign": "lacy-gta6",
+      "paid": false,
+      "make_connection": 13399015,
+      "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
+    },
+    {
+      "channel": "Vicegta609",
+      "channel_id": "UCX6ww16POLGatPbmWpMIDKg",
+      "zapier_connection": "02b8ccaf-c759-8e1d-83bb-a9c23334f972",
+      "creator": "summit1g",
+      "twitch": "summit1g",
+      "campaign": "summit1g-gta6",
+      "paid": false,
+      "make_connection": 13362958
+    },
+    {
+      "channel": "usa_gta6gamin77",
+      "channel_id": "UCDhajLeKPbq7rJ5ZINTUbLQ",
+      "zapier_connection": null,
+      "creator": "StableRonaldo",
+      "twitch": "stableronaldo",
+      "campaign": "stableronaldo-gta6",
+      "paid": false,
+      "make_connection": 13398915,
+      "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
+    },
+    {
+      "channel": "Clipnourgta6",
+      "channel_id": "UCs99P2prnEoNmBUOs9vSnDw",
+      "zapier_connection": "02d6459f-bd5e-87bf-b0a2-175e10864998",
+      "creator": "Zack (Asmongold)",
+      "twitch": "zackrawrr",
+      "campaign": "zackrawrr-gta6",
+      "paid": false,
+      "make_connection": 13362887
+    },
+    {
+      "channel": "prodcatclipai",
+      "channel_id": "UCgI-eXpt7nVxO4HNiC3t1XQ",
+      "make_connection": 13394361,
+      "creator": "Patricia podcast",
+      "campaign": "patricia",
+      "paid": false,
+      "note": "Patricia campaign: NO paid-promotion label. categoryId 28. Mention Patricia + https://www.patricia.app/ in description. Hashtags #ai #podcast #business #patricia"
+    }
+  ],
+  "make": {
+    "organization": 9732345,
+    "team": 3754458,
+    "scenario_id": 8773043,
+    "inputs": "channel (exact channel name), video_url, title, description",
+    "note": "Free plan: 512 MB transfer per month (resets on the 24th). Compress uploads to about 10 MB (crf 24, maxrate 3.5M)."
   },
-  {
-   "channel": "clipboygta6",
-   "channel_id": "UCvSwjht_iDoOgAVO7vHXoQw",
-   "zapier_connection": null,
-   "creator": "Kai Cenat",
-   "twitch": "kaicenat",
-   "campaign": "kaicenat-gta6",
-   "paid": true,
-   "buffer_channel": "6b05547a8541f09ecb86f9b7",
-   "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
-  },
-  {
-   "channel": "clipnoir_gta6",
-   "channel_id": "UCRT54Fx719BwCBg4c_nen-w",
-   "zapier_connection": null,
-   "creator": "AsianJeff",
-   "twitch": "asianjeff",
-   "campaign": "asianjeff-gta6",
-   "paid": true,
-   "make_connection": 13363005,
-   "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
-  },
-  {
-   "channel": "clipgta6no3",
-   "channel_id": "UCl4FTOpenxG7m-evKlK5vwg",
-   "zapier_connection": "0243e0a4-c25d-894c-a546-8db88dbcecbf",
-   "creator": "IShowSpeed",
-   "twitch": "ishowspeed",
-   "campaign": "speed-gta6",
-   "paid": false,
-   "make_connection": 13398980
-  },
-  {
-   "channel": "clipgta6no4",
-   "channel_id": "UCnBdVRbPl6wIbSbOBw8sGsQ",
-   "zapier_connection": "02f5cb33-43c6-872a-a16a-690304123e3a",
-   "creator": "xQc",
-   "twitch": "xqc",
-   "campaign": "xqc-gta6",
-   "paid": false,
-   "buffer_channel": "6b0555098541f09ecb870059"
-  },
-  {
-   "channel": "gta9clipsstream",
-   "channel_id": "UCh9KOXoMM1nD_kOt7P9xerA",
-   "zapier_connection": null,
-   "creator": "Lacy",
-   "twitch": "lacy",
-   "campaign": "lacy-gta6",
-   "paid": false,
-   "make_connection": 13399015,
-   "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
-  },
-  {
-   "channel": "Vicegta609",
-   "channel_id": "UCX6ww16POLGatPbmWpMIDKg",
-   "zapier_connection": "02b8ccaf-c759-8e1d-83bb-a9c23334f972",
-   "creator": "summit1g",
-   "twitch": "summit1g",
-   "campaign": "summit1g-gta6",
-   "paid": false,
-   "make_connection": 13362958
-  },
-  {
-   "channel": "usa_gta6gamin77",
-   "channel_id": "UCDhajLeKPbq7rJ5ZINTUbLQ",
-   "zapier_connection": null,
-   "creator": "StableRonaldo",
-   "twitch": "stableronaldo",
-   "campaign": "stableronaldo-gta6",
-   "paid": false,
-   "make_connection": 13398915,
-   "zapier_note": "Old Zapier account connection is dead (new Zapier account since 2026-12-02); channel idle."
-  },
-  {
-   "channel": "Clipnourgta6",
-   "channel_id": "UCs99P2prnEoNmBUOs9vSnDw",
-   "zapier_connection": "02d6459f-bd5e-87bf-b0a2-175e10864998",
-   "creator": "Zack (Asmongold)",
-   "twitch": "zackrawrr",
-   "campaign": "zackrawrr-gta6",
-   "paid": false,
-   "make_connection": 13362887
-  },
-  {
-   "channel": "prodcatclipai",
-   "channel_id": "UCgI-eXpt7nVxO4HNiC3t1XQ",
-   "make_connection": 13394361,
-   "creator": "Patricia podcast",
-   "campaign": "patricia",
-   "paid": false,
-   "note": "Patricia campaign: NO paid-promotion label. categoryId 28. Mention Patricia + https://www.patricia.app/ in description. Hashtags #ai #podcast #business #patricia"
-  }
- ],
- "make": {
-  "organization": 9732345,
-  "team": 3754458,
-  "scenario_id": 8773043,
-  "inputs": "channel (exact channel name), video_url, title, description",
-  "note": "Free plan: 512 MB transfer per month (resets on the 24th). Compress uploads to about 10 MB (crf 24, maxrate 3.5M)."
- },
- "zapier_note": "2026-12-02: Zapier connector is a NEW account with 5 YouTube connections, verified by channel id (channels?mine=true). 0258718b-a7e0-861d-96d4-fc8e087e9297 is the 'misprint' channel (another project): NEVER upload GTA clips there."
+  "zapier_note": "2026-12-02: Zapier connector is a NEW account with 5 YouTube connections, verified by channel id (channels?mine=true). 0258718b-a7e0-861d-96d4-fc8e087e9297 is the 'misprint' channel (another project): NEVER upload GTA clips there. | 2026-12-03: 'YouTube #7' (02e4825b-108f-8e96-a543-dd7d995d9d18, prodcatclipai) and 'YouTube #8' (0235ec3e-09d7-8025-8b85-f4c19ee14d85, the user's PERSONAL channel, now Zapier's DEFAULT) were added. NEVER use #7, #8, #6 or the unnumbered 'YouTube'. ALWAYS pass connection_id explicitly on every Zapier call."
 }

@@ -86,7 +86,7 @@
       "note": "HOLD until manager sends hour. Public. Set paid flag via Zapier YouTube #5 after posting. Then add line to content-rewards/submit-queue.md."
     },
     {
-      "file": "uploads/autofeed-soldier.mp4",
+      "file": "uploads/autofeed-soldier-4mb.mp4",
       "channel": "Clipnourgta6",
       "zapier_connection": "02d6459f-bd5e-87bf-b0a2-175e10864998",
       "paid": true,
@@ -103,7 +103,8 @@
         "Shorts",
         "autofeed"
       ],
-      "note": "HOLD until manager sends hour. Public. Set paid flag after posting."
+      "note": "HOLD until manager sends hour. Public. Paid flag via Zapier YouTube #2 (02d6459f...) only if the day's Zapier budget allows; otherwise the user ticks it in Studio.",
+      "route": "Make scenario 8773043, channel Clipnourgta6 (3.3 MB copy; full-quality original is uploads/autofeed-soldier.mp4)"
     },
     {
       "file": "uploads/gtaclipper-a-3mb.mp4",
