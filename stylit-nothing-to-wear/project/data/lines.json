@@ -1,0 +1,71 @@
+{
+ "duration": 24.063,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Grandpa has worn the same yellow cardigan every day since 1961.",
+   "start": 0.23,
+   "end": 4.34
+  },
+  {
+   "i": 1,
+   "text": "He owns 41 of them.",
+   "start": 4.828,
+   "end": 6.146
+  },
+  {
+   "i": 2,
+   "text": "Grandma says he has nothing to wear.",
+   "start": 6.16,
+   "end": 7.9
+  },
+  {
+   "i": 3,
+   "text": "So I downloaded Stylit.",
+   "start": 7.94,
+   "end": 9.521
+  },
+  {
+   "i": 4,
+   "text": "It puts outfits on you with AI.",
+   "start": 9.558,
+   "end": 11.36
+  },
+  {
+   "i": 5,
+   "text": "One photo of Grandpa, and Stylit put him in a suit.",
+   "start": 11.494,
+   "end": 14.368
+  },
+  {
+   "i": 6,
+   "text": "A leather jacket.",
+   "start": 14.408,
+   "end": 15.377
+  },
+  {
+   "i": 7,
+   "text": "A tuxedo.",
+   "start": 15.403,
+   "end": 16.296
+  },
+  {
+   "i": 8,
+   "text": "Grandma went very quiet.",
+   "start": 16.37,
+   "end": 18.191
+  },
+  {
+   "i": 9,
+   "text": "Grandpa looked at every single outfit. For an hour.",
+   "start": 18.211,
+   "end": 21.498
+  },
+  {
+   "i": 10,
+   "text": "Then he asked if Stylit had it in yellow.",
+   "start": 21.656,
+   "end": 23.816
+  }
+ ]
+}

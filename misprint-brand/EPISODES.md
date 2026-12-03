@@ -6,6 +6,7 @@ Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTu
 |---|---|---|---|---|
 | 1 | Grandpa has held this door since 1961 🚪 | `grandpa-door/` | 2 Dec 2026, 11:03 PM (posted outside this session) | https://youtube.com/shorts/ceqJmZ-FJl4 |
 | 2 | Nobody in my family will eat the last slice 🍰 | `last-slice/` | 3 Dec 2026, 9:08 PM | https://youtube.com/shorts/ii2T13i_aS4 |
+| S1 | SPONSORED (Stylit, Content Rewards 27373fdf-e0f4-436e-a420-1102914639f4): Grandpa has nothing to wear 👔 | `stylit-nothing-to-wear/` | SCHEDULED Fri 4 Dec 2026, 9:00 PM IST (replaces that day's regular episode) | |
 
 ## Topic bank (unused)
 - Grandpa waved back at someone waving at the person behind him in 1979 and has never stopped.

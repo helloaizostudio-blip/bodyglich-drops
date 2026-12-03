@@ -1,0 +1,54 @@
+{
+ "title": "Stylit: Nothing To Wear",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "sources": [
+  "Original comedy script (fiction). Sponsored: Stylit (Content Rewards campaign)."
+ ],
+ "lines": [
+  {
+   "text": "Grandpa has worn the same yellow cardigan every day since 1961.",
+   "caps": "Grandpa | has worn | the same | *yellow | *cardigan | every day | since *1961."
+  },
+  {
+   "text": "He owns 41 of them.",
+   "caps": "He owns | *41 | of them."
+  },
+  {
+   "text": "Grandma says he has nothing to wear.",
+   "caps": "*Grandma | says he has | *nothing | to wear."
+  },
+  {
+   "text": "So I downloaded Stylit.",
+   "caps": "So I | downloaded | *Stylit."
+  },
+  {
+   "text": "It puts outfits on you with AI.",
+   "caps": "It puts | *outfits | on you | with *AI."
+  },
+  {
+   "text": "One photo of Grandpa, and Stylit put him in a suit.",
+   "caps": "One *photo | of Grandpa, | and *Stylit | put him | in a *suit."
+  },
+  {
+   "text": "A leather jacket.",
+   "caps": "A *leather | jacket."
+  },
+  {
+   "text": "A tuxedo.",
+   "caps": "A *tuxedo."
+  },
+  {
+   "text": "Grandma went very quiet.",
+   "caps": "Grandma | went very | *quiet."
+  },
+  {
+   "text": "Grandpa looked at every single outfit. For an hour.",
+   "caps": "Grandpa | looked at | every single | *outfit. | For an *hour."
+  },
+  {
+   "text": "Then he asked if Stylit had it in yellow.",
+   "caps": "Then he | asked if | *Stylit | had it | in *yellow."
+  }
+ ]
+}
