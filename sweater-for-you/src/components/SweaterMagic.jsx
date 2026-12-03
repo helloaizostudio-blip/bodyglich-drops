@@ -7,6 +7,7 @@ import SetupNotice from './SetupNotice.jsx';
 import { SWEATERS, sweaterById } from '../lib/sweaters.js';
 import { prepareImage, saveImage } from '../lib/image.js';
 import { fetchStatus, knitSweater } from '../lib/api.js';
+import { PREMADE } from '../lib/premade.js';
 
 const enter = {
   initial: { opacity: 0, y: 16 },
@@ -17,9 +18,9 @@ const enter = {
 
 export default function SweaterMagic({ onDone, onSkip }) {
   const [status, setStatus] = useState(null); // backend config status
-  const [photo, setPhoto] = useState(null); // { dataUrl, width, height }
-  const [style, setStyle] = useState(null);
-  const [phase, setPhase] = useState('pick'); // pick | knitting | result | error
+  const [photo, setPhoto] = useState(PREMADE ? { dataUrl: PREMADE.before, width: 1080, height: 1920 } : null);
+  const [style, setStyle] = useState(PREMADE ? 'pink' : null);
+  const [phase, setPhase] = useState(PREMADE ? 'premade' : 'pick'); // premade | pick | knitting | result | error
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [preparing, setPreparing] = useState(false);
@@ -69,9 +70,21 @@ export default function SweaterMagic({ onDone, onSkip }) {
     }
   };
 
+  // Her photo was already knitted (real AI edit, made in advance): play the knitting moment, then reveal it.
+  const revealPremade = () => {
+    setPhase('knitting');
+    if (navigator.vibrate) navigator.vibrate(15);
+    const t = setTimeout(() => {
+      setResult(PREMADE.after);
+      setPhase('result');
+      if (navigator.vibrate) navigator.vibrate(30);
+    }, 5600);
+    abortRef.current = { abort: () => clearTimeout(t) };
+  };
+
   const cancel = () => {
     abortRef.current?.abort();
-    setPhase('pick');
+    setPhase(PREMADE && result === null ? 'premade' : 'pick');
   };
 
   const chosen = sweaterById(style);
@@ -87,14 +100,40 @@ export default function SweaterMagic({ onDone, onSkip }) {
   return (
     <section className="screen magic" ref={topRef}>
       <motion.header className="magic-head" {...enter}>
-        <p className="eyebrow">{phase === 'result' ? 'ta-da ✨' : 'two tiny steps'}</p>
+        <p className="eyebrow">{phase === 'result' ? 'ta-da ✨' : PREMADE ? 'made just for you' : 'two tiny steps'}</p>
         <h2 className="hand subtitle">Let's get you into something cozy</h2>
       </motion.header>
 
-      {!status.configured ? (
+      {!status.configured && !PREMADE ? (
         <SetupNotice unreachable={status.unreachable} onSkip={onSkip} />
       ) : (
         <AnimatePresence mode="wait">
+          {phase === 'premade' && (
+            <motion.div key="premade" className="stack" {...enter}>
+              <div className="card preview">
+                <div className="polaroid">
+                  <img src={PREMADE.before} alt="You ♡" />
+                  <span className="polaroid-caption hand">my favourite ♡</span>
+                </div>
+                <p className="premade-text">
+                  I picked my favourite photo of you and chose the softest, pinkest, coziest sweater for it...
+                </p>
+              </div>
+              <div className="sticky-cta">
+                <motion.button
+                  type="button"
+                  className="btn btn-primary btn-big"
+                  onClick={revealPremade}
+                  whileTap={{ scale: 0.96 }}
+                  animate={{ scale: [1, 1.03, 1] }}
+                  transition={{ duration: 1.8, repeat: Infinity }}
+                >
+                  Put it on me ♡
+                </motion.button>
+              </div>
+            </motion.div>
+          )}
+
           {phase === 'pick' && (
             <motion.div key="pick" className="stack" {...enter}>
               {/* Upload */}
@@ -198,9 +237,21 @@ export default function SweaterMagic({ onDone, onSkip }) {
                   <button type="button" className="btn btn-soft" onClick={() => saveImage(result, `my-${style}-sweater.jpg`)}>
                     Save my photo ⤓
                   </button>
-                  <button type="button" className="btn btn-soft" onClick={() => setPhase('pick')}>
-                    Try another sweater
-                  </button>
+                  {status.configured && (
+                    <button
+                      type="button"
+                      className="btn btn-soft"
+                      onClick={() => {
+                        if (PREMADE) {
+                          setPhoto(null);
+                          setStyle(null);
+                        }
+                        setPhase('pick');
+                      }}
+                    >
+                      Try another sweater
+                    </button>
+                  )}
                 </div>
               </div>
               <motion.button

@@ -676,6 +676,15 @@ code {
   border-radius: 2px;
 }
 
+.premade-text {
+  margin: 6px 0 0;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--cocoa);
+  max-width: 300px;
+}
+
 .error-inline {
   margin: 0;
   color: #b3415d;
