@@ -1,0 +1,58 @@
+MIYU 3D MODEL: LICENSE (plain English)
+=====================================
+
+Model: "Miyu" (VRM file and any included alternate versions)
+Creator: [your name / brand]
+Version: 1.0
+
+This is not legal advice. It's a simple license written so buyers understand
+what they can do. If you sell a lot or get a dispute, have it checked.
+
+By downloading or using the model, you agree to these terms.
+
+YOU MAY
+-------
+1. Use Miyu as your avatar for personal and commercial VTubing,
+   livestreaming (Twitch, YouTube, TikTok, Kick, etc.), and recorded videos.
+2. Monetize that content (ads, subscriptions, donations, sponsorships).
+3. Make clips, Shorts, Reels, thumbnails and promo images showing Miyu.
+4. Edit the model for your OWN use (colors, accessories, expressions).
+5. Use Miyu in the included Aiko Studio app or any other VRM-compatible app.
+
+YOU MAY NOT
+-----------
+1. Resell, share, upload or redistribute the model file, in original or
+   edited form, including in asset packs, games or "free download" sites.
+2. Claim you made the model.
+3. Use the model, its textures, renders or videos to train, fine-tune or
+   test AI / machine-learning models, or as input to AI tools that create
+   derivative characters.
+4. Use the model in sexual, pornographic or otherwise NSFW content.
+5. Use the model for hate speech, harassment, political campaigns,
+   scams, or anything illegal.
+6. Sell merchandise (shirts, figures, prints) featuring Miyu without
+   written permission from the creator.
+
+EXCLUSIVE OWNERS
+----------------
+If you bought an exclusive version, the creator will not sell that model
+to anyone else. Points 1–6 of "YOU MAY NOT" still apply unless your
+commission agreement says otherwise.
+
+CREDIT
+------
+Not required, but appreciated:
+  "Model: Miyu by [your name]  [link]"
+
+NO WARRANTY
+-----------
+The model is provided "as is". The creator isn't responsible for problems
+caused by using it. Digital files are non-refundable once downloaded,
+unless the file is broken and can't be fixed.
+
+CHANGES
+-------
+These terms apply to the version you bought. New versions may come with
+updated terms.
+
+Contact: [email / social]
