@@ -1,5 +1,5 @@
 {
-  "_note": "Finished clips hosted in uploads/ on branch ccr-5b710d78-d8tir0, waiting to be posted. As of 2026-12-03 ALL uploads are on HOLD until the manager session sends posting hours (Content Rewards needs submission within 30 min of posting). Campaign uploads go live at HH:00-HH:05.",
+  "_note": "Finished clips hosted in uploads/ on branch ccr-5b710d78-d8tir0. 3 Dec: GTA Clipper campaign scrapped (videos deleted). Campaign uploads go live at HH:00-HH:05 only; send the manager session the submit-queue line right after.",
   "pending": [
     {
       "file": "uploads/patricia-impact.mp4",
@@ -68,7 +68,7 @@
     },
     {
       "file": "uploads/autofeed-truck.mp4",
-      "channel": "clipgta6no4",
+      "channel": null,
       "route": "Buffer channel 6b0555098541f09ecb870059",
       "paid": true,
       "campaign": "AutoFeed GTA 6",
@@ -83,7 +83,7 @@
         "Shorts",
         "autofeed"
       ],
-      "note": "HOLD until manager sends hour. Public. Set paid flag via Zapier YouTube #5 after posting. Then add line to content-rewards/submit-queue.md."
+      "note": "DO NOT POST for now: uses Boeshi footage; a Boeshi clip was removed from Clipnourgta6 on 3 Dec for an unknown reason. Spare only."
     },
     {
       "file": "uploads/autofeed-soldier-4mb.mp4",
@@ -105,28 +105,6 @@
       ],
       "note": "HOLD until manager sends hour. Public. Paid flag via Zapier YouTube #2 (02d6459f...) only if the day's Zapier budget allows; otherwise the user ticks it in Studio.",
       "route": "Make scenario 8773043, channel Clipnourgta6 (3.3 MB copy; full-quality original is uploads/autofeed-soldier.mp4)"
-    },
-    {
-      "file": "uploads/gtaclipper-a-3mb.mp4",
-      "channel": "Vicegta609",
-      "route": "Make scenario 8773043, channel Vicegta609",
-      "paid": true,
-      "campaign": "GTA 6 x GTA Clipper Tool",
-      "campaign_id": "de2b2ee3-bb22-453e-ae1a-c07bf89c5ef4",
-      "title": "Still scrubbing 10-hour GTA 6 streams for one clip? #gta6 #gtaclipper",
-      "description": "Get paid making GTA 6 clips: gtaclipper.com\n\nGTA Clipper watches GTA 6 streams live, cuts the best moments into ready-to-post clips, and lists GTA 6 campaigns that pay clippers.\n\n#gta6 #gta6clipping #clipping #makemoney #gtaclipper #Shorts",
-      "note": "HOLD until manager sends hour. Keep up 60 days. Set paid flag via Zapier YouTube #3 after posting."
-    },
-    {
-      "file": "uploads/gtaclipper-b.mp4",
-      "channel": "clipboygta6",
-      "route": "Buffer channel 6b05547a8541f09ecb86f9b7",
-      "paid": true,
-      "campaign": "GTA 6 x GTA Clipper Tool",
-      "campaign_id": "de2b2ee3-bb22-453e-ae1a-c07bf89c5ef4",
-      "title": "I let a tool watch Kai's GTA 6 stream for me #gta6 #gtaclipper",
-      "description": "Get paid making GTA 6 clips: gtaclipper.com\n\nGTA Clipper watched the stream live and clipped the big moments, each one vertical with captions and a hook. Then you pick a GTA 6 campaign and post.\n\n#gta6 #gta6clipping #clipping #makemoney #gtaclipper #Shorts",
-      "note": "HOLD until manager sends hour. Keep up 60 days. No Zapier connection for this channel on the new account, so the paid flag can't be set by API: user must tick it in YouTube Studio."
     }
   ]
 }
