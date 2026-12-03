@@ -41,7 +41,7 @@ Help me build and package **Miyu**, an original 3D anime VTuber avatar that I'll
 7. **Package:**
    - Create `release\LICENSE.txt` with the licence text below.
    - Zip `Miyu.vrm` and `LICENSE.txt` together into `release\Miyu-VRM-v1.zip`.
-   - Create `release\README.txt` explaining how to use her in VSeeFace or VTube Studio: load the VRM, then use webcam tracking.
+   - Create `release\README.txt` explaining how to use her in VSeeFace or Warudo: load the VRM, then use webcam tracking.
 8. **Listing:** polish the listing draft below into final Booth and Gumroad text, and save it as `release\listing.txt`.
 9. **Report:**
    - Show me what's in `release\`.
@@ -59,7 +59,7 @@ Credit "Model: Miyu by Zash" is appreciated but not required.
 **Title:** Miyu – Original Anime VTuber Model (VRM) | Ready to Stream
 
 **Description:**
-Meet Miyu, a cosy, friendly anime VTuber with long brown hair and big blue eyes, ready for your stream. She's built fully original in VRoid and works with VSeeFace, VTube Studio (VRM), Warudo and any VRM app.
+Meet Miyu, a cosy, friendly anime VTuber with long brown hair and big blue eyes, ready for your stream. She's built fully original in VRoid and works with VSeeFace, Warudo, VNyan, VMagicMirror, 3tene and any VRM app.
 
 **Features:**
 - Full expressions: happy, angry, sad, relaxed, surprised, blinks
