@@ -11,12 +11,18 @@
 Help me build and package **Miyu**, an original 3D anime VTuber avatar that I'll sell on Booth.pm and Gumroad. I'm on a Windows laptop with VRoid Studio installed. If you have Computer use, operate VRoid and Windows yourself and show me progress. If you don't, guide me one small step at a time and wait for my screenshot after each step. Don't buy, upload or publish anything.
 
 ## Who Miyu is
-- An adult anime woman (clearly adult, about 22). Friendly, cosy streamer vibe.
-- Long brown hair, soft layered, with a side fringe. Light brown with warm highlights.
-- Big blue eyes with a soft highlight. Light, natural skin.
-- Outfit: an oversized cream knit sweater, a pleated dark-blue skirt, black tights and white sneakers. Optional: pastel-pink cat-ear headphones.
-- About 160 cm tall. Modest outfit, nothing NSFW.
-- **Original only:** use VRoid Studio's built-in presets and my own edits. Don't copy any existing anime, game or VTuber character. Don't import anyone else's model, texture or hair from Booth, VRoid Hub or anywhere else.
+**Reference sheets:** `miyu/miyu-sheet-b.png` (main, with hex colours) and `miyu/miyu-sheet-a.png` (hair and outfit details), on GitHub branch `ccr-e2de9435-nq47ub`. Match them as closely as VRoid allows.
+- An adult anime woman, 22, 160 cm. Calm, cosy streamer vibe.
+- **Hair:** long, soft and layered, to mid-back, with a side-swept fringe and a small ahoge. Chestnut brown (#6B4E4B) fading to honey-gold tips (#E8C07A) in the lower third. One thin braid on the left side with 2–3 small gold star clips.
+- **Eyes and face:** big sky-blue eyes with star-shaped highlights, a small beauty mark under the left eye, light skin and a soft blush.
+- **Outfit:**
+  - an oversized cream cable-knit sweater (#F5EBC8), slightly off one shoulder, with a lavender crescent moon on the chest (#B7B0D8)
+  - a pleated navy mini skirt (#3D4A6B), modest length
+  - black opaque tights
+  - chunky white sneakers with pink laces
+- **Accessory:** pastel-pink (#F7D9DF) cat-ear headphones worn around the neck, with glowing ears. Make a second version with the headphones on her head, as an extra in the Plus tier.
+- Modest, nothing NSFW.
+- **Original only:** use VRoid Studio's built-in presets and my own edits. Don't copy any existing anime, game or VTuber character. Don't import anyone else's model, texture or hair from Booth, VRoid Hub or anywhere else. The reference sheets are our own AI concept art and are used only as a guide.
 
 ## Steps
 1. **Build her in VRoid Studio:** New model, female base. Do the face, then the eyes, the hair, the body and the outfit. After each part, show me a screenshot and wait for my OK. Save often as `C:\MiyuStudio\Miyu.vroid`.
