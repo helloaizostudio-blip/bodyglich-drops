@@ -1,110 +1,132 @@
 {
-  "_note": "Finished clips hosted in uploads/ on branch ccr-5b710d78-d8tir0. 3 Dec: GTA Clipper campaign scrapped (videos deleted). Campaign uploads go live at HH:00-HH:05 only; send the manager session the submit-queue line right after.",
-  "pending": [
-    {
-      "file": "uploads/patricia-impact.mp4",
-      "channel": "prodcatclipai",
-      "make_connection": 13394361,
-      "paid": false,
-      "campaign": "Patricia",
-      "title": "Who REALLY drives an agency's impact? #Shorts",
-      "description": "Agency coach Chris Out explains Price's law on the Patricia podcast with Ricardo Ghekiere. Does this match your team?\n\nPatricia is the AI coworker for agencies, inside Slack and Teams: https://www.patricia.app/\n\n#ai #podcast #business #patricia #Shorts",
-      "paused": "User stopped Patricia posting on 2026-11-26; do not post."
-    },
-    {
-      "file": "uploads/patricia-soft.mp4",
-      "channel": "prodcatclipai",
-      "make_connection": 13394361,
-      "paid": false,
-      "campaign": "Patricia",
-      "title": "Why SOFT agency owners will get crushed #Shorts",
-      "description": "Chris Out argues the market will correct soft owners, in his chat with Ricardo, founder of Patricia. Too harsh?\n\nPatricia is the AI coworker for agencies, inside Slack and Teams: https://www.patricia.app/\n\n#ai #podcast #business #patricia #Shorts",
-      "paused": "User stopped Patricia posting on 2026-11-26; do not post."
-    },
-    {
-      "file": "uploads/patricia-top-employees.mp4",
-      "channel": "prodcatclipai",
-      "make_connection": 13394361,
-      "paid": false,
-      "campaign": "Patricia",
-      "title": "Why top employees HATE average coworkers #Shorts",
-      "description": "Ricardo, founder of Patricia, on why A players leave teams full of B and C players. Have you seen this happen?\n\nPatricia is the AI coworker for agencies, inside Slack and Teams: https://www.patricia.app/\n\n#ai #podcast #business #patricia #Shorts",
-      "paused": "User stopped Patricia posting on 2026-11-26; do not post."
-    },
-    {
-      "file": "uploads/boeshi-iguana.mp4",
-      "channel": "clipgta6no3",
-      "zapier_connection": "0243e0a4-c25d-894c-a546-8db88dbcecbf",
-      "paid": true,
-      "campaign": "Boeshi",
-      "title": "Boeshi runs over an IGUANA in GTA 6 and holds a funeral 😭 twitch.tv/darealboeshi #Boeshi",
-      "description": "Boeshi hit an iguana in GTA 6, then stopped the car to lay it to rest 😭 Would you have stopped? Full stream at twitch.tv/darealboeshi\n#Boeshi #GTA6 #GrandTheftAutoVI #Shorts #Gaming\n\nSource: Boeshi on Twitch, VOD 2946899875 at 2:57:18\n#Shorts",
-      "tags": [
-        "Boeshi",
-        "darealboeshi",
-        "GTA6",
-        "GTA 6",
-        "Grand Theft Auto VI",
-        "Shorts"
-      ],
-      "note": "On hold: clipgta6no3 is not linked to Content Rewards yet. 3 MB copy for Make: uploads/boeshi-iguana-3mb.mp4. Set paid flag after posting."
-    },
-    {
-      "file": "uploads/boeshi-keys.mp4",
-      "channel": null,
-      "paid": true,
-      "campaign": "Boeshi",
-      "title": "Boeshi SNATCHES the keys and runs in GTA 6 😭 twitch.tv/darealboeshi #Boeshi",
-      "description": "Boeshi grabs the keys in GTA 6 and sprints through the crowd with security behind him. Clean getaway or pure panic? Full stream at twitch.tv/darealboeshi\n#Boeshi #GTA6 #GrandTheftAutoVI #Shorts #Gaming\n\nSource: Boeshi on Twitch, VOD 2946899875 at 1:26:25\n#Shorts",
-      "tags": [
-        "Boeshi",
-        "darealboeshi",
-        "GTA6",
-        "GTA 6",
-        "Grand Theft Auto VI",
-        "Shorts"
-      ],
-      "note": "Spare Boeshi clip, no channel assigned. On hold."
-    },
-    {
-      "file": "uploads/autofeed-truck.mp4",
-      "channel": null,
-      "route": "Buffer channel 6b0555098541f09ecb870059",
-      "paid": true,
-      "campaign": "AutoFeed GTA 6",
-      "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
-      "title": "A random TRUCK just saved his GTA 6 police chase 😳 #GTA6 #ad",
-      "description": "Mid-shootout chase in GTA 6 and a random truck takes out the car chasing him. Best assist ever?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Gaming #Shorts\n\nClip: Boeshi on Twitch (twitch.tv/darealboeshi), VOD 2946899875 at 2:22:04",
-      "tags": [
-        "GTA6",
-        "GTA 6",
-        "Grand Theft Auto VI",
-        "gaming",
-        "Shorts",
-        "autofeed"
-      ],
-      "note": "DO NOT POST for now: uses Boeshi footage; a Boeshi clip was removed from Clipnourgta6 on 3 Dec for an unknown reason. Spare only."
-    },
-    {
-      "file": "uploads/autofeed-soldier-4mb.mp4",
-      "channel": "Clipnourgta6",
-      "zapier_connection": "02d6459f-bd5e-87bf-b0a2-175e10864998",
-      "paid": true,
-      "campaign": "AutoFeed GTA 6",
-      "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
-      "title": "A night-vision soldier HUNTS him in GTA 6 💀 #GTA6 #ad",
-      "description": "No ammo and a night-vision soldier closing in on GTA 6's secret island. Would you have run or fought?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Gaming #Shorts\n\nClip: KreekCraft on Twitch, VOD 2944924498 at 23:48",
-      "tags": [
-        "GTA6",
-        "GTA 6",
-        "Grand Theft Auto VI",
-        "KreekCraft",
-        "gaming",
-        "Shorts",
-        "autofeed"
-      ],
-      "note": "HOLD until manager sends hour. Public. Paid flag via Zapier YouTube #2 (02d6459f...) only if the day's Zapier budget allows; otherwise the user ticks it in Studio.",
-      "route": "Make scenario 8773043, channel Clipnourgta6 (3.3 MB copy; full-quality original is uploads/autofeed-soldier.mp4)"
-    }
-  ]
+ "_note": "Finished clips hosted in uploads/ on branch ccr-5b710d78-d8tir0. 3 Dec: GTA Clipper campaign scrapped (videos deleted). Campaign uploads go live at HH:00-HH:05 only; send the manager session the submit-queue line right after.",
+ "pending": [
+  {
+   "file": "uploads/patricia-impact.mp4",
+   "channel": "prodcatclipai",
+   "make_connection": 13394361,
+   "paid": false,
+   "campaign": "Patricia",
+   "title": "Who REALLY drives an agency's impact? #Shorts",
+   "description": "Agency coach Chris Out explains Price's law on the Patricia podcast with Ricardo Ghekiere. Does this match your team?\n\nPatricia is the AI coworker for agencies, inside Slack and Teams: https://www.patricia.app/\n\n#ai #podcast #business #patricia #Shorts",
+   "paused": "User stopped Patricia posting on 2026-11-26; do not post."
+  },
+  {
+   "file": "uploads/patricia-soft.mp4",
+   "channel": "prodcatclipai",
+   "make_connection": 13394361,
+   "paid": false,
+   "campaign": "Patricia",
+   "title": "Why SOFT agency owners will get crushed #Shorts",
+   "description": "Chris Out argues the market will correct soft owners, in his chat with Ricardo, founder of Patricia. Too harsh?\n\nPatricia is the AI coworker for agencies, inside Slack and Teams: https://www.patricia.app/\n\n#ai #podcast #business #patricia #Shorts",
+   "paused": "User stopped Patricia posting on 2026-11-26; do not post."
+  },
+  {
+   "file": "uploads/patricia-top-employees.mp4",
+   "channel": "prodcatclipai",
+   "make_connection": 13394361,
+   "paid": false,
+   "campaign": "Patricia",
+   "title": "Why top employees HATE average coworkers #Shorts",
+   "description": "Ricardo, founder of Patricia, on why A players leave teams full of B and C players. Have you seen this happen?\n\nPatricia is the AI coworker for agencies, inside Slack and Teams: https://www.patricia.app/\n\n#ai #podcast #business #patricia #Shorts",
+   "paused": "User stopped Patricia posting on 2026-11-26; do not post."
+  },
+  {
+   "file": "uploads/boeshi-iguana.mp4",
+   "channel": "clipgta6no3",
+   "zapier_connection": "0243e0a4-c25d-894c-a546-8db88dbcecbf",
+   "paid": true,
+   "campaign": "Boeshi",
+   "title": "Boeshi runs over an IGUANA in GTA 6 and holds a funeral 😭 twitch.tv/darealboeshi #Boeshi",
+   "description": "Boeshi hit an iguana in GTA 6, then stopped the car to lay it to rest 😭 Would you have stopped? Full stream at twitch.tv/darealboeshi\n#Boeshi #GTA6 #GrandTheftAutoVI #Shorts #Gaming\n\nSource: Boeshi on Twitch, VOD 2946899875 at 2:57:18\n#Shorts",
+   "tags": [
+    "Boeshi",
+    "darealboeshi",
+    "GTA6",
+    "GTA 6",
+    "Grand Theft Auto VI",
+    "Shorts"
+   ],
+   "note": "On hold: clipgta6no3 is not linked to Content Rewards yet. 3 MB copy for Make: uploads/boeshi-iguana-3mb.mp4. Set paid flag after posting."
+  },
+  {
+   "file": "uploads/boeshi-keys.mp4",
+   "channel": null,
+   "paid": true,
+   "campaign": "Boeshi",
+   "title": "Boeshi SNATCHES the keys and runs in GTA 6 😭 twitch.tv/darealboeshi #Boeshi",
+   "description": "Boeshi grabs the keys in GTA 6 and sprints through the crowd with security behind him. Clean getaway or pure panic? Full stream at twitch.tv/darealboeshi\n#Boeshi #GTA6 #GrandTheftAutoVI #Shorts #Gaming\n\nSource: Boeshi on Twitch, VOD 2946899875 at 1:26:25\n#Shorts",
+   "tags": [
+    "Boeshi",
+    "darealboeshi",
+    "GTA6",
+    "GTA 6",
+    "Grand Theft Auto VI",
+    "Shorts"
+   ],
+   "note": "Spare Boeshi clip, no channel assigned. On hold."
+  },
+  {
+   "file": "uploads/autofeed-truck.mp4",
+   "channel": null,
+   "route": "Buffer channel 6b0555098541f09ecb870059",
+   "paid": true,
+   "campaign": "AutoFeed GTA 6",
+   "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
+   "title": "A random TRUCK just saved his GTA 6 police chase 😳 #GTA6 #ad",
+   "description": "Mid-shootout chase in GTA 6 and a random truck takes out the car chasing him. Best assist ever?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Gaming #Shorts\n\nClip: Boeshi on Twitch (twitch.tv/darealboeshi), VOD 2946899875 at 2:22:04",
+   "tags": [
+    "GTA6",
+    "GTA 6",
+    "Grand Theft Auto VI",
+    "gaming",
+    "Shorts",
+    "autofeed"
+   ],
+   "note": "DO NOT POST for now: uses Boeshi footage; a Boeshi clip was removed from Clipnourgta6 on 3 Dec for an unknown reason. Spare only."
+  },
+  {
+   "file": "uploads/autofeed-soldier-4mb.mp4",
+   "channel": "Clipnourgta6",
+   "zapier_connection": "02d6459f-bd5e-87bf-b0a2-175e10864998",
+   "paid": true,
+   "campaign": "AutoFeed GTA 6",
+   "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
+   "title": "A night-vision soldier HUNTS him in GTA 6 💀 #GTA6 #ad",
+   "description": "No ammo and a night-vision soldier closing in on GTA 6's secret island. Would you have run or fought?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Gaming #Shorts\n\nClip: KreekCraft on Twitch, VOD 2944924498 at 23:48",
+   "tags": [
+    "GTA6",
+    "GTA 6",
+    "Grand Theft Auto VI",
+    "KreekCraft",
+    "gaming",
+    "Shorts",
+    "autofeed"
+   ],
+   "note": "HOLD until manager sends hour. Public. Paid flag via Zapier YouTube #2 (02d6459f...) only if the day's Zapier budget allows; otherwise the user ticks it in Studio.",
+   "route": "Make scenario 8773043, channel Clipnourgta6 (3.3 MB copy; full-quality original is uploads/autofeed-soldier.mp4)"
+  },
+  {
+   "file": "uploads/autofeed-asmon.mp4",
+   "channel": "clipgta6no4",
+   "route": "Buffer channel 6b0555098541f09ecb870059, customScheduled 21:00 IST",
+   "zapier_connection": "02f5cb33-43c6-872a-a16a-690304123e3a",
+   "paid": true,
+   "campaign": "AutoFeed GTA 6",
+   "campaign_id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
+   "title": "Asmongold's GTA 6 drive turns into Final Destination 😭 #GTA6 #ad",
+   "description": "Trucks, medians and red lights: every road in GTA 6 tried to take Asmongold out on one delivery. Would you have made it?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Asmongold #Gaming #Shorts\n\nClip: zackrawrr on Twitch, VOD 2947285747 at 5:45:56",
+   "tags": [
+    "GTA6",
+    "GTA 6",
+    "Grand Theft Auto VI",
+    "Asmongold",
+    "zackrawrr",
+    "gaming",
+    "Shorts",
+    "autofeed"
+   ],
+   "note": "READY for 3 Dec 21:00 IST. No Boeshi footage. Checked: captions clean, watermark through the GTA part, full promo at the end."
+  }
+ ]
 }
