@@ -68,3 +68,6 @@ What this means for Blockheads (to test, one at a time):
 1. A Hinglish dialogue skit (Kokoro has Hindi voices hf_alpha, hf_beta, hm_omega, hm_psi), no narrator, punch line at the end.
 2. Classroom "backbencher vs teacher" skit (Zash as the backbencher).
 3. Keep 20-30 s; start mid-conversation.
+
+## 3 Dec: switch to Roblox Studio
+The owner wants new episodes made in Roblox Studio (skill: .claude/skills/roblox-story-shorts) for better quality, so the earlier no-Roblox rule is lifted for Blockheads. Needs: the owner's laptop connected via Remote Control with Roblox Studio + Studio MCP open; the owner records the final take in OBS (the MCP recorder is ~10 fps). Until the laptop is connected, the daily YouTube slot keeps using finished three.js episodes (Ep31 Shadow on 4 Dec, then the fallback list).
