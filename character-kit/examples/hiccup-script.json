@@ -1,0 +1,36 @@
+{
+ "title": "This Man Hiccuped for 68 Years",
+ "voice": "am_puck",
+ "speed": 1.15,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "Guinness World Records, 'Longest attack of hiccups': Charles Osborne (USA), from 1922 to February 1990, about 430 million hiccups; it started while he was weighing/lifting a hog; rate fell from about 40 to 20 a minute",
+  "Hiccups are sudden involuntary contractions of the diaphragm followed by the vocal cords closing (NHS 'Hiccups'; Cleveland Clinic)"
+ ],
+ "lines": [
+  {
+   "text": "This man hiccuped for sixty-eight years straight."
+  },
+  {
+   "text": "Charles Osborne started in nineteen twenty-two, while lifting a hog."
+  },
+  {
+   "text": "At first, forty hiccups every minute."
+  },
+  {
+   "text": "That's about four hundred thirty million hiccups."
+  },
+  {
+   "text": "Each one is a sudden spasm of your diaphragm."
+  },
+  {
+   "text": "And the twist? In nineteen ninety, they just stopped."
+  },
+  {
+   "text": "Could you handle that? Yes or no. Because this man..."
+  }
+ ]
+}
