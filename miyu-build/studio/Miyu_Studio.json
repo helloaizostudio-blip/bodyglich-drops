@@ -1,0 +1,18 @@
+{
+  "name": "Miyu Studio",
+  "current_scene": "Miyu Studio",
+  "current_program_scene": "Miyu Studio",
+  "scene_order": [ { "name": "Miyu Studio" } ],
+  "sources": [
+    { "id": "image_source", "versioned_id": "image_source", "name": "Background", "settings": { "file": "C:/MiyuStudio/studio/background.png" }, "enabled": true, "volume": 1.0, "mixers": 0 },
+    { "id": "game_capture", "versioned_id": "game_capture", "name": "Miyu (VSeeFace)", "settings": { "capture_mode": "window", "window": "VSeeFace:UnityWndClass:VSeeFace.exe", "priority": 2, "allow_transparency": true, "capture_cursor": false }, "enabled": true, "volume": 1.0, "mixers": 255 },
+    { "id": "image_source", "versioned_id": "image_source", "name": "Overlay", "settings": { "file": "C:/MiyuStudio/studio/overlay.png" }, "enabled": true, "volume": 1.0, "mixers": 0 },
+    { "id": "scene", "versioned_id": "scene", "name": "Miyu Studio", "enabled": true, "volume": 1.0, "mixers": 0,
+      "settings": { "id_counter": 3, "custom_size": false,
+        "items": [
+          { "name": "Background", "id": 1, "visible": true, "locked": true, "pos": { "x": 0.0, "y": 0.0 }, "scale": { "x": 1.0, "y": 1.0 }, "rot": 0.0, "align": 5, "bounds_type": 2, "bounds_align": 0, "bounds": { "x": 1920.0, "y": 1080.0 } },
+          { "name": "Miyu (VSeeFace)", "id": 2, "visible": true, "locked": false, "pos": { "x": 200.0, "y": 60.0 }, "scale": { "x": 1.0, "y": 1.0 }, "rot": 0.0, "align": 5, "bounds_type": 2, "bounds_align": 0, "bounds": { "x": 1200.0, "y": 1020.0 } },
+          { "name": "Overlay", "id": 3, "visible": true, "locked": true, "pos": { "x": 0.0, "y": 0.0 }, "scale": { "x": 1.0, "y": 1.0 }, "rot": 0.0, "align": 5, "bounds_type": 2, "bounds_align": 0, "bounds": { "x": 1920.0, "y": 1080.0 } }
+        ] } }
+  ]
+}

@@ -1,0 +1,66 @@
+MIYU - LISTING TEXT
+(Before publishing: confirm on vroid.com that selling VRoid exports is allowed, and test both
+VRM files in VSeeFace or Warudo.)
+=========================================================================================
+
+TITLE
+Miyu - Original Anime VTuber Model (VRM) | Cosy Streamer + Chibi Version
+
+SHORT DESCRIPTION (Gumroad summary / Booth first line)
+A cosy, original anime VTuber with chestnut-and-honey hair and sky-blue eyes, plus a chibi version. Load her in VSeeFace or Warudo and go live in minutes.
+
+DESCRIPTION
+Meet Miyu, a calm and friendly anime VTuber made for relaxed chatting and gaming streams.
+
+She has long chestnut-brown hair with honey-gold strands, small side braids, a curly ahoge, big sky-blue eyes with star highlights and a tiny beauty mark. She wears a cream cable-knit sweater with an embroidered lavender crescent moon, a navy pleated skirt, black tights and white sneakers with pink laces.
+
+Miyu is an original character built in VRoid Studio. She is not based on any existing character.
+
+WORKS WITH
+VSeeFace, Warudo, VNyan, VMagicMirror, 3tene and other apps that load VRM 0.x models.
+(VTube Studio does not support VRM models.)
+
+FEATURES
+- Expressions: neutral, happy, angry, sad, relaxed, surprised
+- Blinks
+- Lip-sync mouth shapes (A, I, U, E, O)
+- Hair and skirt physics
+- Webcam face tracking ready (tested in VSeeFace 1.13.38)
+- Full hand and finger rig: webcam hand tracking works in Warudo or VNyan
+  (VSeeFace moves hands only with a Leap Motion sensor)
+
+INCLUDES
+Basic:
+- Miyu.vrm (VRM 0.x)
+- LICENSE.txt
+- README.txt setup guide (VSeeFace, Warudo, performance and lip-sync tips)
+Plus:
+- everything in Basic
+- Miyu-chibi.vrm (small chibi version, same outfit with white socks)
+- Stream studio pack: 1920x1080 night-sky background and overlay (LIVE tag,
+  name plate, chat panel) in Miyu's colours, with OBS setup steps
+
+PRICING
+- Basic (non-exclusive): $19
+- Plus (chibi + studio pack): $25
+- Exclusive (one owner): from $199, message me. Once an exclusive is sold, Miyu is removed from sale.
+
+LICENCE SUMMARY
+OK: streaming, YouTube, TikTok and other videos, including monetised and commercial content.
+Not OK: reselling or sharing the files, claiming you made her, NSFW / hateful / political use, AI training.
+Full terms are in LICENSE.txt.
+
+TAGS
+vtuber, vrm, vroid, anime avatar, vtuber model, streaming, vseeface, warudo, cozy, chibi
+
+IMAGES TO ATTACH
+- screenshots\01-miyu-fullbody.png
+- screenshots\02-miyu-smile.png
+- screenshots\03-miyu-bust.png
+- screenshots\04-miyu-chibi.jpg
+- concept\miyu-sheet-b.png (label it "concept art": the model does not have the headphones shown there)
+
+FILES TO UPLOAD
+- Basic: Miyu-VRM-v1.zip
+- Plus:  Miyu-VRM-v1-plus-chibi.zip
+
