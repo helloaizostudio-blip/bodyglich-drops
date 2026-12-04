@@ -61,3 +61,5 @@
 | 2026-12-03 | Vicegta609 | KreekCraft finds a Jason clone in the secret bunker (Zapier) | https://youtube.com/shorts/RyQtjFR3FJ0 | (no campaign) |
 | 2026-12-03 | clipgta6no4 | Asmongold's drive turns into Final Destination (Buffer, AutoFeed, paid flag NOT set) | https://youtube.com/shorts/bXcyIrSIw-g | AutoFeed |
 | 2026-12-03 | Clipnourgta6 | Night-vision soldier hunts KreekCraft (Make, AutoFeed, paid flag NOT set) | https://youtube.com/shorts/KnpE2onxepI | AutoFeed |
+| 2026-12-04 | clipgta6no4 | Asmongold taken out by ONE barrel (Buffer, AutoFeed, paid flag NOT set) | https://youtube.com/shorts/ao3PWAG7c8w | AutoFeed |
+| 2026-12-04 | Clipnourgta6 | GTA 6 driver pulls a shotgun on Asmongold (Make, AutoFeed, live 21:32, paid flag NOT set) | https://youtube.com/shorts/Cr3KOoxKS1Q | AutoFeed |
