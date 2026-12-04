@@ -58,6 +58,10 @@ IMAGES TO ATTACH
 - screenshots\02-miyu-smile.png
 - screenshots\03-miyu-bust.png
 - screenshots\04-miyu-chibi.jpg
+- screenshots\05-miyu-surprised.png
+- screenshots\06-miyu-side.png
+- screenshots\07-miyu-pose.png
+- screenshots\08-miyu-back.png
 - concept\miyu-sheet-b.png (label it "concept art": the model does not have the headphones shown there)
 
 FILES TO UPLOAD
