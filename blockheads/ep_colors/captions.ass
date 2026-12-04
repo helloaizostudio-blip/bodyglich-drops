@@ -1,0 +1,123 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,2,0,1,9,5,5,40,40,0
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.44,0:00:01.94,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}IN THIS
+Dialogue: 0,0:00:01.95,0:00:02.42,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WORLD
+Dialogue: 0,0:00:02.51,0:00:02.90,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLORS{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.91,0:00:03.15,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ARE
+Dialogue: 0,0:00:03.16,0:00:03.68,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}BANNED{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.38,0:00:06.82,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}IF THE
+Dialogue: 0,0:00:06.83,0:00:07.17,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLOR{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.18,0:00:07.81,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}DRONES SEE
+Dialogue: 0,0:00:07.82,0:00:08.51,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}YOU WEARING
+Dialogue: 0,0:00:08.52,0:00:08.92,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ONE
+Dialogue: 0,0:00:10.59,0:00:11.19,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THEY TURN
+Dialogue: 0,0:00:11.20,0:00:11.44,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}YOU
+Dialogue: 0,0:00:11.45,0:00:11.87,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}GREY{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.02,0:00:12.57,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}FOREVER
+Dialogue: 0,0:00:15.20,0:00:15.89,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THEN UNDER
+Dialogue: 0,0:00:15.90,0:00:16.37,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}MY BED
+Dialogue: 0,0:00:16.38,0:00:16.91,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}I FOUND
+Dialogue: 0,0:00:16.92,0:00:17.63,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SOMETHING
+Dialogue: 0,0:00:21.04,0:00:21.64,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WHAT IS
+Dialogue: 0,0:00:21.65,0:00:22.13,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THIS
+Dialogue: 0,0:00:24.38,0:00:25.04,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ZASH HIDE
+Dialogue: 0,0:00:25.05,0:00:25.79,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THAT NOW
+Dialogue: 0,0:00:27.38,0:00:27.95,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THAT WAS
+Dialogue: 0,0:00:27.96,0:00:28.40,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}MINE
+Dialogue: 0,0:00:28.53,0:00:29.10,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}FROM BEFORE
+Dialogue: 0,0:00:29.11,0:00:29.30,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THE
+Dialogue: 0,0:00:29.31,0:00:29.71,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}GREY{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.59,0:00:32.15,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THE MAYOR
+Dialogue: 0,0:00:32.16,0:00:32.78,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}TOOK EVERY
+Dialogue: 0,0:00:32.79,0:00:33.24,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLOR{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.44,0:00:34.39,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}NOBODY KNOWS
+Dialogue: 0,0:00:34.40,0:00:34.84,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WHY
+Dialogue: 0,0:00:36.79,0:00:38.33,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}AT SCHOOL
+Dialogue: 0,0:00:38.40,0:00:38.56,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}EVERYONE
+Dialogue: 0,0:00:38.57,0:00:38.79,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}LOOKED THE
+Dialogue: 0,0:00:38.80,0:00:39.20,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SAME
+Dialogue: 0,0:00:40.99,0:00:41.38,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SO I
+Dialogue: 0,0:00:41.39,0:00:42.02,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}DREW ONE
+Dialogue: 0,0:00:42.03,0:00:42.95,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}TINY FLOWER
+Dialogue: 0,0:00:43.21,0:00:43.60,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ON THE
+Dialogue: 0,0:00:43.61,0:00:44.01,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WALL
+Dialogue: 0,0:00:46.39,0:00:47.37,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WHOA IT'S
+Dialogue: 0,0:00:47.38,0:00:47.90,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}BEAUTIFUL
+Dialogue: 0,0:00:49.84,0:00:50.30,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}FOR ONE
+Dialogue: 0,0:00:50.31,0:00:50.81,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SECOND
+Dialogue: 0,0:00:50.88,0:00:51.49,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}EVERYONE
+Dialogue: 0,0:00:51.50,0:00:52.11,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SMILED
+Dialogue: 0,0:00:54.67,0:00:55.18,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THEN THE
+Dialogue: 0,0:00:55.19,0:00:55.80,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ALARM WENT
+Dialogue: 0,0:00:55.81,0:00:56.21,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}OFF
+Dialogue: 0,0:00:57.78,0:00:58.52,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}RUN{\c&HFFFFFF&}
+Dialogue: 0,0:00:59.98,0:01:00.42,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WE RAN
+Dialogue: 0,0:01:00.43,0:01:01.12,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THROUGH THE
+Dialogue: 0,0:01:01.13,0:01:01.47,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WHOLE
+Dialogue: 0,0:01:01.48,0:01:01.77,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}GREY{\c&HFFFFFF&}
+Dialogue: 0,0:01:01.78,0:01:02.20,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}CITY
+Dialogue: 0,0:01:03.99,0:01:04.56,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}AND EVERY
+Dialogue: 0,0:01:04.57,0:01:05.00,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WALL I
+Dialogue: 0,0:01:05.01,0:01:05.72,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}TOUCHED CAME
+Dialogue: 0,0:01:05.73,0:01:06.19,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ALIVE
+Dialogue: 0,0:01:09.19,0:01:09.77,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THE DRONES
+Dialogue: 0,0:01:09.78,0:01:10.45,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WERE LEADING
+Dialogue: 0,0:01:10.46,0:01:11.25,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}US STRAIGHT
+Dialogue: 0,0:01:11.26,0:01:11.65,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}TO THE
+Dialogue: 0,0:01:11.66,0:01:12.09,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}TOWER{\c&HFFFFFF&}
+Dialogue: 0,0:01:14.63,0:01:15.70,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}INSIDE WAS
+Dialogue: 0,0:01:15.71,0:01:16.00,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}EVERY
+Dialogue: 0,0:01:16.01,0:01:16.30,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLOR{\c&HFFFFFF&}
+Dialogue: 0,0:01:16.31,0:01:16.69,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}IN THE
+Dialogue: 0,0:01:16.70,0:01:17.12,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WORLD
+Dialogue: 0,0:01:19.80,0:01:20.72,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}CHILDREN YOU
+Dialogue: 0,0:01:20.73,0:01:21.24,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SHOULDN'T BE
+Dialogue: 0,0:01:21.25,0:01:21.65,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}HERE
+Dialogue: 0,0:01:23.39,0:01:23.79,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WHY DID
+Dialogue: 0,0:01:23.80,0:01:24.24,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}YOU TAKE
+Dialogue: 0,0:01:24.25,0:01:24.65,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THEM
+Dialogue: 0,0:01:26.38,0:01:27.07,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}BECAUSE MY
+Dialogue: 0,0:01:27.08,0:01:27.62,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}DAUGHTER{\c&HFFFFFF&}
+Dialogue: 0,0:01:27.63,0:01:28.00,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}LOVED
+Dialogue: 0,0:01:28.01,0:01:28.56,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLORS{\c&HFFFFFF&}
+Dialogue: 0,0:01:30.40,0:01:30.77,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WHEN SHE
+Dialogue: 0,0:01:30.78,0:01:31.13,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}LEFT
+Dialogue: 0,0:01:31.57,0:01:31.85,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}EVERY
+Dialogue: 0,0:01:31.86,0:01:32.14,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLOR{\c&HFFFFFF&}
+Dialogue: 0,0:01:32.15,0:01:32.56,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}HURT TO
+Dialogue: 0,0:01:32.57,0:01:33.10,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}LOOK AT
+Dialogue: 0,0:01:35.39,0:01:35.73,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SO I
+Dialogue: 0,0:01:35.74,0:01:36.23,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}DID THE
+Dialogue: 0,0:01:36.24,0:01:36.87,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ONLY THING
+Dialogue: 0,0:01:36.88,0:01:37.50,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}I COULD
+Dialogue: 0,0:01:39.18,0:01:39.68,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}I GAVE
+Dialogue: 0,0:01:39.69,0:01:40.30,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}HER BACK
+Dialogue: 0,0:01:40.31,0:01:40.58,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}HER
+Dialogue: 0,0:01:40.59,0:01:41.16,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLORS{\c&HFFFFFF&}
+Dialogue: 0,0:01:44.58,0:01:44.97,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SHE'S
+Dialogue: 0,0:01:44.98,0:01:45.61,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}SMILING
+Dialogue: 0,0:01:48.04,0:01:48.65,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}LET THEM
+Dialogue: 0,0:01:48.66,0:01:49.06,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}GO
+Dialogue: 0,0:01:55.43,0:01:55.86,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}EVERY
+Dialogue: 0,0:01:55.87,0:01:56.30,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLOR{\c&HFFFFFF&}
+Dialogue: 0,0:01:56.31,0:01:57.18,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}CAME HOME
+Dialogue: 0,0:02:01.03,0:02:02.23,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}EXCEPT{\c&HFFFFFF&} {\c&H2A22FF&}ONE{\c&HFFFFFF&}
+Dialogue: 0,0:02:04.40,0:02:05.01,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}BECAUSE IN
+Dialogue: 0,0:02:05.02,0:02:05.76,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THIS WORLD
+Dialogue: 0,0:02:05.89,0:02:06.23,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}COLORS{\c&HFFFFFF&}
+Dialogue: 0,0:02:06.24,0:02:06.48,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WERE
+Dialogue: 0,0:02:06.49,0:02:06.96,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}{\c&H2A22FF&}BANNED{\c&HFFFFFF&}
+Dialogue: 0,0:02:08.59,0:02:09.05,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}AND I'M
+Dialogue: 0,0:02:09.06,0:02:09.57,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}THE ONLY
+Dialogue: 0,0:02:09.58,0:02:10.08,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}ONE LEFT
+Dialogue: 0,0:02:10.09,0:02:10.92,Cap,,0,0,0,,{\pos(540,1150)\fscx80\fscy80\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)}WITHOUT THEM

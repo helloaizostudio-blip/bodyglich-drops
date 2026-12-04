@@ -1,0 +1,272 @@
+[
+ {
+  "n": 1,
+  "spk": "N",
+  "text": "In this world... colors are banned.",
+  "t0": 0,
+  "vo": 1.4,
+  "vo_end": 3.78,
+  "t1": 6.0
+ },
+ {
+  "n": 2,
+  "spk": "N",
+  "text": "If the Color Drones see you wearing one...",
+  "t0": 6.0,
+  "vo": 6.35,
+  "vo_end": 9.01,
+  "t1": 10.2
+ },
+ {
+  "n": 3,
+  "spk": "N",
+  "text": "...they turn you grey. Forever.",
+  "t0": 10.2,
+  "vo": 10.55,
+  "vo_end": 12.67,
+  "t1": 14.8
+ },
+ {
+  "n": 4,
+  "spk": "N",
+  "text": "Then, under my bed... I found something.",
+  "t0": 14.8,
+  "vo": 15.15,
+  "vo_end": 17.73,
+  "t1": 19.8
+ },
+ {
+  "n": 5,
+  "spk": "Z",
+  "text": "What... is this?",
+  "t0": 19.8,
+  "vo": 21.0,
+  "vo_end": 22.2,
+  "t1": 24.0
+ },
+ {
+  "n": 6,
+  "spk": "M",
+  "text": "Zash! Hide that. NOW.",
+  "t0": 24.0,
+  "vo": 24.35,
+  "vo_end": 25.79,
+  "t1": 27.0
+ },
+ {
+  "n": 7,
+  "spk": "D",
+  "text": "That was mine... from before the Grey.",
+  "t0": 27.0,
+  "vo": 27.35,
+  "vo_end": 29.7,
+  "t1": 31.2
+ },
+ {
+  "n": 8,
+  "spk": "D",
+  "text": "The Mayor took every color. Nobody knows why.",
+  "t0": 31.2,
+  "vo": 31.55,
+  "vo_end": 34.86,
+  "t1": 36.4
+ },
+ {
+  "n": 9,
+  "spk": "N",
+  "text": "At school, everyone looked the same.",
+  "t0": 36.4,
+  "vo": 36.75,
+  "vo_end": 39.12,
+  "t1": 40.6
+ },
+ {
+  "n": 10,
+  "spk": "N",
+  "text": "So I drew one tiny flower... on the wall.",
+  "t0": 40.6,
+  "vo": 40.95,
+  "vo_end": 44.0,
+  "t1": 46.0
+ },
+ {
+  "n": 11,
+  "spk": "L",
+  "text": "Whoa... it's beautiful.",
+  "t0": 46.0,
+  "vo": 46.35,
+  "vo_end": 47.99,
+  "t1": 49.4
+ },
+ {
+  "n": 12,
+  "spk": "N",
+  "text": "For one second... everyone smiled.",
+  "t0": 49.4,
+  "vo": 49.75,
+  "vo_end": 52.18,
+  "t1": 53.8
+ },
+ {
+  "n": 13,
+  "spk": "N",
+  "text": "Then the alarm went off.",
+  "t0": 53.8,
+  "vo": 54.6,
+  "vo_end": 56.42,
+  "t1": 57.4
+ },
+ {
+  "n": 14,
+  "spk": "L",
+  "text": "RUN!",
+  "t0": 57.4,
+  "vo": 57.75,
+  "vo_end": 58.55,
+  "t1": 59.6
+ },
+ {
+  "n": 15,
+  "spk": "N",
+  "text": "We ran through the whole grey city...",
+  "t0": 59.6,
+  "vo": 59.95,
+  "vo_end": 62.3,
+  "t1": 63.6
+ },
+ {
+  "n": 16,
+  "spk": "N",
+  "text": "...and every wall I touched came alive.",
+  "t0": 63.6,
+  "vo": 63.95,
+  "vo_end": 66.38,
+  "t1": 68.8
+ },
+ {
+  "n": 17,
+  "spk": "N",
+  "text": "The drones were leading us... straight to the tower.",
+  "t0": 68.8,
+  "vo": 69.15,
+  "vo_end": 72.14,
+  "t1": 73.4
+ },
+ {
+  "n": 18,
+  "spk": "N",
+  "text": "Inside... was every color in the world.",
+  "t0": 73.4,
+  "vo": 74.6,
+  "vo_end": 77.24,
+  "t1": 79.4
+ },
+ {
+  "n": 19,
+  "spk": "Y",
+  "text": "Children. You shouldn't be here.",
+  "t0": 79.4,
+  "vo": 79.75,
+  "vo_end": 81.65,
+  "t1": 83.0
+ },
+ {
+  "n": 20,
+  "spk": "Z",
+  "text": "Why did you take them?!",
+  "t0": 83.0,
+  "vo": 83.35,
+  "vo_end": 84.67,
+  "t1": 86.0
+ },
+ {
+  "n": 21,
+  "spk": "Y",
+  "text": "Because my daughter loved colors.",
+  "t0": 86.0,
+  "vo": 86.35,
+  "vo_end": 88.59,
+  "t1": 90.0
+ },
+ {
+  "n": 22,
+  "spk": "Y",
+  "text": "When she left... every color hurt to look at.",
+  "t0": 90.0,
+  "vo": 90.35,
+  "vo_end": 93.18,
+  "t1": 95.0
+ },
+ {
+  "n": 23,
+  "spk": "N",
+  "text": "So I did the only thing I could.",
+  "t0": 95.0,
+  "vo": 95.35,
+  "vo_end": 97.63,
+  "t1": 98.8
+ },
+ {
+  "n": 24,
+  "spk": "N",
+  "text": "I gave her back her colors.",
+  "t0": 98.8,
+  "vo": 99.15,
+  "vo_end": 101.16,
+  "t1": 104.2
+ },
+ {
+  "n": 25,
+  "spk": "Y",
+  "text": "...She's smiling.",
+  "t0": 104.2,
+  "vo": 104.55,
+  "vo_end": 105.67,
+  "t1": 107.6
+ },
+ {
+  "n": 26,
+  "spk": "Y",
+  "text": "Let them go.",
+  "t0": 107.6,
+  "vo": 108.0,
+  "vo_end": 109.1,
+  "t1": 114.4
+ },
+ {
+  "n": 27,
+  "spk": "N",
+  "text": "Every color came home.",
+  "t0": 114.4,
+  "vo": 115.4,
+  "vo_end": 117.3,
+  "t1": 119.4
+ },
+ {
+  "n": 28,
+  "spk": "N",
+  "text": "Except one.",
+  "t0": 119.4,
+  "vo": 121.0,
+  "vo_end": 122.25,
+  "t1": 124.0
+ },
+ {
+  "n": 29,
+  "spk": "N",
+  "text": "Because in this world... colors were banned...",
+  "t0": 124.0,
+  "vo": 124.35,
+  "vo_end": 127.02,
+  "t1": 128.2
+ },
+ {
+  "n": 30,
+  "spk": "N",
+  "text": "...and I'm the only one left without them.",
+  "t0": 128.2,
+  "vo": 128.55,
+  "vo_end": 131.04,
+  "t1": 132.8
+ }
+]
