@@ -1,0 +1,66 @@
+{
+ "title": "The Wave",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "sources": [
+  "Original comedy script (fiction)."
+ ],
+ "lines": [
+  {
+   "text": "In 1979, someone across the street waved at Grandpa.",
+   "caps": "In *1979, | someone | across | the street | *waved | at Grandpa."
+  },
+  {
+   "text": "He waved back.",
+   "caps": "He waved | *back."
+  },
+  {
+   "text": "They were waving at the man behind him.",
+   "caps": "They were | waving at | the *man | *behind him."
+  },
+  {
+   "text": "Most people would pretend to fix their hair.",
+   "caps": "Most people | would *pretend | to fix | their *hair."
+  },
+  {
+   "text": "Not Grandpa.",
+   "caps": "Not | *Grandpa."
+  },
+  {
+   "text": "He kept waving, to make it look intentional.",
+   "caps": "He kept | *waving, | to make it | look *intentional."
+  },
+  {
+   "text": "So the stranger kept waving too. To be polite.",
+   "caps": "So the | *stranger | kept waving | too. | To be | *polite."
+  },
+  {
+   "text": "That was 47 years ago.",
+   "caps": "That was | *47 years | ago."
+  },
+  {
+   "text": "Neither of them has lowered their hand since.",
+   "caps": "*Neither | of them | has lowered | their *hand | since."
+  },
+  {
+   "text": "They've never spoken. They send each other Christmas cards. Left-handed.",
+   "caps": "They've never | *spoken. | They send | each other | *Christmas | cards. | *Left-handed."
+  },
+  {
+   "text": "Last week, Grandpa's arm got tired.",
+   "caps": "Last week, | Grandpa's | arm got | *tired."
+  },
+  {
+   "text": "So Grandma took over.",
+   "caps": "So *Grandma | took over."
+  },
+  {
+   "text": "Then his wife did.",
+   "caps": "Then his | *wife | did."
+  },
+  {
+   "text": "It's the whole street now.",
+   "caps": "It's the | *whole | *street | now."
+  }
+ ]
+}
