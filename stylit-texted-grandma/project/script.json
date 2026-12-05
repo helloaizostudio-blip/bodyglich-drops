@@ -1,0 +1,21 @@
+{
+ "title": "Stylit: I texted Grandma",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "sources": ["Original comedy script (fiction). Sponsored: Stylit (Content Rewards campaign)."],
+ "lines": [
+  {"text": "I texted Grandma a photo of Grandpa in a tuxedo.", "caps": "I *texted | Grandma | a photo | of Grandpa | in a *tuxedo."},
+  {"text": "Grandpa has worn one yellow cardigan since 1961.", "caps": "Grandpa | has worn | one *yellow | cardigan | since *1961."},
+  {"text": "The tuxedo was Stylit.", "caps": "The tuxedo | was *Stylit."},
+  {"text": "It puts outfits on you with AI.", "caps": "It puts | *outfits | on you | with *AI."},
+  {"text": "Grandma replied in four seconds.", "caps": "Grandma | replied in | *four | seconds."},
+  {"text": "\"Who is this man.\"", "caps": "\"Who is | this *man.\""},
+  {"text": "So I sent the leather jacket.", "caps": "So I sent | the *leather | jacket."},
+  {"text": "She asked if he was single.", "caps": "She asked | if he was | *single."},
+  {"text": "They've been married fifty-two years.", "caps": "They've been | *married | *52 | years."},
+  {"text": "Then Grandma sent one back.", "caps": "Then Grandma | sent one | *back."},
+  {"text": "Herself, in a wedding dress.", "caps": "Herself, | in a *wedding | dress."},
+  {"text": "\"Tell him yes.\"", "caps": "\"Tell him | *yes.\""},
+  {"text": "He doesn't know yet.", "caps": "He doesn't | *know | yet."}
+ ]
+}
