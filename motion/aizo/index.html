@@ -1,0 +1,249 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Aizo Studio</title>
+<style>
+  @font-face { font-family: Mono; src: url(assets/mono.woff2); }
+  @font-face { font-family: Brico; font-weight: 800; src: url(assets/brico-800.woff2); }
+  @font-face { font-family: Brico; font-weight: 600; src: url(assets/brico-600.woff2); }
+  @font-face { font-family: Serif; font-style: italic; src: url(assets/serif-italic.woff2); }
+  :root { --sky:#BCEEFF; --ice:#EAF9FF; --navy:#172C46; --lime:#B7F36B; }
+  html, body { margin:0; background:#000; overflow:hidden; }
+  #frame { position:relative; width:1920px; height:1080px; overflow:hidden; }
+  #stage { position:absolute; inset:0; overflow:hidden; background:var(--ice); }
+  #world { position:absolute; left:0; top:0; }
+  .sc { position:absolute; top:0; width:1920px; height:1080px; overflow:hidden; color:var(--navy); font-family:Brico,sans-serif; font-weight:800; letter-spacing:-.035em; }
+  .sc * { position:absolute; box-sizing:border-box; }
+  .sc span { position:static; }
+  .t { white-space:pre; line-height:1.08; }
+  .glow { text-shadow:0 0 28px rgba(255,255,255,.9), 0 0 6px rgba(255,255,255,.8); }
+  .serif { font:italic 400 100px Serif; letter-spacing:-.01em; white-space:pre; }
+  .mono { font:500 30px Mono; letter-spacing:.14em; text-transform:uppercase; white-space:pre; }
+  .hl { background:var(--lime); border-radius:.14em; padding:0 .16em; }
+  .panel { border-radius:40px; background:#fff; box-shadow:0 30px 70px rgba(23,44,70,.12), 0 4px 12px rgba(23,44,70,.06); overflow:hidden; }
+  .plabel { left:0; width:500px; top:478px; text-align:center; font-size:44px; line-height:1.1; white-space:pre; }
+  .pnum { left:40px; top:34px; font:500 26px Mono; letter-spacing:.12em; color:#6E8CA6; }
+  #cap { position:absolute; left:0; width:1920px; top:960px; text-align:center; font:600 46px Brico; letter-spacing:-.02em; color:var(--navy); white-space:pre; }
+  #cap span { display:inline-block; padding:0 .12em; border-radius:.16em; }
+</style>
+
+<div id="frame">
+  <div id="stage"><div id="world">
+
+    <!-- 0 · sky -> desk -> into the monitor (the ad set) -->
+    <div class="sc" id="s0">
+      <div id="desk" style="left:0;top:0;width:1920px;height:1080px;transform-origin:0 0">
+        <img src="assets/desk.jpg" style="left:0;top:0;width:1920px;height:1080px">
+        <div style="left:546px;top:168px;width:828px;height:459px;overflow:hidden;background:#000"><img id="set" src="assets/set.jpg" style="left:0;top:-4px;width:828px;height:466px"></div>
+        <div id="w1" class="t glow" style="left:90px;top:210px;font-size:112px">your ad</div>
+        <div id="w2" class="t glow" style="left:96px;top:350px;font-size:72px">was the one</div>
+        <div id="w3" class="t glow" style="left:1420px;top:96px;font-size:96px">people</div>
+        <div id="w4" class="serif" style="left:1330px;top:580px;font-size:136px;transform-origin:0 60%"><span class="hl">stopped</span></div>
+        <div id="w5" class="t glow" style="left:80px;top:640px;font-size:84px">scrolling for?</div>
+      </div>
+      <div id="m1" class="t" style="left:130px;top:300px;font-size:104px">Most ads get</div>
+      <div id="m2" class="serif" style="left:118px;top:400px;font-size:250px;color:var(--navy)">skipped.</div>
+      <div id="m2x" style="left:112px;top:548px;width:760px;height:16px;border-radius:8px;background:var(--lime);transform-origin:0 50%"></div>
+      <div id="m3" class="t" style="left:134px;top:690px;font-size:64px;font-weight:600">in a second.</div>
+      <div id="sky" style="left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(#6CC4F7 0%, #A5E2FF 55%, #DDF5FF 100%)">
+        <div id="cl1" style="left:80px;top:650px;width:980px;height:520px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.75) 50%,rgba(255,255,255,0));filter:blur(28px)"></div>
+        <div id="cl2" style="left:1180px;top:120px;width:760px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(34px)"></div>
+        <div id="cl3" style="left:1300px;top:780px;width:820px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));filter:blur(40px)"></div>
+        <div id="wi" class="t" style="left:0;width:1920px;top:420px;text-align:center;font-size:150px;color:#fff;text-shadow:0 8px 40px rgba(23,80,140,.35)">What if...</div>
+      </div>
+    </div>
+
+    <!-- 1 · the feed nobody stops for -->
+    <div class="sc" id="s1" style="background:var(--ice)">
+      <div id="a1" class="t" style="left:150px;top:210px;font-size:88px">Not because
+the product is bad.</div>
+      <div id="a2" class="t" style="left:150px;top:500px;font-size:88px">Because the ad is</div>
+      <div id="a3" class="serif" style="left:140px;top:610px;font-size:270px;transform-origin:0 60%"><span class="hl">boring.</span></div>
+      <div id="phone" style="left:1200px;top:70px;width:470px;height:940px;border-radius:70px;background:var(--navy);box-shadow:0 40px 90px rgba(23,44,70,.25)">
+        <div style="left:16px;top:16px;width:438px;height:908px;border-radius:56px;background:#fff;overflow:hidden">
+          <div id="feed" style="left:0;top:0;width:438px"></div>
+          <div style="left:144px;top:18px;width:150px;height:36px;border-radius:18px;background:var(--navy)"></div>
+        </div>
+        <div id="skipc" class="mono" style="left:-150px;top:120px;height:70px;padding:0 28px;border-radius:35px;background:var(--navy);color:#fff;font-size:28px;line-height:70px">Skipped × <span id="skipn">0</span></div>
+      </div>
+    </div>
+
+    <!-- 2 · the name (navy) -->
+    <div class="sc" id="s2" style="background:var(--navy);color:#fff">
+      <div id="b1" style="left:1640px;top:40px;width:300px;height:300px;border-radius:50%;background:var(--sky)"></div>
+      <div id="b2" style="left:110px;top:890px;width:360px;height:130px;border-radius:65px;background:var(--lime)"></div>
+      <div id="b3" style="left:300px;top:150px;width:110px;height:110px;border-radius:28px;background:#2B4D76"></div>
+      <div id="wm" class="t" style="left:0;width:1920px;top:250px;text-align:center;font-size:250px;color:#fff">aizo studio</div>
+      <div id="tg1" class="t" style="left:0;width:1920px;top:560px;text-align:center;font-size:80px;color:var(--sky);font-weight:600">makes ads</div>
+      <div id="tg2w" style="left:0;width:1920px;top:670px;height:170px;text-align:center"><div id="tg2" class="t" style="position:relative;display:inline-block;font-size:120px;color:var(--navy)"><div id="tg2b" style="left:-28px;right:-28px;top:6px;bottom:0;background:var(--lime);border-radius:20px;transform-origin:0 50%"></div><span style="position:relative">impossible to ignore.</span></div></div>
+    </div>
+
+    <!-- 3 · what we make -->
+    <div class="sc" id="s3" style="background:var(--ice)">
+      <div id="hd3" class="mono" style="left:160px;top:130px;color:#4C6C8A">What we make</div>
+      <div id="p1" class="panel" style="left:160px;top:230px;width:500px;height:620px"><div class="pnum">01</div>
+        <div style="left:160px;top:60px;width:180px;height:360px;border-radius:30px;border:8px solid var(--navy);background:var(--sky);overflow:hidden">
+          <div style="left:47px;top:76px;width:70px;height:70px;border-radius:50%;background:#fff"></div>
+          <div style="left:17px;top:160px;width:130px;height:200px;border-radius:65px 65px 0 0;background:#fff"></div>
+          <div id="rec" style="left:14px;top:14px;width:18px;height:18px;border-radius:50%;background:#FF5D5D"></div>
+          <div id="ugc1" style="left:22px;top:250px;width:120px;height:22px;border-radius:8px;background:var(--navy);transform-origin:0 50%"></div>
+          <div id="ugc2" style="left:22px;top:282px;width:86px;height:22px;border-radius:8px;background:var(--lime);transform-origin:0 50%"></div>
+        </div>
+        <div class="plabel">AI-powered UGC</div></div>
+      <div id="p2" class="panel" style="left:710px;top:230px;width:500px;height:620px"><div class="pnum">02</div>
+        <div style="left:120px;top:70px;width:260px;height:260px;border-radius:50%;background:var(--sky)"></div>
+        <div id="can" style="left:205px;top:110px;width:90px;height:190px;border-radius:16px;background:linear-gradient(90deg,#8FD13F,#C9F98A 35%,#A6E65A 70%,#79BC2E);box-shadow:inset 0 10px 0 #D9DFE4, inset 0 -10px 0 #D9DFE4"></div>
+        <div style="left:150px;top:292px;width:200px;height:110px;border-radius:50% / 22px;background:#F4F7FA;box-shadow:0 14px 26px rgba(23,44,70,.14)"></div>
+        <div id="spark" style="left:330px;top:86px;width:44px;height:44px"><div style="left:19px;top:0;width:6px;height:44px;border-radius:3px;background:var(--navy)"></div><div style="left:0;top:19px;width:44px;height:6px;border-radius:3px;background:var(--navy)"></div></div>
+        <div class="plabel">Product commercials</div></div>
+      <div id="p3" class="panel" style="left:1260px;top:230px;width:500px;height:620px"><div class="pnum">03</div>
+        <div id="k1" style="left:110px;top:110px;width:150px;height:260px;border-radius:24px;background:var(--navy)"></div>
+        <div id="k2" style="left:175px;top:90px;width:150px;height:260px;border-radius:24px;background:var(--lime)"></div>
+        <div id="k3" style="left:240px;top:110px;width:150px;height:260px;border-radius:24px;background:var(--sky);border:6px solid var(--navy)"></div>
+        <svg id="heart" width="90" height="90" viewBox="0 0 90 90" style="left:345px;top:60px"><path d="M45 76 C10 52 12 22 31 20 C40 19 45 28 45 28 C45 28 50 19 59 20 C78 22 80 52 45 76 Z" fill="#FF5D5D"/></svg>
+        <div class="plabel" style="top:454px">Scroll-stopping
+social ads</div></div>
+    </div>
+
+    <!-- 4 · how it works -->
+    <div class="sc" id="s4" style="background:#fff">
+      <div id="hd4" class="mono" style="left:160px;top:130px;color:#4C6C8A">How it works</div>
+      <svg width="1920" height="1080" style="left:0;top:0"><path id="path4" d="M 420 450 C 600 330, 780 570, 960 450 S 1320 330, 1500 450" fill="none" stroke="#172C46" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 22"/></svg>
+      <div id="cover4" style="left:420px;top:300px;width:1090px;height:300px;background:#fff;transform-origin:100% 50%"></div>
+      <div class="node" style="left:320px;top:350px;background:var(--sky)"><svg width="200" height="200" viewBox="0 0 200 200"><path d="M100 48 a40 40 0 0 1 22 73 v17 h-44 v-17 a40 40 0 0 1 22 -73 Z M82 150 h36" fill="none" stroke="#172C46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="node" style="left:860px;top:350px;background:var(--lime)"><svg width="200" height="200" viewBox="0 0 200 200"><path d="M62 50 h76 v100 h-76 Z M80 78 h40 M80 100 h40 M80 122 h24" fill="none" stroke="#172C46" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="node" style="left:1400px;top:350px;background:var(--navy)"><svg width="200" height="200" viewBox="0 0 200 200"><path d="M82 62 L140 100 L82 138 Z" fill="#B7F36B"/></svg></div>
+      <div class="nl t" style="left:220px;top:590px;width:400px;text-align:center;font-size:76px">Concept</div>
+      <div class="nl t" style="left:760px;top:590px;width:400px;text-align:center;font-size:76px">Script</div>
+      <div class="nl t" style="left:1300px;top:590px;width:400px;text-align:center;font-size:76px">Final cut</div>
+      <div id="ns" class="t" style="left:0;width:1920px;top:770px;text-align:center;font-size:104px;transform-origin:50% 60%"><span class="hl">No shoot needed.</span></div>
+    </div>
+
+    <!-- 5 · the ask (sky) -->
+    <div class="sc" id="s5" style="background:linear-gradient(#8FD5FB 0%, #BCEEFF 50%, #EAF9FF 100%)">
+      <div id="e1" style="left:-120px;top:640px;width:900px;height:520px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.7) 50%,rgba(255,255,255,0));filter:blur(30px)"></div>
+      <div id="e2" style="left:1150px;top:700px;width:900px;height:480px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0));filter:blur(36px)"></div>
+      <div id="ewm" class="t" style="left:0;width:1920px;top:210px;text-align:center;font-size:270px">aizo studio</div>
+      <div id="etg" class="serif" style="left:0;width:1920px;top:520px;text-align:center;font-size:84px">ads impossible to ignore.</div>
+      <div id="cta" style="left:650px;top:690px;width:620px;height:140px;border-radius:70px;background:var(--navy);color:#fff;text-align:center;font-size:64px;line-height:136px;letter-spacing:-.02em;white-space:pre;box-shadow:0 24px 50px rgba(23,44,70,.28)">Start a project  →</div>
+      <div id="ring" style="left:650px;top:690px;width:620px;height:140px;border-radius:70px;border:8px solid var(--lime)"></div>
+      <svg id="cursor" width="70" height="90" viewBox="0 0 70 90" style="left:0;top:0"><path d="M8 6 L8 66 L24 52 L36 80 L48 75 L36 48 L58 48 Z" fill="#fff" stroke="#172C46" stroke-width="6" stroke-linejoin="round"/></svg>
+    </div>
+
+  </div></div>
+  <div id="cap"></div>
+</div>
+
+<script type="module">
+import { ease, tween, range, split, spring, lerp, clamp, noise, rng } from '/lib/motion.js';
+import { whip, mountBlur, zoomTo } from '/lib/kit.js';
+
+await Promise.all(['800 100px Brico', '600 40px Brico', 'italic 90px Serif', '30px Mono'].map(f => document.fonts.load(f)));
+await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+const $ = id => document.getElementById(id);
+const C = [0, 6.75, 11.2, 14.85, 20.75, 25.2], DUR = 30;
+window.FILM = { duration: DUR, fps: 30, width: 1920, height: 1080,
+  shots: [0.25, 2.0, 3.2, 5.9, 8.4, 10.8, 12.3, 14.4, 16.4, 20.2, 22.4, 24.8, 26.4, 29.2].map(still => ({ still })) };
+const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const pop = (el, t, at, k = {}) => { el.style.transform = `scale(${clamp(spring(t, at, { freq: 2.8, damp: 0.62, ...k }), 0, 1.2)})`; };
+const up = (el, t, at, d = 40) => { el.style.opacity = range(t, at, at + 0.18); el.style.transform = `translateY(${tween(t, at, 0.5, d, 0)}px)`; };
+const slam = (el, t, at, rot = -3) => { el.style.transform = `rotate(${rot}deg) scale(${tween(t, at, 0.22, 2.2, 1, ease.outExpo)})`; el.style.opacity = range(t, at, at + 0.06); };
+
+// ---------- captions from the voiceover's own word timings (slowed to 0.92x) ----------
+const K = 1 / 0.92, W = [['AI-powered',13.72,14.56],['UGC.',14.64,15.44],['Product',15.6,15.92],['commercials.',16,16.88],['Scroll-stopping',17.08,17.76],['social',17.92,18.24],['ads.',18.32,19.04],
+  ['From',19.12,19.2],['concept,',19.28,19.92],['to',19.96,20],['script,',20.08,20.72],['to',20.76,20.8],['final',20.88,21.28],['cut.',21.4,21.92]].map(([w, a, b]) => [w, a * K, b * K]);
+const GROUPS = [[0, 2], [2, 4], [4, 7], [7, 14]].map(([a, b]) => W.slice(a, b));
+let shown = -1, spans = [];
+const drawCap = t => { const cap = $('cap'), i = GROUPS.findIndex((g, k) => t >= g[0][1] - 0.08 && t < (GROUPS[k + 1] ? GROUPS[k + 1][0][1] - 0.08 : g[g.length - 1][2] + 0.5));
+  if (i !== shown) { shown = i; cap.innerHTML = ''; spans = [];
+    if (i >= 0) GROUPS[i].forEach(([w], k) => { const s = document.createElement('span'); s.textContent = w; cap.appendChild(s); if (k < GROUPS[i].length - 1) cap.appendChild(document.createTextNode(' ')); spans.push(s); }); }
+  if (i < 0) { cap.style.opacity = 0; return; }
+  cap.style.opacity = 1; cap.style.transform = `translateY(${tween(t, GROUPS[i][0][1] - 0.08, 0.3, 20, 0)}px)`;
+  spans.forEach((s, k) => { const [, a, b] = GROUPS[i][k], cur = t >= a && t < b + 0.06;
+    s.style.background = cur ? '#B7F36B' : 'transparent'; s.style.color = cur || t >= b ? '#172C46' : 'rgba(23,44,70,.38)'; }); };
+
+// ---------- pieces ----------
+const SCREEN = { x: 546, y: 168, w: 828, h: 459 };
+const floats = ['w1', 'w2', 'w3', 'w5'].map($);
+const r1 = rng(4), CARD = 330;
+const feed = [...Array(16)].map((_, i) => { const d = document.createElement('div');
+  d.style.cssText = `left:22px;top:${70 + i * CARD}px;width:394px;height:${CARD - 22}px;border-radius:26px;background:#F1F5F8`;
+  d.innerHTML = `<div style="left:18px;top:16px;width:36px;height:36px;border-radius:50%;background:#D5DEE6"></div><div style="left:66px;top:20px;font:500 16px Mono;letter-spacing:.08em;color:#9AAAB8;white-space:nowrap">SPONSORED</div><div style="left:18px;top:66px;width:358px;height:170px;border-radius:16px;background:#DCE4EB"></div><div style="left:18px;top:252px;width:${150 + r1() * 170}px;height:14px;border-radius:7px;background:#D5DEE6"></div><div style="left:18px;top:276px;width:${90 + r1() * 120}px;height:14px;border-radius:7px;background:#E3E9EE"></div>`;
+  $('feed').appendChild(d); return d; });
+const SWIPE = 0.36, S0 = C[1] - 0.2;                              // one skipped ad every 0.36s
+const wm = split($('wm'), 'chars'), ewm = split($('ewm'), 'chars');
+const nodes = [...document.querySelectorAll('.node')], nls = [...document.querySelectorAll('.nl')];
+nodes.forEach(n => { n.style.width = n.style.height = '200px'; n.style.borderRadius = '50%'; n.style.boxShadow = '0 20px 40px rgba(23,44,70,.16)'; });
+
+const cam = whip(C), setBlur = mountBlur($('stage'));
+const scenes = C.map((_, i) => $('s' + i)); scenes.forEach((s, i) => { s.style.left = i * 1920 + 'px'; });
+
+window.seek = t => {
+  const x = cam.x(t), sh = t >= 11.1 ? 16 * Math.exp(-(t - 11.1) * 8) : 0;
+  $('world').style.transform = `translate(${-x + noise(t * 40, 5) * sh}px,${noise(t * 43, 9) * sh}px)`;
+  setBlur(cam.blur(t));
+  scenes.forEach((s, i) => { const on = cam.near(t, i); vis(s, on); if (on && i > 0) s.style.transform = `scale(${1 + 0.025 * range(t, C[i], C[i + 1] ?? DUR)})`; });
+
+  // 0a · sky
+  const lift = ease.inOutExpo(range(t, 0.32, 0.82));
+  $('sky').style.transform = `translateY(${-1100 * lift}px)`; vis($('sky'), lift < 1);
+  $('wi').style.opacity = range(t, 0, 0.12); $('wi').style.transform = `scale(${1 + 0.08 * range(t, 0, 0.8)})`;
+  ['cl1', 'cl2', 'cl3'].forEach((id, i) => { $(id).style.transform = `translateX(${t * (22 + i * 12)}px)`; });
+  // 0b · desk: words land on the voiceover, then dive into the screen
+  const dive = ease.inOutExpo(range(t, 3.3, 4.05));
+  $('desk').style.transform = zoomTo(SCREEN, 1 - dive) + ` scale(${1 + 0.05 * range(t, 0.8, 3.4) * (1 - dive)})`;
+  [0.72, 1.22, 1.74, 2.6].forEach((at, i) => { const el = floats[i], k = clamp(spring(t, at, { freq: 2.6, damp: 0.65 }), 0, 1.15);
+    el.style.transform = `translateY(${(1 - k) * 40 + Math.sin(t * 1.3 + i) * 5}px) scale(${0.8 + 0.2 * k})`; el.style.opacity = range(t, at, at + 0.15) * (1 - range(dive, 0, 0.4)); });
+  slam($('w4'), t, 2.22, -4); $('w4').style.opacity = range(t, 2.22, 2.28) * (1 - range(dive, 0, 0.4));
+  $('set').style.transform = `scale(${1.08 - 0.08 * range(t, 0.8, 6.9)})`;
+  // 0c · on the ad set
+  up($('m1'), t, 4.05); slam($('m2'), t, 4.85, 0);
+  $('m2x').style.transform = `rotate(-3deg) scaleX(${tween(t, 5.25, 0.3, 0, 1)})`;
+  up($('m3'), t, 5.42);
+
+  // 1 · the feed scrolls past everything
+  const n = Math.max(0, (t - S0) / SWIPE), whole = Math.floor(n), y = (whole + ease.inOutExpo(clamp((n - whole) / 0.6))) * CARD;
+  $('feed').style.transform = `translateY(${-(y % (CARD * 10))}px)`;
+  $('skipn').textContent = Math.min(whole, 99);
+  pop($('skipc'), t, C[1] + 0.3); pop($('phone'), t, C[1] - 0.25, { freq: 2.2, damp: 0.75 });
+  up($('a1'), t, 6.8); $('a1').style.opacity = range(t, 6.8, 7.0) * (t > 10.22 ? 0.35 : 1);
+  up($('a2'), t, 8.87); slam($('a3'), t, 10.22, -3);
+
+  // 2 · the name
+  wm.forEach((c, i) => { c.style.transform = `translateY(${tween(t, C[2] + 0.05 + i * 0.035, 0.5, 118, 0)}%)`; });
+  up($('tg1'), t, 12.35);
+  $('tg2b').style.transform = `scaleX(${tween(t, 12.9, 0.35, 0, 1)})`;
+  $('tg2').lastChild.style.opacity = range(t, 12.96, 13.1);
+  $('tg2').style.transform = `scale(${1 + 0.05 * (t > 13.83 ? Math.exp(-(t - 13.83) * 6) : 0)})`;
+  [['b1', 30, 0.5], ['b2', -24, 0.7], ['b3', 18, 0.9]].forEach(([id, d, f], i) => { $(id).style.transform = `translate(${Math.sin(t * f + i) * d}px,${Math.cos(t * f * 0.8 + i) * d}px) scale(${clamp(spring(t, C[2] + i * 0.1, { freq: 2.4, damp: 0.6 }), 0, 1.15)})`; });
+
+  // 3 · three things we make, each on its word
+  up($('hd3'), t, C[3] + 0.05, 20);
+  pop($('p1'), t, 14.9); pop($('p2'), t, 16.9); pop($('p3'), t, 18.5);   // each lands on its own line of the voiceover
+  $('rec').style.opacity = Math.floor(t * 2) % 2 ? 1 : 0.25;
+  $('ugc1').style.transform = `scaleX(${tween(t, 15.5, 0.5, 0, 1)})`; $('ugc2').style.transform = `scaleX(${tween(t, 15.8, 0.5, 0, 1)})`;
+  $('can').style.transform = `translateY(${Math.sin(t * 2.2) * 6}px) rotate(${Math.sin(t * 1.4) * 3}deg)`;
+  $('spark').style.transform = `rotate(${t * 60}deg) scale(${0.7 + 0.3 * Math.sin(t * 5)})`;
+  [['k1', -14], ['k2', 0], ['k3', 14]].forEach(([id, r], i) => { const k = clamp(spring(t, 18.7 + i * 0.1, { freq: 2.6, damp: 0.6 }), 0, 1.15); $(id).style.transform = `rotate(${r * k}deg) translateY(${(1 - k) * 80}px)`; $(id).style.transformOrigin = '50% 100%'; });
+  pop($('heart'), t, 19.5, { damp: 0.4 });
+
+  // 4 · concept -> script -> final cut
+  up($('hd4'), t, C[4] + 0.05, 20);
+  const NT = [20.9, 21.85, 22.7];
+  nodes.forEach((nd, i) => pop(nd, t, NT[i], { damp: 0.5 })); nls.forEach((l, i) => up(l, t, NT[i] + 0.12, 30));
+  $('cover4').style.transform = `scaleX(${1 - ease.inOutCubic(range(t, 21.0, 22.8))})`;
+  slam($('ns'), t, 23.9, -2);
+
+  // 5 · the ask
+  ewm.forEach((c, i) => { c.style.transform = `translateY(${tween(t, C[5] + 0.08 + i * 0.03, 0.5, 118, 0)}%)`; });
+  up($('etg'), t, 26.0, 30);
+  pop($('cta'), t, 26.6);
+  const cp = ease.inOutCubic(range(t, 26.9, 27.7)), click = t >= 27.8 ? Math.exp(-(t - 27.8) * 9) : 0;
+  $('cursor').style.transform = `translate(${lerp(1700, 1120, cp)}px,${lerp(1100, 770, cp)}px) scale(${1 - 0.15 * click})`;
+  $('cta').style.transform += ` scale(${1 - 0.05 * click})`;
+  const rp = clamp((t - 27.8) / 0.6); $('ring').style.transform = `scale(${1 + rp * 0.25}, ${1 + rp * 0.9})`; $('ring').style.opacity = t >= 27.8 ? 1 - rp : 0;
+  $('e1').style.transform = `translateX(${(t - 25) * 14}px)`; $('e2').style.transform = `translateX(${-(t - 25) * 10}px)`;
+
+  drawCap(t);
+};
+window.seek(0);
+</script>
