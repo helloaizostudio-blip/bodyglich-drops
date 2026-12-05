@@ -1,0 +1,37 @@
+{
+ "title": "What a Defibrillator Really Does",
+ "voice": "am_puck",
+ "speed": 1.15,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "AEDs deliver about 120-200 joules (biphasic) per shock (American Heart Association guidelines)",
+  "Defibrillation treats ventricular fibrillation: the shock depolarises the heart muscle at once so the sinoatrial node (natural pacemaker) can restore a normal rhythm (AHA; NHLBI 'Defibrillators')",
+  "Asystole ('flatline') is not a shockable rhythm; CPR and drugs are used instead (AHA ACLS guidelines)"
+ ],
+ "lines": [
+  {
+   "text": "A defibrillator blasts your heart with two hundred joules."
+  },
+  {
+   "text": "But it doesn't restart a stopped heart."
+  },
+  {
+   "text": "In cardiac arrest, the heart quivers in chaos."
+  },
+  {
+   "text": "The shock stops everything at once,"
+  },
+  {
+   "text": "so your heart's own pacemaker can restart a normal beat."
+  },
+  {
+   "text": "The twist? On a flatline, shocking doesn't work."
+  },
+  {
+   "text": "Did you know that? Yes or no."
+  }
+ ]
+}
