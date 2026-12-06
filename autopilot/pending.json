@@ -92,7 +92,7 @@
       "campaign": null,
       "title": "Asmongold robs an armored car for $2,000 in GTA 6 😭",
       "description": "Asmongold pulls off a whole armored car job in GTA 6, then checks his cut. Worth the risk?\n\n#GTA6 #GrandTheftAutoVI #Asmongold #Gaming #Shorts\n\nClip: zackrawrr on Twitch, VOD 2947285747 at 7:00:52",
-      "note": "READY, no campaign. 4 Dec 19:00 run was interrupted by the user; not posted. Post only when the user says so."
+      "note": "SENT 6 Dec ~10:47 IST via Make (execution 585bea667ea649b39a70482d4f9b235a SUCCESS); link pending YouTube processing."
     },
     {
       "file": "uploads/autofeed-fanum-4mb.mp4",
@@ -117,6 +117,27 @@
       "description": "Cornered by a police blockade and a helicopter at the end of GTA 6, Asmongold doesn't even hesitate. What would you have picked?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Asmongold #Gaming #Shorts\n\nClip: zackrawrr on Twitch, VOD 2949106274 at 7:23:04",
       "note": "READY 5 Dec 21:00 IST. Checked: visible blockade/helicopter from first frame, captions clean, watermark, full promo. Mild finale spoiler.",
       "status": "POSTED 5 Dec 21:00 https://youtube.com/shorts/KovVE5kC-wE"
+    },
+    {
+      "file": "uploads/fanum-nearmiss.mp4",
+      "channel": "clipgta6no4",
+      "route": "Buffer 6b14ef4f917a597feb8de91a at 2026-12-06 13:00 IST",
+      "campaign": null,
+      "note": "SCHEDULED"
+    },
+    {
+      "file": "uploads/fanum-robbery.mp4",
+      "channel": "clipgta6no4",
+      "route": "Buffer 6b14ef661835e1e9e91ad9af at 2026-12-06 17:00 IST",
+      "campaign": null,
+      "note": "SCHEDULED"
+    },
+    {
+      "file": "uploads/autofeed-fanum-getaway.mp4",
+      "channel": "clipgta6no4",
+      "route": "Buffer 6b14ef74b4760ec00e4a0831 at 2026-12-06 21:00 IST",
+      "campaign": "autofeed",
+      "note": "SCHEDULED, AutoFeed"
     }
   ]
 }
