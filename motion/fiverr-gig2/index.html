@@ -81,7 +81,7 @@
       <div id="badge" style="left:0;width:1920px;top:250px;text-align:center"><div id="badgeI" style="position:relative;display:inline-block;background:var(--r);border:14px solid #fff;border-radius:28px;padding:30px 80px 10px;box-shadow:0 40px 100px rgba(0,0,0,.7)">
         <div id="vnum" class="t" style="position:relative;font-size:280px;color:#fff">0</div>
         <div class="t" style="position:relative;font-size:120px;color:#fff;margin-top:-10px">views</div></div></div>
-      <div id="days" class="t" style="left:0;width:1920px;top:800px;text-align:center;font-size:130px;color:var(--y)">in 5 days</div>
+      <div id="days" class="t" style="left:0;width:1920px;top:800px;text-align:center;font-size:130px;color:var(--y)">in 30 days</div>
     </div>
 
     <!-- 6 · CTA -->
@@ -234,8 +234,8 @@ window.seek = t => {
   // 5 · proof
   const cp = $('cpath'), cl = cp.getTotalLength(); cp.style.strokeDasharray = cl; cp.style.strokeDashoffset = cl * (1 - ease.inOutCubic(range(t, 29.0, 30.2)));
   pop($('badgeI'), t, 29.1, { damp: 0.5 }); $('badgeI').style.transform += ' rotate(-3deg)';
-  const v = Math.round(17000 * ease.outCubic(range(t, 29.2, 30.4)));
-  $('vnum').textContent = v >= 17000 ? '17K+' : v.toLocaleString('en-US');
+  const v = Math.round(5000000 * ease.outCubic(range(t, 29.2, 30.4)));
+  $('vnum').textContent = v >= 5000000 ? '5M+' : v.toLocaleString('en-US');
   $('vnum').style.transform = `scale(${t > 30.4 ? 1 + 0.12 * Math.exp(-(t - 30.4) * 8) : 1})`;
   slam($('days'), t, 30.6, 1.8);
 
