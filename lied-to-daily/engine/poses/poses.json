@@ -1,0 +1,66 @@
+{
+ "_note": "Cut from frames of the posted episodes (rembg isnet-anime). Coordinates are in each PNG's own pixels (820x740). mouth = centre of the mouth for the code-drawn lip sync.",
+ "point": {
+  "mouth": [
+   233,
+   380
+  ],
+  "mouth_w": 64
+ },
+ "shocked": {
+  "mouth": [
+   292,
+   378
+  ],
+  "mouth_w": 64
+ },
+ "skeptic": {
+  "mouth": [
+   261,
+   384
+  ],
+  "mouth_w": 64
+ },
+ "shrug": {
+  "mouth": [
+   235,
+   382
+  ],
+  "mouth_w": 64
+ },
+ "excited": {
+  "mouth": [
+   235,
+   378
+  ],
+  "mouth_w": 64
+ },
+ "thinking": {
+  "mouth": [
+   243,
+   365
+  ],
+  "mouth_w": 64
+ },
+ "facepalm": {
+  "mouth": [
+   253,
+   390
+  ],
+  "mouth_w": 64
+ },
+ "thumbs": {
+  "mouth": [
+   243,
+   366
+  ],
+  "mouth_w": 64
+ },
+ "smug": {
+  "mouth": [
+   235,
+   383
+  ],
+  "mouth_w": 64
+ }
+}
