@@ -1,0 +1,345 @@
+{
+ "duration": 36,
+ "music": {
+  "file": "track.wav",
+  "gain": -9,
+  "fadeOut": 1.2
+ },
+ "cues": [
+  {
+   "t": 0.08,
+   "sfx": "hit",
+   "gain": -4
+  },
+  {
+   "t": 0.5,
+   "sfx": "pop",
+   "gain": -6
+  },
+  {
+   "t": 0.98,
+   "sfx": "hit",
+   "gain": 0
+  },
+  {
+   "t": 0.98,
+   "sfx": "sub",
+   "gain": -2
+  },
+  {
+   "t": 0.9,
+   "sfx": "whoosh",
+   "gain": -6
+  },
+  {
+   "t": 2.95,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  {
+   "t": 3.1,
+   "sfx": "hit",
+   "gain": -5
+  },
+  {
+   "t": 3.3,
+   "sfx": "tick",
+   "gain": -12
+  },
+  {
+   "t": 3.55,
+   "sfx": "tick",
+   "gain": -12
+  },
+  {
+   "t": 3.8,
+   "sfx": "tick",
+   "gain": -12
+  },
+  {
+   "t": 4.05,
+   "sfx": "tick",
+   "gain": -12
+  },
+  {
+   "t": 4.3,
+   "sfx": "tick",
+   "gain": -12
+  },
+  {
+   "t": 4.55,
+   "sfx": "tick",
+   "gain": -12
+  },
+  {
+   "t": 4.8,
+   "sfx": "tick",
+   "gain": -12
+  },
+  {
+   "t": 5.2,
+   "sfx": "hit",
+   "gain": -1
+  },
+  {
+   "t": 5.2,
+   "sfx": "sub",
+   "gain": -3
+  },
+  {
+   "t": 6.95,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  {
+   "t": 7.05,
+   "sfx": "hit",
+   "gain": -6
+  },
+  {
+   "t": 7.5,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 7.8,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 8.1,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 8.4,
+   "sfx": "riser",
+   "gain": -12
+  },
+  {
+   "t": 8.95,
+   "sfx": "click",
+   "gain": -2
+  },
+  {
+   "t": 9.05,
+   "sfx": "click",
+   "gain": -4
+  },
+  {
+   "t": 9.3,
+   "sfx": "click",
+   "gain": -2
+  },
+  {
+   "t": 9.45,
+   "sfx": "click",
+   "gain": -4
+  },
+  {
+   "t": 9.65,
+   "sfx": "click",
+   "gain": -2
+  },
+  {
+   "t": 9.8,
+   "sfx": "click",
+   "gain": -4
+  },
+  {
+   "t": 10.1,
+   "sfx": "whooshUp",
+   "gain": -6
+  },
+  {
+   "t": 10.4,
+   "sfx": "whoosh",
+   "gain": -7
+  },
+  {
+   "t": 10.9,
+   "sfx": "pop",
+   "gain": -6
+  },
+  {
+   "t": 11.2,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 12.95,
+   "sfx": "whoosh",
+   "gain": -5
+  },
+  {
+   "t": 13.05,
+   "sfx": "hit",
+   "gain": -6
+  },
+  {
+   "t": 13.35,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 13.6,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 14.15,
+   "sfx": "hit",
+   "gain": -3
+  },
+  {
+   "t": 16.55,
+   "sfx": "whoosh",
+   "gain": -7
+  },
+  {
+   "t": 16.95,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 17.2,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 17.45,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 17.8,
+   "sfx": "hit",
+   "gain": -3
+  },
+  {
+   "t": 20.15,
+   "sfx": "whoosh",
+   "gain": -7
+  },
+  {
+   "t": 20.55,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 20.85,
+   "sfx": "pop",
+   "gain": -8
+  },
+  {
+   "t": 21.35,
+   "sfx": "hit",
+   "gain": -3
+  },
+  {
+   "t": 21.4,
+   "sfx": "shimmer",
+   "gain": -12
+  },
+  {
+   "t": 23.95,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  {
+   "t": 24.05,
+   "sfx": "hit",
+   "gain": -6
+  },
+  {
+   "t": 24.2,
+   "sfx": "whooshUp",
+   "gain": -10
+  },
+  {
+   "t": 24.45,
+   "sfx": "tick",
+   "gain": -4
+  },
+  {
+   "t": 25.3,
+   "sfx": "tick",
+   "gain": -4
+  },
+  {
+   "t": 26.15,
+   "sfx": "tick",
+   "gain": -4
+  },
+  {
+   "t": 27.0,
+   "sfx": "tick",
+   "gain": -4
+  },
+  {
+   "t": 28.95,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  {
+   "t": 29.1,
+   "sfx": "hit",
+   "gain": -2
+  },
+  {
+   "t": 29.1,
+   "sfx": "sub",
+   "gain": -4
+  },
+  {
+   "t": 29.2,
+   "sfx": "riser",
+   "gain": -12
+  },
+  {
+   "t": 30.4,
+   "sfx": "shimmer",
+   "gain": -9
+  },
+  {
+   "t": 30.6,
+   "sfx": "hit",
+   "gain": -6
+  },
+  {
+   "t": 31.95,
+   "sfx": "whoosh",
+   "gain": -4
+  },
+  {
+   "t": 32.05,
+   "sfx": "hit",
+   "gain": -4
+  },
+  {
+   "t": 32.3,
+   "sfx": "hit",
+   "gain": -6
+  },
+  {
+   "t": 33.0,
+   "sfx": "pop",
+   "gain": -5
+  },
+  {
+   "t": 33.4,
+   "sfx": "whooshUp",
+   "gain": -7
+  },
+  {
+   "t": 33.65,
+   "sfx": "sub",
+   "gain": -4
+  },
+  {
+   "t": 34.0,
+   "sfx": "shimmer",
+   "gain": -12
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gig 2 promo</title>
+<style>
+  @font-face { font-family: Anton; src: url(assets/anton.woff2); }
+  @font-face { font-family: Mono; src: url(assets/mono.woff2); }
+  :root { --y:#FFD400; --r:#E8302A; --k:#0B0B0B; }
+  html, body { margin:0; background:#000; overflow:hidden; }
+  #frame { position:relative; width:1920px; height:1080px; overflow:hidden; background:#000; }
+  #stage { position:absolute; inset:0; overflow:hidden; }
+  .sc { position:absolute; inset:0; overflow:hidden; font-family:Anton; text-transform:uppercase; color:#fff; }
+  .sc * { position:absolute; box-sizing:border-box; }
+  .sc span { position:static; }
+  .t { white-space:pre; line-height:1.0; letter-spacing:.005em; }
+  .out { -webkit-text-stroke:16px #000; paint-order:stroke fill; }
+  .ybox { background:var(--y); color:#000; padding:0 .14em; }
+  .phone { width:380px; height:676px; border-radius:46px; background:#000; border:10px solid #111; box-shadow:0 0 0 4px #2a2a2a, 0 30px 60px rgba(0,0,0,.6); overflow:hidden; }
+  .phone .img { left:0; top:0; width:100%; height:100%; background-size:cover; background-position:center 30%; transform-origin:50% 35%; }
+  .phone .cap { left:0; width:100%; top:430px; text-align:center; font-size:64px; line-height:1.02; color:#fff; -webkit-text-stroke:12px #000; paint-order:stroke fill; white-space:pre; }
+  .phone .cap span { display:inline-block; }
+  .notch { left:130px; top:10px; width:100px; height:26px; border-radius:13px; background:#000; z-index:5; }
+</style>
+
+<div id="frame">
+  <svg width="0" height="0" style="position:absolute"><filter id="rgb" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/><feOffset id="offR" in="r" dx="0" result="r2"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb"/><feOffset id="offG" in="gb" dx="0" result="gb2"/>
+    <feBlend in="r2" in2="gb2" mode="screen"/></filter></svg>
+  <div id="stage">
+
+    <!-- 0 · hook -->
+    <div class="sc" id="s0" style="background:radial-gradient(ellipse 70% 70% at 50% 50%, #1c1c1c, #000)">
+      <div id="h1" class="t" style="left:0;width:1920px;top:150px;text-align:center;font-size:210px">Your podcast</div>
+      <div id="h2" class="t" style="left:0;width:1920px;top:370px;text-align:center;font-size:150px;color:#cfcfcf">is hiding</div>
+      <div id="h3w" style="left:0;width:1920px;top:560px;text-align:center"><div id="h3" class="t" style="position:relative;display:inline-block;font-size:280px;background:var(--y);color:#000;padding:10px 40px 0;transform-origin:50% 60%">Viral clips</div></div>
+    </div>
+
+    <!-- 1 · problem -->
+    <div class="sc" id="s1" style="background:#121212">
+      <div id="p1a" class="t" style="left:120px;top:90px;font-size:230px;color:var(--y)">1 hour+</div>
+      <div id="tc" class="t" style="left:1150px;top:130px;width:650px;text-align:right;font:500 110px Mono;letter-spacing:.02em;color:#fff">00:00:00</div>
+      <div class="t" style="left:1150px;top:258px;width:650px;text-align:right;font:500 30px Mono;letter-spacing:.14em;color:#8a8a8a">RAW FOOTAGE</div>
+      <div id="tl" style="left:0;top:440px;width:1920px;height:300px;background:#1b1b1b;border-top:2px solid #2c2c2c;border-bottom:2px solid #2c2c2c">
+        <div id="strip" style="left:0;top:24px;height:150px"></div>
+        <div id="wave" style="left:0;top:196px;height:80px"></div>
+      </div>
+      <div id="head" style="left:957px;top:420px;width:6px;height:340px;background:var(--r)"><div style="left:-17px;top:-4px;width:40px;height:30px;background:var(--r);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)"></div></div>
+      <div class="t" style="left:120px;top:800px;font:500 30px Mono;letter-spacing:.14em;color:#8a8a8a;text-transform:uppercase">Viewers still watching</div>
+      <div style="left:120px;top:850px;width:1680px;height:64px;border-radius:32px;background:#262626"><div id="ret" style="left:0;top:0;width:100%;height:100%;border-radius:32px;background:var(--y);transform-origin:0 50%"></div></div>
+      <div id="retn" class="t" style="left:1600px;top:938px;width:200px;text-align:right;font-size:80px;color:var(--y)">100%</div>
+      <div id="stamp" class="t" style="left:0;width:1920px;top:440px;text-align:center"><span id="stampI" style="display:inline-block;font-size:220px;color:#fff;background:var(--r);padding:20px 60px 4px;border:12px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.7)">Nobody watches</span></div>
+    </div>
+
+    <!-- 2 · the cut -->
+    <div class="sc" id="s2" style="background:radial-gradient(ellipse 70% 70% at 50% 45%, #2a2300, #000 75%)">
+      <div id="c1" class="t" style="left:0;width:1920px;top:56px;text-align:center;font-size:120px">We find the <span class="ybox">best moments</span></div>
+      <div id="strip2" style="left:0;top:470px;width:1920px;height:170px;background:#1b1b1b"></div>
+      <svg id="scis" width="220" height="220" viewBox="0 0 220 220" style="left:0;top:0;filter:drop-shadow(0 0 18px #FFD400) drop-shadow(0 0 40px rgba(255,212,0,.7))">
+        <g fill="none" stroke="#FFD400" stroke-width="12" stroke-linecap="round"><circle cx="50" cy="60" r="32"/><circle cx="50" cy="160" r="32"/></g>
+        <g id="blades" fill="#FFF6C2" stroke="#FFD400" stroke-width="4"><path id="bl1" d="M75 80 L205 118 L200 126 L70 96 Z"/><path id="bl2" d="M75 140 L205 102 L200 94 L70 124 Z"/></g></svg>
+      <div id="phones2"></div>
+      <div id="c2" class="t" style="left:0;width:1920px;top:910px;text-align:center;font-size:96px">1 long video <span style="color:var(--y)">→</span> 3 viral clips</div>
+    </div>
+
+    <!-- 3 · showcase -->
+    <div class="sc" id="s3" style="background:radial-gradient(ellipse 70% 70% at 50% 45%, #2a2300, #000 75%)">
+      <div id="sh" class="t" style="left:0;width:1920px;top:36px;text-align:center;font-size:96px">Hook. Captions. <span style="color:var(--y)">Zooms.</span></div>
+      <div id="phones3"></div>
+    </div>
+
+    <!-- 4 · what you get -->
+    <div class="sc" id="s4" style="background:var(--y);color:#000">
+      <div id="g0" class="t" style="left:130px;top:90px;font-size:170px">What you get</div>
+      <div id="rows"></div>
+      <div id="gphone" class="phone" style="left:1380px;top:200px"><div class="img" style="background-image:url(assets/p3.jpg)"></div><div class="notch"></div><div class="cap" style="top:470px">This changed<br><span style="color:var(--y)">everything</span></div></div>
+    </div>
+
+    <!-- 5 · proof -->
+    <div class="sc" id="s5" style="background:radial-gradient(ellipse 70% 70% at 50% 50%, #2a0a08, #000 75%)">
+      <svg id="chart" width="1920" height="1080" style="left:0;top:0"><path id="cpath" d="M 120 900 L 520 860 L 860 820 L 1150 640 L 1420 420 L 1800 140" fill="none" stroke="#E8302A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg>
+      <div id="badge" style="left:0;width:1920px;top:250px;text-align:center"><div id="badgeI" style="position:relative;display:inline-block;background:var(--r);border:14px solid #fff;border-radius:28px;padding:30px 80px 10px;box-shadow:0 40px 100px rgba(0,0,0,.7)">
+        <div id="vnum" class="t" style="position:relative;font-size:280px;color:#fff">0</div>
+        <div class="t" style="position:relative;font-size:120px;color:#fff;margin-top:-10px">views</div></div></div>
+      <div id="days" class="t" style="left:0;width:1920px;top:800px;text-align:center;font-size:130px;color:var(--y)">in 5 days</div>
+    </div>
+
+    <!-- 6 · CTA -->
+    <div class="sc" id="s6" style="background:var(--y);color:#000">
+      <div id="e1" class="t" style="left:110px;top:130px;font-size:170px">Viral short</div>
+      <div id="e2" class="t" style="left:110px;top:310px;font-size:150px">clips <span style="background:#000;color:var(--y);padding:0 26px">with hooks</span></div>
+      <div id="packs" class="t" style="left:116px;top:560px;font-size:84px;background:var(--r);color:#fff;padding:14px 34px 6px;border-radius:16px">5 / 10 / 20 clip packs</div>
+      <div id="fan"></div>
+      <div id="bar" style="left:0;top:850px;width:1920px;height:230px;background:#000"><div class="t" style="left:0;width:1920px;top:58px;text-align:center;font-size:120px;color:#fff">Message me for a <span style="color:var(--y)">free preview clip</span></div></div>
+    </div>
+
+  </div>
+</div>
+
+<script type="module">
+import { ease, tween, range, spring, lerp, clamp, noise, rng, count } from '/lib/motion.js';
+
+await document.fonts.load('100px Anton'); await document.fonts.load('30px Mono');
+const $ = id => document.getElementById(id);
+const S = [0, 3.0, 7.0, 13.0, 24.0, 29.0, 32.0], DUR = 36;
+window.FILM = { duration: DUR, fps: 30, width: 1920, height: 1080,
+  shots: [2.4, 5.8, 9.0, 12.0, 14.6, 18.4, 22.4, 27.6, 31.0, 35.0].map(still => ({ still })) };
+const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const slam = (el, t, at, from = 2.4, rot = 0) => { el.style.transform = `rotate(${rot}deg) scale(${tween(t, at, 0.2, from, 1, ease.outExpo)})`; el.style.opacity = range(t, at, at + 0.05); };
+const pop = (el, t, at, k = {}) => { el.style.transform = `scale(${clamp(spring(t, at, { freq: 3, damp: 0.55, ...k }), 0, 1.25)})`; };
+const IMGS = ['assets/p1.jpg', 'assets/p2.jpg', 'assets/p3.jpg'];
+
+// ---------- phones ----------
+const makePhone = (host, i, cap) => { const d = document.createElement('div'); d.className = 'phone';
+  d.innerHTML = `<div class="img" style="background-image:url(${IMGS[i]})"></div><div class="notch"></div>` + (cap ? `<div class="cap"></div>` : '');
+  host.appendChild(d); return d; };
+const PX = [480, 960, 1440];                                       // phone centres
+// scene 2: timeline segments that become phones
+const r2 = rng(5), segs = [];
+const SEG = [[300, 200], [860, 200], [1420, 200]];
+for (let x = 0; x < 1920; x += 120) { const d = document.createElement('div');
+  d.style.cssText = `left:${x + 6}px;top:12px;width:108px;height:146px;border-radius:8px;background:url(${IMGS[Math.floor(r2() * 3)]}) center 30%/cover;filter:brightness(.35) saturate(.6)`;
+  $('strip2').appendChild(d); }
+SEG.forEach(([x, w]) => { const d = document.createElement('div');
+  d.style.cssText = `left:${x}px;top:0;width:${w}px;height:170px;border:8px solid #FFD400;border-radius:10px;box-shadow:0 0 30px rgba(255,212,0,.6)`;
+  $('strip2').appendChild(d); segs.push(d); });
+const ph2 = [0, 1, 2].map(i => makePhone($('phones2'), i, false));
+// scene 3 phones with captions
+const CAPS = [[['He', 'said'], ['what?!']], [['No', 'way', 'he'], ['did', 'that']], [['This', 'changed'], ['everything']]];
+const CAPT = [[13.35, 13.6, 14.15], [16.95, 17.2, 17.45, 17.8, 18.05], [20.55, 20.85, 21.35]];
+const PAY = [14.15, 17.8, 21.35];
+const ACT = [[13.0, 16.6], [16.6, 20.2], [20.2, 24.0]];
+const ph3 = [0, 1, 2].map(i => { const p = makePhone($('phones3'), i, true), cap = p.querySelector('.cap'), words = [];
+  CAPS[i].forEach((line, li) => { line.forEach((w, wi) => { const s = document.createElement('span'); s.textContent = w; if (li === 1) s.style.color = '#FFD400'; cap.appendChild(s); words.push(s); if (wi < line.length - 1) cap.appendChild(document.createTextNode(' ')); }); if (li === 0) cap.appendChild(document.createElement('br')); });
+  return { p, words, img: p.querySelector('.img') }; });
+// streamer phone: facecam on top, a generic "gameplay" panel below
+{ const p = ph3[1].p, img = ph3[1].img; img.style.height = '50%'; img.style.backgroundPosition = 'center 28%';
+  const g = document.createElement('div'); g.style.cssText = 'left:0;top:50%;width:100%;height:50%;overflow:hidden;background:linear-gradient(#3b1f6b,#111 60%)';
+  g.style.background = 'linear-gradient(#2b0b4f 0%, #7a1d7a 38%, #ff6a3d 46%, #12002a 46.2%, #12002a 100%)';
+  g.innerHTML = '<div style="left:115px;top:40px;width:130px;height:130px;border-radius:50%;background:linear-gradient(#FFD400,#ff5a36 70%);clip-path:inset(0 0 52% 0)"></div>'
+    + '<div id="grid" style="left:-300px;top:155px;width:960px;height:420px;transform:perspective(220px) rotateX(62deg);transform-origin:50% 0;background-image:linear-gradient(90deg,rgba(0,240,255,.85) 3px,transparent 3px),linear-gradient(rgba(0,240,255,.85) 3px,transparent 3px);background-size:60px 60px"></div>'
+    + '<div id="car" style="left:140px;top:232px;width:80px;height:48px"><div style="left:8px;top:0;width:64px;height:26px;border-radius:14px 14px 4px 4px;background:#E8302A"></div><div style="left:0;top:18px;width:80px;height:24px;border-radius:6px;background:#ff4b3f;box-shadow:0 0 18px rgba(255,80,60,.8)"></div><div style="left:6px;top:24px;width:14px;height:8px;border-radius:3px;background:#FFD400"></div><div style="left:60px;top:24px;width:14px;height:8px;border-radius:3px;background:#FFD400"></div><div style="left:4px;top:40px;width:18px;height:10px;border-radius:3px;background:#000"></div><div style="left:58px;top:40px;width:18px;height:10px;border-radius:3px;background:#000"></div></div>';
+  const live = document.createElement('div'); live.textContent = 'LIVE';
+  live.style.cssText = 'left:22px;top:52px;padding:4px 12px 0;border-radius:6px;background:#E8302A;font:400 24px Anton;color:#fff;letter-spacing:.06em;z-index:6';
+  p.appendChild(live);
+  p.insertBefore(g, p.querySelector('.notch'));
+  ph3[1].p.querySelector('.cap').style.top = '252px'; }
+// speaker phone: waveform
+{ const p = ph3[2].p, w = document.createElement('div'); w.style.cssText = 'left:30px;top:590px;width:300px;height:50px'; p.appendChild(w);
+  ph3[2].bars = [...Array(20)].map((_, i) => { const b = document.createElement('div'); b.style.cssText = `left:${i * 15}px;top:0;width:9px;height:50px;border-radius:5px;background:#FFD400;transform-origin:50% 50%`; w.appendChild(b); return b; }); }
+
+// ---------- scene 1 pieces ----------
+const r1 = rng(9);
+for (let x = 0; x < 3840 * 2; x += 150) { const d = document.createElement('div');
+  d.style.cssText = `left:${x}px;top:0;width:142px;height:150px;border-radius:8px;background:url(${IMGS[Math.floor(r1() * 3)]}) center 30%/cover;filter:brightness(.55) saturate(.5)`; $('strip').appendChild(d); }
+for (let x = 0; x < 3840 * 2; x += 12) { const d = document.createElement('div'); const h = 10 + Math.abs(noise(x * 0.01, 3)) * 70;
+  d.style.cssText = `left:${x}px;top:${40 - h / 2}px;width:7px;height:${h}px;border-radius:3px;background:#3f8f6b`; $('wave').appendChild(d); }
+// ---------- scene 4 rows ----------
+const ITEMS = ['Custom hooks', 'Word-by-word captions', 'Zooms & SFX', '9:16 for Shorts, Reels, TikTok'];
+const TICK = [24.45, 25.3, 26.15, 27.0];
+const rows = ITEMS.map((txt, i) => { const r = document.createElement('div'); r.style.cssText = `left:130px;top:${330 + i * 150}px;width:1150px;height:120px`;
+  r.innerHTML = `<div style="left:0;top:4px;width:110px;height:110px;border-radius:18px;background:#000"><svg width="110" height="110" viewBox="0 0 110 110" style="left:0;top:0"><path class="tk" d="M28 57 L48 77 L84 36" fill="none" stroke="#E8302A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90" stroke-dashoffset="90"/></svg></div><div class="t" style="left:150px;top:10px;font-size:${i === 3 ? 84 : 100}px;color:#000">${txt}</div>`;
+  $('rows').appendChild(r); return { r, tk: r.querySelector('.tk') }; });
+// ---------- scene 6 fan ----------
+const fan = [0, 1, 2].map(i => { const p = makePhone($('fan'), i, false); p.style.left = `${1230 + i * 210}px`; p.style.top = '150px'; p.style.width = '290px'; p.style.height = '516px'; return p; });
+
+// ---------- glitch ----------
+const GL = [[0.95, 0.12], [2.95, 0.12], [6.95, 0.12], [12.95, 0.1], [14.15, 0.08], [17.8, 0.08], [21.35, 0.08], [23.95, 0.12], [28.95, 0.12], [31.95, 0.12]];
+const glitch = t => { const g = GL.find(([a, d]) => t >= a && t < a + d); const k = g ? 1 - (t - g[0]) / g[1] : 0;
+  const dx = k * (18 + 14 * noise(t * 90, 4));
+  $('offR').setAttribute('dx', dx.toFixed(1)); $('offG').setAttribute('dx', (-dx).toFixed(1));
+  $('stage').style.filter = k > 0.02 ? 'url(#rgb)' : 'none';
+  return k; };
+
+window.seek = t => {
+  const gk = glitch(t);
+  S.forEach((a, i) => { const b = S[i + 1] ?? DUR, on = t >= a && t < b, el = $('s' + i); vis(el, on);
+    if (on) el.style.transform = `translate(${gk * noise(t * 70, i) * 40}px,0) scale(${tween(t, a, 0.28, 1.14, 1, ease.outExpo) * (1 + 0.03 * range(t, a, b))})`; });
+
+  // 0 · hook
+  slam($('h1'), t, 0.08, 2.2); slam($('h2'), t, 0.5, 2.0);
+  slam($('h3'), t, 0.98, 2.8, -2);
+  $('h3').style.transform += ` translate(${noise(t * 50, 1) * 12 * Math.exp(-Math.max(0, t - 1.0) * 6)}px,0)`;
+
+  // 1 · problem: timecode runs, timeline scrolls, viewers drain, stamp
+  const runp = ease.inOutCubic(range(t, 3.15, 5.0)), secs = Math.round(runp * (1 * 3600 + 24 * 60 + 56));
+  $('tc').textContent = [Math.floor(secs / 3600), Math.floor(secs / 60) % 60, secs % 60].map(v => String(v).padStart(2, '0')).join(':').replace(/^0/, '');
+  $('strip').style.transform = `translateX(${-runp * 5600}px)`; $('wave').style.transform = `translateX(${-runp * 5600}px)`;
+  slam($('p1a'), t, 3.1, 2.0);
+  const rp = ease.inOutCubic(range(t, 3.4, 5.1)), pct = Math.round(lerp(100, 4, rp));
+  $('ret').style.transform = `scaleX(${pct / 100})`; $('retn').textContent = pct + '%';
+  $('ret').style.background = pct < 30 ? '#E8302A' : '#FFD400'; $('retn').style.color = pct < 30 ? '#E8302A' : '#FFD400';
+  vis($('stamp'), t >= 5.2); slam($('stampI'), t, 5.2, 2.6, -4);
+
+  // 2 · the cut
+  slam($('c1'), t, 7.05, 1.6);
+  segs.forEach((s, i) => { s.style.opacity = range(t, 7.5 + i * 0.3, 7.6 + i * 0.3); s.style.transform = `scale(${1 + 0.08 * Math.exp(-Math.max(0, t - 7.5 - i * 0.3) * 8)})`; });
+  const sp = range(t, 8.4, 9.9), sx = lerp(-200, 1960, ease.inOutCubic(sp)), snip = Math.abs(Math.sin(t * 22));
+  vis($('scis'), t > 8.3 && t < 10.1);
+  $('scis').style.transform = `translate(${sx - 110}px,${445 - 110 + 85}px)`;
+  $('bl1').setAttribute('transform', `rotate(${snip * 10} 75 110)`); $('bl2').setAttribute('transform', `rotate(${-snip * 10} 75 110)`);
+  const morph = ease.inOutExpo(range(t, 10.05, 10.9));
+  $('strip2').style.opacity = 1 - range(t, 10.0, 10.4);
+  $('strip2').style.transform = `translateY(${range(t, 10.0, 10.5) * 120}px)`;
+  ph2.forEach((p, i) => { const [sx0, sw] = SEG[i], m = ease.inOutExpo(range(t, 10.05 + i * 0.08, 10.85 + i * 0.08));
+    vis(p, t >= 10.05);
+    p.style.left = lerp(sx0, PX[i] - 190, m) + 'px'; p.style.top = lerp(470, 200, m) + 'px';
+    p.style.width = lerp(sw, 380, m) + 'px'; p.style.height = lerp(170, 676, m) + 'px';
+    p.style.borderRadius = lerp(10, 46, m) + 'px';
+    p.style.transform = `rotate(${(i - 1) * 4 * Math.sin(m * Math.PI)}deg) translateY(${Math.sin(t * 2 + i) * 6 * m}px)`; });
+  $('c2').style.opacity = range(t, 11.2, 11.4); $('c2').style.transform = `translateY(${tween(t, 11.2, 0.4, 40, 0)}px)`;
+
+  // 3 · showcase: one phone at a time takes focus
+  slam($('sh'), t, 13.05, 1.5);
+  ph3.forEach(({ p, words, img, bars }, i) => { const [a, b] = ACT[i], act = t >= a - 0.1 && t < b;
+    const f = act ? ease.outExpo(range(t, a - 0.1, a + 0.3)) : (t >= b ? 1 - ease.inOutCubic(range(t, b - 0.0, b + 0.3)) : 0);
+    p.style.left = PX[i] - 190 + 'px'; p.style.top = '200px';
+    p.style.transform = `scale(${lerp(0.9, 1.2, f)})`; p.style.zIndex = act ? 3 : 1;
+    p.style.filter = `brightness(${lerp(0.45, 1, f)})`;
+    const tm = CAPT[i]; words.forEach((w, k) => { const s = tm[k], on = t >= s; w.style.opacity = on ? 1 : 0;
+      w.style.transform = `scale(${on ? 1 + 0.35 * Math.exp(-(t - s) * 12) : 1})`; });
+    const pay = t >= PAY[i] ? 1 - 0.0 * 0 : 0, pz = t >= PAY[i] ? ease.outExpo(range(t, PAY[i], PAY[i] + 0.18)) : 0;
+    img.style.transform = `scale(${1 + 0.04 * range(t, a, b) + 0.2 * pz}) rotate(${pz * (i === 1 ? -2 : 2)}deg)`;
+    if (bars) bars.forEach((bb, k) => { bb.style.transform = `scaleY(${0.2 + 0.8 * Math.abs(noise(t * 6 + k * 0.7, k))})`; });
+  });
+  $('grid').style.backgroundPosition = `0 ${(t * 260) % 60}px`;
+  $('car').style.transform = `translateX(${Math.sin(t * 2.3) * 40}px) rotate(${Math.cos(t * 2.3) * 4}deg)`;
+
+  // 4 · checklist
+  slam($('g0'), t, 24.05, 1.6);
+  rows.forEach(({ r, tk }, i) => { r.style.opacity = range(t, TICK[i] - 0.15, TICK[i]); r.style.transform = `translateX(${tween(t, TICK[i] - 0.15, 0.4, -60, 0)}px)`;
+    tk.style.strokeDashoffset = 90 * (1 - ease.outCubic(range(t, TICK[i], TICK[i] + 0.25))); });
+  $('gphone').style.transform = `rotate(6deg) translateY(${tween(t, 24.2, 0.6, 700, 0) + Math.sin(t * 1.8) * 8}px)`;
+
+  // 5 · proof
+  const cp = $('cpath'), cl = cp.getTotalLength(); cp.style.strokeDasharray = cl; cp.style.strokeDashoffset = cl * (1 - ease.inOutCubic(range(t, 29.0, 30.2)));
+  pop($('badgeI'), t, 29.1, { damp: 0.5 }); $('badgeI').style.transform += ' rotate(-3deg)';
+  const v = Math.round(17000 * ease.outCubic(range(t, 29.2, 30.4)));
+  $('vnum').textContent = v >= 17000 ? '17K+' : v.toLocaleString('en-US');
+  $('vnum').style.transform = `scale(${t > 30.4 ? 1 + 0.12 * Math.exp(-(t - 30.4) * 8) : 1})`;
+  slam($('days'), t, 30.6, 1.8);
+
+  // 6 · CTA
+  slam($('e1'), t, 32.05, 1.6); slam($('e2'), t, 32.3, 1.6);
+  pop($('packs'), t, 33.0);
+  fan.forEach((p, i) => { const k = clamp(spring(t, 32.2 + i * 0.1, { freq: 2.4, damp: 0.6 }), 0, 1.15);
+    p.style.transform = `translateY(${(1 - k) * 700 + Math.sin(t * 1.6 + i) * 8}px) rotate(${(i - 1) * 7}deg)`; });
+  $('bar').style.transform = `translateY(${tween(t, 33.4, 0.45, 240, 0)}px)`;
+  $('bar').firstChild.style.transform = `scale(${t > 34.2 ? 1 + 0.025 * Math.sin((t - 34.2) * 7) : 1})`;
+};
+window.seek(0);
+</script>
