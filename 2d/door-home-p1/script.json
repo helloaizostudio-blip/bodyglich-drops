@@ -1,0 +1,40 @@
+{
+  "title": "100 Kids. 1 Door Home. (Part 1)",
+  "speed": 1.06, "lead": 0.3, "outro": 3.6, "gap": 0.2, "music": "tension",
+  "voices": {
+    "N": { "voice": "bm_fable", "speed": 1.08 },
+    "L": { "voice": "am_puck", "pitch": 1.09, "speed": 1.05 },
+    "Z": { "voice": "af_bella", "pitch": 1.03, "speed": 1.05 },
+    "K": { "voice": "am_onyx", "pitch": 0.93, "speed": 1.02, "gain": 1.15 },
+    "A": { "voice": "am_fenrir", "pitch": 1.06, "speed": 1.1 },
+    "B": { "voice": "af_heart", "pitch": 1.08, "speed": 1.1 },
+    "C": { "voice": "am_michael", "pitch": 1.12, "speed": 1.1 }
+  },
+  "sources": ["Original fiction. Format reference only: 'last one alive wins' story shorts."],
+  "lines": [
+    { "who": "N", "text": "It was the night of the storm,", "caps": "THE NIGHT | OF THE *STORM" },
+    { "who": "N", "text": "when every phone on Earth buzzed at once.", "caps": "EVERY *PHONE | ON *EARTH | BUZZED AT *ONCE", "gap": 0.25 },
+    { "who": "Z", "text": "Leo. My phone just said I've been chosen.", "caps": "*LEO. | MY PHONE | JUST SAID | I'VE BEEN *CHOSEN" },
+    { "who": "L", "text": "Mine too. Wait, why is it glowing?", "caps": "MINE *TOO. | WAIT, | WHY IS IT | *GLOWING?", "gap": 0.45 },
+    { "who": "N", "text": "They woke up on an island, floating in the sky,", "caps": "THEY WOKE UP | ON AN *ISLAND, | FLOATING | IN THE *SKY" },
+    { "who": "N", "text": "with ninety-eight other kids.", "caps": "WITH *98 | OTHER *KIDS", "gap": 0.25 },
+    { "who": "L", "text": "Zara? Where are we?", "caps": "*ZARA? | WHERE *ARE WE?", "gap": 0.3 },
+    { "who": "K", "text": "Welcome, little ones! I am the Keeper, and this is my game.", "caps": "*WELCOME, | LITTLE ONES! | I AM | THE *KEEPER, | AND THIS IS | MY *GAME" },
+    { "who": "K", "text": "Every day, my island sinks a little lower.", "caps": "EVERY *DAY, | MY ISLAND | *SINKS | A LITTLE *LOWER" },
+    { "who": "K", "text": "In thirty days, it's gone.", "caps": "IN *30 DAYS, | IT'S *GONE", "gap": 0.3 },
+    { "who": "Z", "text": "So how do we get home?", "caps": "SO HOW | DO WE | GET *HOME?" },
+    { "who": "K", "text": "There is one door. It opens for one player.", "caps": "THERE IS | *ONE DOOR. | IT OPENS | FOR *ONE | *PLAYER", "gap": 0.25 },
+    { "who": "L", "text": "Only one? Zara, that means...", "caps": "ONLY *ONE? | ZARA, | THAT *MEANS..." },
+    { "who": "Z", "text": "I know, Leo.", "caps": "I *KNOW, | LEO.", "gap": 0.35 },
+    { "who": "K", "text": "So, you each get one power. Choose!", "caps": "SO, | YOU EACH GET | ONE *POWER. | *CHOOSE!", "gap": 0.15 },
+    { "who": "A", "text": "Super strength!", "caps": "SUPER *STRENGTH!", "gap": 0.12 },
+    { "who": "B", "text": "Freeze everything!", "caps": "*FREEZE | EVERYTHING!", "gap": 0.12 },
+    { "who": "C", "text": "Shrink!", "caps": "*SHRINK!", "gap": 0.3 },
+    { "who": "Z", "text": "Teleport. Sorry, little brother.", "caps": "*TELEPORT. | SORRY, | LITTLE *BROTHER", "gap": 0.3 },
+    { "who": "K", "text": "Boring! Ninety-nine kids, ninety-nine weapons.", "caps": "*BORING! | 99 *KIDS, | 99 *WEAPONS" },
+    { "who": "K", "text": "And you, small one? The clock is ticking.", "caps": "AND *YOU, | SMALL ONE? | THE CLOCK | IS *TICKING", "gap": 0.5 },
+    { "who": "L", "text": "Can I pick a power that isn't a power?", "caps": "CAN I PICK | A *POWER | THAT *ISN'T | A POWER?", "gap": 0.55 },
+    { "who": "K", "text": "Nobody has ever asked me that.", "caps": "*NOBODY | HAS EVER | ASKED ME *THAT", "gap": 0.7 },
+    { "who": "N", "text": "What would you pick?", "nocap": true }
+  ]
+}

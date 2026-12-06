@@ -1,0 +1,33 @@
+{
+  "title": "100 Kids. 1 Door Home. (Part 2)",
+  "speed": 1.06, "lead": 0.3, "outro": 3.6, "gap": 0.2, "music": "tension",
+  "voices": {
+    "N": { "voice": "bm_fable", "speed": 1.08 },
+    "L": { "voice": "am_puck", "pitch": 1.09, "speed": 1.05 },
+    "Z": { "voice": "af_bella", "pitch": 1.03, "speed": 1.05 },
+    "K": { "voice": "am_onyx", "pitch": 0.93, "speed": 1.02, "gain": 1.15 },
+    "A": { "voice": "am_fenrir", "pitch": 1.06, "speed": 1.1 },
+    "B": { "voice": "af_heart", "pitch": 1.08, "speed": 1.1 }
+  },
+  "sources": ["Original fiction. Continues Part 1 of the same series."],
+  "lines": [
+    { "who": "N", "text": "Ninety-nine kids picked weapons.", "caps": "*99 KIDS | PICKED *WEAPONS", "gap": 0.1 },
+    { "who": "N", "text": "One kid picked this.", "caps": "ONE KID | PICKED *THIS", "gap": 0.35 },
+    { "who": "L", "text": "I want to know when someone is lying.", "caps": "I WANT | TO *KNOW | WHEN SOMEONE | IS *LYING", "gap": 0.35 },
+    { "who": "K", "text": "Ha! Granted. Enjoy your useless little gift.", "caps": "*HA! | *GRANTED. | ENJOY YOUR | *USELESS | LITTLE GIFT", "gap": 0.2 },
+    { "who": "N", "text": "Leo's eyes flashed gold,", "caps": "LEO'S *EYES | FLASHED *GOLD" },
+    { "who": "N", "text": "and from now on, every lie would glow red.", "caps": "FROM NOW ON, | EVERY *LIE | WOULD GLOW *RED", "gap": 0.25 },
+    { "who": "A", "text": "He picked nothing! Easy win.", "caps": "HE PICKED | *NOTHING! | *EASY WIN", "gap": 0.25 },
+    { "who": "N", "text": "That night, the island dropped again.", "caps": "THAT *NIGHT, | THE ISLAND | *DROPPED | AGAIN", "gap": 0.25 },
+    { "who": "B", "text": "Hey, Leo. Let's team up. I would never hurt you.", "caps": "HEY, *LEO. | LET'S *TEAM UP. | I WOULD | *NEVER | HURT YOU", "gap": 0.3 },
+    { "who": "L", "text": "Red. She's lying.", "caps": "*RED. | SHE'S *LYING", "gap": 0.3 },
+    { "who": "Z", "text": "Leo, stay close. I'll get us both home.", "caps": "*LEO, | STAY *CLOSE. | I'LL GET | US *BOTH | HOME", "gap": 0.3 },
+    { "who": "L", "text": "No glow. She means it.", "caps": "NO *GLOW. | SHE *MEANS IT", "gap": 0.3 },
+    { "who": "K", "text": "Remember, children. The door opens for one player.", "caps": "*REMEMBER, | CHILDREN. | THE *DOOR | OPENS FOR | *ONE PLAYER", "gap": 0.15 },
+    { "who": "K", "text": "And I never lie.", "caps": "AND I | *NEVER | LIE", "gap": 0.5 },
+    { "who": "N", "text": "And the Keeper glowed red.", "caps": "AND THE *KEEPER | GLOWED *RED", "gap": 0.4 },
+    { "who": "L", "text": "Zara. The door isn't for just one player.", "caps": "*ZARA. | THE DOOR | *ISN'T | FOR JUST | *ONE", "gap": 0.35 },
+    { "who": "K", "text": "Clever boy. Now you know too much.", "caps": "*CLEVER | BOY. | NOW YOU KNOW | TOO *MUCH", "gap": 0.7 },
+    { "who": "N", "text": "Would you tell the others?", "nocap": true }
+  ]
+}
