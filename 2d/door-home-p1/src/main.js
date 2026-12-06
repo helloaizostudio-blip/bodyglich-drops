@@ -29,6 +29,9 @@ function draw(t) {
   const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.35));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   drawCaption(t);
+  // channel watermark
+  ctx.save(); ctx.globalAlpha = 0.7; ctx.font = '900 38px Inter'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = 8; ctx.strokeStyle = '#15131F'; ctx.strokeText('@doomtoons', 1040, 1850); ctx.fillStyle = '#FFFFFF'; ctx.fillText('@doomtoons', 1040, 1850); ctx.restore();
 }
 
 (async () => {
