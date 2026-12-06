@@ -63,3 +63,4 @@
 | 2026-12-03 | Clipnourgta6 | Night-vision soldier hunts KreekCraft (Make, AutoFeed, paid flag NOT set) | https://youtube.com/shorts/KnpE2onxepI | AutoFeed |
 | 2026-12-04 | clipgta6no4 | Asmongold taken out by ONE barrel (Buffer, AutoFeed, paid flag NOT set) | https://youtube.com/shorts/ao3PWAG7c8w | AutoFeed |
 | 2026-12-04 | Clipnourgta6 | GTA 6 driver pulls a shotgun on Asmongold (Make, AutoFeed, live 21:32, paid flag NOT set) | https://youtube.com/shorts/Cr3KOoxKS1Q | AutoFeed |
+| 2026-12-05 | clipgta6no4 | Asmongold picks No Surrender in the GTA 6 finale (Buffer, AutoFeed, live 21:00, paid flag NOT set) | https://youtube.com/shorts/KovVE5kC-wE | AutoFeed |
