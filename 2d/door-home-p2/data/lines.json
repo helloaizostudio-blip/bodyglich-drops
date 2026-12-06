@@ -1,115 +1,114 @@
 {
- "duration": 48.153,
- "voice": "multi",
- "speed": 1.06,
+ "duration": 47.74,
+ "voice": "elevenlabs",
  "lines": [
   {
    "i": 0,
    "text": "Ninety-nine kids picked weapons.",
    "start": 0.3,
-   "end": 2.786
+   "end": 2.38
   },
   {
    "i": 1,
    "text": "One kid picked this.",
-   "start": 2.886,
-   "end": 4.74
+   "start": 2.455,
+   "end": 3.744
   },
   {
    "i": 2,
    "text": "I want to know when someone is lying.",
-   "start": 5.09,
-   "end": 6.55
+   "start": 4.006,
+   "end": 6.327
   },
   {
    "i": 3,
    "text": "Ha! Granted. Enjoy your useless little gift.",
-   "start": 6.9,
-   "end": 10.276
+   "start": 6.59,
+   "end": 9.965
   },
   {
    "i": 4,
    "text": "Leo's eyes flashed gold,",
-   "start": 10.476,
-   "end": 12.651
+   "start": 10.115,
+   "end": 12.006
   },
   {
    "i": 5,
    "text": "and from now on, every lie would glow red.",
-   "start": 12.851,
-   "end": 15.61
+   "start": 12.156,
+   "end": 14.964
   },
   {
    "i": 6,
    "text": "He picked nothing! Easy win.",
-   "start": 15.86,
-   "end": 17.487
+   "start": 15.151,
+   "end": 17.088
   },
   {
    "i": 7,
    "text": "That night, the island dropped again.",
-   "start": 17.737,
-   "end": 20.112
+   "start": 17.276,
+   "end": 19.437
   },
   {
    "i": 8,
    "text": "Hey, Leo. Let's team up. I would never hurt you.",
-   "start": 20.362,
-   "end": 23.172
+   "start": 19.625,
+   "end": 22.648
   },
   {
    "i": 9,
    "text": "Red. She's lying.",
-   "start": 23.472,
-   "end": 24.722
+   "start": 22.873,
+   "end": 24.594
   },
   {
    "i": 10,
    "text": "Leo, stay close. I'll get us both home.",
-   "start": 25.022,
-   "end": 27.279
+   "start": 24.819,
+   "end": 27.328
   },
   {
    "i": 11,
    "text": "No glow. She means it.",
-   "start": 27.579,
-   "end": 29.091
+   "start": 27.553,
+   "end": 29.472
   },
   {
    "i": 12,
    "text": "Remember, children. The door opens for one player.",
-   "start": 29.391,
-   "end": 32.814
+   "start": 29.697,
+   "end": 32.839
   },
   {
    "i": 13,
    "text": "And I never lie.",
-   "start": 32.964,
-   "end": 34.033
+   "start": 32.951,
+   "end": 34.635
   },
   {
    "i": 14,
    "text": "And the Keeper glowed red.",
-   "start": 34.533,
-   "end": 36.341
+   "start": 35.01,
+   "end": 36.685
   },
   {
    "i": 15,
    "text": "Zara. The door isn't for just one player.",
-   "start": 36.741,
-   "end": 39.045
+   "start": 36.985,
+   "end": 39.879
   },
   {
    "i": 16,
    "text": "Clever boy. Now you know too much.",
-   "start": 39.395,
-   "end": 42.092
+   "start": 40.142,
+   "end": 42.824
   },
   {
    "i": 17,
    "text": "Would you tell the others?",
-   "start": 42.792,
-   "end": 44.353
+   "start": 43.349,
+   "end": 44.59
   }
  ]
 }
