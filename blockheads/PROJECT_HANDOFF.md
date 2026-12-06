@@ -107,7 +107,7 @@ COLORS cast additions: **the Mayor** (tall, grey suit, top hat, thin moustache; 
 
 - **Cloud ↔ PC link**: a cloud session can only use the PC's folders if the Claude app's Settings → Claude Code → Remote Control has **"Let your phone and claude.ai start sessions here" ON**. Even then, the Windows app refused to share folders to cloud sessions ("not_available", probably the app version). Easiest fix: run PC work in a session **on the PC**, not in the cloud.
 - **Files on the PC aren't visible to the cloud.** Put scripts in the repo (or paste them) instead of `Downloads\...` paths. The COLORS script only reached the cloud when pasted into chat.
-- **Google Drive**: this cloud session's Drive is **hello.aizostudio@gmail.com**. Files saved to another Google account won't show up.
+- **Google Drive**: cloud sessions see only the Aizo Studio Google account's Drive. Files saved to another Google account won't show up.
 - **Hugging Face is blocked** in cloud sessions (no faster-whisper models); GitHub downloads work.
 - **GitHub 100 MB file limit**: re-encode finals (crf 23 + maxrate) before committing.
 - If a push is rejected, **merge** the remote (other sessions log uploads to this branch), never force-push.
