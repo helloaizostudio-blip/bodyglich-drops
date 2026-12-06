@@ -22,6 +22,11 @@ Scripts live in `scripts/` next to this file. Call them by full path; they need 
 | `references/soft-promo-playbook.md` | The calm, light product-promo format (small type that focuses in, chat bubbles, scattered cards, glow logo). **Read it for an app, service or brand launch that should feel premium rather than loud** |
 | `examples/soft-promo/` | 9s landscape in that style: chat bubble, card scatter, glow lockup |
 
+## User rules (these override everything else in this skill)
+
+- **Never use Higgsfield** (any `mcp__higgsfield__*` tool) for images, video or anything else, unless the user asks for it by name in that request. Set by the user after a session spent Higgsfield credits on generated people without asking first.
+- Before spending credits on any paid generator, say which service and roughly what it costs, and get a yes first. Prefer drawing it in code or using the user's own files.
+
 ## 1. Get the reference onto disk first
 
 You cannot match a video you have not watched. Never describe or imitate a reference from its URL, caption or guesswork.
