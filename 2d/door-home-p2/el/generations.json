@@ -1,0 +1,151 @@
+{
+ "note": "ElevenLabs eleven_v4 takes for Part 2 (generated Dec 6, 583 credits). Download each by generation_id from the ElevenLabs flow and save as el/NN.mp3.",
+ "flow_id": "y1pCISFEFjYeBsfVS75m",
+ "model": "eleven_v4",
+ "clips": [
+  {
+   "file": "00.mp3",
+   "generation_id": "UN8hWwyByWaL8yBR3EJh",
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "secs": 2.48,
+   "credits": 32,
+   "text": "Ninety-nine kids picked weapons."
+  },
+  {
+   "file": "01.mp3",
+   "generation_id": "LVkvzKcUqFonBr89R160",
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "secs": 1.68,
+   "credits": 20,
+   "text": "One kid picked this."
+  },
+  {
+   "file": "02.mp3",
+   "generation_id": "gboOJeyjRqpe6IJ6IyUl",
+   "voice_id": "loY1uopAz31XyhAEhNSa",
+   "secs": 2.72,
+   "credits": 37,
+   "text": "I want to know when someone is lying."
+  },
+  {
+   "file": "03.mp3",
+   "generation_id": "O06GxRxcdN24XB5hONWp",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "secs": 4.4,
+   "credits": 43.99999999999999,
+   "text": "Ha! Granted. Enjoy your useless little gift."
+  },
+  {
+   "file": "04.mp3",
+   "generation_id": "HWL7lik6Are2EVl36LQU",
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "secs": 2.32,
+   "credits": 24,
+   "text": "Leo's eyes flashed gold,"
+  },
+  {
+   "file": "05.mp3",
+   "generation_id": "j5MtbUVo9agJ5NGRX7Lk",
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "secs": 3.36,
+   "credits": 42.00000000000001,
+   "text": "and from now on, every lie would glow red."
+  },
+  {
+   "file": "06.mp3",
+   "generation_id": "5cAoMuMmoJjeloSxguUB",
+   "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+   "secs": 2.48,
+   "credits": 28.000000000000004,
+   "text": "He picked nothing! Easy win."
+  },
+  {
+   "file": "07.mp3",
+   "generation_id": "WtplI8TFsS0c4gbrbXX5",
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "secs": 2.72,
+   "credits": 37,
+   "text": "That night, the island dropped again."
+  },
+  {
+   "file": "08.mp3",
+   "generation_id": "kBHVI9pRXP9Pv59joaD1",
+   "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+   "secs": 3.68,
+   "credits": 48,
+   "text": "Hey, Leo. Let's team up. I would never hurt you."
+  },
+  {
+   "file": "09.mp3",
+   "generation_id": "vJ4PvRt7GkhPoG23yFD0",
+   "voice_id": "loY1uopAz31XyhAEhNSa",
+   "secs": 2.16,
+   "credits": 17,
+   "text": "Red. She's lying."
+  },
+  {
+   "file": "10.mp3",
+   "generation_id": "uwmEKxBMxqakBhJKCNyM",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "secs": 3.12,
+   "credits": 39,
+   "text": "Leo, stay close. I'll get us both home."
+  },
+  {
+   "file": "11.mp3",
+   "generation_id": "CVJq5NYUm3KuQABxhkD7",
+   "voice_id": "loY1uopAz31XyhAEhNSa",
+   "secs": 2.48,
+   "credits": 21.999999999999996,
+   "text": "No glow. She means it."
+  },
+  {
+   "file": "12.mp3",
+   "generation_id": "cdCVljQH4Ta2VSaLDdhW",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "secs": 3.92,
+   "credits": 50,
+   "text": "Remember, children. The door opens for one player."
+  },
+  {
+   "file": "13.mp3",
+   "generation_id": "mVyrLDImHgq9aWfFeoOR",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "secs": 1.92,
+   "credits": 16,
+   "text": "And I never lie."
+  },
+  {
+   "file": "14.mp3",
+   "generation_id": "LiYv4rgE2hHU45NGYbwN",
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "secs": 2.08,
+   "credits": 26,
+   "text": "And the Keeper glowed red."
+  },
+  {
+   "file": "15.mp3",
+   "generation_id": "pCqAEN0oOKpXOGG6ewKL",
+   "voice_id": "loY1uopAz31XyhAEhNSa",
+   "secs": 3.52,
+   "credits": 41,
+   "text": "Zara. The door isn't for just one player."
+  },
+  {
+   "file": "16.mp3",
+   "generation_id": "JzZfGSW4hlcPQx9suhTL",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "secs": 3.44,
+   "credits": 34,
+   "text": "Clever boy. Now you know too much."
+  },
+  {
+   "file": "17.mp3",
+   "generation_id": "s8L1VWIeX9ZwhIjjHZQ7",
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "secs": 1.44,
+   "credits": 26,
+   "text": "Would you tell the others?"
+  }
+ ]
+}
