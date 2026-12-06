@@ -1,0 +1,79 @@
+{
+ "duration": 30.663,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Grandpa tried on three hundred outfits today.",
+   "start": 0.25,
+   "end": 2.81
+  },
+  {
+   "i": 1,
+   "text": "He never left his armchair.",
+   "start": 3.01,
+   "end": 4.519
+  },
+  {
+   "i": 2,
+   "text": "It's Stylit.",
+   "start": 4.869,
+   "end": 5.66
+  },
+  {
+   "i": 3,
+   "text": "It puts outfits on you with AI.",
+   "start": 5.81,
+   "end": 7.777
+  },
+  {
+   "i": 4,
+   "text": "Outfit one, a tuxedo. He winked at Grandma.",
+   "start": 8.077,
+   "end": 11.145
+  },
+  {
+   "i": 5,
+   "text": "Outfit two, a leather jacket. He called her babe.",
+   "start": 11.445,
+   "end": 14.371
+  },
+  {
+   "i": 6,
+   "text": "Her beehive grew four inches.",
+   "start": 14.671,
+   "end": 16.429
+  },
+  {
+   "i": 7,
+   "text": "Outfit three hundred, a suit. He booked dinner for two.",
+   "start": 16.779,
+   "end": 20.059
+  },
+  {
+   "i": 8,
+   "text": "Grandma got ready for five hours.",
+   "start": 20.359,
+   "end": 22.495
+  },
+  {
+   "i": 9,
+   "text": "At seven, she came down in her wedding dress.",
+   "start": 22.795,
+   "end": 25.294
+  },
+  {
+   "i": 10,
+   "text": "Grandpa was in the yellow cardigan.",
+   "start": 25.644,
+   "end": 27.746
+  },
+  {
+   "i": 11,
+   "text": "Still in the armchair.",
+   "start": 28.246,
+   "end": 29.463
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "title": "Stylit: Grandpa's 300 outfits",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.3,
+ "music": "bounce",
+ "sources": ["Original comedy script (fiction). Sponsored: Stylit (Content Rewards campaign)."],
+ "lines": [
+  {"text": "Grandpa tried on three hundred outfits today.", "caps": "Grandpa | tried on | *300 | outfits | today.", "gap": 0.2},
+  {"text": "He never left his armchair.", "caps": "He *never | left his | *armchair.", "gap": 0.35},
+  {"text": "It's Stylit.", "caps": "It's *Stylit.", "gap": 0.15},
+  {"text": "It puts outfits on you with AI.", "caps": "It puts | *outfits | on you | with *AI.", "gap": 0.3},
+  {"text": "Outfit one, a tuxedo. He winked at Grandma.", "caps": "Outfit *one, | a *tuxedo. | He *winked | at Grandma.", "gap": 0.3},
+  {"text": "Outfit two, a leather jacket. He called her babe.", "caps": "Outfit *two, | a *leather | jacket. | He called | her *babe.", "gap": 0.3},
+  {"text": "Her beehive grew four inches.", "caps": "Her *beehive | grew | *four | inches.", "gap": 0.35},
+  {"text": "Outfit three hundred, a suit. He booked dinner for two.", "caps": "Outfit | *300, | a *suit. | He *booked | dinner | for *two.", "gap": 0.3},
+  {"text": "Grandma got ready for five hours.", "caps": "Grandma | got *ready | for *five | hours.", "gap": 0.3},
+  {"text": "At seven, she came down in her wedding dress.", "caps": "At *seven, | she came | down in her | *wedding | dress.", "gap": 0.35},
+  {"text": "Grandpa was in the yellow cardigan.", "caps": "Grandpa | was in the | *yellow | *cardigan.", "gap": 0.5},
+  {"text": "Still in the armchair.", "caps": "Still in the | *armchair."}
+ ]
+}
