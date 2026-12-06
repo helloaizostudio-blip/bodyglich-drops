@@ -38,6 +38,7 @@ Focus on clipgta6no4 (3 a day via Buffer), Clipnourgta6 (AutoFeed via Make) and 
 - AutoFeed: watermark through the whole GTA part, full promo at the end, "autofeed.ai" and "#ad" in the caption, so the title may carry `#ad`.
 - Go live between :00 and :05 of the agreed hour. One clip per channel per day.
 - Queue line to the manager within a minute of going live.
+- Content Rewards only accepts a Short within 30 minutes of it going live. Send the user the link the moment it is live; never send one older than 30 minutes. If the user's laptop is reachable (list_computer_folders), submit on Content Rewards yourself (allowed by the user on 6 Dec).
 
 ## Tests to run (one change at a time, 3 clips each, compare engaged-view share)
 
