@@ -67,3 +67,6 @@
 | 2026-12-06 | Vicegta609 | Asmongold robs an armored car (Make, no campaign, live ~10:47) | https://youtube.com/shorts/8m1wT041Y_8 | - |
 | 2026-12-06 | Clipnourgta6 | Fanum vs club security (Make, AutoFeed, live 21:01, paid flag NOT set) | https://youtube.com/shorts/y-GL1CRqz-A | AutoFeed |
 | 2026-12-07 | Vicegta609 | Boeshi shoots him 50 times and still loses (Make, no campaign, live ~13:01) | https://youtube.com/shorts/u4511pBZwOo | - |
+| 2026-12-07 | clipgta6no4 | Boeshi enemy won't die (Buffer, no campaign, 14:00) | https://youtube.com/shorts/JTBMMOhvJ2Q | - |
+| 2026-12-07 | clipgta6no4 | Fanum getaway goes wrong (Buffer, AutoFeed, live 21:01, paid flag NOT set) | https://youtube.com/shorts/TP09eNnQvYA | AutoFeed |
+| 2026-12-07 | Clipnourgta6 | Fanum loses it at Niko Bellic (Make, AutoFeed, live 21:02, paid flag NOT set) | https://youtube.com/shorts/0Bztw9n7HUI | AutoFeed |
