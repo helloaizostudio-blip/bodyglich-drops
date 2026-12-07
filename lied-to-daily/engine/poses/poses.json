@@ -1,66 +1,120 @@
 {
- "_note": "Cut from frames of the posted episodes (rembg isnet-anime). Coordinates are in each PNG's own pixels (820x740). mouth = centre of the mouth for the code-drawn lip sync.",
+ "_note": "Cut from frames of the posted episodes (rembg isnet-anime). Coordinates in each PNG's own pixels (820x740). corners = the two ends of the mouth line; open_art = the artwork already shows an open mouth.",
  "point": {
-  "mouth": [
-   233,
-   380
+  "corners": [
+   [
+    172,
+    399
+   ],
+   [
+    257,
+    367
+   ]
   ],
-  "mouth_w": 64
+  "open_art": false
  },
  "shocked": {
-  "mouth": [
-   292,
-   378
+  "corners": [
+   [
+    189,
+    384
+   ],
+   [
+    270,
+    371
+   ]
   ],
-  "mouth_w": 64
+  "open_art": true
  },
  "skeptic": {
-  "mouth": [
-   261,
-   384
+  "corners": [
+   [
+    190,
+    402
+   ],
+   [
+    280,
+    362
+   ]
   ],
-  "mouth_w": 64
+  "open_art": false
  },
  "shrug": {
-  "mouth": [
-   235,
-   382
+  "corners": [
+   [
+    217,
+    372
+   ],
+   [
+    282,
+    370
+   ]
   ],
-  "mouth_w": 64
+  "open_art": false
  },
  "excited": {
-  "mouth": [
-   235,
-   378
+  "corners": [
+   [
+    183,
+    409
+   ],
+   [
+    280,
+    365
+   ]
   ],
-  "mouth_w": 64
+  "open_art": true
  },
  "thinking": {
-  "mouth": [
-   243,
-   365
+  "corners": [
+   [
+    192,
+    404
+   ],
+   [
+    282,
+    375
+   ]
   ],
-  "mouth_w": 64
+  "open_art": false
  },
  "facepalm": {
-  "mouth": [
-   253,
-   390
+  "corners": [
+   [
+    200,
+    385
+   ],
+   [
+    282,
+    380
+   ]
   ],
-  "mouth_w": 64
+  "open_art": true
  },
  "thumbs": {
-  "mouth": [
-   243,
-   366
+  "corners": [
+   [
+    187,
+    397
+   ],
+   [
+    285,
+    367
+   ]
   ],
-  "mouth_w": 64
+  "open_art": false
  },
  "smug": {
-  "mouth": [
-   235,
-   383
+  "corners": [
+   [
+    195,
+    400
+   ],
+   [
+    280,
+    367
+   ]
   ],
-  "mouth_w": 64
+  "open_art": true
  }
 }

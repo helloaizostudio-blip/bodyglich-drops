@@ -191,7 +191,7 @@ def placeholder_pose(name):
 
 
 class Presenter:
-    def __init__(self, folder=ROOT / 'poses', height=740, lipsync=False):
+    def __init__(self, folder=ROOT / 'poses', height=740, lipsync=True):
         self.folder = Path(folder); self.height = height; self.cache = {}; self.lipsync = lipsync
         meta = self.folder / 'poses.json'
         self.meta = json.loads(meta.read_text()) if meta.exists() else {}
@@ -206,15 +206,21 @@ class Presenter:
                 im, m = placeholder_pose(name); self.placeholder = True
             s = self.height / im.height
             im = im.resize((int(im.width * s), self.height), Image.LANCZOS)
-            mouth = m.get('mouth'); mw = m.get('mouth_w', 60)
-            self.cache[name] = (im, ([mouth[0] * s, mouth[1] * s] if mouth else None), mw * s)
+            c = m.get('corners')
+            corners = [(c[0][0] * s, c[0][1] * s), (c[1][0] * s, c[1][1] * s)] if c else None
+            skin = None
+            if corners:                                   # skin colour sampled just below the mouth middle
+                mx, my = (corners[0][0] + corners[1][0]) / 2, (corners[0][1] + corners[1][1]) / 2
+                a = np.asarray(im.crop((int(mx - 60 * s), int(my - 10 * s), int(mx + 60 * s), int(my + 50 * s))).convert('RGBA')).reshape(-1, 4).astype(int)
+                ok = (a[:, 3] > 250) & (a[:, 0] > 215) & (a[:, 1] > 160) & (a[:, 2] > 120) & (a[:, 0] - a[:, 2] > 40)
+                skin = tuple(int(v) for v in np.median(a[ok][:, :3], axis=0)) if ok.sum() > 50 else (245, 190, 150)
+            self.cache[name] = (im, corners, skin, m.get('open_art', False))
         return self.cache[name]
 
     def draw(self, frame, name, since_change, loud, x=0):
-        im, mouth, mw = self.get(name)
+        im, corners, skin, open_art = self.get(name)
         k = 1.0 if since_change > 0.4 else 0.86 + 0.14 * back(since_change / 0.3, 2.4)
         bounce = 0 if since_change > 0.5 else -26 * math.sin(math.pi * clamp(since_change / 0.5))
-        bounce -= 6 * loud                              # talking: small head bob with the voice instead of a drawn mouth
         if k != 1.0:
             im2 = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BILINEAR)
         else:
@@ -224,12 +230,53 @@ class Presenter:
         else: ox = 0
         frame.alpha_composite(im2, (px, max(py, 0)))
         px -= ox
-        if self.lipsync and mouth and loud > 0.15:                     # lip sync: an open mouth (flat top, round bottom) sized by loudness
-            mx, my = px + mouth[0] * k, py + mouth[1] * k; w = mw * k * 0.42; h = (8 + 26 * loud) * k
-            d = ImageDraw.Draw(frame)
-            d.chord([mx - w, my - h, mx + w, my + h], 0, 180, fill=(92, 28, 30), outline=(45, 15, 12), width=3)
-            if h > 16: d.chord([mx - w * 0.55, my + h * 0.25, mx + w * 0.55, my + h - 3], 0, 180, fill=(225, 100, 110))
-            d.line([(mx - w, my), (mx + w, my)], fill=(250, 250, 250), width=max(2, int(h * 0.18)))
+        if self.lipsync and corners:
+            open_amt = loud                               # already a 0..1 mouth-open amount from Episode.mouth
+            if open_amt > 0 or open_art:
+                draw_mouth(frame, [(px + x0 * k, py + y0 * k) for x0, y0 in corners], skin, open_amt, k)
+
+
+def draw_mouth(frame, corners, skin, open_amt, k=1.0, ss=3, cover=1.0):
+    """open mouth in the show's style, laid along the mouth line: dark inside, white top teeth, pink tongue.
+    open_amt 0 = closed (a plain line over a skin patch, used to close mouths that are open in the artwork)"""
+    (ax, ay), (bx, by) = corners
+    L = math.hypot(bx - ax, by - ay); ang = math.atan2(by - ay, bx - ax)
+    depth = (6 + 30 * open_amt) * k
+    pad = 26 * k
+    W, Hh = int(L + 2 * pad), int(depth + 2 * pad + 20 * k)
+    layer = Image.new('RGBA', (W * ss, Hh * ss), tuple(skin) + (0,)); d = ImageDraw.Draw(layer)
+    S = lambda x, y: (x * ss, y * ss)
+    x0, y0, x1 = pad, pad, pad + L                      # mouth line runs along y0 in the local frame
+    # skin patch hides the closed line or the artwork's open mouth
+    d.ellipse([*S(x0 - 8 * k, y0 - 9 * k), *S(x1 + 8 * k, y0 + max(depth, 22 * k) + 10 * k)], fill=tuple(skin) + (255,))
+    if open_amt <= 0:
+        pts = [S(x0 + (x1 - x0) * t, y0 + 3 * k * math.sin(math.pi * t)) for t in np.linspace(0, 1, 16)]
+        d.line(pts, fill=(45, 18, 14), width=int(4 * k * ss), joint='curve')
+    else:
+        bottom = [S(x0 + (x1 - x0) * t, y0 + depth * math.sin(math.pi * t) ** 0.8) for t in np.linspace(1, 0, 24)]
+        top = [S(x0 + (x1 - x0) * t, y0 + 2 * k * math.sin(math.pi * t)) for t in np.linspace(0, 1, 24)]
+        d.polygon(top + bottom, fill=(105, 28, 32))
+        # tongue
+        tw = (x1 - x0) * 0.42; cx = (x0 + x1) / 2 + (x1 - x0) * 0.05
+        d.ellipse([*S(cx - tw / 2, y0 + depth * 0.45), *S(cx + tw / 2, y0 + depth * 1.25)], fill=(226, 112, 128))
+        # trim tongue to the mouth by redrawing outside-bottom with skin
+        # teeth strip
+        th = max(3 * k, depth * 0.22)
+        teeth = [S(x0 + (x1 - x0) * t, y0 + 2 * k * math.sin(math.pi * t) + 1 * k) for t in np.linspace(0.08, 0.92, 16)]
+        teeth2 = [S(x0 + (x1 - x0) * t, y0 + 2 * k * math.sin(math.pi * t) + th) for t in np.linspace(0.92, 0.08, 16)]
+        d.polygon(teeth + teeth2, fill=(250, 250, 250))
+        d.line(top + bottom + [top[0]], fill=(40, 14, 12), width=int(4 * k * ss), joint='curve')
+    # clip the tongue spill: keep only skin patch + mouth (tongue never pokes below the outline because depth*1.25 sits inside the patch)
+    layer = layer.resize((W, Hh), Image.BOX).rotate(-math.degrees(ang), expand=True, resample=Image.BILINEAR, fillcolor=tuple(skin) + (0,),
+                                                         center=(pad, pad))
+    r_, g_, b_, a_ = layer.split(); layer = Image.merge('RGBA', (r_, g_, b_, a_.point(lambda v: 0 if v < 60 else v)))
+    # after rotation around (pad, pad) the mouth's left corner sits at the rotated position of (pad, pad)
+    # expand=True shifts content; compute that shift
+    c, s_ = math.cos(ang), math.sin(ang)
+    corners_local = [(0, 0), (W, 0), (W, Hh), (0, Hh)]
+    rot = [((x - pad) * c - (y - pad) * s_, (x - pad) * s_ + (y - pad) * c) for x, y in corners_local]
+    minx, miny = min(r[0] for r in rot), min(r[1] for r in rot)
+    frame.alpha_composite(layer, (int(round(ax + minx)), int(round(ay + miny))))
 
 
 # ---------- audio ----------
@@ -289,6 +336,12 @@ class Episode:
         hop = SR // FPS; nfr = len(self.voice) // hop + 1
         rms = np.array([np.sqrt(np.mean(self.voice[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(nfr)])
         self.loud = np.clip(rms / (np.percentile(rms, 95) + 1e-9), 0, 1)
+        # mouth: open on syllable peaks (loudness above its local average), closed in between, like the posted episodes
+        ma = np.convolve(self.loud, np.ones(7) / 7, mode='same')
+        m = np.where((self.loud > 0.2) & (self.loud >= ma * 0.98), np.clip(0.35 + self.loud, 0, 1), 0.0)
+        for i in range(1, len(m)):                       # hold an open mouth for at least 2 frames so it doesn't flicker
+            if m[i] == 0 and m[i - 1] > 0 and (i < 2 or m[i - 2] == 0): m[i] = m[i - 1] * 0.8
+        self.mouth = m
         self._title_img = None; self._caps = self._chunks()
 
     # timing helpers
@@ -360,8 +413,8 @@ class Episode:
             j = idx
             while j > 0 and self.shots[j - 1]['pose'] == s['pose']: j -= 1
             since = T - self.shots[j]['at']
-        loud = self.loud[min(int(T * FPS), len(self.loud) - 1)]
-        self.presenter.draw(fr, s['pose'], since, loud)
+        mouth = self.mouth[min(int(T * FPS), len(self.mouth) - 1)]
+        self.presenter.draw(fr, s['pose'], since, mouth)
         self._caption(fr, T)
         return fr.convert('RGB')
 
