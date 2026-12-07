@@ -14,6 +14,8 @@ Written 3 Dec 2026 from two sources: our own numbers (56 Shorts, 15 Nov – 3 De
 
 Focus on clipgta6no4 (3 a day via Buffer), Clipnourgta6 (AutoFeed via Make) and Vicegta609 (1 a day via Make). The other 7 channels are paused. Make free plan allows about 2 uploads a day (transfer limit).
 
+- Boeshi campaign is over (user, 7 Dec): no new Boeshi clips on any channel.
+
 ## Rules for every clip
 
 1. **First frame is the action.** No intro, no black, no hook card held over a still. The first second must already show the thing the title promises.
