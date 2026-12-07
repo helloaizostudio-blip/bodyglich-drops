@@ -191,8 +191,8 @@ def placeholder_pose(name):
 
 
 class Presenter:
-    def __init__(self, folder=ROOT / 'poses', height=740):
-        self.folder = Path(folder); self.height = height; self.cache = {}
+    def __init__(self, folder=ROOT / 'poses', height=740, lipsync=False):
+        self.folder = Path(folder); self.height = height; self.cache = {}; self.lipsync = lipsync
         meta = self.folder / 'poses.json'
         self.meta = json.loads(meta.read_text()) if meta.exists() else {}
         self.placeholder = False
@@ -214,6 +214,7 @@ class Presenter:
         im, mouth, mw = self.get(name)
         k = 1.0 if since_change > 0.4 else 0.86 + 0.14 * back(since_change / 0.3, 2.4)
         bounce = 0 if since_change > 0.5 else -26 * math.sin(math.pi * clamp(since_change / 0.5))
+        bounce -= 6 * loud                              # talking: small head bob with the voice instead of a drawn mouth
         if k != 1.0:
             im2 = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BILINEAR)
         else:
@@ -223,7 +224,7 @@ class Presenter:
         else: ox = 0
         frame.alpha_composite(im2, (px, max(py, 0)))
         px -= ox
-        if mouth and loud > 0.15:                     # lip sync: an open mouth (flat top, round bottom) sized by loudness
+        if self.lipsync and mouth and loud > 0.15:                     # lip sync: an open mouth (flat top, round bottom) sized by loudness
             mx, my = px + mouth[0] * k, py + mouth[1] * k; w = mw * k * 0.42; h = (8 + 26 * loud) * k
             d = ImageDraw.Draw(frame)
             d.chord([mx - w, my - h, mx + w, my + h], 0, 180, fill=(92, 28, 30), outline=(45, 15, 12), width=3)
