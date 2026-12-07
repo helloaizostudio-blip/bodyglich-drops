@@ -1,0 +1,42 @@
+[
+ {
+  "id": "two_am_cover",
+  "prompt": "a blocky toy-figure teen boy with messy black hair under a black hood, square black glasses, grey fuzzy jacket, black baggy pants with white scribble print, white sneakers, calm face, hiding behind a wall at night watching a hospital entrance lit in cold blue light, a wall clock showing two o'clock, tense mystery mood, blocky toy-figure 3D characters with square heads and simple anime faces, stylized 3D game render, soft cinematic lighting, rich colors, sharp detail, vertical composition, no text, no letters, no logos, no watermark",
+  "width": 768,
+  "height": 1344,
+  "seed": 7100,
+  "out": "blockheads/flux/out/two_am_cover.png"
+ },
+ {
+  "id": "two_am_dad_guard",
+  "prompt": "a blocky toy-figure dad with a full beard and glasses wearing a night guard uniform two sizes too big, holding a cup of tea in an empty hospital corridor at night, warm and sad mood, blocky toy-figure 3D characters with square heads and simple anime faces, stylized 3D game render, soft cinematic lighting, rich colors, sharp detail, vertical composition, no text, no letters, no logos, no watermark",
+  "width": 768,
+  "height": 1344,
+  "seed": 7101,
+  "out": "blockheads/flux/out/two_am_dad_guard.png"
+ },
+ {
+  "id": "bg_kitchen_night",
+  "prompt": "empty cozy family kitchen at night, one warm lamp on, moonlight through the window, blocky low-poly 3D game set, no characters, blocky toy-figure 3D characters with square heads and simple anime faces, stylized 3D game render, soft cinematic lighting, rich colors, sharp detail, vertical composition, no text, no letters, no logos, no watermark",
+  "width": 768,
+  "height": 1344,
+  "seed": 7102,
+  "out": "blockheads/flux/out/bg_kitchen_night.png"
+ },
+ {
+  "id": "bg_hospital_corridor",
+  "prompt": "long empty hospital corridor at night, cold teal lights, shiny floor, a single chair, blocky low-poly 3D game set, no characters, blocky toy-figure 3D characters with square heads and simple anime faces, stylized 3D game render, soft cinematic lighting, rich colors, sharp detail, vertical composition, no text, no letters, no logos, no watermark",
+  "width": 768,
+  "height": 1344,
+  "seed": 7103,
+  "out": "blockheads/flux/out/bg_hospital_corridor.png"
+ },
+ {
+  "id": "zash_hero",
+  "prompt": "a blocky toy-figure teen boy with messy black hair under a black hood, square black glasses, grey fuzzy jacket, black baggy pants with white scribble print, white sneakers, calm face, standing hero pose in a neon city street at night, purple and blue lights, full body, blocky toy-figure 3D characters with square heads and simple anime faces, stylized 3D game render, soft cinematic lighting, rich colors, sharp detail, vertical composition, no text, no letters, no logos, no watermark",
+  "width": 768,
+  "height": 1344,
+  "seed": 7104,
+  "out": "blockheads/flux/out/zash_hero.png"
+ }
+]
