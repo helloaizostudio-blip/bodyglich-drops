@@ -1,0 +1,66 @@
+[
+ {
+  "id": "everest_hero",
+  "prompt": "Mount Everest snowy peak towering above clouds, sunny blue sky, small flag on summit, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 4230,
+  "out": "out/everest_hero.png"
+ },
+ {
+  "id": "everest_sealevel",
+  "prompt": "side view of Mount Everest rising from flat land, sea level line at the bottom, measuring tape running up its side, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 4231,
+  "out": "out/everest_sealevel.png"
+ },
+ {
+  "id": "measure_bottom_top",
+  "prompt": "a cartoon mountain with a giant ruler beside it measuring from the very bottom to the peak, clean background, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 4232,
+  "out": "out/measure_bottom_top.png"
+ },
+ {
+  "id": "maunakea_hawaii",
+  "prompt": "Mauna Kea volcano on a tropical Hawaiian island, palm trees, calm ocean, gentle slope, sunny sky, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 4233,
+  "out": "out/maunakea_hawaii.png"
+ },
+ {
+  "id": "maunakea_underwater",
+  "prompt": "cross-section view of a huge volcano mostly hidden under the ocean, small peak above the waves, deep blue water, fish, ocean floor, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 4234,
+  "out": "out/maunakea_underwater.png"
+ },
+ {
+  "id": "ocean_floor_base",
+  "prompt": "cutaway of the deep ocean floor with the wide base of a giant underwater volcano, dark blue depths, submarine light beams, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 4235,
+  "out": "out/ocean_floor_base.png"
+ },
+ {
+  "id": "compare_mountains",
+  "prompt": "Mauna Kea volcano from ocean floor to peak standing next to Mount Everest from its base, Mauna Kea clearly taller, side by side comparison, ocean cutaway, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 4236,
+  "out": "out/compare_mountains.png"
+ },
+ {
+  "id": "everest_vs_tallest",
+  "prompt": "Mount Everest with a silver second place medal next to a huge volcano wearing a gold crown, playful comparison, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 4237,
+  "out": "out/everest_vs_tallest.png"
+ }
+]
