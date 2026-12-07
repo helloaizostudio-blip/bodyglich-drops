@@ -233,10 +233,10 @@ class Presenter:
         if self.lipsync and corners:
             open_amt = loud                               # already a 0..1 mouth-open amount from Episode.mouth
             if open_amt > 0 or open_art:
-                draw_mouth(frame, [(px + x0 * k, py + y0 * k) for x0, y0 in corners], skin, open_amt, k)
+                draw_mouth(frame, [(px + x0 * k, py + y0 * k) for x0, y0 in corners], skin, open_amt, k, cover=open_art)
 
 
-def draw_mouth(frame, corners, skin, open_amt, k=1.0, ss=3, cover=1.0):
+def draw_mouth(frame, corners, skin, open_amt, k=1.0, ss=3, cover=False):
     """open mouth in the show's style, laid along the mouth line: dark inside, white top teeth, pink tongue.
     open_amt 0 = closed (a plain line over a skin patch, used to close mouths that are open in the artwork)"""
     (ax, ay), (bx, by) = corners
@@ -248,7 +248,10 @@ def draw_mouth(frame, corners, skin, open_amt, k=1.0, ss=3, cover=1.0):
     S = lambda x, y: (x * ss, y * ss)
     x0, y0, x1 = pad, pad, pad + L                      # mouth line runs along y0 in the local frame
     # skin patch hides the closed line or the artwork's open mouth
-    d.ellipse([*S(x0 - 8 * k, y0 - 9 * k), *S(x1 + 8 * k, y0 + max(depth, 22 * k) + 10 * k)], fill=tuple(skin) + (255,))
+    if cover:   # the artwork has an open mouth here: hide all of it
+        d.ellipse([*S(x0 - 14 * k, y0 - 16 * k), *S(x1 + 14 * k, y0 + max(depth, 30 * k) + 14 * k)], fill=tuple(skin) + (255,))
+    else:
+        d.ellipse([*S(x0 - 16 * k, y0 - 10 * k), *S(x1 + 12 * k, y0 + max(depth, 22 * k) + 10 * k)], fill=tuple(skin) + (255,))
     if open_amt <= 0:
         pts = [S(x0 + (x1 - x0) * t, y0 + 3 * k * math.sin(math.pi * t)) for t in np.linspace(0, 1, 16)]
         d.line(pts, fill=(45, 18, 14), width=int(4 * k * ss), joint='curve')
