@@ -10,7 +10,7 @@ Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTu
 | 3 | Grandpa has been waving at a stranger since 1979 👋 | `the-wave/` | SCHEDULED: uploaded private on 6 Dec with publishAt Mon 7 Dec 2026, 9:00 PM IST (goes public automatically). | https://youtube.com/shorts/4PwgEaJY54g |
 | S2 | SPONSORED (Stylit, Content Rewards 27373fdf-e0f4-436e-a420-1102914639f4): I texted Grandma a photo of Grandpa in a tuxedo 💌 | `stylit-texted-grandma/` | Posted Sun 6 Dec 2026, 6:00 PM IST (Sat 9 PM reminder arrived ~21 h late, so Sat had no post). AI label + paid promotion on. Queued; user submits on Content Rewards by hand. | https://youtube.com/shorts/1hT59s_o94c |
 | S3 | SPONSORED (Stylit, Content Rewards 27373fdf-e0f4-436e-a420-1102914639f4): Grandpa tried on 300 outfits without leaving his armchair | `stylit-300-outfits/` | BUILT 6 Dec, NOT posted. On hold: the user paused promotion for a few days to focus on views and subscribers. Voice: free Kokoro am_michael (ElevenLabs connector unavailable), so the narrator differs from Rai. | |
-| 4 | Grandma has said "you too" to the wrong person 11,000 times | `you-too/` | SCHEDULED: uploaded private 7 Dec, publishAt Tue 8 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | LINK |
+| 4 | Grandma has said "you too" to the wrong person 11,000 times | `you-too/` | SCHEDULED: uploaded private 7 Dec, publishAt Tue 8 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/vNp-OflZB58 |
 
 ## Direction (6 Dec)
 - Promotion (Stylit) paused for a few days at the user's request. Regular story episodes only; focus on views and subscribers: strongest possible first-second hook (payoff image + a number), tight escalation.
