@@ -66,3 +66,4 @@
 | 2026-12-05 | clipgta6no4 | Asmongold picks No Surrender in the GTA 6 finale (Buffer, AutoFeed, live 21:00, paid flag NOT set) | https://youtube.com/shorts/KovVE5kC-wE | AutoFeed |
 | 2026-12-06 | Vicegta609 | Asmongold robs an armored car (Make, no campaign, live ~10:47) | https://youtube.com/shorts/8m1wT041Y_8 | - |
 | 2026-12-06 | Clipnourgta6 | Fanum vs club security (Make, AutoFeed, live 21:01, paid flag NOT set) | https://youtube.com/shorts/y-GL1CRqz-A | AutoFeed |
+| 2026-12-07 | Vicegta609 | Boeshi shoots him 50 times and still loses (Make, no campaign, live ~13:01) | https://youtube.com/shorts/u4511pBZwOo | - |
