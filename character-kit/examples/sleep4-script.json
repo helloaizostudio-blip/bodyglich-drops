@@ -1,0 +1,35 @@
+{
+ "title": "4 Insane Things Your Body Does While You Sleep (Part 3)",
+ "voice": "am_puck",
+ "speed": 1.15,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "Brain waste clearance during sleep (glymphatic system): Xie et al. (2013), Science 342:373-377; NIH",
+  "REM sleep atonia: muscles are temporarily paralysed during REM so you don't act out dreams (NINDS, 'Brain Basics: Understanding Sleep')",
+  "Most growth hormone is released during deep (slow-wave) sleep (Van Cauter & Plat 1996; NIH/NIDDK)",
+  "People spend about 2 hours a night dreaming (NINDS, 'Brain Basics: Understanding Sleep')"
+ ],
+ "lines": [
+  {
+   "text": "Part three. Four insane things your body does while you sleep."
+  },
+  {
+   "text": "Four. Your brain washes itself, flushing out waste."
+  },
+  {
+   "text": "Three. Your muscles get paralyzed, so you can't act out your dreams."
+  },
+  {
+   "text": "Two. Your body pumps out most of its growth hormone."
+  },
+  {
+   "text": "And one. You spend about two hours dreaming, every night."
+  },
+  {
+   "text": "Did you know that one? Yes or no. Because tonight..."
+  }
+ ]
+}
