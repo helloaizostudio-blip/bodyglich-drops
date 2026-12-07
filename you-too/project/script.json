@@ -1,0 +1,23 @@
+{
+ "title": "Grandma says you too",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25, "outro": 0.9, "gap": 0.3,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "Grandma has said \"you too\" to the wrong person eleven thousand times.", "caps": "Grandma | has said | *\"you too\" | to the | *wrong person | *11,000 | times."},
+  {"text": "The waiter said, \"Enjoy your meal.\"", "caps": "The *waiter | said, | \"Enjoy | your *meal.\""},
+  {"text": "\"You too.\"", "caps": "\"You *too.\""},
+  {"text": "The pilot said, \"Have a nice flight.\"", "caps": "The *pilot | said, | \"Have a | nice *flight.\""},
+  {"text": "\"You too.\"", "caps": "\"You *too.\""},
+  {"text": "He was flying it.", "caps": "He was | *flying it."},
+  {"text": "The dentist said, \"Open wide.\"", "caps": "The *dentist | said, | \"Open | *wide.\""},
+  {"text": "\"You too.\"", "caps": "\"You *too.\""},
+  {"text": "He did.", "caps": "He *did."},
+  {"text": "At her wedding, the priest said, \"You may kiss the bride.\"", "caps": "At her | *wedding, | the priest | said, | \"You may | *kiss | the bride.\""},
+  {"text": "\"You too.\"", "caps": "\"You *too.\""},
+  {"text": "Last night, Grandpa said, \"I love you.\"", "caps": "Last night, | Grandpa | said, | \"I *love | you.\""},
+  {"text": "She said, \"You too.\"", "caps": "She said, | \"You *too.\""},
+  {"text": "It finally fit.", "caps": "It *finally | *fit."}
+ ]
+}
