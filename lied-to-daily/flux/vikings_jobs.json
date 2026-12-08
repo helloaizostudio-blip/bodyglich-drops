@@ -1,0 +1,66 @@
+[
+ {
+  "id": "viking_horned_hero",
+  "prompt": "fierce cartoon viking warrior with a big horned helmet and red beard, dramatic pose, stormy sky and longship behind, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 5310,
+  "out": "out/viking_horned_hero.png"
+ },
+ {
+  "id": "viking_dig",
+  "prompt": "archaeologist cartoon character kneeling in an excavation pit brushing soil off an old helmet, dig site with rope grid markers, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 5311,
+  "out": "out/viking_dig.png"
+ },
+ {
+  "id": "plain_iron_helmet",
+  "prompt": "a single plain rounded iron viking helmet with a simple nose guard on a museum display stand, spotlight, dark background, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 5312,
+  "out": "out/plain_iron_helmet.png"
+ },
+ {
+  "id": "no_horns_lineup",
+  "prompt": "row of four plain rounded iron helmets on wooden shelf, museum display, none have horns, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 5313,
+  "out": "out/no_horns_lineup.png"
+ },
+ {
+  "id": "opera_stage",
+  "prompt": "grand opera house stage with red curtains, golden proscenium arch, dramatic stage lighting, orchestra pit in front, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 5314,
+  "out": "out/opera_stage.png"
+ },
+ {
+  "id": "costume_designer",
+  "prompt": "cartoon 1870s German costume designer with moustache and tape measure sketching costumes at a drawing desk, candle light, old workshop, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 5315,
+  "out": "out/costume_designer.png"
+ },
+ {
+  "id": "opera_viking_costume",
+  "prompt": "opera singer on stage dressed as a viking with a huge horned helmet and fur cape, singing dramatically, spotlight, red curtain behind, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 5316,
+  "out": "out/opera_viking_costume.png"
+ },
+ {
+  "id": "costume_reveal",
+  "prompt": "a horned viking helmet on a costume shop mannequin head with a price tag string attached, theatrical dressing room with mirror lights, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 5317,
+  "out": "out/costume_reveal.png"
+ }
+]

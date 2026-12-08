@@ -1,0 +1,25 @@
+{
+  "voice": "liam_elevenlabs",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.7,
+  "gap": 0.28,
+  "lines": [
+    {"text": "Vikings never wore horned helmets."},
+    {"text": "Not in battle, not at sea, not ever.", "break": true},
+    {"text": "Archaeologists have dug up Viking graves for two hundred years,"},
+    {"text": "and the helmets they find are plain rounded caps of iron.", "break": true},
+    {"text": "No horns. Not a single one."},
+    {"text": "So where did the horns come from?", "break": true},
+    {"text": "An opera."},
+    {"text": "In the eighteen seventies, a German costume designer", "break": true},
+    {"text": "put horned helmets on the Vikings in a Wagner opera,"},
+    {"text": "and the look just stuck.", "break": true},
+    {"text": "So that whole Viking image you grew up with?"},
+    {"text": "It's a costume. From a show.", "break": true}
+  ],
+  "sources": [
+    "National Geographic / History.com: no archaeological evidence Vikings wore horned helmets; the image comes from Carl Emil Doepler's costume designs for Wagner's Ring cycle in the 1870s.",
+    "The Gjermundbu helmet (Norway, 10th century), the best-preserved Viking Age helmet, is a rounded iron cap with no horns."
+  ]
+}
