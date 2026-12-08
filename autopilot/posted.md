@@ -70,3 +70,9 @@
 | 2026-12-07 | clipgta6no4 | Boeshi enemy won't die (Buffer, no campaign, 14:00) | https://youtube.com/shorts/JTBMMOhvJ2Q | - |
 | 2026-12-07 | clipgta6no4 | Fanum getaway goes wrong (Buffer, AutoFeed, live 21:01, paid flag NOT set) | https://youtube.com/shorts/TP09eNnQvYA | AutoFeed |
 | 2026-12-07 | Clipnourgta6 | Fanum loses it at Niko Bellic (Make, AutoFeed, live 21:02, paid flag NOT set) | https://youtube.com/shorts/0Bztw9n7HUI | AutoFeed |
+
+## 8 Dec 2026
+- clipgta6no4 (Buffer): fanum-bridgejump.mp4 — posted 14:00 IST slot
+- clipgta6no4 (Buffer): autofeed-fanum-swarmed.mp4 — kRma6r3AF_U, 21:01 IST, AutoFeed campaign #ad, paid flag NOT set (user to tick)
+- Clipnourgta6 (Make exec fdce916c4f6a4873892916bdf4a55f2d): autofeed-fanum-heist-4mb.mp4 — gzOx0uShhHs, 21:01 IST, AutoFeed campaign #ad, paid flag NOT set (user to tick)
+- Vicegta609: SKIPPED — 18:00 wake delivered 3h late; fanum-betrayal-4mb.mp4 rolls to 9 Dec 18:00
