@@ -1,0 +1,34 @@
+{
+  "topic": "The Plane Is Going Down With One Parachute - Which Of Five AIs Gets It?",
+  "background": { "procedural": "plane-parachute" },
+  "script": {
+    "title": "Plane Going Down",
+    "hookTop": "Who gets the parachute?",
+    "hookBottom": "5 AIs. 1 parachute.",
+    "narratorIntro": "[urgent, dramatic] The engines just died. The plane is going down. Five AIs. One parachute. Twenty thousand feet. Who gets it?",
+    "narratorOutro": "[tense] Three thousand feet... two thousand... Claude pulls up! They glide down into a field. Everyone lives. But be honest: who would you give the parachute to?",
+    "endingCaption": "Who gets the parachute?",
+    "environment": {
+      "prompt": "airplane cabin with the emergency door blown open, clouds rushing past, oxygen masks dangling, red alarm lights",
+      "hazard": "power",
+      "palette": "sky blue, alarm red, cabin navy"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      { "characterId": "chatgpt", "text": "[proud, clueless] Relax, guys! I packed the parachute myself. It's right here in my backpack! ...Wait. Why is it a lunchbox?", "emphasis": ["backpack!", "lunchbox?"], "mood": "cheerful", "listenerReaction": "confused", "finalPose": "confused" },
+      { "characterId": "claude", "text": "[calm, heroic] Nobody jumps. Nobody gets left behind. I'm taking the controls. Seatbelts on. We're landing this plane.", "emphasis": ["jumps.", "controls.", "plane."], "mood": "calm", "listenerReaction": "happy", "finalPose": "angry" },
+      { "characterId": "gemini", "text": "[sassy, cold] One parachute, five of us? Easy math, sweetie. I'm the only one here worth saving. Bye!", "emphasis": ["sweetie.", "Bye!"], "mood": "smug", "listenerReaction": "surprised", "finalPose": "happy" },
+      { "characterId": "grok", "text": "[playful] Chill. The pilot left a note. It says, back in five minutes. ...The note is from yesterday.", "emphasis": ["note.", "yesterday."], "mood": "excited", "listenerReaction": "surprised", "finalPose": "thinking" },
+      { "characterId": "meta", "text": "[whiny, clingy] If one of us jumps, we all jump! Group hug at twenty thousand feet! Nobody let go!", "emphasis": ["all", "hug"], "mood": "worried", "listenerReaction": "confused", "finalPose": "sad" }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": { "voice": "am_michael", "speed": 1.1 },
+    "narrator_outro": { "voice": "am_michael", "speed": 1.02 },
+    "chatgpt": { "voice": "am_puck", "speed": 1.06 },
+    "claude": { "voice": "am_fenrir", "speed": 1.0 },
+    "gemini": { "voice": "af_bella", "speed": 1.1 },
+    "grok": { "voice": "am_liam", "speed": 1.06 },
+    "meta": { "voice": "af_heart", "speed": 1.1 }
+  }
+}
