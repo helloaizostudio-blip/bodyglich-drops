@@ -13,19 +13,23 @@
     "When fewer than 2 entries are queued, make a new episode with free local voices (no paid credits), host it, and add it here."
   ],
   "posted": [
-    { "id": "flooding-elevator", "videoId": "xkxCWZY15TQ", "postedAt": "2026-12-05T15:03:09Z" },
-    { "id": "black-hole", "videoId": "ues_UEIydfs", "postedAt": "2026-12-07T10:27:10Z" }
-  ],
-  "queue": [
+    {
+      "id": "flooding-elevator",
+      "videoId": "xkxCWZY15TQ",
+      "postedAt": "2026-12-05T15:03:09Z"
+    },
+    {
+      "id": "black-hole",
+      "videoId": "ues_UEIydfs",
+      "postedAt": "2026-12-07T10:27:10Z"
+    },
     {
       "id": "runaway-train",
-      "status": "queued",
-      "file": "ai-versus/samples/runaway-train/runaway-train.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/54afd0cc-ce9c-4ca8-90a7-b07922ebce1e.mp4",
-      "title": "1 criminal or 2 innocents… who do 5 AIs save? 🚂😱 #shorts",
-      "description": "A runaway train. One track: a wanted criminal. The other: two innocent people. 5 AIs, one lever, 40 seconds.\nChatGPT pulls it halfway (bad idea), Claude goes for the emergency brake, Gemini says it's not a dilemma, it's a schedule, Grok asks who's driving, and Meta AI tries to hug the train.\n\nWho would YOU save? Comment below 👇\n\nNew AI dilemma every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #ai #chatgpt #claude #gemini #grok #metaai #trolleyproblem #dilemma #funny #animation #botmoral",
-      "tags": ["ai", "chatgpt", "claude", "gemini", "grok", "meta ai", "trolley problem", "moral dilemma", "runaway train", "ai shorts", "ai animation", "what would ai do", "botmoral"]
-    },
+      "videoId": "FqPrsiQ32Rg",
+      "postedAt": "2026-12-08T14:39:03Z"
+    }
+  ],
+  "queue": [
     {
       "id": "phone-battery",
       "status": "queued",
@@ -33,7 +37,20 @@
       "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/12dfede2-5d18-4b45-a900-f01fce3f8c67.mp4",
       "title": "Your phone hits 1%… 5 AIs have 40 seconds to survive 🔋😱 #shorts",
       "description": "The battery is dying and 5 AIs are trapped inside your phone. ChatGPT turns the brightness to max, Claude switches on low power mode, Gemini roasts your 47 open tabs, Grok takes a power nap, and Meta AI begs someone to plug them in.\n\nWhich AI would you keep at 1%? Comment below 👇\n\nNew AI dilemma every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #ai #chatgpt #claude #gemini #grok #metaai #lowbattery #funny #animation #botmoral",
-      "tags": ["ai", "chatgpt", "claude", "gemini", "grok", "meta ai", "low battery", "phone", "ai shorts", "ai animation", "what would ai do", "botmoral"]
+      "tags": [
+        "ai",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "grok",
+        "meta ai",
+        "low battery",
+        "phone",
+        "ai shorts",
+        "ai animation",
+        "what would ai do",
+        "botmoral"
+      ]
     }
   ]
 }
