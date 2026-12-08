@@ -10,6 +10,12 @@ K = Kit
 ROCK, ROCK2, SNOW = (120, 110, 130), (95, 85, 105), (245, 248, 255)
 LAVA, LAVA2 = (120, 80, 60), (96, 62, 46)
 WATER = (30, 110, 200)
+IMG = Path(__file__).parent / 'img'
+
+
+def photo(p, name, t, zoom=0.012):
+    """FLUX panel background with a slow zoom; overlays go on top"""
+    K.image(p, IMG / f'{name}.png', (540, 460), 950 * (1 + zoom * t))
 
 
 def everest(img, cx, base_y, h, w=None, alpha=255, flag=True):
@@ -58,14 +64,14 @@ def sea_line(img, y, label=True):
 
 # 0: hook. Everest looks like #1, then NOT
 def s0(p, t, T):
-    K.stars(p); everest(p, 700, 700, 520)
+    photo(p, 'everest_hero', t)
     K.pill(p, '#1 TALLEST?', (700, 90), bg=(30, 30, 36), scale=pop(t, 0.15))
     K.stamp(p, 'NOT', (760, 420), color=RED, size=170, angle=-10, scale=pop(T, ep.w('not', 0), 0.25))
 
 # 1-2: highest above sea level, 8,849 m counter
 def s1(p, t, T):
-    K.stars(p, seed=2); sea = 690
-    everest(p, 720, sea, 470); sea_line(p, sea)
+    photo(p, 'everest_sealevel', t); sea = 690
+    sea_line(p, sea)
     t2 = ep.line(2); n = int(8849 * ease_out((T - t2) / 1.6)) if T > t2 else 0
     bracket(p, 1000, sea, sea - 470, '', progress=(T - t2) / 0.6)
     if T > t2: K.big_number(p, f'{n:,} m', (720, 110), size=96, fill=YELLOW, scale=pop(T, t2))
@@ -73,8 +79,7 @@ def s1(p, t, T):
 
 # 3: tall = bottom to top
 def s2(p, t, T):
-    K.bg(p); x = 980
-    everest(p, 640, 700, 440, flag=False)
+    photo(p, 'measure_bottom_top', t); x = 980
     d = ImageDraw.Draw(p)
     K.pill(p, 'TALL = BOTTOM TO TOP', (640, 90), bg=(30, 30, 36), scale=pop(t, 0.05), size=40)
     K.text(p, 'TOP', (x, 220), size=54, fill=GREEN, stroke=6, scale=pop(T, ep.w('top', 3) - 0.15))
@@ -86,26 +91,22 @@ def s2(p, t, T):
 
 # 4: a volcano in Hawaii
 def s3(p, t, T):
-    K.bg(p, top=(90, 170, 230), bottom=(150, 210, 245), grid=False); sea = 600
-    volcano(p, 720, sea + 40, 170, w=520); water(p, sea, alpha=255)
+    photo(p, 'maunakea_hawaii', t)
     K.pill(p, 'HAWAII', (720, 110), bg=(30, 30, 36), scale=pop(t, 0.1))
     K.text(p, 'MAUNA KEA', (720, 300), size=84, fill=WHITE, stroke=8, scale=pop(T, ep.w('mauna', 4)))
 
 # 5: most of it is underwater (the water clears to reveal the base)
 def s4(p, t, T):
-    K.bg(p, top=(90, 170, 230), bottom=(10, 30, 70), grid=False); sea = 300
-    volcano(p, 720, 880, 720, w=1100)
-    a = int(255 - 150 * ease_in_out((T - ep.w('hiding', 5)) / 0.8)) if T > ep.w('hiding', 5) else 255
-    water(p, sea, alpha=a)
+    photo(p, 'maunakea_underwater', t)
     K.pill(p, 'UNDERWATER', (720, 560), bg=(10, 60, 130), scale=pop(T, ep.w('underwater', 5)))
 
 # 6-7: 4,205 up, 6,000 down
 def s5(p, t, T):
-    K.bg(p, top=(90, 170, 230), bottom=(10, 30, 70), grid=False); sea = 300
-    top = volcano(p, 600, 880, 720, w=1000); water(p, sea, alpha=105); sea_line(p, sea, label=False)
-    bracket(p, 1030, sea, top, '4,205 m', color=YELLOW, progress=(T - ep.w('above', 6)) / 0.6, side='left')
-    bracket(p, 1030, sea, 880, '6,000 m', color=(255, 140, 90), progress=(T - ep.w('base', 7)) / 0.8, side='left')
-    K.pill(p, 'OCEAN FLOOR', (600, 845), bg=(20, 20, 30), scale=pop(T, ep.w('floor', 7)), size=34)
+    photo(p, 'ocean_floor_base', t); sea = 250
+    sea_line(p, sea, label=False)
+    bracket(p, 1000, sea, 110, '4,205 m', color=YELLOW, progress=(T - ep.w('above', 6)) / 0.6, side='left')
+    bracket(p, 1000, sea, 800, '6,000 m', color=(255, 150, 100), progress=(T - ep.w('base', 7)) / 0.8, side='left')
+    K.pill(p, 'OCEAN FLOOR', (430, 845), bg=(20, 20, 30), scale=pop(T, ep.w('floor', 7)), size=34)
 
 # 8-9: side by side from the same floor
 def s6(p, t, T):
@@ -123,7 +124,7 @@ def s6(p, t, T):
 
 # 10: Everest = highest. 11: but never the tallest
 def s7(p, t, T):
-    K.stars(p, seed=7); everest(p, 720, 760, 470)
+    photo(p, 'everest_vs_tallest', t)
     K.pill(p, 'HIGHEST: YES', (720, 110), bg=GREEN, fg=BLACK, scale=pop(t, 0.1))
     if T > ep.line(11):
         K.stamp(p, 'TALLEST: NO', (720, 430), color=RED, size=110, angle=-8, scale=pop(T, ep.w('never', 11), 0.25))
