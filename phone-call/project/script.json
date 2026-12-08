@@ -1,0 +1,22 @@
+{
+ "title": "The 1997 phone call",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25, "outro": 0.9, "gap": 0.3,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "My grandparents have been on the same phone call since 1997.", "caps": "My *grandparents | have been | on the *same | phone call | since *1997."},
+  {"text": "Neither will hang up first.", "caps": "*Neither | will *hang up | first."},
+  {"text": "Grandpa says, \"Okay, bye.\"", "caps": "Grandpa says, | \"Okay, | *bye.\""},
+  {"text": "Grandma says, \"Okay, bye.\"", "caps": "Grandma says, | \"Okay, | *bye.\""},
+  {"text": "Nobody hangs up.", "caps": "*Nobody | hangs up."},
+  {"text": "They have worn out nine telephones.", "caps": "They have | *worn out | *9 | telephones."},
+  {"text": "The phone company sent a thank-you card.", "caps": "The phone | *company | sent a | *thank-you | card."},
+  {"text": "They have dinner together.", "caps": "They have | *dinner | together."},
+  {"text": "Still on the phone.", "caps": "Still on | the *phone."},
+  {"text": "They sleep with the line open.", "caps": "They *sleep | with the | line *open."},
+  {"text": "Last week, the line finally went dead.", "caps": "Last week, | the line | finally | went *dead."},
+  {"text": "Grandpa walked to her room.", "caps": "Grandpa | *walked | to her room."},
+  {"text": "\"As I was saying.\"", "caps": "\"As I was | *saying.\""}
+ ]
+}

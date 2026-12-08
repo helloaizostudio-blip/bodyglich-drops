@@ -1,0 +1,83 @@
+{
+ "duration": 24.399,
+ "lines": [
+  {
+   "i": 0,
+   "text": "My grandparents have been on the same phone call since 1997.",
+   "start": 0.224,
+   "end": 3.4
+  },
+  {
+   "i": 1,
+   "text": "Neither will hang up first.",
+   "start": 4.094,
+   "end": 5.438
+  },
+  {
+   "i": 2,
+   "text": "Grandpa says, \"Okay, bye.\"",
+   "start": 5.553,
+   "end": 7.445
+  },
+  {
+   "i": 3,
+   "text": "Grandma says, \"Okay, bye.\"",
+   "start": 7.554,
+   "end": 9.467
+  },
+  {
+   "i": 4,
+   "text": "Nobody hangs up.",
+   "start": 9.658,
+   "end": 10.807
+  },
+  {
+   "i": 5,
+   "text": "They have worn out nine telephones.",
+   "start": 11.066,
+   "end": 13.032
+  },
+  {
+   "i": 6,
+   "text": "The phone company sent a thank-you card.",
+   "start": 13.125,
+   "end": 14.874
+  },
+  {
+   "i": 7,
+   "text": "They have dinner together.",
+   "start": 14.972,
+   "end": 16.0
+  },
+  {
+   "i": 8,
+   "text": "Still on the phone.",
+   "start": 16.169,
+   "end": 17.198
+  },
+  {
+   "i": 9,
+   "text": "They sleep with the line open.",
+   "start": 17.458,
+   "end": 18.88
+  },
+  {
+   "i": 10,
+   "text": "Last week, the line finally went dead.",
+   "start": 18.995,
+   "end": 21.231
+  },
+  {
+   "i": 11,
+   "text": "Grandpa walked to her room.",
+   "start": 21.387,
+   "end": 22.586
+  },
+  {
+   "i": 12,
+   "text": "\"As I was saying.\"",
+   "start": 22.736,
+   "end": 24.143
+  }
+ ]
+}
