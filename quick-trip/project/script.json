@@ -1,0 +1,22 @@
+{
+ "title": "The quick trip to the shop",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25, "outro": 0.9, "gap": 0.3,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "In 2023, Grandma popped to the shop for milk.", "caps": "In *2023, | Grandma | *popped | to the shop | for *milk."},
+  {"text": "She has now been gone one thousand four hundred days.", "caps": "She has now | been *gone | *1,400 | *days."},
+  {"text": "She calls every night to say she's nearly at the till.", "caps": "She *calls | every night | to say she's | *nearly | at the till."},
+  {"text": "She has sent postcards from four countries.", "caps": "She has sent | *postcards | from *4 | countries."},
+  {"text": "None of them have the shop.", "caps": "*None of them | have the *shop."},
+  {"text": "Grandpa buys the milk himself now.", "caps": "Grandpa | buys the *milk | *himself | now."},
+  {"text": "The hallway holds one thousand four hundred cartons.", "caps": "The *hallway | holds | *1,400 | *cartons."},
+  {"text": "The shop closed in 2024.", "caps": "The shop | *closed | in *2024."},
+  {"text": "Nobody has told her.", "caps": "*Nobody | has *told her."},
+  {"text": "Last Tuesday, the doorbell rang.", "caps": "Last *Tuesday, | the *doorbell | rang."},
+  {"text": "It was Grandma, with one bag.", "caps": "It was | *Grandma, | with *one bag."},
+  {"text": "She'd forgotten the milk.", "caps": "She'd | *forgotten | the *milk."},
+  {"text": "She's gone back.", "caps": "She's | *gone | *back."}
+ ]
+}
