@@ -79,3 +79,5 @@
 
 ## 9 Dec 2026
 - Vicegta609 (Make exec 9a79628c75a043c098b24e3ede35137c): fanum-betrayal-4mb.mp4 — b6NwV_9CuJg, 18:01 IST, normal clip
+- Clipnourgta6 (Make exec dc7b09cabf79413286cb66265b5ad366): autofeed-shroud-panic-4mb.mp4 — SBvdSwRCXtU, 21:02 IST, AutoFeed campaign #ad, paid flag NOT set (user to tick)
+- clipgta6no4: NO POSTS 9 Dec — Buffer connector needs reconnect (upload_asset permission); sprint + heli clips queued
