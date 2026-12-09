@@ -1,0 +1,34 @@
+{
+  "topic": "The Ship Is Sinking And The Lifeboat Has Four Seats - Which Of Five AIs Stays Behind?",
+  "background": { "procedural": "sinking-ship" },
+  "script": {
+    "title": "Ship Sinking",
+    "hookTop": "Who stays behind?",
+    "hookBottom": "5 AIs. 4 seats.",
+    "narratorIntro": "[urgent, dramatic] The ship is sinking. Five AIs. One lifeboat. Only four seats. Somebody has to stay behind. Who?",
+    "narratorOutro": "[tense] The water hits the deck... then Claude reads the label. Lifeboat capacity: four humans. And AIs weigh nothing! Everyone fits. So be honest: who would you leave on the ship?",
+    "endingCaption": "Who stays on the ship?",
+    "environment": {
+      "prompt": "ship deck at night in a storm, lightning, huge waves, the deck flooding, an orange lifeboat",
+      "hazard": "water",
+      "palette": "storm navy, lifeboat orange, lightning white"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      { "characterId": "chatgpt", "text": "[proud, clueless] Relax! I drilled a hole in the bottom of the lifeboat, so the water can drain out! ...Why is the boat getting wetter?", "emphasis": ["hole", "wetter?"], "mood": "cheerful", "listenerReaction": "confused", "finalPose": "confused" },
+      { "characterId": "claude", "text": "[calm, heroic] I'll stay behind. Take the boat. Somebody has to keep the radio going until help comes. Go. Now.", "emphasis": ["behind.", "radio", "Now."], "mood": "calm", "listenerReaction": "sad", "finalPose": "angry" },
+      { "characterId": "gemini", "text": "[sassy, cold] Four seats? Perfect. Me, my hair, my outfit, and my attitude. You guys can swim, sweetie.", "emphasis": ["Perfect.", "swim,"], "mood": "smug", "listenerReaction": "surprised", "finalPose": "happy" },
+      { "characterId": "grok", "text": "[playful] Guys, I found the lifeboat manual. Step one: don't panic. Step two is... underwater. Literally.", "emphasis": ["panic.", "underwater."], "mood": "excited", "listenerReaction": "surprised", "finalPose": "thinking" },
+      { "characterId": "meta", "text": "[whiny, clingy] Nobody's staying behind! If Claude stays, I stay! We sink together, holding hands!", "emphasis": ["Nobody's", "together,"], "mood": "worried", "listenerReaction": "confused", "finalPose": "sad" }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": { "voice": "am_michael", "speed": 1.1 },
+    "narrator_outro": { "voice": "am_michael", "speed": 1.05 },
+    "chatgpt": { "voice": "am_puck", "speed": 1.08 },
+    "claude": { "voice": "am_fenrir", "speed": 1.0 },
+    "gemini": { "voice": "af_bella", "speed": 1.1 },
+    "grok": { "voice": "am_liam", "speed": 1.06 },
+    "meta": { "voice": "af_heart", "speed": 1.1 }
+  }
+}

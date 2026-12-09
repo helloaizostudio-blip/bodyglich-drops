@@ -2,6 +2,7 @@ import type { SKRSContext2D } from "@napi-rs/canvas";
 import { rng } from "../audio/synth";
 import { phoneStory } from "./phone-story";
 import { planeStory } from "./plane-story";
+import { boatStory } from "./boat-story";
 import { trainStory } from "./train-story";
 import type { Story } from "./story";
 
@@ -9,7 +10,7 @@ import type { Story } from "./story";
  * Procedural, fully animated environments drawn in code (no image generation needed).
  * Coordinates use the 1080x1920 reference space; `k` scales to the output size.
  */
-export const PROCEDURAL_SCENES = ["blackhole-cockpit", "phone-battery", "runaway-train", "plane-parachute"] as const;
+export const PROCEDURAL_SCENES = ["blackhole-cockpit", "phone-battery", "runaway-train", "plane-parachute", "sinking-ship"] as const;
 export type ProceduralScene = (typeof PROCEDURAL_SCENES)[number];
 
 const HOLE = { x: 540, y: 560 };
@@ -301,6 +302,7 @@ const STORIES: Record<ProceduralScene, Story> = {
   "phone-battery": phoneStory,
   "runaway-train": trainStory,
   "plane-parachute": planeStory,
+  "sinking-ship": boatStory,
 };
 export const getStory = (name: ProceduralScene): Story => STORIES[name];
 

@@ -1,0 +1,1289 @@
+{
+  "projectId": "203d0767-d1f8-4743-8fa7-87c62cc8c547",
+  "script": {
+    "title": "Ship Sinking",
+    "hookTop": "Who stays behind?",
+    "hookBottom": "5 AIs. 4 seats.",
+    "narratorIntro": "[urgent, dramatic] The ship is sinking. Five AIs. One lifeboat. Only four seats. Somebody has to stay behind. Who?",
+    "narratorOutro": "[tense] The water hits the deck... then Claude reads the label. Lifeboat capacity: four humans. And AIs weigh nothing! Everyone fits. So be honest: who would you leave on the ship?",
+    "endingCaption": "Who stays on the ship?",
+    "environment": {
+      "prompt": "ship deck at night in a storm, lightning, huge waves, the deck flooding, an orange lifeboat",
+      "hazard": "water",
+      "palette": "storm navy, lifeboat orange, lightning white"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Relax! I drilled a hole in the bottom of the lifeboat, so the water can drain out! ...Why is the boat getting wetter?",
+        "emphasis": [
+          "hole",
+          "wetter?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "confused",
+        "finalPose": "confused",
+        "caption": "Relax! I drilled a hole in the bottom of the lifeboat, so the water can drain out! ...Why is the boat getting wetter?"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] I'll stay behind. Take the boat. Somebody has to keep the radio going until help comes. Go. Now.",
+        "emphasis": [
+          "behind.",
+          "radio",
+          "Now."
+        ],
+        "mood": "calm",
+        "listenerReaction": "sad",
+        "finalPose": "angry",
+        "caption": "I'll stay behind. Take the boat. Somebody has to keep the radio going until help comes. Go. Now."
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Four seats? Perfect. Me, my hair, my outfit, and my attitude. You guys can swim, sweetie.",
+        "emphasis": [
+          "Perfect.",
+          "swim,"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "Four seats? Perfect. Me, my hair, my outfit, and my attitude. You guys can swim, sweetie."
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Guys, I found the lifeboat manual. Step one: don't panic. Step two is... underwater. Literally.",
+        "emphasis": [
+          "panic.",
+          "underwater."
+        ],
+        "mood": "excited",
+        "listenerReaction": "surprised",
+        "finalPose": "thinking",
+        "caption": "Guys, I found the lifeboat manual. Step one: don't panic. Step two is... underwater. Literally."
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Nobody's staying behind! If Claude stays, I stay! We sink together, holding hands!",
+        "emphasis": [
+          "Nobody's",
+          "together,"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad",
+        "caption": "Nobody's staying behind! If Claude stays, I stay! We sink together, holding hands!"
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration": 49.03333333333333,
+    "scenes": [
+      {
+        "index": 0,
+        "kind": "intro",
+        "audioRole": "narrator_intro",
+        "start": 0,
+        "end": 7,
+        "voiceStart": 0.3,
+        "voiceEnd": 6.68575,
+        "words": [
+          {
+            "text": "The",
+            "start": 0.32999999999999996,
+            "end": 0.47
+          },
+          {
+            "text": "ship",
+            "start": 0.45999999999999996,
+            "end": 0.69
+          },
+          {
+            "text": "is",
+            "start": 0.6799999999999999,
+            "end": 0.8
+          },
+          {
+            "text": "sinking.",
+            "start": 0.79,
+            "end": 1.1
+          },
+          {
+            "text": "Five",
+            "start": 1.5,
+            "end": 1.9400000000000002
+          },
+          {
+            "text": "AIs.",
+            "start": 1.9400000000000002,
+            "end": 2.3699999999999997
+          },
+          {
+            "text": "One",
+            "start": 2.55,
+            "end": 2.78
+          },
+          {
+            "text": "lifeboat.",
+            "start": 2.77,
+            "end": 3.32
+          },
+          {
+            "text": "Only",
+            "start": 3.4299999999999997,
+            "end": 3.71
+          },
+          {
+            "text": "four",
+            "start": 3.6999999999999997,
+            "end": 4.05
+          },
+          {
+            "text": "seats.",
+            "start": 4.04,
+            "end": 4.47
+          },
+          {
+            "text": "Somebody",
+            "start": 4.82,
+            "end": 5.27
+          },
+          {
+            "text": "has",
+            "start": 5.26,
+            "end": 5.52
+          },
+          {
+            "text": "to",
+            "start": 5.51,
+            "end": 5.72
+          },
+          {
+            "text": "stay",
+            "start": 5.71,
+            "end": 5.97
+          },
+          {
+            "text": "behind.",
+            "start": 5.96,
+            "end": 6.33
+          },
+          {
+            "text": "Who?",
+            "start": 6.45,
+            "end": 6.62
+          }
+        ],
+        "emphasis": [],
+        "mood": "worried",
+        "listenerReaction": "surprised"
+      },
+      {
+        "index": 1,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 7,
+        "end": 13.166666666666666,
+        "voiceStart": 7.4857499999999995,
+        "voiceEnd": 12.857208,
+        "words": [
+          {
+            "text": "Relax!",
+            "start": 7.51575,
+            "end": 7.7357499999999995
+          },
+          {
+            "text": "I",
+            "start": 7.72575,
+            "end": 7.8157499999999995
+          },
+          {
+            "text": "drilled",
+            "start": 7.80575,
+            "end": 8.23575
+          },
+          {
+            "text": "a",
+            "start": 8.22575,
+            "end": 8.31575
+          },
+          {
+            "text": "hole",
+            "start": 8.30575,
+            "end": 8.49575
+          },
+          {
+            "text": "in",
+            "start": 8.48575,
+            "end": 8.65575
+          },
+          {
+            "text": "the",
+            "start": 8.64575,
+            "end": 8.80575
+          },
+          {
+            "text": "bottom",
+            "start": 8.79575,
+            "end": 9.06575
+          },
+          {
+            "text": "of",
+            "start": 9.05575,
+            "end": 9.185749999999999
+          },
+          {
+            "text": "the",
+            "start": 9.175749999999999,
+            "end": 9.335749999999999
+          },
+          {
+            "text": "lifeboat,",
+            "start": 9.32575,
+            "end": 9.685749999999999
+          },
+          {
+            "text": "so",
+            "start": 9.80575,
+            "end": 9.96575
+          },
+          {
+            "text": "the",
+            "start": 9.95575,
+            "end": 10.22575
+          },
+          {
+            "text": "water",
+            "start": 10.21575,
+            "end": 10.48575
+          },
+          {
+            "text": "can",
+            "start": 10.47575,
+            "end": 10.72575
+          },
+          {
+            "text": "drain",
+            "start": 10.71575,
+            "end": 10.99575
+          },
+          {
+            "text": "out!",
+            "start": 10.98575,
+            "end": 11.255749999999999
+          },
+          {
+            "text": "...Why",
+            "start": 11.44575,
+            "end": 11.595749999999999
+          },
+          {
+            "text": "is",
+            "start": 11.585749999999999,
+            "end": 11.71575
+          },
+          {
+            "text": "the",
+            "start": 11.705749999999998,
+            "end": 11.94575
+          },
+          {
+            "text": "boat",
+            "start": 11.935749999999999,
+            "end": 12.21575
+          },
+          {
+            "text": "getting",
+            "start": 12.205749999999998,
+            "end": 12.49575
+          },
+          {
+            "text": "wetter?",
+            "start": 12.48575,
+            "end": 12.775749999999999
+          }
+        ],
+        "emphasis": [
+          "hole",
+          "wetter?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "confused",
+        "finalPose": "confused"
+      },
+      {
+        "index": 2,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 13.166666666666666,
+        "end": 19.866666666666667,
+        "voiceStart": 13.657208,
+        "voiceEnd": 19.552666000000002,
+        "words": [
+          {
+            "text": "I'll",
+            "start": 13.677208,
+            "end": 13.997208
+          },
+          {
+            "text": "stay",
+            "start": 13.987208,
+            "end": 14.347208
+          },
+          {
+            "text": "behind.",
+            "start": 14.337208,
+            "end": 14.897208000000001
+          },
+          {
+            "text": "Take",
+            "start": 15.017208,
+            "end": 15.167208
+          },
+          {
+            "text": "the",
+            "start": 15.157208,
+            "end": 15.257208
+          },
+          {
+            "text": "boat.",
+            "start": 15.247208,
+            "end": 15.417208
+          },
+          {
+            "text": "Somebody",
+            "start": 15.667208,
+            "end": 16.027208
+          },
+          {
+            "text": "has",
+            "start": 16.017208,
+            "end": 16.197208
+          },
+          {
+            "text": "to",
+            "start": 16.187208000000002,
+            "end": 16.357208
+          },
+          {
+            "text": "keep",
+            "start": 16.347208000000002,
+            "end": 16.737208000000003
+          },
+          {
+            "text": "the",
+            "start": 16.727208,
+            "end": 16.907208
+          },
+          {
+            "text": "radio",
+            "start": 16.897208,
+            "end": 17.147208
+          },
+          {
+            "text": "going",
+            "start": 17.137208,
+            "end": 17.417208000000002
+          },
+          {
+            "text": "until",
+            "start": 17.407208,
+            "end": 17.657208
+          },
+          {
+            "text": "help",
+            "start": 17.647208,
+            "end": 17.877208
+          },
+          {
+            "text": "comes.",
+            "start": 17.867208,
+            "end": 18.117208
+          },
+          {
+            "text": "Go.",
+            "start": 18.217208,
+            "end": 18.627208
+          },
+          {
+            "text": "Now.",
+            "start": 18.787208,
+            "end": 19.457208
+          }
+        ],
+        "emphasis": [
+          "behind.",
+          "radio",
+          "Now."
+        ],
+        "mood": "calm",
+        "listenerReaction": "sad",
+        "finalPose": "angry"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "gemini",
+        "audioRole": "gemini",
+        "start": 19.866666666666667,
+        "end": 26.2,
+        "voiceStart": 20.352666000000003,
+        "voiceEnd": 25.901333,
+        "words": [
+          {
+            "text": "Four",
+            "start": 20.392666000000002,
+            "end": 20.562666000000004
+          },
+          {
+            "text": "seats?",
+            "start": 20.552666000000002,
+            "end": 20.952666000000004
+          },
+          {
+            "text": "Perfect.",
+            "start": 21.252666,
+            "end": 21.532666000000003
+          },
+          {
+            "text": "Me,",
+            "start": 21.652666000000004,
+            "end": 21.682666000000005
+          },
+          {
+            "text": "my",
+            "start": 22.102666000000003,
+            "end": 22.272666
+          },
+          {
+            "text": "hair,",
+            "start": 22.262666000000003,
+            "end": 22.522666
+          },
+          {
+            "text": "my",
+            "start": 22.512666000000003,
+            "end": 22.692666000000003
+          },
+          {
+            "text": "outfit,",
+            "start": 22.682666000000005,
+            "end": 23.042666000000004
+          },
+          {
+            "text": "and",
+            "start": 23.172666000000003,
+            "end": 23.402666000000004
+          },
+          {
+            "text": "my",
+            "start": 23.392666000000002,
+            "end": 23.542666000000004
+          },
+          {
+            "text": "attitude.",
+            "start": 23.532666000000003,
+            "end": 24.052666000000002
+          },
+          {
+            "text": "You",
+            "start": 24.352666000000003,
+            "end": 24.552666000000002
+          },
+          {
+            "text": "guys",
+            "start": 24.542666000000004,
+            "end": 24.852666000000003
+          },
+          {
+            "text": "can",
+            "start": 24.842666,
+            "end": 25.062666000000004
+          },
+          {
+            "text": "swim,",
+            "start": 25.052666000000002,
+            "end": 25.332666000000003
+          },
+          {
+            "text": "sweetie.",
+            "start": 25.322666,
+            "end": 25.772666
+          }
+        ],
+        "emphasis": [
+          "Perfect.",
+          "swim,"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 4,
+        "kind": "response",
+        "characterId": "grok",
+        "audioRole": "grok",
+        "start": 26.2,
+        "end": 31.8,
+        "voiceStart": 26.701333,
+        "voiceEnd": 31.498250000000002,
+        "words": [
+          {
+            "text": "Guys,",
+            "start": 26.711333000000003,
+            "end": 26.931333000000002
+          },
+          {
+            "text": "I",
+            "start": 26.921333,
+            "end": 27.031333
+          },
+          {
+            "text": "found",
+            "start": 27.021333000000002,
+            "end": 27.331333
+          },
+          {
+            "text": "the",
+            "start": 27.321333000000003,
+            "end": 27.511333
+          },
+          {
+            "text": "lifeboat",
+            "start": 27.501333000000002,
+            "end": 27.991333
+          },
+          {
+            "text": "manual.",
+            "start": 27.981333000000003,
+            "end": 28.311333
+          },
+          {
+            "text": "Step",
+            "start": 28.491333,
+            "end": 28.841333000000002
+          },
+          {
+            "text": "one:",
+            "start": 28.831333,
+            "end": 29.051333000000003
+          },
+          {
+            "text": "don't",
+            "start": 29.041333,
+            "end": 29.351333
+          },
+          {
+            "text": "panic.",
+            "start": 29.341333000000002,
+            "end": 29.691333
+          },
+          {
+            "text": "Step",
+            "start": 29.781333000000004,
+            "end": 30.001333000000002
+          },
+          {
+            "text": "two",
+            "start": 29.991333,
+            "end": 30.171333
+          },
+          {
+            "text": "is...",
+            "start": 30.161333000000003,
+            "end": 30.291333
+          },
+          {
+            "text": "underwater.",
+            "start": 30.491333,
+            "end": 30.971333
+          },
+          {
+            "text": "Literally.",
+            "start": 30.961333000000003,
+            "end": 31.411333000000003
+          }
+        ],
+        "emphasis": [
+          "panic.",
+          "underwater."
+        ],
+        "mood": "excited",
+        "listenerReaction": "surprised",
+        "finalPose": "thinking"
+      },
+      {
+        "index": 5,
+        "kind": "response",
+        "characterId": "meta",
+        "audioRole": "meta",
+        "start": 31.8,
+        "end": 37.1,
+        "voiceStart": 32.29825,
+        "voiceEnd": 36.810583,
+        "words": [
+          {
+            "text": "Nobody's",
+            "start": 32.328250000000004,
+            "end": 32.73825
+          },
+          {
+            "text": "staying",
+            "start": 32.72825,
+            "end": 33.15825
+          },
+          {
+            "text": "behind!",
+            "start": 33.148250000000004,
+            "end": 33.508250000000004
+          },
+          {
+            "text": "If",
+            "start": 33.84825,
+            "end": 34.09825
+          },
+          {
+            "text": "Claude",
+            "start": 34.08825,
+            "end": 34.44825
+          },
+          {
+            "text": "stays,",
+            "start": 34.438250000000004,
+            "end": 34.688250000000004
+          },
+          {
+            "text": "I",
+            "start": 34.678250000000006,
+            "end": 34.788250000000005
+          },
+          {
+            "text": "stay!",
+            "start": 34.77825,
+            "end": 35.01825
+          },
+          {
+            "text": "We",
+            "start": 35.318250000000006,
+            "end": 35.468250000000005
+          },
+          {
+            "text": "sink",
+            "start": 35.45825000000001,
+            "end": 35.688250000000004
+          },
+          {
+            "text": "together,",
+            "start": 35.678250000000006,
+            "end": 36.12825
+          },
+          {
+            "text": "holding",
+            "start": 36.11825,
+            "end": 36.438250000000004
+          },
+          {
+            "text": "hands!",
+            "start": 36.428250000000006,
+            "end": 36.72825
+          }
+        ],
+        "emphasis": [
+          "Nobody's",
+          "together,"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      },
+      {
+        "index": 6,
+        "kind": "ending",
+        "audioRole": "narrator_outro",
+        "start": 37.1,
+        "end": 49.03333333333333,
+        "voiceStart": 37.460583,
+        "voiceEnd": 48.033375,
+        "words": [
+          {
+            "text": "The",
+            "start": 37.500583,
+            "end": 37.660583
+          },
+          {
+            "text": "water",
+            "start": 37.650583,
+            "end": 37.900583
+          },
+          {
+            "text": "hits",
+            "start": 37.890583,
+            "end": 38.110583
+          },
+          {
+            "text": "the",
+            "start": 38.100583,
+            "end": 38.340583
+          },
+          {
+            "text": "deck...",
+            "start": 38.330583,
+            "end": 38.530583
+          },
+          {
+            "text": "then",
+            "start": 39.120582999999996,
+            "end": 39.360583
+          },
+          {
+            "text": "Claude",
+            "start": 39.350583,
+            "end": 39.680583
+          },
+          {
+            "text": "reads",
+            "start": 39.670583,
+            "end": 39.940583
+          },
+          {
+            "text": "the",
+            "start": 39.930583,
+            "end": 40.170583
+          },
+          {
+            "text": "label.",
+            "start": 40.160583,
+            "end": 40.450583
+          },
+          {
+            "text": "Lifeboat",
+            "start": 40.950583,
+            "end": 41.320583
+          },
+          {
+            "text": "capacity:",
+            "start": 41.310583,
+            "end": 41.720583
+          },
+          {
+            "text": "four",
+            "start": 41.710583,
+            "end": 41.890583
+          },
+          {
+            "text": "humans.",
+            "start": 41.880583,
+            "end": 42.140583
+          },
+          {
+            "text": "And",
+            "start": 42.360583,
+            "end": 42.790583
+          },
+          {
+            "text": "AIs",
+            "start": 42.790583,
+            "end": 43.160583
+          },
+          {
+            "text": "weigh",
+            "start": 43.160583,
+            "end": 43.730583
+          },
+          {
+            "text": "nothing!",
+            "start": 43.730583,
+            "end": 44.440583000000004
+          },
+          {
+            "text": "Everyone",
+            "start": 44.810583,
+            "end": 45.290583
+          },
+          {
+            "text": "fits.",
+            "start": 45.280583,
+            "end": 45.700583
+          },
+          {
+            "text": "So",
+            "start": 46.010583,
+            "end": 46.180583
+          },
+          {
+            "text": "be",
+            "start": 46.170583,
+            "end": 46.390583
+          },
+          {
+            "text": "honest:",
+            "start": 46.380583,
+            "end": 46.770583
+          },
+          {
+            "text": "who",
+            "start": 46.940583000000004,
+            "end": 47.070583
+          },
+          {
+            "text": "would",
+            "start": 47.060583,
+            "end": 47.260583
+          },
+          {
+            "text": "you",
+            "start": 47.250583,
+            "end": 47.390583
+          },
+          {
+            "text": "leave",
+            "start": 47.380583,
+            "end": 47.570583
+          },
+          {
+            "text": "on",
+            "start": 47.560583,
+            "end": 47.670583
+          },
+          {
+            "text": "the",
+            "start": 47.660583,
+            "end": 47.800583
+          },
+          {
+            "text": "ship?",
+            "start": 47.790583,
+            "end": 47.950583
+          }
+        ],
+        "emphasis": [],
+        "mood": "cheerful",
+        "listenerReaction": "happy"
+      }
+    ],
+    "seed": 7
+  },
+  "qc": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "all five AI characters included",
+        "ok": true,
+        "detail": "chatgpt, claude, gemini, grok, meta"
+      },
+      {
+        "name": "all five answers present",
+        "ok": true,
+        "detail": "5 lines"
+      },
+      {
+        "name": "narrator introduces the situation",
+        "ok": true,
+        "detail": "[urgent, dramatic] The ship is sinking. Five AIs. One lifeboat. Only four seats. Somebody has to stay behind. Who?"
+      },
+      {
+        "name": "no superhero / movie content in script",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "narrator_intro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions match the line",
+        "ok": true,
+        "detail": "17 words",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions inside the voice window",
+        "ok": true,
+        "detail": "0.30–6.69s",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: mouth driven by the voice",
+        "ok": true,
+        "detail": "192/192 envelope frames, 80% mouth-active",
+        "scene": 0
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "23 words",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "7.49–12.86s",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "162/161 envelope frames, 90% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "18 words",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "13.66–19.55s",
+        "scene": 2
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "177/177 envelope frames, 89% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "gemini: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions match the line",
+        "ok": true,
+        "detail": "16 words",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions inside the voice window",
+        "ok": true,
+        "detail": "20.35–25.90s",
+        "scene": 3
+      },
+      {
+        "name": "gemini: mouth driven by the voice",
+        "ok": true,
+        "detail": "167/166 envelope frames, 73% mouth-active",
+        "scene": 3
+      },
+      {
+        "name": "grok: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions match the line",
+        "ok": true,
+        "detail": "15 words",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions inside the voice window",
+        "ok": true,
+        "detail": "26.70–31.50s",
+        "scene": 4
+      },
+      {
+        "name": "grok: mouth driven by the voice",
+        "ok": true,
+        "detail": "144/144 envelope frames, 91% mouth-active",
+        "scene": 4
+      },
+      {
+        "name": "meta: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions match the line",
+        "ok": true,
+        "detail": "13 words",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions inside the voice window",
+        "ok": true,
+        "detail": "32.30–36.81s",
+        "scene": 5
+      },
+      {
+        "name": "meta: mouth driven by the voice",
+        "ok": true,
+        "detail": "136/135 envelope frames, 82% mouth-active",
+        "scene": 5
+      },
+      {
+        "name": "narrator_outro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions match the line",
+        "ok": true,
+        "detail": "30 words",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions inside the voice window",
+        "ok": true,
+        "detail": "37.46–48.03s",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: mouth driven by the voice",
+        "ok": true,
+        "detail": "318/317 envelope frames, 80% mouth-active",
+        "scene": 6
+      },
+      {
+        "name": "no overlapping voices",
+        "ok": true,
+        "detail": "0.30–6.69 | 7.49–12.86 | 13.66–19.55 | 20.35–25.90 | 26.70–31.50 | 32.30–36.81 | 37.46–48.03"
+      },
+      {
+        "name": "audio not clipping",
+        "ok": true,
+        "detail": "peak 0.959"
+      },
+      {
+        "name": "ChatGPT: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "ChatGPT: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Claude: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Claude: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.2%"
+      },
+      {
+        "name": "Gemini: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Gemini: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Grok: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Grok: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Meta AI: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Meta AI: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "scene 0 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 7.00s (expected 7.00s)",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 0
+      },
+      {
+        "name": "scene 1 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.17s (expected 6.17s)",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 1
+      },
+      {
+        "name": "scene 2 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.70s (expected 6.70s)",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 2
+      },
+      {
+        "name": "scene 3 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.33s (expected 6.33s)",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 3
+      },
+      {
+        "name": "scene 4 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.60s (expected 5.60s)",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 4
+      },
+      {
+        "name": "scene 5 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.30s (expected 5.30s)",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 5
+      },
+      {
+        "name": "scene 6 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 11.93s (expected 11.93s)",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 6
+      },
+      {
+        "name": "final: H.264 1080x1920",
+        "ok": true,
+        "detail": "h264 1080x1920 yuv420p"
+      },
+      {
+        "name": "final: 30 FPS",
+        "ok": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "final: AAC audio",
+        "ok": true,
+        "detail": "aac 48000Hz 2ch"
+      },
+      {
+        "name": "final: duration within target",
+        "ok": true,
+        "detail": "49.03s (target 30–50s)"
+      },
+      {
+        "name": "final: ends right after the comparison ending (no extra footage)",
+        "ok": true,
+        "detail": "video 49.03s vs timeline 49.03s; scenes: intro → response → response → response → response → response → ending"
+      },
+      {
+        "name": "final: only generated scenes (no inserted clips)",
+        "ok": true,
+        "detail": "7 scenes, all rendered by the character renderer"
+      },
+      {
+        "name": "final: no black frames",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "failedScenes": [],
+    "checkedAt": "2026-12-09T14:46:07.093Z"
+  }
+}
