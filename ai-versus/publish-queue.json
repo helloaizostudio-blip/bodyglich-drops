@@ -32,32 +32,14 @@
       "id": "phone-battery",
       "videoId": "Llo5eQk11qU",
       "postedAt": "2026-12-09T14:39:05Z"
+    },
+    {
+      "id": "plane-parachute",
+      "videoId": "sD_qzhF2DNI",
+      "postedAt": "2026-12-10T14:38:57Z"
     }
   ],
   "queue": [
-    {
-      "id": "plane-parachute",
-      "status": "queued",
-      "file": "ai-versus/samples/plane-parachute/plane-parachute.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/e826e42a-d273-4ef3-a507-23cf22dde9da.mp4",
-      "title": "The plane is going down… 5 AIs, 1 parachute 🪂😱 #shorts",
-      "description": "The engines just died at 20,000 feet. 5 AIs, only ONE parachute.\nChatGPT packed it himself (it's a lunchbox), Claude takes the controls, Gemini grabs the parachute and says bye, Grok finds the pilot's note from yesterday, and Meta AI wants a group hug mid-air.\n\nWho would YOU give the parachute to? Comment below 👇\n\nNew AI dilemma every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #ai #chatgpt #claude #gemini #grok #metaai #parachute #dilemma #funny #animation #botmoral",
-      "tags": [
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "plane crash",
-        "parachute",
-        "moral dilemma",
-        "ai shorts",
-        "ai animation",
-        "what would ai do",
-        "botmoral"
-      ]
-    },
     {
       "id": "sinking-ship",
       "status": "queued",
