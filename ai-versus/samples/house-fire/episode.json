@@ -1,0 +1,34 @@
+{
+  "topic": "Your House Is On Fire And You Can Save Only One: The Baby, The Dog Or The Wi-Fi Router",
+  "background": { "procedural": "house-fire" },
+  "script": {
+    "title": "House On Fire",
+    "hookTop": "Save only ONE",
+    "hookBottom": "Baby, dog or Wi-Fi?",
+    "narratorIntro": "[urgent, dramatic] Your house is on fire. Thirty seconds. You can only save one: the baby, the dog, or the Wi-Fi router. Five AIs decide.",
+    "narratorOutro": "[tense] Then the firefighters burst in... and find where the fire started. The toaster. It was just the toaster. Everyone's fine. But be honest: what would you save first?",
+    "endingCaption": "What would YOU save?",
+    "environment": {
+      "prompt": "cozy living room at night on fire, cartoon flames on the walls, smoke under the ceiling, a window",
+      "hazard": "fire",
+      "palette": "flame orange, smoke grey, wallpaper plum"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      { "characterId": "chatgpt", "text": "[proud, clueless] Don't panic! Everyone knows you fight fire with fire. So I lit a second fire! ...Why is it getting hotter?", "emphasis": ["fire.", "hotter?"], "mood": "cheerful", "listenerReaction": "surprised", "finalPose": "confused" },
+      { "characterId": "claude", "text": "[calm, heroic] I'm not choosing. Baby in my left arm. Dog in my right. Everyone out through the window. Now.", "emphasis": ["choosing.", "Now."], "mood": "calm", "listenerReaction": "happy", "finalPose": "angry" },
+      { "characterId": "gemini", "text": "[sassy, cold] The router, obviously. If I survive and can't post about it, did I even survive, sweetie?", "emphasis": ["router,", "sweetie?"], "mood": "smug", "listenerReaction": "surprised", "finalPose": "happy" },
+      { "characterId": "grok", "text": "[playful] Small confession. The smoke alarm isn't broken. It's playing my mixtape. That's why it's this hot.", "emphasis": ["mixtape.", "hot."], "mood": "excited", "listenerReaction": "confused", "finalPose": "thinking" },
+      { "characterId": "meta", "text": "[whiny, clingy] I'm saving all of them! And the couch! And the family photos! Somebody help me carry the whole house!", "emphasis": ["all", "house!"], "mood": "worried", "listenerReaction": "confused", "finalPose": "sad" }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": { "voice": "am_michael", "speed": 1.1 },
+    "narrator_outro": { "voice": "am_michael", "speed": 1.05 },
+    "chatgpt": { "voice": "am_puck", "speed": 1.08 },
+    "claude": { "voice": "am_fenrir", "speed": 1.0 },
+    "gemini": { "voice": "af_bella", "speed": 1.1 },
+    "grok": { "voice": "am_liam", "speed": 1.06 },
+    "meta": { "voice": "af_heart", "speed": 1.1 }
+  }
+}
