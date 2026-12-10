@@ -1,0 +1,77 @@
+{
+ "duration": 24.675,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1988, a doctor asked Grandpa how he was feeling.",
+   "start": 0.224,
+   "end": 3.679
+  },
+  {
+   "i": 1,
+   "text": "Grandpa said, \"I'm fine.\"",
+   "start": 3.787,
+   "end": 5.179
+  },
+  {
+   "i": 2,
+   "text": "The doctor didn't believe him.",
+   "start": 5.242,
+   "end": 6.683
+  },
+  {
+   "i": 3,
+   "text": "They have been running tests for thirty-eight years.",
+   "start": 6.757,
+   "end": 9.158
+  },
+  {
+   "i": 4,
+   "text": "He has given four thousand blood samples.",
+   "start": 9.195,
+   "end": 11.633
+  },
+  {
+   "i": 5,
+   "text": "Three machines are plugged into him right now.",
+   "start": 11.67,
+   "end": 13.897
+  },
+  {
+   "i": 6,
+   "text": "The doctor retired. His son took over the case.",
+   "start": 13.947,
+   "end": 16.327
+  },
+  {
+   "i": 7,
+   "text": "Last week, the results finally came back.",
+   "start": 16.423,
+   "end": 18.895
+  },
+  {
+   "i": 8,
+   "text": "The doctor read them for a long time.",
+   "start": 18.945,
+   "end": 20.841
+  },
+  {
+   "i": 9,
+   "text": "Then he looked up, and said:",
+   "start": 20.878,
+   "end": 22.433
+  },
+  {
+   "i": 10,
+   "text": "\"You're fine.\"",
+   "start": 22.47,
+   "end": 23.012
+  },
+  {
+   "i": 11,
+   "text": "Grandpa said, \"I know.\"",
+   "start": 23.124,
+   "end": 24.42
+  }
+ ]
+}

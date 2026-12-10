@@ -1,0 +1,21 @@
+{
+ "title": "I'm fine (1988)",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25, "outro": 0.9, "gap": 0.3,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "In 1988, a doctor asked Grandpa how he was feeling.", "caps": "In *1988, | a *doctor | asked Grandpa | how he was | *feeling."},
+  {"text": "Grandpa said, \"I'm fine.\"", "caps": "Grandpa said, | \"I'm | *fine.\""},
+  {"text": "The doctor didn't believe him.", "caps": "The doctor | *didn't | *believe him."},
+  {"text": "They have been running tests for thirty-eight years.", "caps": "They have been | *running tests | for *38 | *years."},
+  {"text": "He has given four thousand blood samples.", "caps": "He has given | *4,000 | *blood | samples."},
+  {"text": "Three machines are plugged into him right now.", "caps": "*3 machines | are *plugged | into him | *right now."},
+  {"text": "The doctor retired. His son took over the case.", "caps": "The doctor | *retired. | His *son | took over | the case."},
+  {"text": "Last week, the results finally came back.", "caps": "Last *week, | the *results | finally | came back."},
+  {"text": "The doctor read them for a long time.", "caps": "The doctor | *read them | for a | *long time."},
+  {"text": "Then he looked up, and said:", "caps": "Then he | *looked up, | and said:"},
+  {"text": "\"You're fine.\"", "caps": "\"You're | *fine.\""},
+  {"text": "Grandpa said, \"I know.\"", "caps": "Grandpa said, | \"I | *know.\""}
+ ]
+}
