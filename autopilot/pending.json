@@ -167,14 +167,14 @@
       "channel": "clipgta6no4",
       "route": "Buffer 6b179eb8a28b87b0a41d361d at 2026-12-08 14:00 IST",
       "campaign": null,
-      "note": "SCHEDULED"
+      "note": "POSTED 8 Dec 14:00 IST via Buffer"
     },
     {
       "file": "uploads/fanum-betrayal-4mb.mp4",
       "channel": "Vicegta609",
       "route": "Make at 2026-12-08 18:00 IST (trigger trig_01DWuptUKLEHxFt2TioMWRGq)",
       "campaign": null,
-      "note": "QUEUED"
+      "note": "POSTED 9 Dec 18:01 IST, b6NwV_9CuJg (held from 8 Dec, late wake)"
     },
     {
       "file": "uploads/autofeed-fanum-swarmed.mp4",
@@ -183,7 +183,7 @@
       "campaign": "autofeed",
       "title": "Fanum gets SWARMED by the cops out of NOWHERE in GTA 6 😭 #ad",
       "description": "The police jump Fanum out of nowhere in GTA 6 and he cannot believe it. Why the PD on him?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Fanum #Gaming #Shorts\n\nClip: Fanum on Twitch, VOD 2950521457 at 3:42:30",
-      "note": "READY"
+      "note": "POSTED 8 Dec 21:01 IST, kRma6r3AF_U"
     },
     {
       "file": "uploads/autofeed-fanum-heist-4mb.mp4",
@@ -192,7 +192,23 @@
       "campaign": "autofeed",
       "title": "Fanum ROBS a bank and barely gets out in GTA 6 😳 #ad",
       "description": "Fanum hits a Fleeca bank in GTA 6, grabs the marked bills and runs for it. Would you have made it out?\n\nMade with autofeed.ai #ad\nhttps://www.autofeed.ai/\n\n#GTA6 #GrandTheftAutoVI #Fanum #Gaming #Shorts\n\nClip: Fanum on Twitch, VOD 2950521457 at 3:22:08",
-      "note": "READY, 3.3 MB"
+      "note": "POSTED 8 Dec 21:01 IST, gzOx0uShhHs"
+    },
+    {
+      "file": "shroud-sprint-4mb.mp4",
+      "channel": "Vicegta609",
+      "via": "Make",
+      "slot": "2026-12-10 18:00 IST",
+      "campaign": null,
+      "note": "QUEUED trig_013AcXJq78SkoNT1x14gebnL"
+    },
+    {
+      "file": "autofeed-shroud-heli-4mb.mp4",
+      "channel": "Clipnourgta6",
+      "via": "Make",
+      "slot": "2026-12-10 21:00 IST",
+      "campaign": "autofeed",
+      "note": "QUEUED trig_01TzTTJVGVu4jfVZDXF82cMd"
     }
   ]
 }
