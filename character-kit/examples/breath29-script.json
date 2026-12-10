@@ -1,0 +1,23 @@
+{
+ "title": "This Man Held His Breath for 29 Minutes",
+ "voice": "elevenlabs-liam",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "Vitomir Maricic (Croatia) holds the Guinness World Record for the longest voluntarily held breath underwater (male, oxygen-assisted): 29 min 3.07 s, Opatija, Croatia, 14 June 2025 (guinnessworldrecords.com)",
+  "He pre-breathed pure oxygen for about 10 minutes before the attempt, a sanctioned oxygen-assisted protocol (Guinness World Records news, Sep 2025; Divernet)",
+  "The mammalian dive reflex slows the heart and constricts blood vessels in the limbs, shifting blood toward the brain and heart (Lindholm & Lundgren 2009, J Appl Physiol)",
+  "Maricic's unaided static apnea best is 10 min 8 s (ScienceAlert, Aug 2025)"
+ ],
+ "lines": [
+  { "text": "This man held his breath for twenty-nine minutes." },
+  { "text": "First, he breathed pure oxygen for ten minutes, loading his blood like a tank." },
+  { "text": "Then he lay face down in a pool, letting his heart slow down." },
+  { "text": "His body pushed blood away from his muscles, saving it all for his brain." },
+  { "text": "Without the oxygen trick, his best is still ten minutes." },
+  { "text": "Could you do one? Yes or no. Because your body gives up at..." }
+ ]
+}
