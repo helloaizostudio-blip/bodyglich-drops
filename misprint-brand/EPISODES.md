@@ -14,6 +14,7 @@ Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTu
 | 5 | My grandparents have been on the same phone call since 1997 | `phone-call/` | SCHEDULED: uploaded private 8 Dec, publishAt Wed 9 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/8BvGK5YS4MA |
 | 6 | Grandma popped to the shop for milk in 2023. She's still out | `quick-trip/` | SCHEDULED: uploaded private 9 Dec, publishAt Thu 10 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/hjwt5qZVdVI |
 | 7 | Grandpa said "I'm fine" to a doctor in 1988. They're still checking | `im-fine/` | SCHEDULED: uploaded private 10 Dec, publishAt Fri 11 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/lHWaG7ccjRY |
+| 8 | Grandma brought a small dish to a potluck in 1994. It needed planning permission | `potluck/` | SCHEDULED: uploaded private 11 Dec, publishAt Sat 12 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | |
 
 ## Direction (6 Dec)
 - Promotion (Stylit) paused for a few days at the user's request. Regular story episodes only; focus on views and subscribers: strongest possible first-second hook (payoff image + a number), tight escalation.
@@ -21,7 +22,6 @@ Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTu
 
 ## Topic bank (unused)
 - The grandson said "see you later" and they walked the same way. He moved house to escape.
-- Grandma brought a "small" dish to a potluck. It needed planning permission.
 - Grandpa still returns every pen he's ever borrowed. By post. With a letter.
 
 ## Recipe (keep identical every episode)

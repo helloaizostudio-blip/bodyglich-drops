@@ -1,0 +1,21 @@
+{
+ "title": "The 1994 potluck dish",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25, "outro": 0.9, "gap": 0.3,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "Grandma brought a \"small\" dish to a potluck in 1994.", "caps": "Grandma brought | a *\"small\" dish | to a *potluck | in *1994."},
+  {"text": "It is still going.", "caps": "It is | *still | going."},
+  {"text": "The dish needed planning permission.", "caps": "The dish | *needed | *planning | permission."},
+  {"text": "It has its own postcode.", "caps": "It has | its own | *postcode."},
+  {"text": "A road was closed to deliver it.", "caps": "A *road | was closed | to *deliver it."},
+  {"text": "Three councils fought over who it belonged to.", "caps": "*3 councils | *fought over | who it | belonged to."},
+  {"text": "Last year, it became a protected building.", "caps": "Last year, | it became | a *protected | *building."},
+  {"text": "Grandma was asked to light it.", "caps": "Grandma was | asked to | *light it."},
+  {"text": "She did. The whole village was fed for a week.", "caps": "*She did. | The whole | *village | was fed | for a *week."},
+  {"text": "Then the mayor came by, and said:", "caps": "Then the | *mayor | came by, | and said:"},
+  {"text": "\"Could we have the recipe?\"", "caps": "\"Could we have | the *recipe?\""},
+  {"text": "Grandma said, \"I'll bring it next time.\"", "caps": "Grandma said, | \"I'll *bring it | *next time.\""}
+ ]
+}
