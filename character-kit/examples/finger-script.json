@@ -1,0 +1,22 @@
+{
+ "title": "How Surgeons Sew a Severed Finger Back On",
+ "voice": "elevenlabs-liam",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "Finger replantation: the bone is shortened and fixed (internal fixation), then the artery and vein are repaired microsurgically, with nerve and tendon repair (Korean replantation series, synapse.koreamed.org/articles/1122915)",
+  "Survival of replanted fingers: 88.9% in 81 finger replants (synapse.koreamed.org/articles/1122915); 84.9% of fingers in a larger study (pubmed.ncbi.nlm.nih.gov/33423987); the narration says about 85%",
+  "Classic ischemia limits: about 6 hours warm and about 24 hours cold ischemia (Plastic and Reconstructive Surgery Global Open 2024, PMC11396331); success falls sharply beyond 6 hours in one series (synapse.koreamed.org/articles/1120480)"
+ ],
+ "lines": [
+  { "text": "A severed finger can be sewn back on, within six hours." },
+  { "text": "First, surgeons shorten the bone and fix it in place." },
+  { "text": "Then, under a microscope, they stitch the artery and vein back together." },
+  { "text": "Blood flows again, and about eighty-five percent of fingers survive." },
+  { "text": "Keep it cold, and you get twenty-four hours." },
+  { "text": "Could you do it? Yes or no. Because a severed finger..." }
+ ]
+}
