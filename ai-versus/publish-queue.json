@@ -37,32 +37,14 @@
       "id": "plane-parachute",
       "videoId": "sD_qzhF2DNI",
       "postedAt": "2026-12-10T14:38:57Z"
+    },
+    {
+      "id": "sinking-ship",
+      "videoId": "r6GQ7EMLO24",
+      "postedAt": "2026-12-11T14:39:05Z"
     }
   ],
   "queue": [
-    {
-      "id": "sinking-ship",
-      "status": "queued",
-      "file": "ai-versus/samples/sinking-ship/sinking-ship.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/4c5fe95b-c0ca-41af-af75-379e0bc12e78.mp4",
-      "title": "The ship is sinking… 5 AIs, 4 lifeboat seats. Who stays? 🚢😱 #shorts",
-      "description": "A storm. The ship is going down. One lifeboat with only FOUR seats for 5 AIs.\nChatGPT drills a \"drain hole\" in the lifeboat, Claude offers to stay behind and keep the radio going, Gemini books all four seats for herself, Grok finds the lifeboat manual (step two is underwater), and Meta AI refuses to let anyone go.\n\nWho would YOU leave on the ship? Comment below 👇\n\nNew AI dilemma every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #ai #chatgpt #claude #gemini #grok #metaai #sinkingship #lifeboat #dilemma #funny #animation #botmoral",
-      "tags": [
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "sinking ship",
-        "lifeboat",
-        "moral dilemma",
-        "ai shorts",
-        "ai animation",
-        "what would ai do",
-        "botmoral"
-      ]
-    },
     {
       "id": "house-fire",
       "status": "queued",
