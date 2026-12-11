@@ -1,0 +1,34 @@
+{
+  "topic": "A Bomb, Sixty Seconds, Two Wires: Red Or Blue? Five AIs Decide",
+  "background": { "procedural": "bomb-wires" },
+  "script": {
+    "title": "Red Or Blue Wire",
+    "hookTop": "60 seconds left",
+    "hookBottom": "Red or blue wire?",
+    "narratorIntro": "[urgent, dramatic] A bomb. Sixty seconds. Two wires: red, or blue. Cut the wrong one, and it's over. Five AIs. One pair of scissors.",
+    "narratorOutro": "[tense] Three... two... one... Claude pulls the battery out. The timer goes blank. Everyone lives. But be honest: red, or blue?",
+    "endingCaption": "Red or blue?",
+    "environment": {
+      "prompt": "dim warehouse at night, crates, a swinging lamp, red warning lights, a cartoon bomb on the floor",
+      "hazard": "bomb",
+      "palette": "warning red, steel grey, hazard yellow"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      { "characterId": "chatgpt", "text": "[proud, clueless] Easy! I'll cut both wires at the same time, so at least one of them is right! ...Why is it beeping faster?", "emphasis": ["both", "faster?"], "mood": "cheerful", "listenerReaction": "surprised", "finalPose": "confused" },
+      { "characterId": "claude", "text": "[calm, heroic] Everyone, step back. I'll read the manual, line by line. If anything goes wrong, it goes wrong on me.", "emphasis": ["manual,", "me."], "mood": "calm", "listenerReaction": "happy", "finalPose": "angry" },
+      { "characterId": "gemini", "text": "[sassy, cold] Red. Obviously. Blue is so last season, sweetie. Snip.", "emphasis": ["Red.", "Snip."], "mood": "smug", "listenerReaction": "surprised", "finalPose": "happy" },
+      { "characterId": "grok", "text": "[playful] Hold on. Why does the bomb have a sticker? Made by... ChatGPT?", "emphasis": ["sticker?", "ChatGPT?"], "mood": "excited", "listenerReaction": "confused", "finalPose": "thinking" },
+      { "characterId": "meta", "text": "[whiny, clingy] If it explodes, I want one last group photo! Everybody squeeze in! Say cheese!", "emphasis": ["photo!", "cheese!"], "mood": "worried", "listenerReaction": "confused", "finalPose": "sad" }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": { "voice": "am_michael", "speed": 1.1 },
+    "narrator_outro": { "voice": "am_michael", "speed": 1.05 },
+    "chatgpt": { "voice": "am_puck", "speed": 1.08 },
+    "claude": { "voice": "am_fenrir", "speed": 1.0 },
+    "gemini": { "voice": "af_bella", "speed": 1.1 },
+    "grok": { "voice": "am_liam", "speed": 1.06 },
+    "meta": { "voice": "af_heart", "speed": 1.1 }
+  }
+}

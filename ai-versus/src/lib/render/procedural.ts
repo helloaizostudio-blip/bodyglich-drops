@@ -4,6 +4,7 @@ import { phoneStory } from "./phone-story";
 import { planeStory } from "./plane-story";
 import { boatStory } from "./boat-story";
 import { fireStory } from "./fire-story";
+import { bombStory } from "./bomb-story";
 import { trainStory } from "./train-story";
 import type { Story } from "./story";
 
@@ -11,7 +12,7 @@ import type { Story } from "./story";
  * Procedural, fully animated environments drawn in code (no image generation needed).
  * Coordinates use the 1080x1920 reference space; `k` scales to the output size.
  */
-export const PROCEDURAL_SCENES = ["blackhole-cockpit", "phone-battery", "runaway-train", "plane-parachute", "sinking-ship", "house-fire"] as const;
+export const PROCEDURAL_SCENES = ["blackhole-cockpit", "phone-battery", "runaway-train", "plane-parachute", "sinking-ship", "house-fire", "bomb-wires"] as const;
 export type ProceduralScene = (typeof PROCEDURAL_SCENES)[number];
 
 const HOLE = { x: 540, y: 560 };
@@ -305,6 +306,7 @@ const STORIES: Record<ProceduralScene, Story> = {
   "plane-parachute": planeStory,
   "sinking-ship": boatStory,
   "house-fire": fireStory,
+  "bomb-wires": bombStory,
 };
 export const getStory = (name: ProceduralScene): Story => STORIES[name];
 
