@@ -1,0 +1,120 @@
+{
+ "_note": "Cut from frames of the posted episodes (rembg isnet-anime). Coordinates in each PNG's own pixels (820x740). corners = the two ends of the mouth line; open_art = the artwork already shows an open mouth.",
+ "point": {
+  "corners": [
+   [
+    172,
+    399
+   ],
+   [
+    257,
+    367
+   ]
+  ],
+  "open_art": false
+ },
+ "shocked": {
+  "corners": [
+   [
+    189,
+    384
+   ],
+   [
+    270,
+    371
+   ]
+  ],
+  "open_art": true
+ },
+ "skeptic": {
+  "corners": [
+   [
+    190,
+    402
+   ],
+   [
+    280,
+    362
+   ]
+  ],
+  "open_art": false
+ },
+ "shrug": {
+  "corners": [
+   [
+    217,
+    372
+   ],
+   [
+    282,
+    370
+   ]
+  ],
+  "open_art": false
+ },
+ "excited": {
+  "corners": [
+   [
+    183,
+    409
+   ],
+   [
+    280,
+    365
+   ]
+  ],
+  "open_art": true
+ },
+ "thinking": {
+  "corners": [
+   [
+    192,
+    404
+   ],
+   [
+    282,
+    375
+   ]
+  ],
+  "open_art": false
+ },
+ "facepalm": {
+  "corners": [
+   [
+    200,
+    385
+   ],
+   [
+    282,
+    380
+   ]
+  ],
+  "open_art": true
+ },
+ "thumbs": {
+  "corners": [
+   [
+    187,
+    397
+   ],
+   [
+    285,
+    367
+   ]
+  ],
+  "open_art": false
+ },
+ "smug": {
+  "corners": [
+   [
+    195,
+    400
+   ],
+   [
+    280,
+    367
+   ]
+  ],
+  "open_art": true
+ }
+}

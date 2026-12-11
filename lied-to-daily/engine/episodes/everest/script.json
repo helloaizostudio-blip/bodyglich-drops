@@ -1,0 +1,25 @@
+{
+  "voice": "am_puck",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 0.7,
+  "gap": 0.28,
+  "lines": [
+    {"text": "Mount Everest is not the tallest mountain on Earth."},
+    {"text": "It's the highest above sea level, sure,", "break": true},
+    {"text": "about eight thousand eight hundred and fifty metres."},
+    {"text": "But tall means bottom to top."},
+    {"text": "And there's a volcano in Hawaii called Mauna Kea,", "break": true},
+    {"text": "where most of the mountain is hiding underwater."},
+    {"text": "Above the waves, it's only about four thousand two hundred metres,", "break": true},
+    {"text": "but its base sits six thousand metres down on the ocean floor."},
+    {"text": "From base to peak, that's over ten thousand metres,", "break": true},
+    {"text": "more than a kilometre taller than Everest."},
+    {"text": "So Everest is the highest mountain,", "break": true},
+    {"text": "but it was never the tallest."}
+  ],
+  "sources": [
+    "USGS, How big are Hawaiian volcanoes: Mauna Kea 4,205 m above sea level, about 6,000 m below to the ocean floor, total nearly 10,211 m; Everest 8,848 m. https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes",
+    "Guinness World Records, Tallest mountain: Mauna Kea 10,205 m base to peak (4,205 m above sea level); Everest 8,848.86 m (2020 survey). https://www.guinnessworldrecords.com/world-records/tallest-mountain"
+  ]
+}

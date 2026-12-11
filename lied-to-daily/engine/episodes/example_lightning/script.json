@@ -1,0 +1,30 @@
+{
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lead": 0.35,
+ "outro": 0.8,
+ "lines": [
+  {
+   "text": "They told you lightning never strikes the same place twice."
+  },
+  {
+   "text": "That is a lie."
+  },
+  {
+   "text": "The Empire State Building gets hit about twenty times every single year,",
+   "break": true
+  },
+  {
+   "text": "because tall, pointy things are the easiest path to the ground."
+  },
+  {
+   "text": "So if lightning hit somewhere once, it can absolutely hit there again."
+  },
+  {
+   "text": "So next time someone says it, you'll know it's a lie."
+  }
+ ],
+ "sources": [
+  "US National Weather Service, Lightning myths: https://www.weather.gov/safety/lightning-myths"
+ ]
+}

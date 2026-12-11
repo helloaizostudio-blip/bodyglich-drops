@@ -1,0 +1,4 @@
+episodes/*/data/
+episodes/*/review/
+episodes/*/renders/
+__pycache__/

@@ -1,0 +1,66 @@
+[
+ {
+  "id": "penny_hero",
+  "prompt": "the Empire State Building at night with a giant shiny copper penny falling beside it, dramatic city skyline, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 6420,
+  "out": "out/penny_hero.png"
+ },
+ {
+  "id": "building_height",
+  "prompt": "the Empire State Building full height from street level, tiny people below, clear sky, slight low angle, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 6421,
+  "out": "out/building_height.png"
+ },
+ {
+  "id": "penny_tumble",
+  "prompt": "a copper coin tumbling and flipping through blue sky, motion arcs, wind lines, clouds, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 6422,
+  "out": "out/penny_tumble.png"
+ },
+ {
+  "id": "speed",
+  "prompt": "a copper coin falling beside a raindrop, both with speed lines, bright blue sky background, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 6423,
+  "out": "out/speed.png"
+ },
+ {
+  "id": "physicist_test",
+  "prompt": "cartoon scientist in a lab coat and safety goggles looking up at small coins falling toward him, city street, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 6424,
+  "out": "out/physicist_test.png"
+ },
+ {
+  "id": "sting",
+  "prompt": "close-up of a cartoon man's forehead with a tiny red mark, he looks annoyed not hurt, flicking gesture, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 6425,
+  "out": "out/sting.png"
+ },
+ {
+  "id": "bolt_pen",
+  "prompt": "a heavy steel bolt and a ballpoint pen falling fast through the air with danger speed lines, dark stormy sky, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 6426,
+  "out": "out/bolt_pen.png"
+ },
+ {
+  "id": "penny_final",
+  "prompt": "a single copper penny lying harmlessly on a New York sidewalk next to a pigeon, street level view, flat 2D cartoon illustration, bold clean ink outlines, vibrant saturated colors, simple shapes, kids educational explainer style, no text, no letters, no watermark",
+  "width": 1088,
+  "height": 912,
+  "seed": 6427,
+  "out": "out/penny_final.png"
+ }
+]
