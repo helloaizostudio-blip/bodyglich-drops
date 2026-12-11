@@ -1,0 +1,437 @@
+{
+  "title": "Blockheads demo - In This World, COLORS Are Banned",
+  "duration": 8,
+  "fps": 30,
+  "look": {
+    "exposure": 1.05,
+    "grain": 0.03,
+    "vignette": 0.3,
+    "bloom": 0.9,
+    "sat": 1.25,
+    "greyContrast": 1.0,
+    "greyLift": 0.03
+  },
+  "sky": {
+    "top": "#2a7fe0",
+    "mid": "#7cc0ff",
+    "horizon": "#ffe2b0"
+  },
+  "sets": [
+    {
+      "t": 0,
+      "id": "street",
+      "params": {
+        "seed": 7
+      }
+    }
+  ],
+  "actors": [
+    {
+      "id": "zash",
+      "pos": [
+        -2,
+        -15
+      ],
+      "facing": 0,
+      "expr": "happy",
+      "actions": [
+        {
+          "type": "walk",
+          "t0": 0.0,
+          "t1": 2.8,
+          "to": [
+            -2,
+            0
+          ]
+        },
+        {
+          "type": "hold",
+          "t0": 0.0,
+          "t1": 5.0,
+          "pose": "chest",
+          "fade": 0.01
+        },
+        {
+          "type": "lookAt",
+          "t0": 2.9,
+          "t1": 4.6,
+          "target": "leo"
+        },
+        {
+          "type": "hold",
+          "t0": 4.9,
+          "t1": 8.2,
+          "pose": "show",
+          "fade": 0.35
+        },
+        {
+          "type": "lookAt",
+          "t0": 5.0,
+          "t1": 8.2,
+          "target": "camera"
+        }
+      ]
+    },
+    {
+      "id": "leo",
+      "pos": [
+        2.6,
+        -3.5
+      ],
+      "facing": -150,
+      "expr": "neutral",
+      "actions": [
+        {
+          "type": "turn",
+          "t0": 1.6,
+          "t1": 2.3,
+          "target": "zash"
+        },
+        {
+          "type": "lookAt",
+          "t0": 1.4,
+          "t1": 8.2,
+          "target": "zash"
+        },
+        {
+          "type": "gesture",
+          "style": "recoil",
+          "t0": 2.95,
+          "t1": 3.9
+        },
+        {
+          "type": "point",
+          "t0": 3.9,
+          "t1": 5.2,
+          "target": "prop:flower"
+        },
+        {
+          "type": "gesture",
+          "style": "cheer",
+          "t0": 7.0,
+          "t1": 8.2
+        }
+      ]
+    },
+    {
+      "id": "guard1",
+      "look": {
+        "preset": "guard"
+      },
+      "pos": [
+        5.2,
+        -32
+      ],
+      "facing": 10,
+      "expr": "suspicious",
+      "actions": [
+        {
+          "type": "gesture",
+          "style": "crossArms",
+          "t0": 0,
+          "t1": 8.5
+        }
+      ]
+    },
+    {
+      "id": "aunty",
+      "look": {
+        "preset": "bg",
+        "seed": 2
+      },
+      "pos": [
+        -5,
+        -48
+      ],
+      "facing": 90,
+      "actions": [
+        {
+          "type": "walk",
+          "t0": 0,
+          "t1": 8,
+          "to": [
+            6,
+            -48
+          ]
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "flower",
+      "type": "flower",
+      "pop": false,
+      "attach": [
+        {
+          "t0": 0,
+          "t1": 99,
+          "actor": "zash",
+          "hand": "R",
+          "offset": [
+            0,
+            -0.1,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "siren1",
+      "type": "siren",
+      "pos": [
+        8.2,
+        0.35,
+        -34
+      ],
+      "params": {
+        "height": 6
+      }
+    },
+    {
+      "id": "sign1",
+      "type": "sign",
+      "pos": [
+        -7.8,
+        0.35,
+        -18
+      ],
+      "rot": [
+        0,
+        35,
+        0
+      ],
+      "params": {
+        "text": [
+          "COLOURS",
+          "BANNED"
+        ]
+      }
+    },
+    {
+      "id": "balloon",
+      "type": "balloon",
+      "pos": [
+        -6.2,
+        0.35,
+        -60
+      ],
+      "params": {
+        "color": "#ff2d55"
+      },
+      "bob": 0.3
+    }
+  ],
+  "faces": [
+    {
+      "actor": "leo",
+      "t0": 2.9,
+      "t1": 6.6,
+      "expr": "shocked"
+    },
+    {
+      "actor": "leo",
+      "t0": 6.6,
+      "expr": "happy"
+    },
+    {
+      "actor": "zash",
+      "t0": 3.0,
+      "t1": 4.9,
+      "expr": "smirk"
+    },
+    {
+      "actor": "zash",
+      "t0": 4.9,
+      "expr": "happy"
+    }
+  ],
+  "talk": [
+    {
+      "actor": "leo",
+      "t0": 3.3,
+      "t1": 4.2
+    },
+    {
+      "actor": "zash",
+      "t0": 5.1,
+      "t1": 5.9
+    }
+  ],
+  "colourPop": [
+    {
+      "target": "flower",
+      "t0": 0.4,
+      "t1": 1.0,
+      "from": 0,
+      "to": 1
+    },
+    {
+      "target": "sky",
+      "t0": 6.2,
+      "t1": 8.0,
+      "from": 0,
+      "to": 1,
+      "ease": "inOutSine"
+    }
+  ],
+  "spread": [
+    {
+      "t0": 5.4,
+      "t1": 7.9,
+      "origin": "prop:flower",
+      "from": 0,
+      "to": 75,
+      "feather": 5,
+      "ease": "inQuad"
+    }
+  ],
+  "shots": [
+    {
+      "t0": 0.0,
+      "t1": 2.8,
+      "type": "follow",
+      "actor": "zash",
+      "offset": [
+        2.0,
+        2.8,
+        14.5
+      ],
+      "look": [
+        0.4,
+        2.4,
+        0
+      ],
+      "fov": 44,
+      "shift": [
+        0,
+        0.06
+      ],
+      "shake": {
+        "amp": 0.05
+      }
+    },
+    {
+      "t0": 2.8,
+      "t1": 4.4,
+      "type": "pushIn",
+      "actor": "leo",
+      "part": "face",
+      "yaw": 28,
+      "pitch": 4,
+      "from": 13,
+      "to": 6.5,
+      "aim": [
+        0,
+        -0.8,
+        0
+      ],
+      "fov": 42,
+      "shift": [
+        0,
+        0.1
+      ],
+      "ease": "inOutCubic"
+    },
+    {
+      "t0": 4.4,
+      "t1": 4.8,
+      "type": "whip",
+      "pos": [
+        -0.1,
+        4.3,
+        2.4
+      ],
+      "posTo": [
+        -1.0,
+        3.4,
+        12.5
+      ],
+      "from": {
+        "ref": "leo.face",
+        "offset": [
+          0,
+          -0.8,
+          0
+        ]
+      },
+      "to": {
+        "ref": "zash.face",
+        "offset": [
+          0,
+          -0.6,
+          0
+        ]
+      },
+      "fov": 44
+    },
+    {
+      "t0": 4.8,
+      "t1": 8.0,
+      "type": "keys",
+      "fov": 44,
+      "shift": [
+        0,
+        0.1
+      ],
+      "keys": [
+        {
+          "t": 4.8,
+          "pos": [
+            -1.0,
+            3.4,
+            12.5
+          ],
+          "target": {
+            "ref": "zash.face",
+            "offset": [
+              0,
+              -0.6,
+              0
+            ]
+          }
+        },
+        {
+          "t": 5.9,
+          "pos": [
+            -0.2,
+            3.1,
+            10.8
+          ],
+          "target": {
+            "ref": "zash.face",
+            "offset": [
+              0,
+              -0.3,
+              0
+            ]
+          },
+          "ease": "outCubic"
+        },
+        {
+          "t": 8.0,
+          "pos": [
+            2.0,
+            7.0,
+            21
+          ],
+          "target": [
+            -1.5,
+            15,
+            -40
+          ],
+          "ease": "inOutCubic",
+          "fov": 54
+        }
+      ]
+    }
+  ],
+  "shakes": [
+    {
+      "t0": 2.95,
+      "t1": 3.4,
+      "amp": 0.12,
+      "freq": 6
+    }
+  ]
+}
