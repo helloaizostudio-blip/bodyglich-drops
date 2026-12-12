@@ -57,7 +57,7 @@ function times(tl: Timeline): Times {
   const wRed = wordTime(intro, /red/i, 0.45);
   const blueWord = intro.words.find((w) => /blue/i.test(w.text));
   const wBlue = blueWord ? blueWord.start : wordTime(intro, /blue/i, 0.55);
-  const popEnd = Math.min(intro.end - 1.2, (blueWord ? blueWord.end : wBlue + 0.5) + 0.6);
+  const popEnd = Math.min(1.8, intro.end - 1.2, (blueWord ? blueWord.end : wBlue + 0.5) + 0.6);
   const both = wordTime(gpt, /both/i, 0.3);
   const faster = wordTime(gpt, /faster/i, 0.9);
   const manual = wordTime(cla, /manual/i, 0.4);

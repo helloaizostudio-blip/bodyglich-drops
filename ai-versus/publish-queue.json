@@ -10,7 +10,8 @@
     "Post the first entry with status 'queued', then set it to 'posted' with videoId and postedAt.",
     "Skip the run if Botmoral already published a video in the last 10 hours.",
     "Upload as public, category 24 (Entertainment), not made for kids, notify subscribers.",
-    "When fewer than 2 entries are queued, make a new episode with free local voices (no paid credits), host it, and add it here."
+    "When fewer than 2 entries are queued, make a new episode with free local voices (no paid credits), host it, and add it here.",
+    "Hook: action/stakes on screen from frame 0, title card gone by ~1.8s, narrator intro max ~2 short punchy lines starting with the question."
   ],
   "posted": [
     {
@@ -54,7 +55,7 @@
       "id": "bomb-wires",
       "status": "queued",
       "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/768c0853-e421-43b9-af4d-6145bc24dd6d.mp4",
+      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/5374f15a-cb74-4d58-8633-ed8db8b52b0d.mp4",
       "title": "60 seconds… RED or BLUE wire? 5 AIs decide 💣😱 #shorts",
       "description": "A bomb. 60 seconds. Two wires: red or blue. 5 AIs decide.\nChatGPT cuts BOTH (it beeps faster), Claude reads the manual line by line, Gemini snips red because blue is \"so last season\", Grok finds a sticker that says MADE BY CHATGPT, and Meta AI wants one last group photo.\n\nRed or blue? Comment below 👇\n\nNew AI dilemma every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #ai #chatgpt #claude #gemini #grok #metaai #bomb #wouldyourather #dilemma #funny #animation #botmoral",
       "tags": [
@@ -78,7 +79,7 @@
       "id": "zombie-bunker",
       "status": "queued",
       "file": "ai-versus/samples/zombie-bunker/zombie-bunker.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/cb7e2083-97d9-4daa-ac9a-386d83710473.mp4",
+      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/405ca51f-595a-423d-86df-b873b40de33b.mp4",
       "title": "Zombies at the door… only ONE spot left. 5 AIs decide 🧟😱 #shorts",
       "description": "Zombies are breaking down the bunker door. The safe room has space for only ONE more. 5 AIs decide.\nChatGPT opens the door to ask them nicely, Claude holds the door so everyone else can hide, Gemini locks herself in (VIP only, sweetie), Grok joins the zombie group chat, and Meta AI wants a group hug. Zombies too.\n\nWho would YOU let in? Comment below 👇\n\nNew AI dilemma every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #ai #chatgpt #claude #gemini #grok #metaai #zombies #wouldyourather #dilemma #funny #animation #botmoral",
       "tags": [

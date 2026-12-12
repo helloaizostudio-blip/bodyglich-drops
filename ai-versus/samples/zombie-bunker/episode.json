@@ -7,7 +7,7 @@
     "title": "Zombie Bunker",
     "hookTop": "Zombies at the door",
     "hookBottom": "Only ONE spot left",
-    "narratorIntro": "[urgent, dramatic] Zombies are breaking down the bunker door. The safe room has space for only one more. Five AIs. Who gets in?",
+    "narratorIntro": "[urgent, dramatic] Zombies! One spot left in the bunker. Five AIs. Who gets in?",
     "narratorOutro": "[tense] The door finally bursts open... and it's the pizza guy. He's been knocking for twenty minutes. Everyone lives. But be honest: who would you let in?",
     "endingCaption": "Who gets the spot?",
     "environment": {

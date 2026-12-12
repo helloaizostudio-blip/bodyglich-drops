@@ -47,7 +47,7 @@ function times(tl: Timeline): Times {
   const wZ = wordTime(intro, /zombie/i, 0.2);
   const oneW = intro.words.find((w) => /^one/i.test(w.text) && w.start > wZ);
   const wOne = oneW ? oneW.start : wordTime(intro, /one/i, 0.6);
-  const popEnd = Math.min(intro.end - 1.2, (oneW ? oneW.end : wOne + 0.4) + 0.7);
+  const popEnd = Math.min(1.8, intro.end - 1.2, (oneW ? oneW.end : wOne + 0.4) + 0.7);
   T = {
     s,
     wZ,

@@ -1,10 +1,10 @@
 {
-  "projectId": "5ca81134-2831-42ad-b473-72f9a61425e8",
+  "projectId": "692442d3-aaaa-4df0-ba1f-d1d2820f4683",
   "script": {
     "title": "Red Or Blue Wire",
     "hookTop": "60 seconds left",
     "hookBottom": "Red or blue wire?",
-    "narratorIntro": "[urgent, dramatic] A bomb. Sixty seconds. Two wires: red, or blue. Cut the wrong one, and it's over. Five AIs. One pair of scissors.",
+    "narratorIntro": "[urgent, dramatic] Red or blue? Cut the wrong wire, and it's over. Five AIs. Sixty seconds.",
     "narratorOutro": "[tense] Three... two... one... Claude pulls the battery out. The timer goes blank. Everyone lives. But be honest: red, or blue?",
     "endingCaption": "Red or blue?",
     "environment": {
@@ -80,126 +80,86 @@
     "fps": 30,
     "width": 1080,
     "height": 1920,
-    "duration": 43.266666666666666,
+    "duration": 40.53333333333333,
     "scenes": [
       {
         "index": 0,
         "kind": "intro",
         "audioRole": "narrator_intro",
         "start": 0,
-        "end": 8.066666666666666,
+        "end": 5.366666666666666,
         "voiceStart": 0.3,
-        "voiceEnd": 7.782,
+        "voiceEnd": 5.05,
         "words": [
           {
-            "text": "A",
+            "text": "Red",
             "start": 0.33999999999999997,
-            "end": 0.6599999999999999
-          },
-          {
-            "text": "bomb.",
-            "start": 0.65,
-            "end": 1.48
-          },
-          {
-            "text": "Sixty",
-            "start": 1.61,
-            "end": 1.6300000000000001
-          },
-          {
-            "text": "seconds.",
-            "start": 1.62,
-            "end": 1.6500000000000001
-          },
-          {
-            "text": "Two",
-            "start": 2.01,
-            "end": 2.29
-          },
-          {
-            "text": "wires:",
-            "start": 2.28,
-            "end": 2.6999999999999997
-          },
-          {
-            "text": "red,",
-            "start": 2.69,
-            "end": 2.98
+            "end": 0.59
           },
           {
             "text": "or",
-            "start": 2.9699999999999998,
-            "end": 3.19
+            "start": 0.5800000000000001,
+            "end": 0.78
           },
           {
-            "text": "blue.",
-            "start": 3.1799999999999997,
-            "end": 3.55
+            "text": "blue?",
+            "start": 0.77,
+            "end": 1.09
           },
           {
             "text": "Cut",
-            "start": 3.7199999999999998,
-            "end": 3.98
+            "start": 1.22,
+            "end": 1.49
           },
           {
             "text": "the",
-            "start": 3.9699999999999998,
-            "end": 4.14
+            "start": 1.48,
+            "end": 1.6700000000000002
           },
           {
             "text": "wrong",
-            "start": 4.13,
-            "end": 4.38
+            "start": 1.6600000000000001,
+            "end": 1.9300000000000002
           },
           {
-            "text": "one,",
-            "start": 4.37,
-            "end": 4.55
+            "text": "wire,",
+            "start": 1.9200000000000002,
+            "end": 2.14
           },
           {
             "text": "and",
-            "start": 4.54,
-            "end": 4.71
+            "start": 2.13,
+            "end": 2.32
           },
           {
             "text": "it's",
-            "start": 4.7,
-            "end": 4.9
+            "start": 2.31,
+            "end": 2.53
           },
           {
             "text": "over.",
-            "start": 4.89,
-            "end": 5.13
+            "start": 2.52,
+            "end": 2.77
           },
           {
             "text": "Five",
-            "start": 5.51,
-            "end": 6.66
+            "start": 3.11,
+            "end": 3.56
           },
           {
             "text": "AIs.",
-            "start": 6.65,
-            "end": 7.51
+            "start": 3.55,
+            "end": 3.9099999999999997
           },
           {
-            "text": "One",
-            "start": 7.65,
-            "end": 7.67
+            "text": "Sixty",
+            "start": 4.01,
+            "end": 4.32
           },
           {
-            "text": "pair",
-            "start": 7.66,
-            "end": 7.68
-          },
-          {
-            "text": "of",
-            "start": 7.67,
-            "end": 7.69
-          },
-          {
-            "text": "scissors.",
-            "start": 7.68,
-            "end": 7.71
+            "text": "seconds.",
+            "start": 4.31,
+            "end": 4.97
           }
         ],
         "emphasis": [],
@@ -211,120 +171,120 @@
         "kind": "response",
         "characterId": "chatgpt",
         "audioRole": "chatgpt",
-        "start": 8.066666666666666,
-        "end": 14.4,
-        "voiceStart": 8.582,
-        "voiceEnd": 14.112000000000002,
+        "start": 5.366666666666666,
+        "end": 11.666666666666666,
+        "voiceStart": 5.85,
+        "voiceEnd": 11.379999999999999,
         "words": [
           {
             "text": "Easy!",
-            "start": 8.622,
-            "end": 9.432
+            "start": 5.89,
+            "end": 6.699999999999999
           },
           {
             "text": "I'll",
-            "start": 9.542000000000002,
-            "end": 9.702000000000002
+            "start": 6.81,
+            "end": 6.97
           },
           {
             "text": "cut",
-            "start": 9.692,
-            "end": 9.932
+            "start": 6.96,
+            "end": 7.199999999999999
           },
           {
             "text": "both",
-            "start": 9.922,
-            "end": 10.122
+            "start": 7.1899999999999995,
+            "end": 7.39
           },
           {
             "text": "wires",
-            "start": 10.112,
-            "end": 10.402000000000001
+            "start": 7.38,
+            "end": 7.67
           },
           {
             "text": "at",
-            "start": 10.392000000000001,
-            "end": 10.522
+            "start": 7.66,
+            "end": 7.789999999999999
           },
           {
             "text": "the",
-            "start": 10.512,
-            "end": 10.682
+            "start": 7.779999999999999,
+            "end": 7.949999999999999
           },
           {
             "text": "same",
-            "start": 10.672,
-            "end": 10.872
+            "start": 7.9399999999999995,
+            "end": 8.14
           },
           {
             "text": "time,",
-            "start": 10.862000000000002,
-            "end": 11.062000000000001
+            "start": 8.129999999999999,
+            "end": 8.33
           },
           {
             "text": "so",
-            "start": 11.052000000000001,
-            "end": 11.182
+            "start": 8.32,
+            "end": 8.45
           },
           {
             "text": "at",
-            "start": 11.172,
-            "end": 11.312000000000001
+            "start": 8.44,
+            "end": 8.58
           },
           {
             "text": "least",
-            "start": 11.302000000000001,
-            "end": 11.532
+            "start": 8.57,
+            "end": 8.8
           },
           {
             "text": "one",
-            "start": 11.522,
-            "end": 11.752
+            "start": 8.79,
+            "end": 9.02
           },
           {
             "text": "of",
-            "start": 11.742,
-            "end": 11.872
+            "start": 9.01,
+            "end": 9.14
           },
           {
             "text": "them",
-            "start": 11.862000000000002,
-            "end": 12.052000000000001
+            "start": 9.129999999999999,
+            "end": 9.32
           },
           {
             "text": "is",
-            "start": 12.042000000000002,
-            "end": 12.172
+            "start": 9.309999999999999,
+            "end": 9.44
           },
           {
             "text": "right!",
-            "start": 12.162,
-            "end": 12.392000000000001
+            "start": 9.43,
+            "end": 9.66
           },
           {
             "text": "...Why",
-            "start": 12.672,
-            "end": 12.852
+            "start": 9.94,
+            "end": 10.120000000000001
           },
           {
             "text": "is",
-            "start": 12.842,
-            "end": 12.982000000000001
+            "start": 10.11,
+            "end": 10.25
           },
           {
             "text": "it",
-            "start": 12.972000000000001,
-            "end": 13.222000000000001
+            "start": 10.239999999999998,
+            "end": 10.489999999999998
           },
           {
             "text": "beeping",
-            "start": 13.212,
-            "end": 13.672
+            "start": 10.48,
+            "end": 10.94
           },
           {
             "text": "faster?",
-            "start": 13.662,
-            "end": 14.022000000000002
+            "start": 10.93,
+            "end": 11.29
           }
         ],
         "emphasis": [
@@ -340,105 +300,105 @@
         "kind": "response",
         "characterId": "claude",
         "audioRole": "claude",
-        "start": 14.4,
-        "end": 21.3,
-        "voiceStart": 14.912000000000003,
-        "voiceEnd": 21.002000000000002,
+        "start": 11.666666666666666,
+        "end": 18.566666666666666,
+        "voiceStart": 12.18,
+        "voiceEnd": 18.27,
         "words": [
           {
             "text": "Everyone,",
-            "start": 14.952000000000002,
-            "end": 15.702000000000002
+            "start": 12.219999999999999,
+            "end": 12.969999999999999
           },
           {
             "text": "step",
-            "start": 15.842000000000002,
-            "end": 15.952000000000002
+            "start": 13.11,
+            "end": 13.219999999999999
           },
           {
             "text": "back.",
-            "start": 15.942000000000002,
-            "end": 16.122000000000003
+            "start": 13.209999999999999,
+            "end": 13.39
           },
           {
             "text": "I'll",
-            "start": 16.392000000000003,
-            "end": 16.642000000000003
+            "start": 13.66,
+            "end": 13.91
           },
           {
             "text": "read",
-            "start": 16.632,
-            "end": 16.942000000000004
+            "start": 13.9,
+            "end": 14.21
           },
           {
             "text": "the",
-            "start": 16.932000000000002,
-            "end": 17.182000000000002
+            "start": 14.2,
+            "end": 14.45
           },
           {
             "text": "manual,",
-            "start": 17.172000000000004,
-            "end": 17.602000000000004
+            "start": 14.44,
+            "end": 14.87
           },
           {
             "text": "line",
-            "start": 17.592000000000002,
-            "end": 17.932000000000002
+            "start": 14.86,
+            "end": 15.2
           },
           {
             "text": "by",
-            "start": 17.922000000000004,
-            "end": 18.122000000000003
+            "start": 15.19,
+            "end": 15.39
           },
           {
             "text": "line.",
-            "start": 18.112000000000002,
-            "end": 18.422000000000004
+            "start": 15.379999999999999,
+            "end": 15.69
           },
           {
             "text": "If",
-            "start": 18.632,
-            "end": 18.882
+            "start": 15.9,
+            "end": 16.15
           },
           {
             "text": "anything",
-            "start": 18.872000000000003,
-            "end": 19.342000000000002
+            "start": 16.14,
+            "end": 16.61
           },
           {
             "text": "goes",
-            "start": 19.342000000000002,
-            "end": 19.562000000000005
+            "start": 16.61,
+            "end": 16.83
           },
           {
             "text": "wrong,",
-            "start": 19.562000000000005,
-            "end": 19.822000000000003
+            "start": 16.83,
+            "end": 17.09
           },
           {
             "text": "it",
-            "start": 19.822000000000003,
-            "end": 19.982000000000003
+            "start": 17.09,
+            "end": 17.25
           },
           {
             "text": "goes",
-            "start": 20.062000000000005,
-            "end": 20.312000000000005
+            "start": 17.33,
+            "end": 17.58
           },
           {
             "text": "wrong",
-            "start": 20.312000000000005,
-            "end": 20.572000000000003
+            "start": 17.58,
+            "end": 17.84
           },
           {
             "text": "on",
-            "start": 20.572000000000003,
-            "end": 20.712000000000003
+            "start": 17.84,
+            "end": 17.98
           },
           {
             "text": "me.",
-            "start": 20.712000000000003,
-            "end": 20.862000000000002
+            "start": 17.98,
+            "end": 18.13
           }
         ],
         "emphasis": [
@@ -454,55 +414,55 @@
         "kind": "response",
         "characterId": "gemini",
         "audioRole": "gemini",
-        "start": 21.3,
-        "end": 25.3,
-        "voiceStart": 21.802000000000003,
-        "voiceEnd": 25.002000000000002,
+        "start": 18.566666666666666,
+        "end": 22.566666666666666,
+        "voiceStart": 19.07,
+        "voiceEnd": 22.27,
         "words": [
           {
             "text": "Red.",
-            "start": 21.832000000000004,
-            "end": 22.052000000000003
+            "start": 19.1,
+            "end": 19.32
           },
           {
             "text": "Obviously.",
-            "start": 22.042,
-            "end": 22.762000000000004
+            "start": 19.31,
+            "end": 20.03
           },
           {
             "text": "Blue",
-            "start": 23.162000000000003,
-            "end": 23.252000000000002
+            "start": 20.43,
+            "end": 20.52
           },
           {
             "text": "is",
-            "start": 23.242000000000004,
-            "end": 23.312000000000005
+            "start": 20.51,
+            "end": 20.580000000000002
           },
           {
             "text": "so",
-            "start": 23.302000000000003,
-            "end": 23.372000000000003
+            "start": 20.57,
+            "end": 20.64
           },
           {
             "text": "last",
-            "start": 23.362000000000002,
-            "end": 23.492000000000004
+            "start": 20.63,
+            "end": 20.76
           },
           {
             "text": "season,",
-            "start": 23.482000000000003,
-            "end": 23.612000000000002
+            "start": 20.75,
+            "end": 20.88
           },
           {
             "text": "sweetie.",
-            "start": 23.602000000000004,
-            "end": 23.742000000000004
+            "start": 20.87,
+            "end": 21.01
           },
           {
             "text": "Snip.",
-            "start": 23.842000000000002,
-            "end": 24.922000000000004
+            "start": 21.11,
+            "end": 22.19
           }
         ],
         "emphasis": [
@@ -518,70 +478,70 @@
         "kind": "response",
         "characterId": "grok",
         "audioRole": "grok",
-        "start": 25.3,
-        "end": 29.566666666666666,
-        "voiceStart": 25.802000000000003,
-        "voiceEnd": 29.252000000000002,
+        "start": 22.566666666666666,
+        "end": 26.833333333333332,
+        "voiceStart": 23.07,
+        "voiceEnd": 26.52,
         "words": [
           {
             "text": "Hold",
-            "start": 25.862000000000002,
-            "end": 26.132
+            "start": 23.13,
+            "end": 23.4
           },
           {
             "text": "on.",
-            "start": 26.122000000000003,
-            "end": 26.292
+            "start": 23.39,
+            "end": 23.56
           },
           {
             "text": "Why",
-            "start": 26.282000000000004,
-            "end": 26.512000000000004
+            "start": 23.55,
+            "end": 23.78
           },
           {
             "text": "does",
-            "start": 26.502000000000002,
-            "end": 26.802000000000003
+            "start": 23.77,
+            "end": 24.07
           },
           {
             "text": "the",
-            "start": 26.792,
-            "end": 27.012000000000004
+            "start": 24.06,
+            "end": 24.28
           },
           {
             "text": "bomb",
-            "start": 27.002000000000002,
-            "end": 27.302000000000003
+            "start": 24.27,
+            "end": 24.57
           },
           {
             "text": "have",
-            "start": 27.292,
-            "end": 27.612000000000002
+            "start": 24.56,
+            "end": 24.88
           },
           {
             "text": "a",
-            "start": 27.602000000000004,
-            "end": 27.732000000000003
+            "start": 24.87,
+            "end": 25
           },
           {
             "text": "sticker?",
-            "start": 27.722,
-            "end": 28.152000000000005
+            "start": 24.990000000000002,
+            "end": 25.42
           },
           {
             "text": "Made",
-            "start": 28.332000000000004,
-            "end": 28.602000000000004
+            "start": 25.6,
+            "end": 25.87
           },
           {
             "text": "by...",
-            "start": 28.592000000000002,
-            "end": 28.752000000000002
+            "start": 25.86,
+            "end": 26.02
           },
           {
             "text": "ChatGPT?",
-            "start": 28.742000000000004,
-            "end": 29.172000000000004
+            "start": 26.01,
+            "end": 26.44
           }
         ],
         "emphasis": [
@@ -597,80 +557,80 @@
         "kind": "response",
         "characterId": "meta",
         "audioRole": "meta",
-        "start": 29.566666666666666,
-        "end": 34.96666666666667,
-        "voiceStart": 30.052000000000003,
-        "voiceEnd": 34.660000000000004,
+        "start": 26.833333333333332,
+        "end": 32.233333333333334,
+        "voiceStart": 27.32,
+        "voiceEnd": 31.928,
         "words": [
           {
             "text": "If",
-            "start": 30.082000000000004,
-            "end": 30.252000000000002
+            "start": 27.35,
+            "end": 27.52
           },
           {
             "text": "it",
-            "start": 30.242000000000004,
-            "end": 30.432000000000002
+            "start": 27.51,
+            "end": 27.7
           },
           {
             "text": "explodes,",
-            "start": 30.422000000000004,
-            "end": 30.872000000000003
+            "start": 27.69,
+            "end": 28.14
           },
           {
             "text": "I",
-            "start": 30.862000000000002,
-            "end": 30.992000000000004
+            "start": 28.13,
+            "end": 28.26
           },
           {
             "text": "want",
-            "start": 30.992000000000004,
-            "end": 31.202
+            "start": 28.26,
+            "end": 28.47
           },
           {
             "text": "one",
-            "start": 31.192000000000004,
-            "end": 31.362000000000002
+            "start": 28.46,
+            "end": 28.63
           },
           {
             "text": "last",
-            "start": 31.352000000000004,
-            "end": 31.572000000000003
+            "start": 28.62,
+            "end": 28.84
           },
           {
             "text": "group",
-            "start": 31.562000000000005,
-            "end": 31.982000000000003
+            "start": 28.830000000000002,
+            "end": 29.25
           },
           {
             "text": "photo!",
-            "start": 31.972,
-            "end": 32.222
+            "start": 29.240000000000002,
+            "end": 29.490000000000002
           },
           {
             "text": "Everybody",
-            "start": 32.622,
-            "end": 33.062000000000005
+            "start": 29.89,
+            "end": 30.330000000000002
           },
           {
             "text": "squeeze",
-            "start": 33.05200000000001,
-            "end": 33.512
+            "start": 30.32,
+            "end": 30.78
           },
           {
             "text": "in!",
-            "start": 33.502,
-            "end": 33.652
+            "start": 30.77,
+            "end": 30.92
           },
           {
             "text": "Say",
-            "start": 33.922000000000004,
-            "end": 34.162000000000006
+            "start": 31.19,
+            "end": 31.43
           },
           {
             "text": "cheese!",
-            "start": 34.152,
-            "end": 34.572
+            "start": 31.42,
+            "end": 31.84
           }
         ],
         "emphasis": [
@@ -685,110 +645,110 @@
         "index": 6,
         "kind": "ending",
         "audioRole": "narrator_outro",
-        "start": 34.96666666666667,
-        "end": 43.266666666666666,
-        "voiceStart": 35.31,
-        "voiceEnd": 42.28,
+        "start": 32.233333333333334,
+        "end": 40.53333333333333,
+        "voiceStart": 32.578,
+        "voiceEnd": 39.548,
         "words": [
           {
             "text": "Three...",
-            "start": 35.38,
-            "end": 35.800000000000004
+            "start": 32.648,
+            "end": 33.068000000000005
           },
           {
             "text": "two...",
-            "start": 35.79,
-            "end": 36.04
+            "start": 33.058,
+            "end": 33.308
           },
           {
             "text": "one...",
-            "start": 36.2,
-            "end": 36.480000000000004
+            "start": 33.468,
+            "end": 33.748000000000005
           },
           {
             "text": "Claude",
-            "start": 36.75,
-            "end": 37.03
+            "start": 34.018,
+            "end": 34.298
           },
           {
             "text": "pulls",
-            "start": 37.02,
-            "end": 37.39
+            "start": 34.288000000000004,
+            "end": 34.658
           },
           {
             "text": "the",
-            "start": 37.38,
-            "end": 37.56
+            "start": 34.648,
+            "end": 34.828
           },
           {
             "text": "battery",
-            "start": 37.550000000000004,
-            "end": 37.870000000000005
+            "start": 34.818000000000005,
+            "end": 35.138000000000005
           },
           {
             "text": "out.",
-            "start": 37.86,
-            "end": 38.050000000000004
+            "start": 35.128,
+            "end": 35.318000000000005
           },
           {
             "text": "The",
-            "start": 38.28,
-            "end": 38.510000000000005
+            "start": 35.548,
+            "end": 35.778000000000006
           },
           {
             "text": "timer",
-            "start": 38.5,
-            "end": 38.800000000000004
+            "start": 35.768,
+            "end": 36.068000000000005
           },
           {
             "text": "goes",
-            "start": 38.79,
-            "end": 39.04
+            "start": 36.058,
+            "end": 36.308
           },
           {
             "text": "blank.",
-            "start": 39.03,
-            "end": 39.38
+            "start": 36.298,
+            "end": 36.648
           },
           {
             "text": "Everyone",
-            "start": 39.510000000000005,
-            "end": 40.480000000000004
+            "start": 36.778000000000006,
+            "end": 37.748000000000005
           },
           {
             "text": "lives.",
-            "start": 40.47,
-            "end": 41.2
+            "start": 37.738,
+            "end": 38.468
           },
           {
             "text": "But",
-            "start": 41.39,
-            "end": 41.52
+            "start": 38.658,
+            "end": 38.788000000000004
           },
           {
             "text": "be",
-            "start": 41.510000000000005,
-            "end": 41.61
+            "start": 38.778000000000006,
+            "end": 38.878
           },
           {
             "text": "honest:",
-            "start": 41.6,
-            "end": 41.81
+            "start": 38.868,
+            "end": 39.078
           },
           {
             "text": "red,",
-            "start": 41.800000000000004,
-            "end": 41.93
+            "start": 39.068000000000005,
+            "end": 39.198
           },
           {
             "text": "or",
-            "start": 41.92,
-            "end": 42.06
+            "start": 39.188,
+            "end": 39.328
           },
           {
             "text": "blue?",
-            "start": 42.050000000000004,
-            "end": 42.2
+            "start": 39.318000000000005,
+            "end": 39.468
           }
         ],
         "emphasis": [],
@@ -814,7 +774,7 @@
       {
         "name": "narrator introduces the situation",
         "ok": true,
-        "detail": "[urgent, dramatic] A bomb. Sixty seconds. Two wires: red, or blue. Cut the wrong one, and it's over. Five AIs. One pair of scissors."
+        "detail": "[urgent, dramatic] Red or blue? Cut the wrong wire, and it's over. Five AIs. Sixty seconds."
       },
       {
         "name": "no superhero / movie content in script",
@@ -830,19 +790,19 @@
       {
         "name": "narrator_intro: captions match the line",
         "ok": true,
-        "detail": "22 words",
+        "detail": "14 words",
         "scene": 0
       },
       {
         "name": "narrator_intro: captions inside the voice window",
         "ok": true,
-        "detail": "0.30–7.78s",
+        "detail": "0.30–5.05s",
         "scene": 0
       },
       {
         "name": "narrator_intro: mouth driven by the voice",
         "ok": true,
-        "detail": "225/224 envelope frames, 81% mouth-active",
+        "detail": "143/143 envelope frames, 84% mouth-active",
         "scene": 0
       },
       {
@@ -860,7 +820,7 @@
       {
         "name": "chatgpt: captions inside the voice window",
         "ok": true,
-        "detail": "8.58–14.11s",
+        "detail": "5.85–11.38s",
         "scene": 1
       },
       {
@@ -884,7 +844,7 @@
       {
         "name": "claude: captions inside the voice window",
         "ok": true,
-        "detail": "14.91–21.00s",
+        "detail": "12.18–18.27s",
         "scene": 2
       },
       {
@@ -908,7 +868,7 @@
       {
         "name": "gemini: captions inside the voice window",
         "ok": true,
-        "detail": "21.80–25.00s",
+        "detail": "19.07–22.27s",
         "scene": 3
       },
       {
@@ -932,7 +892,7 @@
       {
         "name": "grok: captions inside the voice window",
         "ok": true,
-        "detail": "25.80–29.25s",
+        "detail": "23.07–26.52s",
         "scene": 4
       },
       {
@@ -956,7 +916,7 @@
       {
         "name": "meta: captions inside the voice window",
         "ok": true,
-        "detail": "30.05–34.66s",
+        "detail": "27.32–31.93s",
         "scene": 5
       },
       {
@@ -980,7 +940,7 @@
       {
         "name": "narrator_outro: captions inside the voice window",
         "ok": true,
-        "detail": "35.31–42.28s",
+        "detail": "32.58–39.55s",
         "scene": 6
       },
       {
@@ -992,7 +952,7 @@
       {
         "name": "no overlapping voices",
         "ok": true,
-        "detail": "0.30–7.78 | 8.58–14.11 | 14.91–21.00 | 21.80–25.00 | 25.80–29.25 | 30.05–34.66 | 35.31–42.28"
+        "detail": "0.30–5.05 | 5.85–11.38 | 12.18–18.27 | 19.07–22.27 | 23.07–26.52 | 27.32–31.93 | 32.58–39.55"
       },
       {
         "name": "audio not clipping",
@@ -1052,7 +1012,7 @@
       {
         "name": "scene 0 clip valid",
         "ok": true,
-        "detail": "h264 1080x1920 8.07s (expected 8.07s)",
+        "detail": "h264 1080x1920 5.37s (expected 5.37s)",
         "scene": 0
       },
       {
@@ -1070,7 +1030,7 @@
       {
         "name": "scene 1 clip valid",
         "ok": true,
-        "detail": "h264 1080x1920 6.33s (expected 6.33s)",
+        "detail": "h264 1080x1920 6.30s (expected 6.30s)",
         "scene": 1
       },
       {
@@ -1193,12 +1153,12 @@
       {
         "name": "final: duration within target",
         "ok": true,
-        "detail": "43.27s (target 30–50s)"
+        "detail": "40.53s (target 30–50s)"
       },
       {
         "name": "final: ends right after the comparison ending (no extra footage)",
         "ok": true,
-        "detail": "video 43.27s vs timeline 43.27s; scenes: intro → response → response → response → response → response → ending"
+        "detail": "video 40.53s vs timeline 40.53s; scenes: intro → response → response → response → response → response → ending"
       },
       {
         "name": "final: only generated scenes (no inserted clips)",
@@ -1212,6 +1172,6 @@
       }
     ],
     "failedScenes": [],
-    "checkedAt": "2026-12-11T14:47:30.614Z"
+    "checkedAt": "2026-12-12T14:57:30.868Z"
   }
 }
