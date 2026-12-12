@@ -1,0 +1,34 @@
+# Body Glitch: lessons from the numbers (read before building every Short)
+
+Updated nightly at 11 PM IST by the analysis task. Data = public feed views (youtube.com/feeds/videos.xml?channel_id=UCUR21m7I3SI3CHdkfYr8Alw). No retention data yet (YouTube Analytics access is gone), so retention rows say "unknown".
+Keep this file under ~80 lines: rewrite the "Current rules" section each night, append one line to the log.
+
+## Current rules (12 Dec, first analysis)
+1. **Frame 1 must already be moving and must show the payoff.** Start inside the body (vessel / organ view with the camera travelling) or on the big stakes number, never on the static host + Blip two-shot. The last two builds (breath-hold, finger) opened on the two-shot with a slow push, and the 6-view stone Short and the 2-view breath-hold Short are the weakest of the channel.
+2. **Number or shock word first, in the title and on screen in the first 1 s.** Best Shorts lead with one: "382 Days" (5.4K), "Smash a Kidney Stone" (4.3K). Plain "How doctors ..." or "What X really does" titles sit at 1.0-1.3K.
+3. **Cut or move every ~1.5 s in the first 5 s** (camera whip, shape-shift, zoom into the body). Blip's transformation should land before 4 s, not at the 11 s mark.
+4. **Formats that worked:** odd human record/case with a giant number (382 days 5.4K, 68 years 1.06K but weaker), dramatic procedure verb (smash 4.3K, clot 2.1K), self-test "Can you ...?" (tongue 2.5K). **Formats that stalled:** numbered countdown/lists (1.0-1.1K), defibrillator explainer (1.27K), stone record (1.3K), breath-hold 29 min (2 views).
+5. Don't repost the same topic twice in a row; don't use stone/gallbladder topics.
+6. If a Short has under 100 views 24 h after posting, tell Tanishq and ask him to check YouTube Studio for restrictions / "limited" flags on that video before posting the next one in the same style.
+
+## Data (views at last check)
+| posted (UTC) | views | title |
+|---|---|---|
+| 27 Nov | 5419 | This Man Didn't Eat for 382 Days |
+| 28 Nov | 4345 | How Doctors Smash a Kidney Stone Without Cutting You |
+| 26 Nov | 2466 | Can You Roll Your Tongue? |
+| 29 Nov | 2146 | How Doctors Pull a Clot Out of Your Brain |
+| 30 Nov | 1317 | The Biggest Kidney Stone Ever Removed |
+| 8 Dec | 1201 | 4 Insane Things Your Body Does While You Sleep (Part 3) |
+| 6 Dec | 1265 | What a Defibrillator Really Does |
+| 4 Dec | 1064 | This Man Hiccuped for 68 Years |
+| 3 Dec | 996 | 4 More Insane Things ... (Part 2) |
+| 2 Dec | 1133 | 4 Insane Things ... (Part 1) |
+| 10 Dec | 2 (48 h) | This Man Held His Breath for 29 Minutes |
+| 12 Dec | 0 (just posted) | How Surgeons Sew a Severed Finger Back On |
+
+Trend: peak 27-28 Nov, then a flat ~1.0-1.3K plateau from 30 Nov, then a collapse on the 10 Dec Short.
+Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are in the US. Not changed yet (Tanishq set 8 PM IST); candidate test later.
+
+## Log
+- 12 Dec: first analysis written; rules above. Next check: breath-hold views, finger views at 24 h.
