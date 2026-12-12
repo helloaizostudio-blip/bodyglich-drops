@@ -1,0 +1,107 @@
+{
+  "topic": "Zombies Are Breaking The Bunker Door And There Is Room For Only One More: Five AIs Decide",
+  "background": {
+    "procedural": "zombie-bunker"
+  },
+  "script": {
+    "title": "Zombie Bunker",
+    "hookTop": "Zombies at the door",
+    "hookBottom": "Only ONE spot left",
+    "narratorIntro": "[urgent, dramatic] Zombies are breaking down the bunker door. The safe room has space for only one more. Five AIs. Who gets in?",
+    "narratorOutro": "[tense] The door finally bursts open... and it's the pizza guy. He's been knocking for twenty minutes. Everyone lives. But be honest: who would you let in?",
+    "endingCaption": "Who gets the spot?",
+    "environment": {
+      "prompt": "concrete bunker, dented steel door, green zombie hands, flickering bulb",
+      "hazard": "zombies",
+      "palette": "zombie green, concrete grey, warning yellow"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Relax! I'll just open the door and ask them nicely to leave. Zombies love manners! ...Why are they coming in?",
+        "emphasis": [
+          "nicely",
+          "in?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Everyone else, take the safe room. I'll hold the door. If they get through, they get through me first.",
+        "emphasis": [
+          "door.",
+          "first."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "angry"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Already inside. I'll lock it now. Sorry, sweetie, the safe room is VIP only.",
+        "emphasis": [
+          "lock",
+          "VIP"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Plot twist. I joined their group chat. They just keep typing brains. Honestly? Better vibes than ours.",
+        "emphasis": [
+          "chat.",
+          "vibes"
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Nobody's leaving me! If we go, we go together! Group hug! Zombies too!",
+        "emphasis": [
+          "hug!",
+          "too!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.1
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.05
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.08
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.0
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.1
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.06
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.1
+    }
+  }
+}
