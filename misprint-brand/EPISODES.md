@@ -15,7 +15,7 @@ Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTu
 | 6 | Grandma popped to the shop for milk in 2023. She's still out | `quick-trip/` | SCHEDULED: uploaded private 9 Dec, publishAt Thu 10 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/hjwt5qZVdVI |
 | 7 | Grandpa said "I'm fine" to a doctor in 1988. They're still checking | `im-fine/` | SCHEDULED: uploaded private 10 Dec, publishAt Fri 11 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/lHWaG7ccjRY |
 | 8 | Grandma brought a small dish to a potluck in 1994. It needed planning permission | `potluck/` | SCHEDULED: uploaded private 11 Dec, publishAt Sat 12 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/xQkGkF-1W0U |
-| 9 | My grandson said "see you later" to Grandpa in 2019. He took it literally | `see-you-later/` | SCHEDULED: uploaded private 12 Dec, publishAt Sun 13 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | |
+| 9 | My grandson said "see you later" to Grandpa in 2019. He took it literally | `see-you-later/` | SCHEDULED: uploaded private 12 Dec, publishAt Sun 13 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/O2ux-r1N3qU |
 
 ## Direction (6 Dec)
 - Promotion (Stylit) paused for a few days at the user's request. Regular story episodes only; focus on views and subscribers: strongest possible first-second hook (payoff image + a number), tight escalation.
