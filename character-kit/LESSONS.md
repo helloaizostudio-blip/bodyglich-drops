@@ -32,3 +32,8 @@ Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are
 
 ## Log
 - 12 Dec: first analysis written; rules above. Next check: breath-hold views, finger views at 24 h.
+
+## Thumbnail rule (12 Dec, Tanishq: "people should not be able to skip it")
+- Make route has NO thumbnail field: build thumb.jpg for every Short and tell Tanishq to upload it in Studio/app.
+- Recipe: `bash character-kit/tools/patch_notext.sh <proj>`; render clean frame (`QS='&notext=1' node tools/capture.mjs frames review/clean "<t>"`) at the most shocking close-up (opening frame if it has the payoff); `python3 -I character-kit/tools/thumb.py frame out.jpg --big "SHOCK|WORD" --small "6 HOURS" --zoom 1.5 --cx --cy`. Big yellow+white 2-line headline, one red sub-pill, face/body-part close-up, no in-video text.
+- Save to /mnt/project-files/bodyglitch/<slug>/thumb.jpg and attach it in the reply.
