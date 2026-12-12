@@ -32,6 +32,7 @@ Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are
 
 ## Log
 - 12 Dec: first analysis written; rules above. Next check: breath-hold views, finger views at 24 h.
+- 12 Dec night: breath-hold still 2 views at ~75 h (restriction or distribution failure, Studio check pending); finger 2 views at 3 h. Plateau rows unchanged.
 
 ## Thumbnail rule (12 Dec, Tanishq: "people should not be able to skip it")
 - Make route has NO thumbnail field: build thumb.jpg for every Short and tell Tanishq to upload it in Studio/app.
