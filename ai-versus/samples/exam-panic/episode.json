@@ -1,0 +1,107 @@
+{
+  "topic": "Your Exam Starts In One Hour And You Studied Nothing: Five AIs Decide",
+  "background": {
+    "procedural": "exam-panic"
+  },
+  "script": {
+    "title": "Exam In 1 Hour",
+    "hookTop": "Exam in 1 hour",
+    "hookBottom": "Studied: NOTHING",
+    "narratorIntro": "[urgent, dramatic] Exam in one hour. You studied nothing. What do you do?",
+    "narratorOutro": "[tense] Then the teacher walks in and says... the exam is cancelled. Everyone survives. But be honest: which AI are you on exam day?",
+    "endingCaption": "Which AI are YOU?",
+    "environment": {
+      "prompt": "classroom with chalkboard, wall clock, exam paper with a red F",
+      "hazard": "exam",
+      "palette": "chalk green, paper white, panic red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Easy! I'll memorize the whole textbook in one hour! ...Okay, page one. What's a page?",
+        "emphasis": [
+          "memorize",
+          "page?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Breathe. Give me one minute. I'll turn three hundred pages into one summary card, and we all study together.",
+        "emphasis": [
+          "minute.",
+          "together."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] I already have the topper's notes. Borrowed them. Forever. Good luck, sweetie.",
+        "emphasis": [
+          "notes.",
+          "sweetie."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Funny story. I checked the date sheet. The exam was yesterday.",
+        "emphasis": [
+          "date",
+          "yesterday."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] If we fail, we fail together! Group study hug! Nobody leaves the hug!",
+        "emphasis": [
+          "together!",
+          "hug!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.1
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.05
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.08
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.0
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.1
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.06
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.1
+    }
+  }
+}

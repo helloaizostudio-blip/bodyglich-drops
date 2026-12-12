@@ -1,0 +1,1147 @@
+{
+  "projectId": "f6aa9caf-7adc-458c-8f6b-90d8a24c8797",
+  "script": {
+    "title": "Exam In 1 Hour",
+    "hookTop": "Exam in 1 hour",
+    "hookBottom": "Studied: NOTHING",
+    "narratorIntro": "[urgent, dramatic] Exam in one hour. You studied nothing. What do you do?",
+    "narratorOutro": "[tense] Then the teacher walks in and says... the exam is cancelled. Everyone survives. But be honest: which AI are you on exam day?",
+    "endingCaption": "Which AI are YOU?",
+    "environment": {
+      "prompt": "classroom with chalkboard, wall clock, exam paper with a red F",
+      "hazard": "exam",
+      "palette": "chalk green, paper white, panic red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Easy! I'll memorize the whole textbook in one hour! ...Okay, page one. What's a page?",
+        "emphasis": [
+          "memorize",
+          "page?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused",
+        "caption": "Easy! I'll memorize the whole textbook in one hour! ...Okay, page one. What's a page?"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Breathe. Give me one minute. I'll turn three hundred pages into one summary card, and we all study together.",
+        "emphasis": [
+          "minute.",
+          "together."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy",
+        "caption": "Breathe. Give me one minute. I'll turn three hundred pages into one summary card, and we all study together."
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] I already have the topper's notes. Borrowed them. Forever. Good luck, sweetie.",
+        "emphasis": [
+          "notes.",
+          "sweetie."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "I already have the topper's notes. Borrowed them. Forever. Good luck, sweetie."
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Funny story. I checked the date sheet. The exam was yesterday.",
+        "emphasis": [
+          "date",
+          "yesterday."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking",
+        "caption": "Funny story. I checked the date sheet. The exam was yesterday."
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] If we fail, we fail together! Group study hug! Nobody leaves the hug!",
+        "emphasis": [
+          "together!",
+          "hug!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad",
+        "caption": "If we fail, we fail together! Group study hug! Nobody leaves the hug!"
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration": 39.9,
+    "scenes": [
+      {
+        "index": 0,
+        "kind": "intro",
+        "audioRole": "narrator_intro",
+        "start": 0,
+        "end": 3.7333333333333334,
+        "voiceStart": 0.3,
+        "voiceEnd": 3.42,
+        "words": [
+          {
+            "text": "Exam",
+            "start": 0.33999999999999997,
+            "end": 0.6699999999999999
+          },
+          {
+            "text": "in",
+            "start": 0.6599999999999999,
+            "end": 0.8700000000000001
+          },
+          {
+            "text": "one",
+            "start": 0.8600000000000001,
+            "end": 1.1300000000000001
+          },
+          {
+            "text": "hour.",
+            "start": 1.12,
+            "end": 1.46
+          },
+          {
+            "text": "You",
+            "start": 1.7000000000000002,
+            "end": 1.84
+          },
+          {
+            "text": "studied",
+            "start": 1.83,
+            "end": 2.14
+          },
+          {
+            "text": "nothing.",
+            "start": 2.13,
+            "end": 2.42
+          },
+          {
+            "text": "What",
+            "start": 2.76,
+            "end": 2.94
+          },
+          {
+            "text": "do",
+            "start": 2.9299999999999997,
+            "end": 3.05
+          },
+          {
+            "text": "you",
+            "start": 3.04,
+            "end": 3.21
+          },
+          {
+            "text": "do?",
+            "start": 3.1999999999999997,
+            "end": 3.32
+          }
+        ],
+        "emphasis": [],
+        "mood": "worried",
+        "listenerReaction": "surprised"
+      },
+      {
+        "index": 1,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 3.7333333333333334,
+        "end": 9.233333333333333,
+        "voiceStart": 4.22,
+        "voiceEnd": 8.94,
+        "words": [
+          {
+            "text": "Easy!",
+            "start": 4.26,
+            "end": 4.49
+          },
+          {
+            "text": "I'll",
+            "start": 4.4799999999999995,
+            "end": 4.68
+          },
+          {
+            "text": "memorize",
+            "start": 4.67,
+            "end": 5.069999999999999
+          },
+          {
+            "text": "the",
+            "start": 5.06,
+            "end": 5.26
+          },
+          {
+            "text": "whole",
+            "start": 5.25,
+            "end": 5.68
+          },
+          {
+            "text": "textbook",
+            "start": 5.67,
+            "end": 6.279999999999999
+          },
+          {
+            "text": "in",
+            "start": 6.27,
+            "end": 6.43
+          },
+          {
+            "text": "one",
+            "start": 6.42,
+            "end": 6.619999999999999
+          },
+          {
+            "text": "hour!",
+            "start": 6.609999999999999,
+            "end": 6.85
+          },
+          {
+            "text": "...Okay,",
+            "start": 7.039999999999999,
+            "end": 7.67
+          },
+          {
+            "text": "page",
+            "start": 7.66,
+            "end": 8.19
+          },
+          {
+            "text": "one.",
+            "start": 8.18,
+            "end": 8.68
+          },
+          {
+            "text": "What's",
+            "start": 8.77,
+            "end": 8.809999999999999
+          },
+          {
+            "text": "a",
+            "start": 8.8,
+            "end": 8.82
+          },
+          {
+            "text": "page?",
+            "start": 8.809999999999999,
+            "end": 8.85
+          }
+        ],
+        "emphasis": [
+          "memorize",
+          "page?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "index": 2,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 9.233333333333333,
+        "end": 16.266666666666666,
+        "voiceStart": 9.74,
+        "voiceEnd": 15.95,
+        "words": [
+          {
+            "text": "Breathe.",
+            "start": 9.78,
+            "end": 10.09
+          },
+          {
+            "text": "Give",
+            "start": 10.280000000000001,
+            "end": 10.540000000000001
+          },
+          {
+            "text": "me",
+            "start": 10.540000000000001,
+            "end": 10.68
+          },
+          {
+            "text": "one",
+            "start": 10.68,
+            "end": 10.870000000000001
+          },
+          {
+            "text": "minute.",
+            "start": 10.86,
+            "end": 11.23
+          },
+          {
+            "text": "I'll",
+            "start": 11.5,
+            "end": 11.780000000000001
+          },
+          {
+            "text": "turn",
+            "start": 11.77,
+            "end": 12.09
+          },
+          {
+            "text": "three",
+            "start": 12.08,
+            "end": 12.4
+          },
+          {
+            "text": "hundred",
+            "start": 12.39,
+            "end": 12.88
+          },
+          {
+            "text": "pages",
+            "start": 12.870000000000001,
+            "end": 13.18
+          },
+          {
+            "text": "into",
+            "start": 13.17,
+            "end": 13.45
+          },
+          {
+            "text": "one",
+            "start": 13.440000000000001,
+            "end": 13.65
+          },
+          {
+            "text": "summary",
+            "start": 13.64,
+            "end": 14.04
+          },
+          {
+            "text": "card,",
+            "start": 14.030000000000001,
+            "end": 14.33
+          },
+          {
+            "text": "and",
+            "start": 14.32,
+            "end": 14.530000000000001
+          },
+          {
+            "text": "we",
+            "start": 14.52,
+            "end": 14.75
+          },
+          {
+            "text": "all",
+            "start": 14.74,
+            "end": 14.97
+          },
+          {
+            "text": "study",
+            "start": 14.96,
+            "end": 15.29
+          },
+          {
+            "text": "together.",
+            "start": 15.280000000000001,
+            "end": 15.870000000000001
+          }
+        ],
+        "emphasis": [
+          "minute.",
+          "together."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "gemini",
+        "audioRole": "gemini",
+        "start": 16.266666666666666,
+        "end": 21.366666666666667,
+        "voiceStart": 16.75,
+        "voiceEnd": 21.08,
+        "words": [
+          {
+            "text": "I",
+            "start": 16.78,
+            "end": 16.86
+          },
+          {
+            "text": "already",
+            "start": 16.85,
+            "end": 17.11
+          },
+          {
+            "text": "have",
+            "start": 17.11,
+            "end": 17.32
+          },
+          {
+            "text": "the",
+            "start": 17.31,
+            "end": 17.49
+          },
+          {
+            "text": "topper's",
+            "start": 17.48,
+            "end": 17.8
+          },
+          {
+            "text": "notes.",
+            "start": 17.79,
+            "end": 17.99
+          },
+          {
+            "text": "Borrowed",
+            "start": 18.08,
+            "end": 18.63
+          },
+          {
+            "text": "them.",
+            "start": 18.62,
+            "end": 18.95
+          },
+          {
+            "text": "Forever.",
+            "start": 19.43,
+            "end": 19.84
+          },
+          {
+            "text": "Good",
+            "start": 20.12,
+            "end": 20.32
+          },
+          {
+            "text": "luck,",
+            "start": 20.31,
+            "end": 20.59
+          },
+          {
+            "text": "sweetie.",
+            "start": 20.58,
+            "end": 20.990000000000002
+          }
+        ],
+        "emphasis": [
+          "notes.",
+          "sweetie."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 4,
+        "kind": "response",
+        "characterId": "grok",
+        "audioRole": "grok",
+        "start": 21.366666666666667,
+        "end": 25.633333333333333,
+        "voiceStart": 21.88,
+        "voiceEnd": 25.33,
+        "words": [
+          {
+            "text": "Funny",
+            "start": 21.93,
+            "end": 22.45
+          },
+          {
+            "text": "story.",
+            "start": 22.439999999999998,
+            "end": 22.98
+          },
+          {
+            "text": "I",
+            "start": 23.08,
+            "end": 23.13
+          },
+          {
+            "text": "checked",
+            "start": 23.119999999999997,
+            "end": 23.299999999999997
+          },
+          {
+            "text": "the",
+            "start": 23.29,
+            "end": 23.419999999999998
+          },
+          {
+            "text": "date",
+            "start": 23.41,
+            "end": 23.54
+          },
+          {
+            "text": "sheet.",
+            "start": 23.529999999999998,
+            "end": 23.66
+          },
+          {
+            "text": "The",
+            "start": 24.06,
+            "end": 24.27
+          },
+          {
+            "text": "exam",
+            "start": 24.259999999999998,
+            "end": 24.509999999999998
+          },
+          {
+            "text": "was",
+            "start": 24.5,
+            "end": 24.71
+          },
+          {
+            "text": "yesterday.",
+            "start": 24.7,
+            "end": 25.24
+          }
+        ],
+        "emphasis": [
+          "date",
+          "yesterday."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "index": 5,
+        "kind": "response",
+        "characterId": "meta",
+        "audioRole": "meta",
+        "start": 25.633333333333333,
+        "end": 30.3,
+        "voiceStart": 26.13,
+        "voiceEnd": 29.99,
+        "words": [
+          {
+            "text": "If",
+            "start": 26.16,
+            "end": 26.34
+          },
+          {
+            "text": "we",
+            "start": 26.33,
+            "end": 26.529999999999998
+          },
+          {
+            "text": "fail,",
+            "start": 26.52,
+            "end": 26.709999999999997
+          },
+          {
+            "text": "we",
+            "start": 26.7,
+            "end": 26.83
+          },
+          {
+            "text": "fail",
+            "start": 26.82,
+            "end": 27.11
+          },
+          {
+            "text": "together!",
+            "start": 27.099999999999998,
+            "end": 27.49
+          },
+          {
+            "text": "Group",
+            "start": 27.91,
+            "end": 28.23
+          },
+          {
+            "text": "study",
+            "start": 28.22,
+            "end": 28.48
+          },
+          {
+            "text": "hug!",
+            "start": 28.47,
+            "end": 28.66
+          },
+          {
+            "text": "Nobody",
+            "start": 28.86,
+            "end": 29.15
+          },
+          {
+            "text": "leaves",
+            "start": 29.14,
+            "end": 29.43
+          },
+          {
+            "text": "the",
+            "start": 29.419999999999998,
+            "end": 29.669999999999998
+          },
+          {
+            "text": "hug!",
+            "start": 29.66,
+            "end": 29.91
+          }
+        ],
+        "emphasis": [
+          "together!",
+          "hug!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      },
+      {
+        "index": 6,
+        "kind": "ending",
+        "audioRole": "narrator_outro",
+        "start": 30.3,
+        "end": 39.9,
+        "voiceStart": 30.64,
+        "voiceEnd": 38.91,
+        "words": [
+          {
+            "text": "Then",
+            "start": 30.68,
+            "end": 30.94
+          },
+          {
+            "text": "the",
+            "start": 30.94,
+            "end": 31.150000000000002
+          },
+          {
+            "text": "teacher",
+            "start": 31.14,
+            "end": 31.490000000000002
+          },
+          {
+            "text": "walks",
+            "start": 31.53,
+            "end": 31.79
+          },
+          {
+            "text": "in",
+            "start": 31.79,
+            "end": 31.93
+          },
+          {
+            "text": "and",
+            "start": 31.93,
+            "end": 32.11
+          },
+          {
+            "text": "says...",
+            "start": 32.11,
+            "end": 32.42
+          },
+          {
+            "text": "the",
+            "start": 32.88,
+            "end": 33.08
+          },
+          {
+            "text": "exam",
+            "start": 33.07,
+            "end": 33.32
+          },
+          {
+            "text": "is",
+            "start": 33.31,
+            "end": 33.480000000000004
+          },
+          {
+            "text": "cancelled.",
+            "start": 33.47,
+            "end": 34.01
+          },
+          {
+            "text": "Everyone",
+            "start": 34.35,
+            "end": 34.86
+          },
+          {
+            "text": "survives.",
+            "start": 34.85,
+            "end": 35.55
+          },
+          {
+            "text": "But",
+            "start": 35.96,
+            "end": 36.2
+          },
+          {
+            "text": "be",
+            "start": 36.2,
+            "end": 36.4
+          },
+          {
+            "text": "honest:",
+            "start": 36.4,
+            "end": 36.72
+          },
+          {
+            "text": "which",
+            "start": 36.96,
+            "end": 37.38
+          },
+          {
+            "text": "AI",
+            "start": 37.38,
+            "end": 37.57
+          },
+          {
+            "text": "are",
+            "start": 37.56,
+            "end": 37.82
+          },
+          {
+            "text": "you",
+            "start": 37.81,
+            "end": 38.06
+          },
+          {
+            "text": "on",
+            "start": 38.05,
+            "end": 38.25
+          },
+          {
+            "text": "exam",
+            "start": 38.24,
+            "end": 38.54
+          },
+          {
+            "text": "day?",
+            "start": 38.53,
+            "end": 38.79
+          }
+        ],
+        "emphasis": [],
+        "mood": "cheerful",
+        "listenerReaction": "happy"
+      }
+    ],
+    "seed": 7
+  },
+  "qc": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "all five AI characters included",
+        "ok": true,
+        "detail": "chatgpt, claude, gemini, grok, meta"
+      },
+      {
+        "name": "all five answers present",
+        "ok": true,
+        "detail": "5 lines"
+      },
+      {
+        "name": "narrator introduces the situation",
+        "ok": true,
+        "detail": "[urgent, dramatic] Exam in one hour. You studied nothing. What do you do?"
+      },
+      {
+        "name": "no superhero / movie content in script",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "narrator_intro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions match the line",
+        "ok": true,
+        "detail": "11 words",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions inside the voice window",
+        "ok": true,
+        "detail": "0.30–3.42s",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: mouth driven by the voice",
+        "ok": true,
+        "detail": "94/94 envelope frames, 81% mouth-active",
+        "scene": 0
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "15 words",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "4.22–8.94s",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "142/142 envelope frames, 87% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "19 words",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "9.74–15.95s",
+        "scene": 2
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "187/186 envelope frames, 90% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "gemini: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions match the line",
+        "ok": true,
+        "detail": "12 words",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions inside the voice window",
+        "ok": true,
+        "detail": "16.75–21.08s",
+        "scene": 3
+      },
+      {
+        "name": "gemini: mouth driven by the voice",
+        "ok": true,
+        "detail": "130/130 envelope frames, 72% mouth-active",
+        "scene": 3
+      },
+      {
+        "name": "grok: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions match the line",
+        "ok": true,
+        "detail": "11 words",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions inside the voice window",
+        "ok": true,
+        "detail": "21.88–25.33s",
+        "scene": 4
+      },
+      {
+        "name": "grok: mouth driven by the voice",
+        "ok": true,
+        "detail": "104/104 envelope frames, 86% mouth-active",
+        "scene": 4
+      },
+      {
+        "name": "meta: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions match the line",
+        "ok": true,
+        "detail": "13 words",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions inside the voice window",
+        "ok": true,
+        "detail": "26.13–29.99s",
+        "scene": 5
+      },
+      {
+        "name": "meta: mouth driven by the voice",
+        "ok": true,
+        "detail": "116/116 envelope frames, 80% mouth-active",
+        "scene": 5
+      },
+      {
+        "name": "narrator_outro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions match the line",
+        "ok": true,
+        "detail": "23 words",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions inside the voice window",
+        "ok": true,
+        "detail": "30.64–38.91s",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: mouth driven by the voice",
+        "ok": true,
+        "detail": "249/248 envelope frames, 80% mouth-active",
+        "scene": 6
+      },
+      {
+        "name": "no overlapping voices",
+        "ok": true,
+        "detail": "0.30–3.42 | 4.22–8.94 | 9.74–15.95 | 16.75–21.08 | 21.88–25.33 | 26.13–29.99 | 30.64–38.91"
+      },
+      {
+        "name": "audio not clipping",
+        "ok": true,
+        "detail": "peak 0.956"
+      },
+      {
+        "name": "ChatGPT: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "ChatGPT: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Claude: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Claude: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.2%"
+      },
+      {
+        "name": "Gemini: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Gemini: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Grok: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Grok: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Meta AI: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Meta AI: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "scene 0 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 3.73s (expected 3.73s)",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 0
+      },
+      {
+        "name": "scene 1 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.50s (expected 5.50s)",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 1
+      },
+      {
+        "name": "scene 2 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 7.03s (expected 7.03s)",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 2
+      },
+      {
+        "name": "scene 3 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.10s (expected 5.10s)",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 3
+      },
+      {
+        "name": "scene 4 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.27s (expected 4.27s)",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 4
+      },
+      {
+        "name": "scene 5 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.67s (expected 4.67s)",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 5
+      },
+      {
+        "name": "scene 6 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 9.60s (expected 9.60s)",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 6
+      },
+      {
+        "name": "final: H.264 1080x1920",
+        "ok": true,
+        "detail": "h264 1080x1920 yuv420p"
+      },
+      {
+        "name": "final: 30 FPS",
+        "ok": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "final: AAC audio",
+        "ok": true,
+        "detail": "aac 48000Hz 2ch"
+      },
+      {
+        "name": "final: duration within target",
+        "ok": true,
+        "detail": "39.90s (target 30–50s)"
+      },
+      {
+        "name": "final: ends right after the comparison ending (no extra footage)",
+        "ok": true,
+        "detail": "video 39.90s vs timeline 39.90s; scenes: intro → response → response → response → response → response → ending"
+      },
+      {
+        "name": "final: only generated scenes (no inserted clips)",
+        "ok": true,
+        "detail": "7 scenes, all rendered by the character renderer"
+      },
+      {
+        "name": "final: no black frames",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "failedScenes": [],
+    "checkedAt": "2026-12-12T17:26:09.744Z"
+  }
+}

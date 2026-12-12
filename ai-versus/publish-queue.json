@@ -52,6 +52,30 @@
   ],
   "queue": [
     {
+      "id": "exam-panic",
+      "status": "queued",
+      "file": "ai-versus/samples/exam-panic/exam-panic.mp4",
+      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/3eabd59c-8ccf-4385-a0f2-32c25b3e2be2.mp4",
+      "title": "Exam in 1 hour… you studied NOTHING 😭 Which AI are you? #shorts",
+      "description": "Exam in 1 hour. You studied nothing. 5 AIs decide what to do.\nChatGPT tries to memorize the whole textbook (page 1 of 300), Claude turns it into a 60-second summary so everyone can study, Gemini \"borrowed\" the topper's notes forever, Grok finds out the exam was yesterday, and Meta AI wants a group study hug.\n\nWhich AI are YOU on exam day? Comment below 👇\n\nNew AI dilemma every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #ai #chatgpt #claude #gemini #grok #metaai #exam #students #relatable #funny #animation #botmoral",
+      "tags": [
+        "ai",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "grok",
+        "meta ai",
+        "exam",
+        "exam day",
+        "students",
+        "relatable",
+        "ai shorts",
+        "ai animation",
+        "what would ai do",
+        "botmoral"
+      ]
+    },
+    {
       "id": "bomb-wires",
       "status": "queued",
       "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
