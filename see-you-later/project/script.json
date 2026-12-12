@@ -1,0 +1,20 @@
+{
+ "title": "See you later (2019)",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25, "outro": 0.9, "gap": 0.3,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "My grandson said \"see you later\" to Grandpa in 2019.", "caps": "My grandson said | \"see you *later\" | to Grandpa | in *2019."},
+  {"text": "Grandpa took it literally.", "caps": "Grandpa | took it | *literally."},
+  {"text": "He walked him home. Then to work. Then on holiday.", "caps": "He walked him | *home. | Then to | *work. | Then on | *holiday."},
+  {"text": "My grandson moved three times.", "caps": "My grandson | *moved | *3 times."},
+  {"text": "Grandpa was on the new doorstep every morning.", "caps": "Grandpa was on | the *new doorstep | *every | morning."},
+  {"text": "Last year, my grandson moved to Canada.", "caps": "Last year, | my grandson | moved to | *Canada."},
+  {"text": "There was a yellow cardigan waiting at the airport.", "caps": "There was a | *yellow cardigan | *waiting | at the airport."},
+  {"text": "My grandson gave up.", "caps": "My grandson | *gave up."},
+  {"text": "He now takes Grandpa everywhere.", "caps": "He now takes | Grandpa | *everywhere."},
+  {"text": "Yesterday, Grandpa said, \"see you later.\"", "caps": "*Yesterday, | Grandpa said, | \"see you | *later.\""},
+  {"text": "My grandson has not seen him since.", "caps": "My grandson | *has not | seen him | since."}
+ ]
+}
