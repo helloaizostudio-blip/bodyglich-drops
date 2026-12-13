@@ -1,0 +1,107 @@
+{
+  "topic": "Your Phone Just Fell In The Toilet: Five AIs Decide What To Do",
+  "background": {
+    "procedural": "phone-toilet"
+  },
+  "script": {
+    "title": "Phone In The Toilet",
+    "hookTop": "Phone in the toilet",
+    "hookBottom": "Would YOU reach in?",
+    "narratorIntro": "[urgent, dramatic] Your phone just fell in the toilet. What do you do?",
+    "narratorOutro": "[tense] Then Claude pulls it out, and the screen lights up. The phone was waterproof. But be honest: would you reach in? Yes or no?",
+    "endingCaption": "Would YOU reach in? YES or NO",
+    "environment": {
+      "prompt": "bathroom with tiles, toilet bowl, phone sinking in the water",
+      "hazard": "water",
+      "palette": "tile blue, porcelain white, splash blue"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Easy! Just flush it. It'll come back cleaner! ...Wait, where did it go?",
+        "emphasis": [
+          "flush",
+          "go?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Everyone, step back. Gloves on. I'm going in. Nobody leaves a phone behind.",
+        "emphasis": [
+          "Gloves",
+          "behind."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "angry"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Leave it. It's a sign to upgrade, sweetie. On your card, obviously.",
+        "emphasis": [
+          "upgrade,",
+          "card,"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Bad news. The front camera is still recording. It's livestreaming.",
+        "emphasis": [
+          "recording.",
+          "livestreaming."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Wait! Before it dies, one last photo with it! Everybody say goodbye!",
+        "emphasis": [
+          "photo",
+          "goodbye!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.1
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.05
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.08
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.0
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.1
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.06
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.1
+    }
+  }
+}

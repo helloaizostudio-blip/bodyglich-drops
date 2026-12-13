@@ -57,6 +57,29 @@
   ],
   "queue": [
     {
+      "id": "phone-toilet",
+      "status": "queued",
+      "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
+      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/933998a8-8b6b-404b-9dd6-8a42e56d58fd.mp4",
+      "title": "Your phone fell in the toilet 🚽📱 Would YOU reach in? #shorts",
+      "description": "Your phone just fell in the toilet. 5 AIs decide what to do.\nChatGPT wants to flush it (\"it'll come back cleaner\"), Claude puts on gloves and goes in, Gemini says it's a sign to upgrade (on YOUR card), Grok notices the front camera is still livestreaming, and Meta AI wants one last photo with it.\n\nWould YOU reach in? Comment YES or NO 👇\n\nNew AI dilemma every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #ai #chatgpt #claude #gemini #grok #metaai #relatable #phone #funny #animation #botmoral",
+      "tags": [
+        "ai",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "grok",
+        "meta ai",
+        "phone in toilet",
+        "relatable",
+        "would you rather",
+        "ai shorts",
+        "ai animation",
+        "what would ai do",
+        "botmoral"
+      ]
+    },
+    {
       "id": "bomb-wires",
       "status": "queued",
       "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",

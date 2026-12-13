@@ -22,3 +22,27 @@
 1. Relatable everyday topic: exam in 1 hour, studied nothing.
 2. Cold open: the full scene plus an exam paper with a red F from frame 0. Title card gone by 1.8 s, first AI speaks by ~3 s.
 3. Title asks the viewer "Which AI are you?" to get comments.
+
+## 2026-12-13 (night)
+
+| Video | Views | Likes | Comments | Avg view % |
+|---|---|---|---|---|
+| Exam in 1 hour (posted today, ~3 h) | 904 | 25 | 0 | n/a yet |
+| House on fire (1 day) | 1,047 | 20 | 0 | n/a yet |
+| Ship sinking | 739 | 13 | 0 | n/a |
+| Plane parachute | 524 | 2 | 0 | 55% |
+| Phone 1% | 1,665 | 18 | 1 | 78% |
+| Train | 917 | 4 | 0 | 68% |
+| Black hole | 1,375 | 18 | 8 | 58% |
+| Elevator | 3,223 | 78 | 11 | 76% |
+
+**Trend vs last night**
+- Exam short (first one with the new fast hook plus an everyday topic) reached 904 views and 25 likes in about 3 h. That is the fastest start since the elevator video, and its like rate (2.8%) is the best on the channel.
+- House fire went from 373 to 1,047 in a day, ahead of the ship and plane videos.
+- The plane video has the weakest retention (55%), which confirms disaster topics lose people.
+- Comments are still 0 on recent videos, even with "Which AI are you?" in the title. An open question is too much effort; a yes/no is easier to answer.
+
+**Changes for next short (phone-toilet)**
+1. Another everyday situation: your phone falls in the toilet.
+2. Cold open: the phone is falling at frame 0 and SPLASHES at 0.4 s. Title card gone by 1.8 s.
+3. Yes/no comment prompt in the title, the ending card and the description: "Would YOU reach in? YES or NO".
