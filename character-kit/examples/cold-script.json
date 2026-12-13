@@ -1,0 +1,22 @@
+{
+ "title": "She Was Trapped Under Ice for 80 Minutes",
+ "voice": "elevenlabs-liam",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "Anna Bågenholm, 1999 skiing accident: trapped under ice about 80 minutes, core temperature 13.7 C, circulation stopped, CPR en route (en.wikipedia.org/wiki/Anna_Bågenholm; sciencealert.com/this-woman-survived-the-lowest-body-temperature-ever-recorded)",
+  "Rewarmed on a heart-lung bypass machine at Tromso University Hospital, heart restarted, survived (explorersweb.com/great-survival-stories-anna-bagenholm; edition.cnn.com/2009/HEALTH/10/12/cheating.death.bagenholm)",
+  "Cold lowers the brain's oxygen demand, which protected her (standard hypothermia physiology, same sources)"
+ ],
+ "lines": [
+  { "text": "Eighty minutes under ice, and her body hit thirteen point seven degrees." },
+  { "text": "Her heart stopped. Doctors kept pumping her chest." },
+  { "text": "A machine warmed her blood and sent it back." },
+  { "text": "Her heart restarted, and she survived." },
+  { "text": "The cold slowed her brain, so it needed far less oxygen." },
+  { "text": "Could you survive it? Yes or no. Because eighty minutes under ice..." }
+ ]
+}
