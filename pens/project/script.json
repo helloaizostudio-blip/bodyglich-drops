@@ -1,0 +1,20 @@
+{
+ "title": "Pens returned by post (since 1972)",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25, "outro": 0.9, "gap": 0.3,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "Grandpa has returned every pen he has ever borrowed.", "caps": "Grandpa has | *returned | every *pen | he has ever | borrowed."},
+  {"text": "By post. With a letter.", "caps": "By *post. | With a | *letter."},
+  {"text": "He started in 1972.", "caps": "He started | in *1972."},
+  {"text": "The post office keeps him on speed dial.", "caps": "The *post office | keeps him on | *speed dial."},
+  {"text": "Last Tuesday, he returned a pen to a waiter in Peru.", "caps": "Last *Tuesday, | he returned a pen | to a *waiter | in *Peru."},
+  {"text": "The waiter does not remember lending it.", "caps": "The waiter | does *not | *remember | lending it."},
+  {"text": "Grandpa has posted forty thousand pens.", "caps": "Grandpa has posted | *40,000 | *pens."},
+  {"text": "The forest misses him.", "caps": "The *forest | *misses him."},
+  {"text": "Yesterday, I let him sign for a parcel with my pen.", "caps": "*Yesterday, | I let him *sign | for a parcel | with *my pen."},
+  {"text": "He is currently drafting the letter.", "caps": "He is | *currently | drafting | the *letter."},
+  {"text": "He asked me to spell my name again.", "caps": "He asked me | to *spell | my name | *again."}
+ ]
+}
