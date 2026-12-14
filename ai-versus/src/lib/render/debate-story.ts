@@ -1,0 +1,366 @@
+import type { SKRSContext2D } from "@napi-rs/canvas";
+import { rng } from "../audio/synth";
+import type { Scene, Timeline } from "../types";
+import {
+  clamp01,
+  drawText as txt,
+  easeInOut,
+  easeOutBack,
+  pulse,
+  roundRectPath as rr,
+  wordTime,
+  type SfxCue,
+  type StageState,
+  type Story,
+} from "./story";
+
+/**
+ * Debate stage for split-opinion topics: "GENIUS or DISASTER?". A TV debate set with spotlights,
+ * an original masked-villain hologram (no studio character art) and a live vote bar in the HUD
+ * that swings with each AI's verdict and ends at 50/50: "YOU DECIDE" so the comments settle it.
+ */
+
+type Ctx = SKRSContext2D;
+const UI = "Inter, 'DejaVu Sans', sans-serif";
+const P = { x: 70, y: 400, w: 940, h: 156 };
+const FLOOR = 720;
+const A = { label: "GENIUS", col: "#3ddc84" };
+const B = { label: "DISASTER", col: "#ff3b3b" };
+// each AI's verdict: +1 = A, -1 = B, 0 = undecided; swing size
+const VOTES: [number, number][] = [
+  [0, 0],
+  [1, 0.14],
+  [-1, 0.2],
+  [1, 0.1],
+  [0, 0],
+];
+
+interface Times {
+  s: Scene[];
+  popEnd: number;
+  marks: number[];
+  reveal: number;
+}
+const memo = new WeakMap<Timeline, Times>();
+function times(tl: Timeline): Times {
+  let T = memo.get(tl);
+  if (T) return T;
+  const s = tl.scenes;
+  const [intro, gpt, cla, gem, grok, meta, end] = s;
+  T = {
+    s,
+    popEnd: Math.min(1.8, intro.end - 1.0),
+    marks: [
+      wordTime(gpt, /both|genius/i, 0.6),
+      wordTime(cla, /genius|earn/i, 0.6),
+      wordTime(gem, /disaster/i, 0.4),
+      wordTime(grok, /genius|money/i, 0.6),
+      wordTime(meta, /fight|friends/i, 0.6),
+    ],
+    reveal: wordTime(end, /decide/i, 0.6),
+  };
+  memo.set(tl, T);
+  return T;
+}
+
+function share(T: Times, t: number) {
+  if (t >= T.reveal) return 0.5 + 0.5 * (1 - easeInOut((t - T.reveal) / 0.8)) * (shareRaw(T, T.reveal) - 0.5) * 2 * 0.5;
+  return shareRaw(T, t);
+}
+function shareRaw(T: Times, t: number) {
+  let v = 0.5;
+  T.marks.forEach((m, i) => {
+    const [dir, amt] = VOTES[i];
+    v += dir * amt * easeOutBack(clamp01((t - m) / 0.5));
+  });
+  // ChatGPT flip-flops; Meta drags it back to the middle
+  if (t > T.marks[0] && t < T.s[1].end) v += Math.sin((t - T.marks[0]) * 8) * 0.12;
+  if (t > T.marks[4]) v += (0.5 - v) * clamp01((t - T.marks[4]) / 1.2) * 0.6;
+  return Math.max(0.08, Math.min(0.92, v));
+}
+
+function mask(ctx: Ctx, x: number, y: number, s: number, t: number, glow: number) {
+  // original design: rounded steel face plate, red slit eyes, rivets, a crack
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.shadowColor = `rgba(255,40,40,${0.6 * glow})`;
+  ctx.shadowBlur = 60;
+  const g = ctx.createLinearGradient(-120, -150, 120, 150);
+  g.addColorStop(0, "#c5ccd8");
+  g.addColorStop(1, "#5c6474");
+  ctx.fillStyle = g;
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(-110, -130);
+  ctx.quadraticCurveTo(0, -175, 110, -130);
+  ctx.lineTo(120, 40);
+  ctx.quadraticCurveTo(60, 160, 0, 170);
+  ctx.quadraticCurveTo(-60, 160, -120, 40);
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.stroke();
+  const e = 0.7 + 0.3 * Math.sin(t * 5);
+  ctx.fillStyle = `rgba(255,${40 + 60 * e},40,1)`;
+  for (const sx of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(sx * 20, -30);
+    ctx.lineTo(sx * 88, -42);
+    ctx.lineTo(sx * 84, -18);
+    ctx.lineTo(sx * 22, -10);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.fillStyle = "#0b0b14";
+  for (let i = -2; i <= 2; i++) ctx.fillRect(i * 22 - 5, 70, 10, 50);
+  ctx.strokeStyle = "#2a2f3a";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(60, -120);
+  ctx.lineTo(40, -70);
+  ctx.lineTo(62, -40);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function back(ctx: Ctx, st: StageState, k: number) {
+  const T = times(st.tl);
+  const t = st.t;
+  ctx.save();
+  ctx.scale(k, k);
+  const g = ctx.createLinearGradient(0, 0, 0, FLOOR);
+  g.addColorStop(0, "#0d0f2a");
+  g.addColorStop(1, "#2a1450");
+  ctx.fillStyle = g;
+  ctx.fillRect(-60, -60, 1200, FLOOR + 60);
+  // LED wall halves
+  const sh = share(T, t);
+  ctx.globalAlpha = 0.35;
+  ctx.fillStyle = A.col;
+  ctx.fillRect(0, 0, 1080 * sh, FLOOR);
+  ctx.fillStyle = B.col;
+  ctx.fillRect(1080 * sh, 0, 1080 * (1 - sh), FLOOR);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "rgba(0,0,0,0.25)";
+  for (let y = 0; y < FLOOR; y += 12) ctx.fillRect(0, y, 1080, 4);
+  // hologram mask, center, flickers
+  const fl = Math.sin(t * 31) > 0.92 ? 0.5 : 1;
+  ctx.globalAlpha = 0.9 * fl;
+  mask(ctx, 540, 640, 1.2, t, 1);
+  ctx.globalAlpha = 1;
+  // spotlights
+  for (const [x, c] of [
+    [180, A.col],
+    [900, B.col],
+  ] as [number, string][]) {
+    const sw = Math.sin(t * 0.9 + x) * 0.15;
+    ctx.save();
+    ctx.translate(x, -20);
+    ctx.rotate(sw);
+    const cone = ctx.createLinearGradient(0, 0, 0, 1500);
+    cone.addColorStop(0, c + "66");
+    cone.addColorStop(1, c + "00");
+    ctx.fillStyle = cone;
+    ctx.beginPath();
+    ctx.moveTo(-30, 0);
+    ctx.lineTo(30, 0);
+    ctx.lineTo(300, 1500);
+    ctx.lineTo(-300, 1500);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  // stage floor
+  const f = ctx.createLinearGradient(0, FLOOR, 0, 1920);
+  f.addColorStop(0, "#1b1840");
+  f.addColorStop(1, "#07071a");
+  ctx.fillStyle = f;
+  ctx.fillRect(-60, FLOOR, 1200, 1300);
+  ctx.strokeStyle = "rgba(160,120,255,0.35)";
+  ctx.lineWidth = 3;
+  for (let i = 1; i < 8; i++) {
+    ctx.beginPath();
+    ctx.ellipse(540, FLOOR + 40, i * 90, i * 22, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  drawHud(ctx, T, t);
+  ctx.restore();
+}
+
+function drawHud(ctx: Ctx, T: Times, t: number) {
+  const enter = easeOutBack((t - T.popEnd - 0.1) / 0.4);
+  if (enter <= 0) return;
+  const done = t >= T.reveal;
+  ctx.save();
+  ctx.translate(540, P.y + P.h / 2);
+  ctx.scale(enter, enter);
+  ctx.translate(-540, -(P.y + P.h / 2));
+  rr(ctx, P.x, P.y, P.w, P.h, 26);
+  ctx.fillStyle = "rgba(10,10,24,0.92)";
+  ctx.fill();
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = done ? "#ffd23d" : "#a98bff";
+  ctx.stroke();
+  txt(ctx, done ? "FINAL VOTE: YOU DECIDE" : "LIVE AI VOTE", 540, P.y + 36, 34, done ? "#ffd23d" : "#ffffff", { stroke: "#0b0b14", sw: 7 });
+  const sh = share(T, t);
+  const x0 = 110;
+  const W = 860;
+  rr(ctx, x0, P.y + 64, W, 70, 18);
+  ctx.save();
+  ctx.clip();
+  ctx.fillStyle = A.col;
+  ctx.fillRect(x0, P.y + 64, W * sh, 70);
+  ctx.fillStyle = B.col;
+  ctx.fillRect(x0 + W * sh, P.y + 64, W * (1 - sh), 70);
+  ctx.restore();
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(x0 + W * sh - 4, P.y + 56, 8, 86);
+  txt(ctx, `${A.label} ${Math.round(sh * 100)}%`, x0 + 20, P.y + 100, 40, "#ffffff", { align: "left", stroke: "#0b0b14", sw: 8 });
+  txt(ctx, `${Math.round((1 - sh) * 100)}% ${B.label}`, x0 + W - 20, P.y + 100, 40, "#ffffff", { align: "right", stroke: "#0b0b14", sw: 8 });
+  ctx.restore();
+}
+
+function stamp(ctx: Ctx, label: string, col: string, at: number, endAt: number, t: number, rot: number) {
+  const s = easeOutBack((t - at) / 0.25) * (1 - clamp01((t - endAt + 0.1) / 0.25));
+  if (s <= 0.001) return;
+  ctx.save();
+  ctx.translate(540, 640);
+  ctx.rotate(rot);
+  ctx.scale(s, s);
+  ctx.font = "96px Lilita";
+  const w = ctx.measureText(label).width + 70;
+  rr(ctx, -w / 2, -70, w, 140, 22);
+  ctx.fillStyle = "#0b0b14";
+  ctx.fill();
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 10;
+  ctx.stroke();
+  txt(ctx, label, 0, 6, 96, col, { stroke: "#0b0b14", sw: 12 });
+  ctx.restore();
+}
+
+function front(ctx: Ctx, st: StageState, k: number) {
+  const T = times(st.tl);
+  const t = st.t;
+  ctx.save();
+  ctx.scale(k, k);
+  const r = rng(5);
+  // flashes on each vote
+  for (const m of T.marks) {
+    const f = 0.35 * pulse(t, m, 8);
+    if (f > 0.01) {
+      ctx.fillStyle = `rgba(255,255,255,${f})`;
+      ctx.fillRect(0, 0, 1080, 1920);
+    }
+  }
+  if (t >= T.reveal) {
+    const cols = [A.col, B.col, "#ffd23d", "#a98bff"];
+    for (let i = 0; i < 40; i++) {
+      const u = (t - T.reveal - r() * 0.5) / 2.2;
+      if (u < 0 || u > 1) continue;
+      ctx.fillStyle = cols[i % 4];
+      ctx.fillRect(r() * 1080, -40 + u * 1900, 14, 22);
+    }
+  }
+  ctx.restore();
+}
+
+function top(ctx: Ctx, st: StageState, k: number) {
+  const T = times(st.tl);
+  const t = st.t;
+  ctx.save();
+  ctx.scale(k, k);
+  const [intro, gpt, cla, gem, grok, meta] = T.s;
+  // cold open: mask slams in at frame 0, GENIUS / DISASTER split hits at ~0.5 s
+  if (st.scene === intro && t < T.popEnd + 0.5) {
+    const out = easeInOut((t - T.popEnd) / 0.45);
+    const s = easeOutBack(t / 0.3);
+    ctx.save();
+    ctx.globalAlpha = 1 - out;
+    mask(ctx, 540, 820, 1.9 * s, t, 1);
+    ctx.restore();
+    const a = easeOutBack((t - 0.45) / 0.25);
+    if (a > 0) {
+      ctx.save();
+      ctx.translate(-out * 900, 0);
+      ctx.translate(290, 1420);
+      ctx.rotate(-0.08);
+      ctx.scale(a, a);
+      txt(ctx, A.label, 0, 0, 120, A.col, { stroke: "#0b0b14", sw: 22 });
+      ctx.restore();
+      ctx.save();
+      ctx.translate(out * 900, 0);
+      ctx.translate(790, 1560);
+      ctx.rotate(-0.08);
+      ctx.scale(a, a);
+      txt(ctx, B.label, 0, 0, 120, B.col, { stroke: "#0b0b14", sw: 22 });
+      ctx.restore();
+      const o = easeOutBack((t - 0.6) / 0.2) * (1 - out);
+      if (o > 0) {
+        ctx.save();
+        ctx.translate(540, 1490);
+        ctx.scale(o, o);
+        ctx.beginPath();
+        ctx.arc(0, 0, 70, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffd23d";
+        ctx.fill();
+        ctx.strokeStyle = "#0b0b14";
+        ctx.lineWidth = 10;
+        ctx.stroke();
+        txt(ctx, "OR", 0, 6, 70, "#0b0b14");
+        ctx.restore();
+      }
+    }
+    const fl = 0.6 * pulse(t, 0.45, 9);
+    if (fl > 0.01) {
+      ctx.fillStyle = `rgba(255,255,255,${fl})`;
+      ctx.fillRect(0, 0, 1080, 1920);
+    }
+  }
+  const scenes = [gpt, cla, gem, grok, meta];
+  const labels: [string, string][] = [
+    ["BOTH?!", "#ffd23d"],
+    [A.label, A.col],
+    [B.label, B.col],
+    [A.label, A.col],
+    ["NO FIGHTING!", "#ff5fa2"],
+  ];
+  scenes.forEach((sc, i) => {
+    if (st.scene === sc) stamp(ctx, labels[i][0], labels[i][1], T.marks[i], sc.end, t, i % 2 ? 0.06 : -0.06);
+  });
+  ctx.restore();
+}
+
+function cues(tl: Timeline): SfxCue[] {
+  const T = times(tl);
+  return [
+    { at: 0.02, kind: "zap", gain: 0.6 },
+    { at: 0.45, kind: "thud", gain: 0.9 },
+    { at: T.popEnd, kind: "whoosh", gain: 0.8 },
+    ...T.marks.map((m) => ({ at: m, kind: "thud" as const, gain: 0.6 })),
+    { at: T.reveal, kind: "ding", gain: 0.8 },
+    { at: T.reveal + 0.2, kind: "pop", gain: 0.7 },
+  ];
+}
+
+export const debateStory: Story = {
+  back,
+  front,
+  top,
+  shake(st) {
+    const T = times(st.tl);
+    const t = st.t;
+    return 16 * pulse(t, 0.45, 6) + T.marks.reduce((a, m) => a + 8 * pulse(t, m, 8), 0) + 10 * pulse(t, T.reveal, 5);
+  },
+  titleFrom: (tl) => times(tl).popEnd + 0.2,
+  revealAt: (tl) => times(tl).reveal + 0.6,
+  focusY: 478,
+  endingCardY: 735,
+  cues,
+  musicGaps: (tl) => {
+    const T = times(tl);
+    return [[T.reveal - 1.0, T.reveal + 0.2]];
+  },
+};

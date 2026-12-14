@@ -1,0 +1,107 @@
+{
+  "topic": "Robert Downey Jr As Doctor Doom: Genius Or Disaster? Five AIs Argue",
+  "background": {
+    "procedural": "doom-debate"
+  },
+  "script": {
+    "title": "RDJ As Doom",
+    "hookTop": "RDJ as Doctor Doom",
+    "hookBottom": "Genius or DISASTER?",
+    "narratorIntro": "[urgent, dramatic] Robert Downey Junior... is now Doctor Doom. Genius, or disaster?",
+    "narratorOutro": "[tense] Two say genius. One says disaster. One said both. And one just wants a hug. The vote is tied. So you decide. Genius, or disaster?",
+    "endingCaption": "GENIUS or DISASTER? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split green and red, hologram of a steel villain mask",
+      "hazard": "none",
+      "palette": "neon purple, green, red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Easy. It's genius. No wait, disaster. Okay, both! Is Doom the one with the hammer?",
+        "emphasis": [
+          "both!",
+          "hammer?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Bold, but it could be genius. Best actor, scariest villain. It just has to earn it in the writing.",
+        "emphasis": [
+          "genius.",
+          "earn"
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Disaster, sweetie. You don't bring back a hero as the villain because you ran out of ideas.",
+        "emphasis": [
+          "Disaster,",
+          "ideas."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Genius. For the money. Same face, new mask, double the box office.",
+        "emphasis": [
+          "Genius.",
+          "money."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! Tony and Doom can just be friends! Group hug?",
+        "emphasis": [
+          "fight!",
+          "hug?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.1
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.05
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.08
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.0
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.1
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.06
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.1
+    }
+  }
+}

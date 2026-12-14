@@ -1,0 +1,1177 @@
+{
+  "projectId": "553ad83b-4ded-4d6e-99ac-8a262933e2ac",
+  "script": {
+    "title": "RDJ As Doom",
+    "hookTop": "RDJ as Doctor Doom",
+    "hookBottom": "Genius or DISASTER?",
+    "narratorIntro": "[urgent, dramatic] Robert Downey Junior... is now Doctor Doom. Genius, or disaster?",
+    "narratorOutro": "[tense] Two say genius. One says disaster. One said both. And one just wants a hug. The vote is tied. So you decide. Genius, or disaster?",
+    "endingCaption": "GENIUS or DISASTER? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split green and red, hologram of a steel villain mask",
+      "hazard": "none",
+      "palette": "neon purple, green, red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Easy. It's genius. No wait, disaster. Okay, both! Is Doom the one with the hammer?",
+        "emphasis": [
+          "both!",
+          "hammer?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused",
+        "caption": "Easy. It's genius. No wait, disaster. Okay, both! Is Doom the one with the hammer?"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Bold, but it could be genius. Best actor, scariest villain. It just has to earn it in the writing.",
+        "emphasis": [
+          "genius.",
+          "earn"
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy",
+        "caption": "Bold, but it could be genius. Best actor, scariest villain. It just has to earn it in the writing."
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Disaster, sweetie. You don't bring back a hero as the villain because you ran out of ideas.",
+        "emphasis": [
+          "Disaster,",
+          "ideas."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "Disaster, sweetie. You don't bring back a hero as the villain because you ran out of ideas."
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Genius. For the money. Same face, new mask, double the box office.",
+        "emphasis": [
+          "Genius.",
+          "money."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking",
+        "caption": "Genius. For the money. Same face, new mask, double the box office."
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! Tony and Doom can just be friends! Group hug?",
+        "emphasis": [
+          "fight!",
+          "hug?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad",
+        "caption": "Please don't fight! Tony and Doom can just be friends! Group hug?"
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration": 41.63333333333333,
+    "scenes": [
+      {
+        "index": 0,
+        "kind": "intro",
+        "audioRole": "narrator_intro",
+        "start": 0,
+        "end": 5.033333333333333,
+        "voiceStart": 0.3,
+        "voiceEnd": 4.72,
+        "words": [
+          {
+            "text": "Robert",
+            "start": 0.32999999999999996,
+            "end": 0.74
+          },
+          {
+            "text": "Downey",
+            "start": 0.74,
+            "end": 1.09
+          },
+          {
+            "text": "Junior...",
+            "start": 1.09,
+            "end": 1.46
+          },
+          {
+            "text": "is",
+            "start": 1.8800000000000001,
+            "end": 2.04
+          },
+          {
+            "text": "now",
+            "start": 2.03,
+            "end": 2.2399999999999998
+          },
+          {
+            "text": "Doctor",
+            "start": 2.23,
+            "end": 2.69
+          },
+          {
+            "text": "Doom.",
+            "start": 2.6799999999999997,
+            "end": 2.96
+          },
+          {
+            "text": "Genius,",
+            "start": 3.27,
+            "end": 3.76
+          },
+          {
+            "text": "or",
+            "start": 3.75,
+            "end": 3.9899999999999998
+          },
+          {
+            "text": "disaster?",
+            "start": 3.98,
+            "end": 4.62
+          }
+        ],
+        "emphasis": [],
+        "mood": "worried",
+        "listenerReaction": "surprised"
+      },
+      {
+        "index": 1,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 5.033333333333333,
+        "end": 10.1,
+        "voiceStart": 5.52,
+        "voiceEnd": 9.79,
+        "words": [
+          {
+            "text": "Easy.",
+            "start": 5.55,
+            "end": 5.85
+          },
+          {
+            "text": "It's",
+            "start": 5.84,
+            "end": 6.17
+          },
+          {
+            "text": "genius.",
+            "start": 6.159999999999999,
+            "end": 6.59
+          },
+          {
+            "text": "No",
+            "start": 6.58,
+            "end": 6.77
+          },
+          {
+            "text": "wait,",
+            "start": 6.76,
+            "end": 7.14
+          },
+          {
+            "text": "disaster.",
+            "start": 7.13,
+            "end": 7.699999999999999
+          },
+          {
+            "text": "Okay,",
+            "start": 7.6899999999999995,
+            "end": 8.04
+          },
+          {
+            "text": "both!",
+            "start": 8.03,
+            "end": 8.379999999999999
+          },
+          {
+            "text": "Is",
+            "start": 8.59,
+            "end": 8.75
+          },
+          {
+            "text": "Doom",
+            "start": 8.74,
+            "end": 8.899999999999999
+          },
+          {
+            "text": "the",
+            "start": 8.89,
+            "end": 9.02
+          },
+          {
+            "text": "one",
+            "start": 9.01,
+            "end": 9.14
+          },
+          {
+            "text": "with",
+            "start": 9.129999999999999,
+            "end": 9.35
+          },
+          {
+            "text": "the",
+            "start": 9.34,
+            "end": 9.469999999999999
+          },
+          {
+            "text": "hammer?",
+            "start": 9.459999999999999,
+            "end": 9.7
+          }
+        ],
+        "emphasis": [
+          "both!",
+          "hammer?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "index": 2,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 10.1,
+        "end": 16.566666666666666,
+        "voiceStart": 10.59,
+        "voiceEnd": 16.27,
+        "words": [
+          {
+            "text": "Bold,",
+            "start": 10.65,
+            "end": 10.9
+          },
+          {
+            "text": "but",
+            "start": 10.89,
+            "end": 11.129999999999999
+          },
+          {
+            "text": "it",
+            "start": 11.12,
+            "end": 11.34
+          },
+          {
+            "text": "could",
+            "start": 11.33,
+            "end": 11.65
+          },
+          {
+            "text": "be",
+            "start": 11.64,
+            "end": 11.8
+          },
+          {
+            "text": "genius.",
+            "start": 11.79,
+            "end": 12.129999999999999
+          },
+          {
+            "text": "Best",
+            "start": 12.3,
+            "end": 12.49
+          },
+          {
+            "text": "actor,",
+            "start": 12.48,
+            "end": 12.76
+          },
+          {
+            "text": "scariest",
+            "start": 12.870000000000001,
+            "end": 13.49
+          },
+          {
+            "text": "villain.",
+            "start": 13.49,
+            "end": 14.1
+          },
+          {
+            "text": "It",
+            "start": 14.33,
+            "end": 14.5
+          },
+          {
+            "text": "just",
+            "start": 14.49,
+            "end": 14.74
+          },
+          {
+            "text": "has",
+            "start": 14.73,
+            "end": 14.9
+          },
+          {
+            "text": "to",
+            "start": 14.89,
+            "end": 15.14
+          },
+          {
+            "text": "earn",
+            "start": 15.129999999999999,
+            "end": 15.35
+          },
+          {
+            "text": "it",
+            "start": 15.34,
+            "end": 15.54
+          },
+          {
+            "text": "in",
+            "start": 15.530000000000001,
+            "end": 15.66
+          },
+          {
+            "text": "the",
+            "start": 15.65,
+            "end": 15.83
+          },
+          {
+            "text": "writing.",
+            "start": 15.82,
+            "end": 16.19
+          }
+        ],
+        "emphasis": [
+          "genius.",
+          "earn"
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "gemini",
+        "audioRole": "gemini",
+        "start": 16.566666666666666,
+        "end": 22.5,
+        "voiceStart": 17.07,
+        "voiceEnd": 22.21,
+        "words": [
+          {
+            "text": "Disaster,",
+            "start": 17.11,
+            "end": 17.68
+          },
+          {
+            "text": "sweetie.",
+            "start": 17.92,
+            "end": 18.34
+          },
+          {
+            "text": "You",
+            "start": 18.84,
+            "end": 19
+          },
+          {
+            "text": "don't",
+            "start": 18.990000000000002,
+            "end": 19.23
+          },
+          {
+            "text": "bring",
+            "start": 19.22,
+            "end": 19.46
+          },
+          {
+            "text": "back",
+            "start": 19.45,
+            "end": 19.75
+          },
+          {
+            "text": "a",
+            "start": 19.740000000000002,
+            "end": 19.830000000000002
+          },
+          {
+            "text": "hero",
+            "start": 19.82,
+            "end": 20.02
+          },
+          {
+            "text": "as",
+            "start": 20.01,
+            "end": 20.22
+          },
+          {
+            "text": "the",
+            "start": 20.21,
+            "end": 20.41
+          },
+          {
+            "text": "villain",
+            "start": 20.4,
+            "end": 20.76
+          },
+          {
+            "text": "because",
+            "start": 20.75,
+            "end": 21.060000000000002
+          },
+          {
+            "text": "you",
+            "start": 21.05,
+            "end": 21.21
+          },
+          {
+            "text": "ran",
+            "start": 21.2,
+            "end": 21.36
+          },
+          {
+            "text": "out",
+            "start": 21.35,
+            "end": 21.55
+          },
+          {
+            "text": "of",
+            "start": 21.54,
+            "end": 21.67
+          },
+          {
+            "text": "ideas.",
+            "start": 21.66,
+            "end": 22.11
+          }
+        ],
+        "emphasis": [
+          "Disaster,",
+          "ideas."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 4,
+        "kind": "response",
+        "characterId": "grok",
+        "audioRole": "grok",
+        "start": 22.5,
+        "end": 26.966666666666665,
+        "voiceStart": 23.01,
+        "voiceEnd": 26.66,
+        "words": [
+          {
+            "text": "Genius.",
+            "start": 23.05,
+            "end": 23.360000000000003
+          },
+          {
+            "text": "For",
+            "start": 23.35,
+            "end": 23.610000000000003
+          },
+          {
+            "text": "the",
+            "start": 23.6,
+            "end": 23.790000000000003
+          },
+          {
+            "text": "money.",
+            "start": 23.78,
+            "end": 24.05
+          },
+          {
+            "text": "Same",
+            "start": 24.3,
+            "end": 24.55
+          },
+          {
+            "text": "face,",
+            "start": 24.540000000000003,
+            "end": 24.85
+          },
+          {
+            "text": "new",
+            "start": 24.840000000000003,
+            "end": 25.090000000000003
+          },
+          {
+            "text": "mask,",
+            "start": 25.080000000000002,
+            "end": 25.330000000000002
+          },
+          {
+            "text": "double",
+            "start": 25.32,
+            "end": 25.75
+          },
+          {
+            "text": "the",
+            "start": 25.740000000000002,
+            "end": 25.96
+          },
+          {
+            "text": "box",
+            "start": 25.950000000000003,
+            "end": 26.19
+          },
+          {
+            "text": "office.",
+            "start": 26.18,
+            "end": 26.580000000000002
+          }
+        ],
+        "emphasis": [
+          "Genius.",
+          "money."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "index": 5,
+        "kind": "response",
+        "characterId": "meta",
+        "audioRole": "meta",
+        "start": 26.966666666666665,
+        "end": 31.2,
+        "voiceStart": 27.46,
+        "voiceEnd": 30.89,
+        "words": [
+          {
+            "text": "Please",
+            "start": 27.560000000000002,
+            "end": 27.77
+          },
+          {
+            "text": "don't",
+            "start": 27.8,
+            "end": 27.95
+          },
+          {
+            "text": "fight!",
+            "start": 27.94,
+            "end": 28.21
+          },
+          {
+            "text": "Tony",
+            "start": 28.48,
+            "end": 28.68
+          },
+          {
+            "text": "and",
+            "start": 28.67,
+            "end": 28.84
+          },
+          {
+            "text": "Doom",
+            "start": 28.84,
+            "end": 29.05
+          },
+          {
+            "text": "can",
+            "start": 29.04,
+            "end": 29.25
+          },
+          {
+            "text": "just",
+            "start": 29.25,
+            "end": 29.51
+          },
+          {
+            "text": "be",
+            "start": 29.5,
+            "end": 29.720000000000002
+          },
+          {
+            "text": "friends!",
+            "start": 29.71,
+            "end": 30.03
+          },
+          {
+            "text": "Group",
+            "start": 30.330000000000002,
+            "end": 30.62
+          },
+          {
+            "text": "hug?",
+            "start": 30.61,
+            "end": 30.810000000000002
+          }
+        ],
+        "emphasis": [
+          "fight!",
+          "hug?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      },
+      {
+        "index": 6,
+        "kind": "ending",
+        "audioRole": "narrator_outro",
+        "start": 31.2,
+        "end": 41.63333333333333,
+        "voiceStart": 31.540000000000003,
+        "voiceEnd": 40.63,
+        "words": [
+          {
+            "text": "Two",
+            "start": 31.560000000000002,
+            "end": 31.830000000000002
+          },
+          {
+            "text": "say",
+            "start": 31.820000000000004,
+            "end": 32.1
+          },
+          {
+            "text": "genius.",
+            "start": 32.09,
+            "end": 32.64
+          },
+          {
+            "text": "One",
+            "start": 33.02,
+            "end": 33.260000000000005
+          },
+          {
+            "text": "says",
+            "start": 33.25,
+            "end": 33.59
+          },
+          {
+            "text": "disaster.",
+            "start": 33.580000000000005,
+            "end": 34.13
+          },
+          {
+            "text": "One",
+            "start": 34.52,
+            "end": 34.730000000000004
+          },
+          {
+            "text": "said",
+            "start": 34.720000000000006,
+            "end": 35
+          },
+          {
+            "text": "both.",
+            "start": 34.99,
+            "end": 35.27
+          },
+          {
+            "text": "And",
+            "start": 35.6,
+            "end": 35.790000000000006
+          },
+          {
+            "text": "one",
+            "start": 35.78,
+            "end": 35.980000000000004
+          },
+          {
+            "text": "just",
+            "start": 35.97,
+            "end": 36.27
+          },
+          {
+            "text": "wants",
+            "start": 36.260000000000005,
+            "end": 36.57
+          },
+          {
+            "text": "a",
+            "start": 36.56,
+            "end": 36.67
+          },
+          {
+            "text": "hug.",
+            "start": 36.67,
+            "end": 36.940000000000005
+          },
+          {
+            "text": "The",
+            "start": 36.93,
+            "end": 37.13
+          },
+          {
+            "text": "vote",
+            "start": 37.120000000000005,
+            "end": 37.49
+          },
+          {
+            "text": "is",
+            "start": 37.480000000000004,
+            "end": 37.64
+          },
+          {
+            "text": "tied.",
+            "start": 37.63,
+            "end": 37.88
+          },
+          {
+            "text": "So",
+            "start": 38.02,
+            "end": 38.22
+          },
+          {
+            "text": "you",
+            "start": 38.21,
+            "end": 38.45
+          },
+          {
+            "text": "decide.",
+            "start": 38.440000000000005,
+            "end": 38.86
+          },
+          {
+            "text": "Genius,",
+            "start": 39.13,
+            "end": 39.61
+          },
+          {
+            "text": "or",
+            "start": 39.6,
+            "end": 39.88
+          },
+          {
+            "text": "disaster?",
+            "start": 39.870000000000005,
+            "end": 40.550000000000004
+          }
+        ],
+        "emphasis": [],
+        "mood": "cheerful",
+        "listenerReaction": "happy"
+      }
+    ],
+    "seed": 7
+  },
+  "qc": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "all five AI characters included",
+        "ok": true,
+        "detail": "chatgpt, claude, gemini, grok, meta"
+      },
+      {
+        "name": "all five answers present",
+        "ok": true,
+        "detail": "5 lines"
+      },
+      {
+        "name": "narrator introduces the situation",
+        "ok": true,
+        "detail": "[urgent, dramatic] Robert Downey Junior... is now Doctor Doom. Genius, or disaster?"
+      },
+      {
+        "name": "no superhero / movie content in script",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "narrator_intro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions match the line",
+        "ok": true,
+        "detail": "10 words",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions inside the voice window",
+        "ok": true,
+        "detail": "0.30–4.72s",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: mouth driven by the voice",
+        "ok": true,
+        "detail": "133/133 envelope frames, 80% mouth-active",
+        "scene": 0
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "15 words",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "5.52–9.79s",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "129/128 envelope frames, 91% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "19 words",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "10.59–16.27s",
+        "scene": 2
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "171/170 envelope frames, 87% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "gemini: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions match the line",
+        "ok": true,
+        "detail": "17 words",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions inside the voice window",
+        "ok": true,
+        "detail": "17.07–22.21s",
+        "scene": 3
+      },
+      {
+        "name": "gemini: mouth driven by the voice",
+        "ok": true,
+        "detail": "155/154 envelope frames, 72% mouth-active",
+        "scene": 3
+      },
+      {
+        "name": "grok: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions match the line",
+        "ok": true,
+        "detail": "12 words",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions inside the voice window",
+        "ok": true,
+        "detail": "23.01–26.66s",
+        "scene": 4
+      },
+      {
+        "name": "grok: mouth driven by the voice",
+        "ok": true,
+        "detail": "110/110 envelope frames, 89% mouth-active",
+        "scene": 4
+      },
+      {
+        "name": "meta: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions match the line",
+        "ok": true,
+        "detail": "12 words",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions inside the voice window",
+        "ok": true,
+        "detail": "27.46–30.89s",
+        "scene": 5
+      },
+      {
+        "name": "meta: mouth driven by the voice",
+        "ok": true,
+        "detail": "103/103 envelope frames, 78% mouth-active",
+        "scene": 5
+      },
+      {
+        "name": "narrator_outro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions match the line",
+        "ok": true,
+        "detail": "25 words",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions inside the voice window",
+        "ok": true,
+        "detail": "31.54–40.63s",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: mouth driven by the voice",
+        "ok": true,
+        "detail": "273/273 envelope frames, 80% mouth-active",
+        "scene": 6
+      },
+      {
+        "name": "no overlapping voices",
+        "ok": true,
+        "detail": "0.30–4.72 | 5.52–9.79 | 10.59–16.27 | 17.07–22.21 | 23.01–26.66 | 27.46–30.89 | 31.54–40.63"
+      },
+      {
+        "name": "audio not clipping",
+        "ok": true,
+        "detail": "peak 0.960"
+      },
+      {
+        "name": "ChatGPT: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "ChatGPT: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Claude: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Claude: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.2%"
+      },
+      {
+        "name": "Gemini: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Gemini: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Grok: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Grok: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Meta AI: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Meta AI: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "scene 0 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.03s (expected 5.03s)",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 0
+      },
+      {
+        "name": "scene 1 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.07s (expected 5.07s)",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 1
+      },
+      {
+        "name": "scene 2 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.47s (expected 6.47s)",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 2
+      },
+      {
+        "name": "scene 3 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.93s (expected 5.93s)",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 3
+      },
+      {
+        "name": "scene 4 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.47s (expected 4.47s)",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 4
+      },
+      {
+        "name": "scene 5 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.23s (expected 4.23s)",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 5
+      },
+      {
+        "name": "scene 6 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 10.43s (expected 10.43s)",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 6
+      },
+      {
+        "name": "final: H.264 1080x1920",
+        "ok": true,
+        "detail": "h264 1080x1920 yuv420p"
+      },
+      {
+        "name": "final: 30 FPS",
+        "ok": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "final: AAC audio",
+        "ok": true,
+        "detail": "aac 48000Hz 2ch"
+      },
+      {
+        "name": "final: duration within target",
+        "ok": true,
+        "detail": "41.63s (target 30–50s)"
+      },
+      {
+        "name": "final: ends right after the comparison ending (no extra footage)",
+        "ok": true,
+        "detail": "video 41.63s vs timeline 41.63s; scenes: intro → response → response → response → response → response → ending"
+      },
+      {
+        "name": "final: only generated scenes (no inserted clips)",
+        "ok": true,
+        "detail": "7 scenes, all rendered by the character renderer"
+      },
+      {
+        "name": "final: no black frames",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "failedScenes": [],
+    "checkedAt": "2026-12-14T09:49:45.433Z"
+  }
+}
