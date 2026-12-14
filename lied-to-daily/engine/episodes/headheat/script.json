@@ -1,0 +1,43 @@
+{
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lead": 0.3,
+ "outro": 0.7,
+ "gap": 0.28,
+ "lines": [
+  {
+   "text": "You do not lose most of your body heat through your head."
+  },
+  {
+   "text": "Grandma lied. Sorry, grandma."
+  },
+  {
+   "text": "The myth comes from an old US Army experiment in the nineteen fifties,"
+  },
+  {
+   "text": "where soldiers wore arctic suits, but no hats."
+  },
+  {
+   "text": "Of course heat escaped from the head. It was the only part uncovered."
+  },
+  {
+   "text": "Your head is only about ten percent of your body's surface,"
+  },
+  {
+   "text": "so it loses roughly ten percent of your heat."
+  },
+  {
+   "text": "Cover any part of you and you'll keep that heat in."
+  },
+  {
+   "text": "So a hat helps, just not more than trousers."
+  },
+  {
+   "text": "Hat or no hat in winter? Fight it out below."
+  }
+ ],
+ "sources": [
+  "Vreeman RC, Carroll AE (2008) BMJ 337:a2769, 'Festive medical myths': head is ~10% of body surface, loses ~7-10% of heat.",
+  "Pretorius T et al. (2006) Eur J Appl Physiol: head heat loss proportional to surface area in cold water immersion."
+ ]
+}

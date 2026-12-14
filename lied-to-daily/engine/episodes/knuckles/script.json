@@ -1,0 +1,47 @@
+{
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lead": 0.3,
+ "outro": 0.7,
+ "gap": 0.28,
+ "lines": [
+  {
+   "text": "Cracking your knuckles does not give you arthritis."
+  },
+  {
+   "text": "Your mum was wrong about this one."
+  },
+  {
+   "text": "That pop is just gas bubbles collapsing in the fluid inside your joints."
+  },
+  {
+   "text": "A doctor named Donald Unger cracked the knuckles on only his left hand"
+  },
+  {
+   "text": "every day, for sixty years."
+  },
+  {
+   "text": "His right hand? Never cracked."
+  },
+  {
+   "text": "At the end, neither hand had arthritis."
+  },
+  {
+   "text": "Bigger studies found the same thing."
+  },
+  {
+   "text": "Crackers and non-crackers get arthritis at the same rate."
+  },
+  {
+   "text": "So go ahead, crack away."
+  },
+  {
+   "text": "Now tell me, is it satisfying, or the most annoying sound on Earth?"
+  }
+ ],
+ "sources": [
+  "Unger DL (1998) Arthritis & Rheumatism 41:949, 'Does knuckle cracking lead to arthritis of the fingers?' (Ig Nobel 2009).",
+  "deWeber K et al. (2011) J Am Board Fam Med 24:169: no association between habitual knuckle cracking and hand osteoarthritis.",
+  "Kawchuk GN et al. (2015) PLoS ONE: MRI shows cavity (bubble) formation in joint fluid causes the crack."
+ ]
+}
