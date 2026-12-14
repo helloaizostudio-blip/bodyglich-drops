@@ -46,3 +46,27 @@
 1. Another everyday situation: your phone falls in the toilet.
 2. Cold open: the phone is falling at frame 0 and SPLASHES at 0.4 s. Title card gone by 1.8 s.
 3. Yes/no comment prompt in the title, the ending card and the description: "Would YOU reach in? YES or NO".
+
+## 2026-12-14 (night)
+
+| Video | Views | Likes | Comments | Avg view % |
+|---|---|---|---|---|
+| RDJ as Doctor Doom (posted today, ~3 h) | 515 | 5 | 0 | n/a yet |
+| Exam in 1 hour (1 day) | 1,312 | 24 | 0 | n/a yet |
+| House on fire (2 days) | 1,136 | 20 | 0 | n/a yet |
+| Ship sinking | 758 | 13 | 0 | 65% |
+| Plane parachute | 529 | 2 | 0 | 55% |
+| Phone 1% | 1,667 | 18 | 1 | 78% |
+| Train | 920 | 4 | 0 | 68% |
+| Black hole | 1,377 | 18 | 8 | 58% |
+| Elevator | 3,226 | 78 | 11 | 76% |
+
+**Trend vs last night**
+- The Doctor Doom debate had a slower start than the exam short (515 vs 904 views at ~3 h) and a much weaker like rate (1% vs 2.8%). The audience seems to reward relatable everyday situations more than a niche movie-casting take.
+- The exam short is now the 3rd most-viewed video and still growing.
+- Comments are still close to 0 across recent videos. The comment prompt sits only in the outro, which most viewers never reach.
+
+**Changes for next short (pizza-debate)**
+1. Keep the debate format, but use a universal everyday food fight that everyone has an opinion on: pineapple on pizza.
+2. A two-option answer (YES / NO) that is easy to type.
+3. Suggestion for the user: a pinned comment from the channel ("YES or NO? 👇") can kick-start replies. This needs the user's OK before posting.

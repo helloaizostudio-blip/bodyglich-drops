@@ -24,16 +24,22 @@ type Ctx = SKRSContext2D;
 const UI = "Inter, 'DejaVu Sans', sans-serif";
 const P = { x: 70, y: 400, w: 940, h: 156 };
 const FLOOR = 720;
-const A = { label: "GENIUS", col: "#3ddc84" };
-const B = { label: "DISASTER", col: "#ff3b3b" };
-// each AI's verdict: +1 = A, -1 = B, 0 = undecided; swing size
-const VOTES: [number, number][] = [
-  [0, 0],
-  [1, 0.14],
-  [-1, 0.2],
-  [1, 0.1],
-  [0, 0],
-];
+export interface DebateCfg {
+  A: { label: string; col: string };
+  B: { label: string; col: string };
+  /** each AI's verdict: +1 = A, -1 = B, 0 = undecided; swing size */
+  votes: [number, number][];
+  /** word regex per AI answer (gpt, claude, gemini, grok, meta) where the verdict lands */
+  marks: RegExp[];
+  /** stamp per AI answer */
+  stamps: [string, string][];
+  /** centerpiece drawn on the LED wall and in the cold open */
+  icon: (ctx: Ctx, x: number, y: number, s: number, t: number) => void;
+}
+let CFG: DebateCfg;
+let A: DebateCfg["A"];
+let B: DebateCfg["B"];
+let VOTES: [number, number][];
 
 interface Times {
   s: Scene[];
@@ -41,7 +47,7 @@ interface Times {
   marks: number[];
   reveal: number;
 }
-const memo = new WeakMap<Timeline, Times>();
+let memo = new WeakMap<Timeline, Times>();
 function times(tl: Timeline): Times {
   let T = memo.get(tl);
   if (T) return T;
@@ -50,13 +56,7 @@ function times(tl: Timeline): Times {
   T = {
     s,
     popEnd: Math.min(1.8, intro.end - 1.0),
-    marks: [
-      wordTime(gpt, /both|genius/i, 0.6),
-      wordTime(cla, /genius|earn/i, 0.6),
-      wordTime(gem, /disaster/i, 0.4),
-      wordTime(grok, /genius|money/i, 0.6),
-      wordTime(meta, /fight|friends/i, 0.6),
-    ],
+    marks: [gpt, cla, gem, grok, meta].map((sc, i) => wordTime(sc, CFG.marks[i], 0.6)),
     reveal: wordTime(end, /decide/i, 0.6),
   };
   memo.set(tl, T);
@@ -148,7 +148,7 @@ function back(ctx: Ctx, st: StageState, k: number) {
   // hologram mask, center, flickers
   const fl = Math.sin(t * 31) > 0.92 ? 0.5 : 1;
   ctx.globalAlpha = 0.9 * fl;
-  mask(ctx, 540, 640, 1.2, t, 1);
+  CFG.icon(ctx, 540, 640, 1.2, t);
   ctx.globalAlpha = 1;
   // spotlights
   for (const [x, c] of [
@@ -279,7 +279,7 @@ function top(ctx: Ctx, st: StageState, k: number) {
     const s = easeOutBack(t / 0.3);
     ctx.save();
     ctx.globalAlpha = 1 - out;
-    mask(ctx, 540, 820, 1.9 * s, t, 1);
+    CFG.icon(ctx, 540, 820, 1.9 * s, t);
     ctx.restore();
     const a = easeOutBack((t - 0.45) / 0.25);
     if (a > 0) {
@@ -320,13 +320,7 @@ function top(ctx: Ctx, st: StageState, k: number) {
     }
   }
   const scenes = [gpt, cla, gem, grok, meta];
-  const labels: [string, string][] = [
-    ["BOTH?!", "#ffd23d"],
-    [A.label, A.col],
-    [B.label, B.col],
-    [A.label, A.col],
-    ["NO FIGHTING!", "#ff5fa2"],
-  ];
+  const labels = CFG.stamps;
   scenes.forEach((sc, i) => {
     if (st.scene === sc) stamp(ctx, labels[i][0], labels[i][1], T.marks[i], sc.end, t, i % 2 ? 0.06 : -0.06);
   });
@@ -345,7 +339,38 @@ function cues(tl: Timeline): SfxCue[] {
   ];
 }
 
-export const debateStory: Story = {
+function use(cfg: DebateCfg) {
+  if (CFG !== cfg) {
+    CFG = cfg;
+    A = cfg.A;
+    B = cfg.B;
+    VOTES = cfg.votes;
+    memo = new WeakMap();
+  }
+}
+
+export function makeDebateStory(cfg: DebateCfg): Story {
+  const wrap =
+    <T extends unknown[], R>(f: (...a: T) => R) =>
+    (...a: T): R => {
+      use(cfg);
+      return f(...a);
+    };
+  return {
+    back: wrap(back),
+    front: wrap(front),
+    top: wrap(top),
+    shake: wrap(base.shake!),
+    titleFrom: wrap(base.titleFrom!),
+    revealAt: wrap(base.revealAt!),
+    focusY: 478,
+    endingCardY: 735,
+    cues: wrap(base.cues!),
+    musicGaps: wrap(base.musicGaps!),
+  };
+}
+
+const base: Story = {
   back,
   front,
   top,
@@ -364,3 +389,92 @@ export const debateStory: Story = {
     return [[T.reveal - 1.0, T.reveal + 0.2]];
   },
 };
+
+export const debateStory = makeDebateStory({
+  A: { label: "GENIUS", col: "#3ddc84" },
+  B: { label: "DISASTER", col: "#ff3b3b" },
+  votes: [
+    [0, 0],
+    [1, 0.14],
+    [-1, 0.2],
+    [1, 0.1],
+    [0, 0],
+  ],
+  marks: [/both|genius/i, /genius|earn/i, /disaster/i, /genius|money/i, /fight|friends/i],
+  stamps: [
+    ["BOTH?!", "#ffd23d"],
+    ["GENIUS", "#3ddc84"],
+    ["DISASTER", "#ff3b3b"],
+    ["GENIUS", "#3ddc84"],
+    ["NO FIGHTING!", "#ff5fa2"],
+  ],
+  icon: (ctx, x, y, s, t) => mask(ctx, x, y, s, t, 1),
+});
+
+function pizza(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 8);
+  ctx.scale(s, s);
+  ctx.rotate(Math.sin(t * 1.3) * 0.06);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  // slice
+  ctx.fillStyle = "#ffcf5a";
+  ctx.beginPath();
+  ctx.moveTo(-140, -120);
+  ctx.quadraticCurveTo(0, -175, 140, -120);
+  ctx.lineTo(0, 170);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // crust
+  ctx.fillStyle = "#c98b3c";
+  ctx.beginPath();
+  ctx.moveTo(-150, -125);
+  ctx.quadraticCurveTo(0, -190, 150, -125);
+  ctx.quadraticCurveTo(0, -150, -150, -125);
+  ctx.fill();
+  ctx.stroke();
+  // pepperoni
+  ctx.fillStyle = "#d9412b";
+  for (const [px, py] of [[-50, -70], [40, -40], [-5, 40]]) {
+    ctx.beginPath();
+    ctx.arc(px, py, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.stroke();
+  }
+  // pineapple chunks
+  ctx.fillStyle = "#ffe14d";
+  for (const [px, py, r] of [[60, -95, 0.3], [-70, -20, -0.4], [25, 5, 0.6], [-15, 95, 0.1]]) {
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(r);
+    ctx.fillRect(-16, -12, 32, 24);
+    ctx.lineWidth = 4;
+    ctx.strokeRect(-16, -12, 32, 24);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+export const pizzaDebateStory = makeDebateStory({
+  A: { label: "YES", col: "#3ddc84" },
+  B: { label: "NO WAY", col: "#ff3b3b" },
+  votes: [
+    [-1, 0.12],
+    [1, 0.12],
+    [-1, 0.22],
+    [1, 0.16],
+    [0, 0],
+  ],
+  marks: [/crime|no/i, /yes|sweet/i, /illegal|no/i, /yes|delicious/i, /fight|share/i],
+  stamps: [
+    ["NO?! ...YES?!", "#ffd23d"],
+    ["YES", "#3ddc84"],
+    ["ILLEGAL", "#ff3b3b"],
+    ["YES", "#3ddc84"],
+    ["SHARE IT!", "#ff5fa2"],
+  ],
+  icon: pizza,
+});

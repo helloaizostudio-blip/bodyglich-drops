@@ -1,0 +1,1132 @@
+{
+  "projectId": "d88eb0ab-cda6-4dea-a60d-10eafb6341bf",
+  "script": {
+    "title": "Pineapple Pizza",
+    "hookTop": "Pineapple on pizza?",
+    "hookBottom": "YES or NO WAY?",
+    "narratorIntro": "[urgent, dramatic] Pineapple on pizza. Yes, or absolutely not?",
+    "narratorOutro": "[tense] Two say yes. One says illegal. One said both. And one just wants to share. The vote is tied. So you decide. Pineapple on pizza: yes, or no?",
+    "endingCaption": "YES or NO? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split green and red, giant pizza slice with pineapple",
+      "hazard": "none",
+      "palette": "neon purple, green, red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Pineapple on pizza is a crime! ...Wait. It's actually good. Is pineapple a vegetable?",
+        "emphasis": [
+          "crime!",
+          "vegetable?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused",
+        "caption": "Pineapple on pizza is a crime! ...Wait. It's actually good. Is pineapple a vegetable?"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Honestly? Yes. Sweet and salty is a classic combo. Eat what makes you happy.",
+        "emphasis": [
+          "Yes.",
+          "happy."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy",
+        "caption": "Honestly? Yes. Sweet and salty is a classic combo. Eat what makes you happy."
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Illegal, sweetie. Fruit belongs in a smoothie, not on my pizza.",
+        "emphasis": [
+          "Illegal,",
+          "smoothie,"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "Illegal, sweetie. Fruit belongs in a smoothie, not on my pizza."
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Yes. And I add chocolate sauce on top. Don't knock it till you try it.",
+        "emphasis": [
+          "chocolate",
+          "try"
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking",
+        "caption": "Yes. And I add chocolate sauce on top. Don't knock it till you try it."
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! Let's order two pizzas and share them all together!",
+        "emphasis": [
+          "fight!",
+          "together!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad",
+        "caption": "Please don't fight! Let's order two pizzas and share them all together!"
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration": 38.6,
+    "scenes": [
+      {
+        "index": 0,
+        "kind": "intro",
+        "audioRole": "narrator_intro",
+        "start": 0,
+        "end": 3.566666666666667,
+        "voiceStart": 0.3,
+        "voiceEnd": 3.26,
+        "words": [
+          {
+            "text": "Pineapple",
+            "start": 0.33999999999999997,
+            "end": 0.8500000000000001
+          },
+          {
+            "text": "on",
+            "start": 0.8400000000000001,
+            "end": 1.05
+          },
+          {
+            "text": "pizza.",
+            "start": 1.04,
+            "end": 1.3800000000000001
+          },
+          {
+            "text": "Yes,",
+            "start": 1.79,
+            "end": 2.03
+          },
+          {
+            "text": "or",
+            "start": 2.02,
+            "end": 2.2399999999999998
+          },
+          {
+            "text": "absolutely",
+            "start": 2.23,
+            "end": 2.92
+          },
+          {
+            "text": "not?",
+            "start": 2.9099999999999997,
+            "end": 3.15
+          }
+        ],
+        "emphasis": [],
+        "mood": "worried",
+        "listenerReaction": "surprised"
+      },
+      {
+        "index": 1,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 3.566666666666667,
+        "end": 8.966666666666667,
+        "voiceStart": 4.06,
+        "voiceEnd": 8.66,
+        "words": [
+          {
+            "text": "Pineapple",
+            "start": 4.119999999999999,
+            "end": 4.659999999999999
+          },
+          {
+            "text": "on",
+            "start": 4.6499999999999995,
+            "end": 4.869999999999999
+          },
+          {
+            "text": "pizza",
+            "start": 4.859999999999999,
+            "end": 5.199999999999999
+          },
+          {
+            "text": "is",
+            "start": 5.1899999999999995,
+            "end": 5.43
+          },
+          {
+            "text": "a",
+            "start": 5.42,
+            "end": 5.55
+          },
+          {
+            "text": "crime!",
+            "start": 5.539999999999999,
+            "end": 5.84
+          },
+          {
+            "text": "...Wait.",
+            "start": 5.96,
+            "end": 6.22
+          },
+          {
+            "text": "It's",
+            "start": 6.32,
+            "end": 6.52
+          },
+          {
+            "text": "actually",
+            "start": 6.51,
+            "end": 6.9799999999999995
+          },
+          {
+            "text": "good.",
+            "start": 6.97,
+            "end": 7.3
+          },
+          {
+            "text": "Is",
+            "start": 7.289999999999999,
+            "end": 7.51
+          },
+          {
+            "text": "pineapple",
+            "start": 7.5,
+            "end": 7.97
+          },
+          {
+            "text": "a",
+            "start": 7.959999999999999,
+            "end": 8.08
+          },
+          {
+            "text": "vegetable?",
+            "start": 8.07,
+            "end": 8.55
+          }
+        ],
+        "emphasis": [
+          "crime!",
+          "vegetable?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "index": 2,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 8.966666666666667,
+        "end": 14.366666666666667,
+        "voiceStart": 9.46,
+        "voiceEnd": 14.05,
+        "words": [
+          {
+            "text": "Honestly?",
+            "start": 9.5,
+            "end": 10.08
+          },
+          {
+            "text": "Yes.",
+            "start": 10.07,
+            "end": 10.33
+          },
+          {
+            "text": "Sweet",
+            "start": 10.32,
+            "end": 10.680000000000001
+          },
+          {
+            "text": "and",
+            "start": 10.670000000000002,
+            "end": 10.97
+          },
+          {
+            "text": "salty",
+            "start": 10.96,
+            "end": 11.32
+          },
+          {
+            "text": "is",
+            "start": 11.31,
+            "end": 11.56
+          },
+          {
+            "text": "a",
+            "start": 11.55,
+            "end": 11.700000000000001
+          },
+          {
+            "text": "classic",
+            "start": 11.690000000000001,
+            "end": 12.330000000000002
+          },
+          {
+            "text": "combo.",
+            "start": 12.32,
+            "end": 12.680000000000001
+          },
+          {
+            "text": "Eat",
+            "start": 12.9,
+            "end": 13.110000000000001
+          },
+          {
+            "text": "what",
+            "start": 13.100000000000001,
+            "end": 13.3
+          },
+          {
+            "text": "makes",
+            "start": 13.290000000000001,
+            "end": 13.540000000000001
+          },
+          {
+            "text": "you",
+            "start": 13.530000000000001,
+            "end": 13.68
+          },
+          {
+            "text": "happy.",
+            "start": 13.670000000000002,
+            "end": 13.97
+          }
+        ],
+        "emphasis": [
+          "Yes.",
+          "happy."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "gemini",
+        "audioRole": "gemini",
+        "start": 14.366666666666667,
+        "end": 18.833333333333332,
+        "voiceStart": 14.850000000000001,
+        "voiceEnd": 18.53,
+        "words": [
+          {
+            "text": "Illegal,",
+            "start": 14.89,
+            "end": 15.290000000000001
+          },
+          {
+            "text": "sweetie.",
+            "start": 15.280000000000001,
+            "end": 15.780000000000001
+          },
+          {
+            "text": "Fruit",
+            "start": 16.290000000000003,
+            "end": 16.580000000000002
+          },
+          {
+            "text": "belongs",
+            "start": 16.57,
+            "end": 16.860000000000003
+          },
+          {
+            "text": "in",
+            "start": 16.85,
+            "end": 16.970000000000002
+          },
+          {
+            "text": "a",
+            "start": 16.96,
+            "end": 17.110000000000003
+          },
+          {
+            "text": "smoothie,",
+            "start": 17.1,
+            "end": 17.450000000000003
+          },
+          {
+            "text": "not",
+            "start": 17.55,
+            "end": 17.700000000000003
+          },
+          {
+            "text": "on",
+            "start": 17.69,
+            "end": 17.810000000000002
+          },
+          {
+            "text": "my",
+            "start": 17.8,
+            "end": 17.93
+          },
+          {
+            "text": "pizza.",
+            "start": 17.92,
+            "end": 18.450000000000003
+          }
+        ],
+        "emphasis": [
+          "Illegal,",
+          "smoothie,"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 4,
+        "kind": "response",
+        "characterId": "grok",
+        "audioRole": "grok",
+        "start": 18.833333333333332,
+        "end": 23.2,
+        "voiceStart": 19.330000000000002,
+        "voiceEnd": 22.900000000000002,
+        "words": [
+          {
+            "text": "Yes.",
+            "start": 19.37,
+            "end": 19.57
+          },
+          {
+            "text": "And",
+            "start": 19.560000000000002,
+            "end": 19.790000000000003
+          },
+          {
+            "text": "I",
+            "start": 19.78,
+            "end": 19.900000000000002
+          },
+          {
+            "text": "add",
+            "start": 19.89,
+            "end": 20.1
+          },
+          {
+            "text": "chocolate",
+            "start": 20.090000000000003,
+            "end": 20.630000000000003
+          },
+          {
+            "text": "sauce",
+            "start": 20.62,
+            "end": 20.930000000000003
+          },
+          {
+            "text": "on",
+            "start": 20.92,
+            "end": 21.110000000000003
+          },
+          {
+            "text": "top.",
+            "start": 21.1,
+            "end": 21.32
+          },
+          {
+            "text": "Don't",
+            "start": 21.64,
+            "end": 21.82
+          },
+          {
+            "text": "knock",
+            "start": 21.810000000000002,
+            "end": 22.05
+          },
+          {
+            "text": "it",
+            "start": 22.040000000000003,
+            "end": 22.180000000000003
+          },
+          {
+            "text": "till",
+            "start": 22.17,
+            "end": 22.35
+          },
+          {
+            "text": "you",
+            "start": 22.340000000000003,
+            "end": 22.490000000000002
+          },
+          {
+            "text": "try",
+            "start": 22.48,
+            "end": 22.64
+          },
+          {
+            "text": "it.",
+            "start": 22.630000000000003,
+            "end": 22.8
+          }
+        ],
+        "emphasis": [
+          "chocolate",
+          "try"
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "index": 5,
+        "kind": "response",
+        "characterId": "meta",
+        "audioRole": "meta",
+        "start": 23.2,
+        "end": 27.533333333333335,
+        "voiceStart": 23.700000000000003,
+        "voiceEnd": 27.240000000000002,
+        "words": [
+          {
+            "text": "Please",
+            "start": 23.800000000000004,
+            "end": 24.050000000000004
+          },
+          {
+            "text": "don't",
+            "start": 24.040000000000003,
+            "end": 24.28
+          },
+          {
+            "text": "fight!",
+            "start": 24.270000000000003,
+            "end": 24.460000000000004
+          },
+          {
+            "text": "Let's",
+            "start": 24.880000000000003,
+            "end": 25.120000000000005
+          },
+          {
+            "text": "order",
+            "start": 25.110000000000003,
+            "end": 25.400000000000002
+          },
+          {
+            "text": "two",
+            "start": 25.390000000000004,
+            "end": 25.610000000000003
+          },
+          {
+            "text": "pizzas",
+            "start": 25.6,
+            "end": 25.950000000000003
+          },
+          {
+            "text": "and",
+            "start": 25.940000000000005,
+            "end": 26.180000000000003
+          },
+          {
+            "text": "share",
+            "start": 26.17,
+            "end": 26.390000000000004
+          },
+          {
+            "text": "them",
+            "start": 26.380000000000003,
+            "end": 26.580000000000002
+          },
+          {
+            "text": "all",
+            "start": 26.570000000000004,
+            "end": 26.770000000000003
+          },
+          {
+            "text": "together!",
+            "start": 26.76,
+            "end": 27.150000000000002
+          }
+        ],
+        "emphasis": [
+          "fight!",
+          "together!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      },
+      {
+        "index": 6,
+        "kind": "ending",
+        "audioRole": "narrator_outro",
+        "start": 27.533333333333335,
+        "end": 38.6,
+        "voiceStart": 27.890000000000004,
+        "voiceEnd": 37.60000000000001,
+        "words": [
+          {
+            "text": "Two",
+            "start": 27.910000000000004,
+            "end": 28.180000000000003
+          },
+          {
+            "text": "say",
+            "start": 28.170000000000005,
+            "end": 28.440000000000005
+          },
+          {
+            "text": "yes.",
+            "start": 28.430000000000003,
+            "end": 28.750000000000004
+          },
+          {
+            "text": "One",
+            "start": 29.080000000000005,
+            "end": 29.300000000000004
+          },
+          {
+            "text": "says",
+            "start": 29.290000000000003,
+            "end": 29.580000000000005
+          },
+          {
+            "text": "illegal.",
+            "start": 29.570000000000004,
+            "end": 30.000000000000004
+          },
+          {
+            "text": "One",
+            "start": 30.360000000000003,
+            "end": 30.600000000000005
+          },
+          {
+            "text": "said",
+            "start": 30.590000000000003,
+            "end": 30.890000000000004
+          },
+          {
+            "text": "both.",
+            "start": 30.880000000000003,
+            "end": 31.180000000000003
+          },
+          {
+            "text": "And",
+            "start": 31.310000000000002,
+            "end": 31.530000000000005
+          },
+          {
+            "text": "one",
+            "start": 31.520000000000003,
+            "end": 31.710000000000004
+          },
+          {
+            "text": "just",
+            "start": 31.700000000000003,
+            "end": 31.970000000000006
+          },
+          {
+            "text": "wants",
+            "start": 31.960000000000004,
+            "end": 32.28
+          },
+          {
+            "text": "to",
+            "start": 32.27,
+            "end": 32.42
+          },
+          {
+            "text": "share.",
+            "start": 32.410000000000004,
+            "end": 32.67
+          },
+          {
+            "text": "The",
+            "start": 32.81,
+            "end": 33.03
+          },
+          {
+            "text": "vote",
+            "start": 33.02,
+            "end": 33.410000000000004
+          },
+          {
+            "text": "is",
+            "start": 33.400000000000006,
+            "end": 33.57000000000001
+          },
+          {
+            "text": "tied.",
+            "start": 33.56,
+            "end": 33.89
+          },
+          {
+            "text": "So",
+            "start": 33.88,
+            "end": 34.07000000000001
+          },
+          {
+            "text": "you",
+            "start": 34.06,
+            "end": 34.28
+          },
+          {
+            "text": "decide.",
+            "start": 34.27,
+            "end": 34.650000000000006
+          },
+          {
+            "text": "Pineapple",
+            "start": 35.07000000000001,
+            "end": 35.63
+          },
+          {
+            "text": "on",
+            "start": 35.620000000000005,
+            "end": 35.790000000000006
+          },
+          {
+            "text": "pizza:",
+            "start": 35.78,
+            "end": 36.25
+          },
+          {
+            "text": "yes,",
+            "start": 36.61000000000001,
+            "end": 36.940000000000005
+          },
+          {
+            "text": "or",
+            "start": 36.93000000000001,
+            "end": 37.24
+          },
+          {
+            "text": "no?",
+            "start": 37.230000000000004,
+            "end": 37.480000000000004
+          }
+        ],
+        "emphasis": [],
+        "mood": "cheerful",
+        "listenerReaction": "happy"
+      }
+    ],
+    "seed": 7
+  },
+  "qc": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "all five AI characters included",
+        "ok": true,
+        "detail": "chatgpt, claude, gemini, grok, meta"
+      },
+      {
+        "name": "all five answers present",
+        "ok": true,
+        "detail": "5 lines"
+      },
+      {
+        "name": "narrator introduces the situation",
+        "ok": true,
+        "detail": "[urgent, dramatic] Pineapple on pizza. Yes, or absolutely not?"
+      },
+      {
+        "name": "no superhero / movie content in script",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "narrator_intro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions match the line",
+        "ok": true,
+        "detail": "7 words",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions inside the voice window",
+        "ok": true,
+        "detail": "0.30–3.26s",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: mouth driven by the voice",
+        "ok": true,
+        "detail": "89/89 envelope frames, 83% mouth-active",
+        "scene": 0
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "14 words",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "4.06–8.66s",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "138/138 envelope frames, 88% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "14 words",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "9.46–14.05s",
+        "scene": 2
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "138/138 envelope frames, 91% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "gemini: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions match the line",
+        "ok": true,
+        "detail": "11 words",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions inside the voice window",
+        "ok": true,
+        "detail": "14.85–18.53s",
+        "scene": 3
+      },
+      {
+        "name": "gemini: mouth driven by the voice",
+        "ok": true,
+        "detail": "111/110 envelope frames, 69% mouth-active",
+        "scene": 3
+      },
+      {
+        "name": "grok: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions match the line",
+        "ok": true,
+        "detail": "15 words",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions inside the voice window",
+        "ok": true,
+        "detail": "19.33–22.90s",
+        "scene": 4
+      },
+      {
+        "name": "grok: mouth driven by the voice",
+        "ok": true,
+        "detail": "108/107 envelope frames, 87% mouth-active",
+        "scene": 4
+      },
+      {
+        "name": "meta: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions match the line",
+        "ok": true,
+        "detail": "12 words",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions inside the voice window",
+        "ok": true,
+        "detail": "23.70–27.24s",
+        "scene": 5
+      },
+      {
+        "name": "meta: mouth driven by the voice",
+        "ok": true,
+        "detail": "107/106 envelope frames, 82% mouth-active",
+        "scene": 5
+      },
+      {
+        "name": "narrator_outro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions match the line",
+        "ok": true,
+        "detail": "28 words",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions inside the voice window",
+        "ok": true,
+        "detail": "27.89–37.60s",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: mouth driven by the voice",
+        "ok": true,
+        "detail": "292/291 envelope frames, 82% mouth-active",
+        "scene": 6
+      },
+      {
+        "name": "no overlapping voices",
+        "ok": true,
+        "detail": "0.30–3.26 | 4.06–8.66 | 9.46–14.05 | 14.85–18.53 | 19.33–22.90 | 23.70–27.24 | 27.89–37.60"
+      },
+      {
+        "name": "audio not clipping",
+        "ok": true,
+        "detail": "peak 0.959"
+      },
+      {
+        "name": "ChatGPT: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "ChatGPT: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Claude: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Claude: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.2%"
+      },
+      {
+        "name": "Gemini: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Gemini: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Grok: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Grok: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Meta AI: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Meta AI: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "scene 0 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 3.57s (expected 3.57s)",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 0
+      },
+      {
+        "name": "scene 1 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.40s (expected 5.40s)",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 1
+      },
+      {
+        "name": "scene 2 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.40s (expected 5.40s)",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 2
+      },
+      {
+        "name": "scene 3 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.47s (expected 4.47s)",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 3
+      },
+      {
+        "name": "scene 4 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.37s (expected 4.37s)",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 4
+      },
+      {
+        "name": "scene 5 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.33s (expected 4.33s)",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 5
+      },
+      {
+        "name": "scene 6 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 11.07s (expected 11.07s)",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 6
+      },
+      {
+        "name": "final: H.264 1080x1920",
+        "ok": true,
+        "detail": "h264 1080x1920 yuv420p"
+      },
+      {
+        "name": "final: 30 FPS",
+        "ok": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "final: AAC audio",
+        "ok": true,
+        "detail": "aac 48000Hz 2ch"
+      },
+      {
+        "name": "final: duration within target",
+        "ok": true,
+        "detail": "38.60s (target 30–50s)"
+      },
+      {
+        "name": "final: ends right after the comparison ending (no extra footage)",
+        "ok": true,
+        "detail": "video 38.60s vs timeline 38.60s; scenes: intro → response → response → response → response → response → ending"
+      },
+      {
+        "name": "final: only generated scenes (no inserted clips)",
+        "ok": true,
+        "detail": "7 scenes, all rendered by the character renderer"
+      },
+      {
+        "name": "final: no black frames",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "failedScenes": [],
+    "checkedAt": "2026-12-14T17:25:59.930Z"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "topic": "Pineapple On Pizza: Yes Or No? Five AIs Argue",
+  "background": {
+    "procedural": "pizza-debate"
+  },
+  "script": {
+    "title": "Pineapple Pizza",
+    "hookTop": "Pineapple on pizza?",
+    "hookBottom": "YES or NO WAY?",
+    "narratorIntro": "[urgent, dramatic] Pineapple on pizza. Yes, or absolutely not?",
+    "narratorOutro": "[tense] Two say yes. One says illegal. One said both. And one just wants to share. The vote is tied. So you decide. Pineapple on pizza: yes, or no?",
+    "endingCaption": "YES or NO? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split green and red, giant pizza slice with pineapple",
+      "hazard": "none",
+      "palette": "neon purple, green, red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Pineapple on pizza is a crime! ...Wait. It's actually good. Is pineapple a vegetable?",
+        "emphasis": [
+          "crime!",
+          "vegetable?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Honestly? Yes. Sweet and salty is a classic combo. Eat what makes you happy.",
+        "emphasis": [
+          "Yes.",
+          "happy."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Illegal, sweetie. Fruit belongs in a smoothie, not on my pizza.",
+        "emphasis": [
+          "Illegal,",
+          "smoothie,"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Yes. And I add chocolate sauce on top. Don't knock it till you try it.",
+        "emphasis": [
+          "chocolate",
+          "try"
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! Let's order two pizzas and share them all together!",
+        "emphasis": [
+          "fight!",
+          "together!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.1
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.05
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.08
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.0
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.1
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.06
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.1
+    }
+  }
+}
