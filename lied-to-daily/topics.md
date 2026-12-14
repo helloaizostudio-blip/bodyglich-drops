@@ -23,3 +23,18 @@ Direction from Tanishq on 6 Dec: for the next few days, no promotion (no "follow
 | 8 | You don't lose most heat through your head | "Wear a hat? Your head isn't the problem." | About 10% of body heat, roughly in proportion to its surface area. The myth came from a 1950s US Army test where only the head was uncovered | Check the BMJ 2008 "medical myths" paper |
 
 Pick 5. Rotate subjects (body, history, nature, space) so two similar topics don't run back to back.
+
+## Debate batch (14 Dec, 3/day order) — myths people fight about, all facts sourced
+1. Cracking knuckles does NOT cause arthritis (Unger 60-yr self-study; JABFM 2011).
+2. Sugar does NOT make kids hyper (Wolraich 1995 JAMA meta-analysis; parents rate kids hyper when told they had sugar).
+3. You do NOT lose most body heat through your head (~7-10%; BMJ 2008).
+4. Chameleons do NOT change colour to camouflage (mostly mood/temperature/signalling; Teyssier 2015).
+5. Bats are NOT blind.
+6. Einstein did NOT fail maths.
+7. Columbus did NOT prove the Earth was round (educated Europeans knew since the Greeks).
+8. Shaving does NOT make hair grow back thicker.
+9. Swallowed gum does NOT stay 7 years in your stomach.
+10. Waiting 30 min after eating before swimming is NOT needed (American Red Cross review).
+11. Bulls/lightning done; next: lightning DOES strike the same place twice (Empire State ~20-25x/yr).
+12. Ostriches do NOT bury their heads in sand.
+Hook style: open with the claim most viewers believe, end with a question that invites argument (no follow CTA).
