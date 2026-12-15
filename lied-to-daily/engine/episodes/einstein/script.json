@@ -1,0 +1,46 @@
+{
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lead": 0.3,
+ "outro": 0.7,
+ "gap": 0.28,
+ "lines": [
+  {
+   "text": "Einstein did not fail maths."
+  },
+  {
+   "text": "That story is everywhere, and it's fake."
+  },
+  {
+   "text": "By fifteen, he had already taught himself calculus."
+  },
+  {
+   "text": "When he saw the rumour in nineteen thirty five, he laughed it off."
+  },
+  {
+   "text": "He said, before fifteen I had mastered differential and integral calculus."
+  },
+  {
+   "text": "So where did it come from?"
+  },
+  {
+   "text": "One theory: his Swiss school flipped its grading scale."
+  },
+  {
+   "text": "Six became the top mark instead of one,"
+  },
+  {
+   "text": "so his great grades looked like failures to anyone reading them later."
+  },
+  {
+   "text": "Failing doesn't make you Einstein. Sorry."
+  },
+  {
+   "text": "Did a teacher ever tell you this one? Comment below."
+  }
+ ],
+ "sources": [
+  "Ripley's Believe It or Not (1935) printed the claim; Einstein replied 'I never failed in mathematics. Before fifteen I had mastered differential and integral calculus.' (Calaprice, The Ultimate Quotable Einstein).",
+  "Einstein Papers Project / Aargau canton school records: grading scale reversal (6 = best) is a common explanation for the myth."
+ ]
+}

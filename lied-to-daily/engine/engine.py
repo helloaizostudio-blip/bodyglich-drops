@@ -80,7 +80,7 @@ class Kit:
     def pill(img, s, xy, bg=(20, 20, 24), fg=WHITE, size=46, scale=1.0, pad=(34, 16)):
         """rounded label, pops with `scale` (use pop())"""
         if scale <= 0.01: return
-        f = font(int(size * scale), '900'); d0 = ImageDraw.Draw(img)
+        f = font(max(4, int(size * scale)), '900'); d0 = ImageDraw.Draw(img)
         l, t, r, b = d0.textbbox((0, 0), s, font=f)
         w, h = r - l + pad[0] * 2 * scale, b - t + pad[1] * 2 * scale
         x, y = xy

@@ -1,0 +1,46 @@
+{
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lead": 0.3,
+ "outro": 0.7,
+ "gap": 0.28,
+ "lines": [
+  {
+   "text": "Bats are not blind."
+  },
+  {
+   "text": "The saying 'blind as a bat' is just wrong."
+  },
+  {
+   "text": "Every bat species can see."
+  },
+  {
+   "text": "Fruit bats have big eyes and see really well,"
+  },
+  {
+   "text": "some even better than us in dim light."
+  },
+  {
+   "text": "Lots of bats also use echolocation."
+  },
+  {
+   "text": "They shout and listen to the echoes, to map the dark around them."
+  },
+  {
+   "text": "But that's an extra sense, not a replacement for eyes."
+  },
+  {
+   "text": "Some bats can even see ultraviolet light."
+  },
+  {
+   "text": "So, blind as a bat is basically a compliment."
+  },
+  {
+   "text": "Which animal myth should I bust next? Tell me below."
+  }
+ ],
+ "sources": [
+  "Smithsonian / Bat Conservation International: all bat species have eyes and can see; none are blind.",
+  "M\u00fcller B et al. (2009) PLoS ONE 4:e6390: some bats have UV-sensitive cone photoreceptors."
+ ]
+}

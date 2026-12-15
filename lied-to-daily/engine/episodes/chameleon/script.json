@@ -1,0 +1,46 @@
+{
+ "voice": "am_puck",
+ "speed": 1.08,
+ "lead": 0.3,
+ "outro": 0.7,
+ "gap": 0.28,
+ "lines": [
+  {
+   "text": "Chameleons do not change colour to hide."
+  },
+  {
+   "text": "Every cartoon lied to you."
+  },
+  {
+   "text": "Their skin has tiny crystals that they can stretch and squeeze."
+  },
+  {
+   "text": "That changes how light bounces off them."
+  },
+  {
+   "text": "And they mostly use it to talk."
+  },
+  {
+   "text": "A male turns bright and bold to scare off a rival,"
+  },
+  {
+   "text": "or to show off to a female."
+  },
+  {
+   "text": "A beaten male goes dark and dull."
+  },
+  {
+   "text": "They also shift colour with temperature, to warm up or cool down."
+  },
+  {
+   "text": "Camouflage is a side effect, not the reason."
+  },
+  {
+   "text": "So be honest, did you think they were hiding?"
+  }
+ ],
+ "sources": [
+  "Teyssier J et al. (2015) Nature Communications 6:6368: chameleons change colour by tuning guanine nanocrystal lattices in iridophores.",
+  "Stuart-Fox D, Moussalli A (2008) PLoS Biology 6:e25: colour change in dwarf chameleons evolved for social signalling, not camouflage."
+ ]
+}
