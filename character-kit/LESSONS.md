@@ -35,6 +35,7 @@ Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are
 - 12 Dec night: breath-hold still 2 views at ~75 h (restriction or distribution failure, Studio check pending); finger 2 views at 3 h. Plateau rows unchanged.
 - 13 Dec night: finger 11 views at ~27 h, breath-hold 4 at ~3.4 d, ice Short 0 at 3 h. Last 3 Shorts all under 100: channel-level distribution drop since 10 Dec (not topic: 8 Dec sleep Short still 1.2K). Studio check still not answered. Thumbnail effect untestable until Tanishq uploads one.
 - 14 Dec night: ice 18 views (~27 h), finger 14, breath-hold 4; nothing posted 14 Dec (EL sign-in expired, waiting on Tanishq: voice plan card + Studio screenshot). Still channel-wide suppression pattern.
+- 15 Dec night: ice 20, finger 22, breath-hold 5; no post 14-15 Dec (EL sign-in expired, back online 15 Dec evening). Plan: resume 1/day tomorrow with EL; 3/day plan waits on Tanishq card.
 
 ## Thumbnail rule (12 Dec, Tanishq: "people should not be able to skip it")
 - Make route has NO thumbnail field: build thumb.jpg for every Short and tell Tanishq to upload it in Studio/app.
