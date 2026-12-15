@@ -1,0 +1,1057 @@
+{
+  "projectId": "c48a0618-a1e4-491a-acd0-63d270def534",
+  "script": {
+    "title": "Cereal Or Milk First",
+    "hookTop": "Cereal or milk FIRST?",
+    "hookBottom": "Pick a side",
+    "narratorIntro": "[urgent, dramatic] Cereal first, or milk first? Pick a side.",
+    "narratorOutro": "[tense] The vote is tied. So you decide. Cereal first, or milk first?",
+    "endingCaption": "CEREAL or MILK first? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split orange and blue, giant cereal bowl, milk carton and cereal box",
+      "hazard": "none",
+      "palette": "neon purple, orange, blue"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Milk first, obviously! ...Wait, then where does the cereal go? Cereal first! No! Both at once!",
+        "emphasis": [
+          "first,",
+          "once!"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused",
+        "caption": "Milk first, obviously! ...Wait, then where does the cereal go? Cereal first! No! Both at once!"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Cereal first. You control the crunch, and you never overflow the bowl. Science.",
+        "emphasis": [
+          "Cereal",
+          "Science."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy",
+        "caption": "Cereal first. You control the crunch, and you never overflow the bowl. Science."
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Milk first, sweetie. Your cereal stays crunchy longer. Everyone else is just wrong.",
+        "emphasis": [
+          "Milk",
+          "wrong."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "Milk first, sweetie. Your cereal stays crunchy longer. Everyone else is just wrong."
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Cereal first. Milk first people also put the socks on after the shoes.",
+        "emphasis": [
+          "Cereal",
+          "shoes."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking",
+        "caption": "Cereal first. Milk first people also put the socks on after the shoes."
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! We can all eat breakfast together! Same bowl!",
+        "emphasis": [
+          "fight!",
+          "bowl!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad",
+        "caption": "Please don't fight! We can all eat breakfast together! Same bowl!"
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration": 31.666666666666668,
+    "scenes": [
+      {
+        "index": 0,
+        "kind": "intro",
+        "audioRole": "narrator_intro",
+        "start": 0,
+        "end": 2.8666666666666667,
+        "voiceStart": 0.3,
+        "voiceEnd": 2.57,
+        "words": [
+          {
+            "text": "Cereal",
+            "start": 0.35,
+            "end": 0.64
+          },
+          {
+            "text": "first,",
+            "start": 0.63,
+            "end": 0.94
+          },
+          {
+            "text": "or",
+            "start": 0.9299999999999999,
+            "end": 1.12
+          },
+          {
+            "text": "milk",
+            "start": 1.11,
+            "end": 1.33
+          },
+          {
+            "text": "first?",
+            "start": 1.32,
+            "end": 1.6900000000000002
+          },
+          {
+            "text": "Pick",
+            "start": 1.98,
+            "end": 2.17
+          },
+          {
+            "text": "a",
+            "start": 2.16,
+            "end": 2.25
+          },
+          {
+            "text": "side.",
+            "start": 2.2399999999999998,
+            "end": 2.44
+          }
+        ],
+        "emphasis": [],
+        "mood": "worried",
+        "listenerReaction": "surprised"
+      },
+      {
+        "index": 1,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 2.8666666666666667,
+        "end": 8.2,
+        "voiceStart": 3.3699999999999997,
+        "voiceEnd": 7.9,
+        "words": [
+          {
+            "text": "Milk",
+            "start": 3.4099999999999997,
+            "end": 3.4699999999999998
+          },
+          {
+            "text": "first,",
+            "start": 3.4599999999999995,
+            "end": 3.59
+          },
+          {
+            "text": "obviously!",
+            "start": 3.6799999999999997,
+            "end": 4.779999999999999
+          },
+          {
+            "text": "...Wait,",
+            "start": 4.8999999999999995,
+            "end": 5.069999999999999
+          },
+          {
+            "text": "then",
+            "start": 5.06,
+            "end": 5.2299999999999995
+          },
+          {
+            "text": "where",
+            "start": 5.22,
+            "end": 5.4399999999999995
+          },
+          {
+            "text": "does",
+            "start": 5.4399999999999995,
+            "end": 5.609999999999999
+          },
+          {
+            "text": "the",
+            "start": 5.6,
+            "end": 5.77
+          },
+          {
+            "text": "cereal",
+            "start": 5.76,
+            "end": 5.9799999999999995
+          },
+          {
+            "text": "go?",
+            "start": 5.9799999999999995,
+            "end": 6.14
+          },
+          {
+            "text": "Cereal",
+            "start": 6.13,
+            "end": 6.359999999999999
+          },
+          {
+            "text": "first!",
+            "start": 6.35,
+            "end": 6.539999999999999
+          },
+          {
+            "text": "No!",
+            "start": 6.63,
+            "end": 6.8
+          },
+          {
+            "text": "Both",
+            "start": 6.789999999999999,
+            "end": 7.209999999999999
+          },
+          {
+            "text": "at",
+            "start": 7.199999999999999,
+            "end": 7.4399999999999995
+          },
+          {
+            "text": "once!",
+            "start": 7.43,
+            "end": 7.82
+          }
+        ],
+        "emphasis": [
+          "first,",
+          "once!"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "index": 2,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 8.2,
+        "end": 13.233333333333333,
+        "voiceStart": 8.700000000000001,
+        "voiceEnd": 12.920000000000002,
+        "words": [
+          {
+            "text": "Cereal",
+            "start": 8.760000000000002,
+            "end": 8.98
+          },
+          {
+            "text": "first.",
+            "start": 8.97,
+            "end": 9.160000000000002
+          },
+          {
+            "text": "You",
+            "start": 9.280000000000001,
+            "end": 9.47
+          },
+          {
+            "text": "control",
+            "start": 9.46,
+            "end": 9.96
+          },
+          {
+            "text": "the",
+            "start": 9.950000000000001,
+            "end": 10.14
+          },
+          {
+            "text": "crunch,",
+            "start": 10.13,
+            "end": 10.490000000000002
+          },
+          {
+            "text": "and",
+            "start": 10.48,
+            "end": 10.690000000000001
+          },
+          {
+            "text": "you",
+            "start": 10.680000000000001,
+            "end": 10.870000000000001
+          },
+          {
+            "text": "never",
+            "start": 10.860000000000001,
+            "end": 11.14
+          },
+          {
+            "text": "overflow",
+            "start": 11.13,
+            "end": 11.620000000000001
+          },
+          {
+            "text": "the",
+            "start": 11.610000000000001,
+            "end": 11.830000000000002
+          },
+          {
+            "text": "bowl.",
+            "start": 11.82,
+            "end": 12.06
+          },
+          {
+            "text": "Science.",
+            "start": 12.330000000000002,
+            "end": 12.84
+          }
+        ],
+        "emphasis": [
+          "Cereal",
+          "Science."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "gemini",
+        "audioRole": "gemini",
+        "start": 13.233333333333333,
+        "end": 18.366666666666667,
+        "voiceStart": 13.720000000000002,
+        "voiceEnd": 18.07,
+        "words": [
+          {
+            "text": "Milk",
+            "start": 13.750000000000002,
+            "end": 14.020000000000003
+          },
+          {
+            "text": "first,",
+            "start": 14.010000000000002,
+            "end": 14.180000000000003
+          },
+          {
+            "text": "sweetie.",
+            "start": 14.290000000000003,
+            "end": 14.600000000000003
+          },
+          {
+            "text": "Your",
+            "start": 14.980000000000002,
+            "end": 15.220000000000002
+          },
+          {
+            "text": "cereal",
+            "start": 15.210000000000003,
+            "end": 15.480000000000002
+          },
+          {
+            "text": "stays",
+            "start": 15.470000000000002,
+            "end": 15.800000000000002
+          },
+          {
+            "text": "crunchy",
+            "start": 15.790000000000003,
+            "end": 16.19
+          },
+          {
+            "text": "longer.",
+            "start": 16.180000000000003,
+            "end": 16.480000000000004
+          },
+          {
+            "text": "Everyone",
+            "start": 16.78,
+            "end": 17.090000000000003
+          },
+          {
+            "text": "else",
+            "start": 17.080000000000002,
+            "end": 17.270000000000003
+          },
+          {
+            "text": "is",
+            "start": 17.26,
+            "end": 17.46
+          },
+          {
+            "text": "just",
+            "start": 17.450000000000003,
+            "end": 17.700000000000003
+          },
+          {
+            "text": "wrong.",
+            "start": 17.69,
+            "end": 17.980000000000004
+          }
+        ],
+        "emphasis": [
+          "Milk",
+          "wrong."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 4,
+        "kind": "response",
+        "characterId": "grok",
+        "audioRole": "grok",
+        "start": 18.366666666666667,
+        "end": 22.8,
+        "voiceStart": 18.87,
+        "voiceEnd": 22.490000000000002,
+        "words": [
+          {
+            "text": "Cereal",
+            "start": 18.900000000000002,
+            "end": 19.240000000000002
+          },
+          {
+            "text": "first.",
+            "start": 19.23,
+            "end": 19.6
+          },
+          {
+            "text": "Milk",
+            "start": 19.880000000000003,
+            "end": 20.18
+          },
+          {
+            "text": "first",
+            "start": 20.17,
+            "end": 20.490000000000002
+          },
+          {
+            "text": "people",
+            "start": 20.48,
+            "end": 20.8
+          },
+          {
+            "text": "also",
+            "start": 20.79,
+            "end": 21
+          },
+          {
+            "text": "put",
+            "start": 20.990000000000002,
+            "end": 21.200000000000003
+          },
+          {
+            "text": "the",
+            "start": 21.19,
+            "end": 21.36
+          },
+          {
+            "text": "socks",
+            "start": 21.35,
+            "end": 21.59
+          },
+          {
+            "text": "on",
+            "start": 21.580000000000002,
+            "end": 21.71
+          },
+          {
+            "text": "after",
+            "start": 21.700000000000003,
+            "end": 21.970000000000002
+          },
+          {
+            "text": "the",
+            "start": 21.96,
+            "end": 22.12
+          },
+          {
+            "text": "shoes.",
+            "start": 22.11,
+            "end": 22.400000000000002
+          }
+        ],
+        "emphasis": [
+          "Cereal",
+          "shoes."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "index": 5,
+        "kind": "response",
+        "characterId": "meta",
+        "audioRole": "meta",
+        "start": 22.8,
+        "end": 26.5,
+        "voiceStart": 23.290000000000003,
+        "voiceEnd": 26.19,
+        "words": [
+          {
+            "text": "Please",
+            "start": 23.330000000000002,
+            "end": 23.550000000000004
+          },
+          {
+            "text": "don't",
+            "start": 23.540000000000003,
+            "end": 23.770000000000003
+          },
+          {
+            "text": "fight!",
+            "start": 23.76,
+            "end": 23.930000000000003
+          },
+          {
+            "text": "We",
+            "start": 24.070000000000004,
+            "end": 24.200000000000003
+          },
+          {
+            "text": "can",
+            "start": 24.19,
+            "end": 24.310000000000002
+          },
+          {
+            "text": "all",
+            "start": 24.300000000000004,
+            "end": 24.430000000000003
+          },
+          {
+            "text": "eat",
+            "start": 24.42,
+            "end": 24.550000000000004
+          },
+          {
+            "text": "breakfast",
+            "start": 24.540000000000003,
+            "end": 25.020000000000003
+          },
+          {
+            "text": "together!",
+            "start": 25.01,
+            "end": 25.330000000000002
+          },
+          {
+            "text": "Same",
+            "start": 25.53,
+            "end": 25.810000000000002
+          },
+          {
+            "text": "bowl!",
+            "start": 25.800000000000004,
+            "end": 26.110000000000003
+          }
+        ],
+        "emphasis": [
+          "fight!",
+          "bowl!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      },
+      {
+        "index": 6,
+        "kind": "ending",
+        "audioRole": "narrator_outro",
+        "start": 26.5,
+        "end": 31.666666666666668,
+        "voiceStart": 26.840000000000003,
+        "voiceEnd": 30.650000000000002,
+        "words": [
+          {
+            "text": "The",
+            "start": 26.880000000000003,
+            "end": 27.060000000000002
+          },
+          {
+            "text": "vote",
+            "start": 27.050000000000004,
+            "end": 27.270000000000003
+          },
+          {
+            "text": "is",
+            "start": 27.260000000000005,
+            "end": 27.450000000000003
+          },
+          {
+            "text": "tied.",
+            "start": 27.440000000000005,
+            "end": 27.690000000000005
+          },
+          {
+            "text": "So",
+            "start": 27.980000000000004,
+            "end": 28.130000000000003
+          },
+          {
+            "text": "you",
+            "start": 28.120000000000005,
+            "end": 28.330000000000002
+          },
+          {
+            "text": "decide.",
+            "start": 28.320000000000004,
+            "end": 28.67
+          },
+          {
+            "text": "Cereal",
+            "start": 29.020000000000003,
+            "end": 29.270000000000003
+          },
+          {
+            "text": "first,",
+            "start": 29.260000000000005,
+            "end": 29.470000000000002
+          },
+          {
+            "text": "or",
+            "start": 29.570000000000004,
+            "end": 29.740000000000002
+          },
+          {
+            "text": "milk",
+            "start": 29.730000000000004,
+            "end": 30.030000000000005
+          },
+          {
+            "text": "first?",
+            "start": 30.020000000000003,
+            "end": 30.570000000000004
+          }
+        ],
+        "emphasis": [],
+        "mood": "cheerful",
+        "listenerReaction": "happy"
+      }
+    ],
+    "seed": 7
+  },
+  "qc": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "all five AI characters included",
+        "ok": true,
+        "detail": "chatgpt, claude, gemini, grok, meta"
+      },
+      {
+        "name": "all five answers present",
+        "ok": true,
+        "detail": "5 lines"
+      },
+      {
+        "name": "narrator introduces the situation",
+        "ok": true,
+        "detail": "[urgent, dramatic] Cereal first, or milk first? Pick a side."
+      },
+      {
+        "name": "no superhero / movie content in script",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "narrator_intro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions match the line",
+        "ok": true,
+        "detail": "8 words",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions inside the voice window",
+        "ok": true,
+        "detail": "0.30–2.57s",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: mouth driven by the voice",
+        "ok": true,
+        "detail": "69/68 envelope frames, 81% mouth-active",
+        "scene": 0
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "16 words",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "3.37–7.90s",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "136/136 envelope frames, 89% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "13 words",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "8.70–12.92s",
+        "scene": 2
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "127/127 envelope frames, 87% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "gemini: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions match the line",
+        "ok": true,
+        "detail": "13 words",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions inside the voice window",
+        "ok": true,
+        "detail": "13.72–18.07s",
+        "scene": 3
+      },
+      {
+        "name": "gemini: mouth driven by the voice",
+        "ok": true,
+        "detail": "131/131 envelope frames, 75% mouth-active",
+        "scene": 3
+      },
+      {
+        "name": "grok: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions match the line",
+        "ok": true,
+        "detail": "13 words",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions inside the voice window",
+        "ok": true,
+        "detail": "18.87–22.49s",
+        "scene": 4
+      },
+      {
+        "name": "grok: mouth driven by the voice",
+        "ok": true,
+        "detail": "109/109 envelope frames, 88% mouth-active",
+        "scene": 4
+      },
+      {
+        "name": "meta: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions match the line",
+        "ok": true,
+        "detail": "11 words",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions inside the voice window",
+        "ok": true,
+        "detail": "23.29–26.19s",
+        "scene": 5
+      },
+      {
+        "name": "meta: mouth driven by the voice",
+        "ok": true,
+        "detail": "87/87 envelope frames, 83% mouth-active",
+        "scene": 5
+      },
+      {
+        "name": "narrator_outro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions match the line",
+        "ok": true,
+        "detail": "12 words",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions inside the voice window",
+        "ok": true,
+        "detail": "26.84–30.65s",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: mouth driven by the voice",
+        "ok": true,
+        "detail": "115/114 envelope frames, 80% mouth-active",
+        "scene": 6
+      },
+      {
+        "name": "no overlapping voices",
+        "ok": true,
+        "detail": "0.30–2.57 | 3.37–7.90 | 8.70–12.92 | 13.72–18.07 | 18.87–22.49 | 23.29–26.19 | 26.84–30.65"
+      },
+      {
+        "name": "audio not clipping",
+        "ok": true,
+        "detail": "peak 0.960"
+      },
+      {
+        "name": "ChatGPT: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "ChatGPT: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Claude: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Claude: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.2%"
+      },
+      {
+        "name": "Gemini: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Gemini: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Grok: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Grok: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Meta AI: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Meta AI: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "scene 0 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 2.87s (expected 2.87s)",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 0
+      },
+      {
+        "name": "scene 1 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.33s (expected 5.33s)",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 1
+      },
+      {
+        "name": "scene 2 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.03s (expected 5.03s)",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 2
+      },
+      {
+        "name": "scene 3 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.13s (expected 5.13s)",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 3
+      },
+      {
+        "name": "scene 4 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.43s (expected 4.43s)",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 4
+      },
+      {
+        "name": "scene 5 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 3.70s (expected 3.70s)",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 5
+      },
+      {
+        "name": "scene 6 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.17s (expected 5.17s)",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 6
+      },
+      {
+        "name": "final: H.264 1080x1920",
+        "ok": true,
+        "detail": "h264 1080x1920 yuv420p"
+      },
+      {
+        "name": "final: 30 FPS",
+        "ok": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "final: AAC audio",
+        "ok": true,
+        "detail": "aac 48000Hz 2ch"
+      },
+      {
+        "name": "final: duration within target",
+        "ok": true,
+        "detail": "31.67s (target 30–50s)"
+      },
+      {
+        "name": "final: ends right after the comparison ending (no extra footage)",
+        "ok": true,
+        "detail": "video 31.67s vs timeline 31.67s; scenes: intro → response → response → response → response → response → ending"
+      },
+      {
+        "name": "final: only generated scenes (no inserted clips)",
+        "ok": true,
+        "detail": "7 scenes, all rendered by the character renderer"
+      },
+      {
+        "name": "final: no black frames",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "failedScenes": [],
+    "checkedAt": "2026-12-15T17:26:54.143Z"
+  }
+}

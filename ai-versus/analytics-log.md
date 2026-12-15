@@ -70,3 +70,28 @@
 1. Keep the debate format, but use a universal everyday food fight that everyone has an opinion on: pineapple on pizza.
 2. A two-option answer (YES / NO) that is easy to type.
 3. Suggestion for the user: a pinned comment from the channel ("YES or NO? 👇") can kick-start replies. This needs the user's OK before posting.
+
+## 2026-12-15 (night)
+
+| Video | Views | Likes | Comments | Avg view % |
+|---|---|---|---|---|
+| Pineapple pizza (today, ~3 h; 31 s, on-screen comment badge, first comment) | 898 | 9 | 4 (1 ours) | n/a yet |
+| RDJ as Doctor Doom (1 day) | 1,077 | 9 | 1 (ours) | n/a yet |
+| Exam in 1 hour (2 days) | 1,318 | 25 | 0 | n/a yet |
+| House on fire | 1,136 | 20 | 0 | 72% |
+| Ship sinking | 759 | 13 | 0 | 68% |
+| Plane parachute | 530 | 2 | 0 | 55% |
+| Phone 1% | 1,667 | 18 | 1 | 78% |
+| Train | 922 | 4 | 0 | 67% |
+| Black hole | 1,381 | 18 | 8 | 58% |
+| Elevator | 3,227 | 78 | 11 | 76% |
+
+**Trend vs last night**
+- Pineapple pizza is the first short with REAL viewer comments (3 in ~3 h, vs 0 on the 6 videos before it). This is the first test of the on-screen "COMMENT: A or B?" badge, the first comment and the 31 s length. It also has a strong start (898 views at 3 h, close to the exam short's 904).
+- Doctor Doom recovered to 1,077 views after a slow start, but has a low like rate (0.8%).
+- Everyday topics keep winning: exam, house fire and phone 1% are all above 1,100 views.
+
+**Changes for next short (cereal-debate)**
+1. Same winning formula: a universal everyday food fight (cereal or milk first), ~31 s, on-screen comment badge, first comment.
+2. Fixed the cold-open labels so long side names fit on screen (auto-shrink).
+3. Next to test: re-cut the 3 older queued videos into the new ~30 s format with the comment badge.

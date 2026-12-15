@@ -1,0 +1,107 @@
+{
+  "topic": "Cereal First Or Milk First? Five AIs Argue",
+  "background": {
+    "procedural": "cereal-debate"
+  },
+  "script": {
+    "title": "Cereal Or Milk First",
+    "hookTop": "Cereal or milk FIRST?",
+    "hookBottom": "Pick a side",
+    "narratorIntro": "[urgent, dramatic] Cereal first, or milk first? Pick a side.",
+    "narratorOutro": "[tense] The vote is tied. So you decide. Cereal first, or milk first?",
+    "endingCaption": "CEREAL or MILK first? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split orange and blue, giant cereal bowl, milk carton and cereal box",
+      "hazard": "none",
+      "palette": "neon purple, orange, blue"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Milk first, obviously! ...Wait, then where does the cereal go? Cereal first! No! Both at once!",
+        "emphasis": [
+          "first,",
+          "once!"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Cereal first. You control the crunch, and you never overflow the bowl. Science.",
+        "emphasis": [
+          "Cereal",
+          "Science."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Milk first, sweetie. Your cereal stays crunchy longer. Everyone else is just wrong.",
+        "emphasis": [
+          "Milk",
+          "wrong."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Cereal first. Milk first people also put the socks on after the shoes.",
+        "emphasis": [
+          "Cereal",
+          "shoes."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! We can all eat breakfast together! Same bowl!",
+        "emphasis": [
+          "fight!",
+          "bowl!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

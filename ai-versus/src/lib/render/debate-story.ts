@@ -288,14 +288,18 @@ function top(ctx: Ctx, st: StageState, k: number) {
       ctx.translate(290, 1420);
       ctx.rotate(-0.08);
       ctx.scale(a, a);
-      txt(ctx, A.label, 0, 0, 120, A.col, { stroke: "#0b0b14", sw: 22 });
+      ctx.font = "120px Lilita";
+      const fsA = Math.min(120, (120 * 470) / ctx.measureText(A.label).width);
+      txt(ctx, A.label, 0, 0, fsA, A.col, { stroke: "#0b0b14", sw: 22 });
       ctx.restore();
       ctx.save();
       ctx.translate(out * 900, 0);
       ctx.translate(790, 1560);
       ctx.rotate(-0.08);
       ctx.scale(a, a);
-      txt(ctx, B.label, 0, 0, 120, B.col, { stroke: "#0b0b14", sw: 22 });
+      ctx.font = "120px Lilita";
+      const fsB = Math.min(120, (120 * 470) / ctx.measureText(B.label).width);
+      txt(ctx, B.label, 0, 0, fsB, B.col, { stroke: "#0b0b14", sw: 22 });
       ctx.restore();
       const o = easeOutBack((t - 0.6) / 0.2) * (1 - out);
       if (o > 0) {
@@ -496,4 +500,77 @@ export const pizzaDebateStory = makeDebateStory({
     ["SHARE IT!", "#ff5fa2"],
   ],
   icon: pizza,
+});
+
+function cereal(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 8);
+  ctx.scale(s, s);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  // milk carton pouring (left) and cereal box (right) above the bowl
+  ctx.save();
+  ctx.translate(-120, -150);
+  ctx.rotate(0.5 + Math.sin(t * 3) * 0.05);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(-40, -70, 80, 130);
+  ctx.strokeRect(-40, -70, 80, 130);
+  ctx.fillStyle = "#4ea8ff";
+  ctx.fillRect(-40, -10, 80, 30);
+  ctx.restore();
+  ctx.save();
+  ctx.translate(120, -150);
+  ctx.rotate(-0.5 - Math.sin(t * 3) * 0.05);
+  ctx.fillStyle = "#ff8a1f";
+  ctx.fillRect(-45, -75, 90, 140);
+  ctx.strokeRect(-45, -75, 90, 140);
+  ctx.fillStyle = "#ffd23d";
+  ctx.beginPath();
+  ctx.arc(0, -5, 26, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  // bowl
+  ctx.fillStyle = "#f3f5f8";
+  ctx.beginPath();
+  ctx.moveTo(-170, 0);
+  ctx.quadraticCurveTo(0, 230, 170, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#fffdf5";
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 170, 36, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // cereal rings
+  ctx.fillStyle = "#ffb43d";
+  for (const [px, py] of [[-90, -4], [-40, 8], [10, -10], [60, 6], [110, -2], [-10, 14]]) {
+    ctx.beginPath();
+    ctx.arc(px, py, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+export const cerealDebateStory = makeDebateStory({
+  A: { label: "CEREAL FIRST", col: "#ffb43d" },
+  B: { label: "MILK FIRST", col: "#4ea8ff" },
+  votes: [
+    [-1, 0.12],
+    [1, 0.14],
+    [-1, 0.22],
+    [1, 0.14],
+    [0, 0],
+  ],
+  marks: [/milk/i, /cereal/i, /milk/i, /cereal|psycho/i, /fight|together/i],
+  stamps: [
+    ["MILK?! ...CEREAL?!", "#ffd23d"],
+    ["CEREAL FIRST", "#ffb43d"],
+    ["MILK FIRST", "#4ea8ff"],
+    ["CEREAL FIRST", "#ffb43d"],
+    ["NO FIGHTING!", "#ff5fa2"],
+  ],
+  icon: cereal,
 });

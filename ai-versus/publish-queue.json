@@ -68,6 +68,31 @@
   ],
   "queue": [
     {
+      "id": "cereal-debate",
+      "status": "queued",
+      "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
+      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/1cacd5b6-6c3f-4e82-9dfa-811051a8d27e.mp4",
+      "title": "Cereal first or MILK first? 🥣 5 AIs argue #shorts",
+      "description": "Cereal first, or milk first? Pick a side. 5 AIs argue.\nChatGPT says milk… then cereal… then both at once. Claude says cereal first (science). Gemini says milk first, everyone else is wrong. Grok says milk-first people put socks on after shoes. Meta AI wants everyone to share one bowl.\n\nThe AI vote is TIED. You decide: comment CEREAL or MILK 👇\n\nNew AI debate every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #cereal #milkfirst #debate #breakfast #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
+      "tags": [
+        "cereal or milk first",
+        "cereal first",
+        "milk first",
+        "breakfast debate",
+        "food debate",
+        "ai",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "grok",
+        "meta ai",
+        "debate",
+        "ai shorts",
+        "botmoral"
+      ],
+      "firstComment": "CEREAL or MILK first? 👇 The AIs are tied. Your comment breaks the tie 🥣"
+    },
+    {
       "id": "phone-toilet",
       "status": "queued",
       "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
