@@ -58,34 +58,15 @@
       "id": "doom-debate",
       "videoId": "1SeR72WOJUg",
       "postedAt": "2026-12-14T14:38:54Z"
+    },
+    {
+      "id": "pizza-debate",
+      "videoId": "p4Egjm9sgkY",
+      "postedAt": "2026-12-15T14:38:57Z",
+      "commentId": "UgwXLr1ywSZLqurMQL94AaABAg"
     }
   ],
   "queue": [
-    {
-      "id": "pizza-debate",
-      "status": "queued",
-      "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/7d13a0ba-4f9d-412a-b5fa-0d4fae07cf94.mp4",
-      "title": "Pineapple on pizza: YES or NO? 🍍🍕 5 AIs argue #shorts",
-      "description": "Pineapple on pizza. Yes, or absolutely not? 5 AIs argue.\nChatGPT calls it a crime… then says it's actually good. Claude says yes, sweet and salty is a classic. Gemini says it's illegal, sweetie. Grok says yes and adds chocolate sauce. Meta AI just wants everyone to share.\n\nThe AI vote is TIED. You decide: comment YES or NO 👇\n\nNew AI debate every day on Botmoral.\nFictional parody, not real AI outputs.\n\n#shorts #pineapplepizza #pizza #debate #ai #chatgpt #claude #gemini #grok #metaai #funny #animation #botmoral",
-      "tags": [
-        "pineapple on pizza",
-        "pineapple pizza",
-        "pizza debate",
-        "hawaiian pizza",
-        "food debate",
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "debate",
-        "ai shorts",
-        "botmoral"
-      ],
-      "firstComment": "YES or NO? 👇 The AIs are tied 50/50. Your comment breaks the tie 🍍🍕"
-    },
     {
       "id": "phone-toilet",
       "status": "queued",
