@@ -320,6 +320,25 @@ function top(ctx: Ctx, st: StageState, k: number) {
     }
   }
   const scenes = [gpt, cla, gem, grok, meta];
+  // persistent comment prompt (bottom), pulses gently, from the end of the cold open
+  if (t > T.popEnd + 0.3 && t < T.reveal) {
+    const a = easeOutBack((t - T.popEnd - 0.3) / 0.35);
+    const bob = 1 + 0.04 * Math.sin(t * 5);
+    ctx.save();
+    ctx.translate(540, 1835);
+    ctx.scale(a * bob, a * bob);
+    rr(ctx, -330, -46, 660, 92, 46);
+    ctx.fillStyle = "rgba(10,10,24,0.9)";
+    ctx.fill();
+    ctx.strokeStyle = "#ffd23d";
+    ctx.lineWidth = 6;
+    ctx.stroke();
+    ctx.font = "48px Lilita";
+    const msg = `COMMENT: ${A.label} or ${B.label}?`;
+    const w = ctx.measureText(msg).width;
+    txt(ctx, msg, 0, 4, w > 600 ? (48 * 600) / w : 48, "#ffffff", { stroke: "#0b0b14", sw: 8 });
+    ctx.restore();
+  }
   const labels = CFG.stamps;
   scenes.forEach((sc, i) => {
     if (st.scene === sc) stamp(ctx, labels[i][0], labels[i][1], T.marks[i], sc.end, t, i % 2 ? 0.06 : -0.06);

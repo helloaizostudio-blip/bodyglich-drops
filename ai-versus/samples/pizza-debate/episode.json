@@ -8,7 +8,7 @@
     "hookTop": "Pineapple on pizza?",
     "hookBottom": "YES or NO WAY?",
     "narratorIntro": "[urgent, dramatic] Pineapple on pizza. Yes, or absolutely not?",
-    "narratorOutro": "[tense] Two say yes. One says illegal. One said both. And one just wants to share. The vote is tied. So you decide. Pineapple on pizza: yes, or no?",
+    "narratorOutro": "[tense] The vote is tied. So you decide. Pineapple on pizza: yes, or no?",
     "endingCaption": "YES or NO? Comment 👇",
     "environment": {
       "prompt": "TV debate stage, LED wall split green and red, giant pizza slice with pineapple",
@@ -77,31 +77,31 @@
   "localVoices": {
     "narrator_intro": {
       "voice": "am_michael",
-      "speed": 1.1
+      "speed": 1.26
     },
     "narrator_outro": {
       "voice": "am_michael",
-      "speed": 1.05
+      "speed": 1.21
     },
     "chatgpt": {
       "voice": "am_puck",
-      "speed": 1.08
+      "speed": 1.24
     },
     "claude": {
       "voice": "am_fenrir",
-      "speed": 1.0
+      "speed": 1.15
     },
     "gemini": {
       "voice": "af_bella",
-      "speed": 1.1
+      "speed": 1.26
     },
     "grok": {
       "voice": "am_liam",
-      "speed": 1.06
+      "speed": 1.22
     },
     "meta": {
       "voice": "af_heart",
-      "speed": 1.1
+      "speed": 1.26
     }
   }
 }
