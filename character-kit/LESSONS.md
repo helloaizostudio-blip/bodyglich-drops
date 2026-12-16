@@ -11,6 +11,14 @@ Keep this file under ~80 lines: rewrite the "Current rules" section each night, 
 5. Don't repost the same topic twice in a row; don't use stone/gallbladder topics.
 6. If a Short has under 100 views 24 h after posting, tell Tanishq and ask him to check YouTube Studio for restrictions / "limited" flags on that video before posting the next one in the same style.
 
+## HOOK RULES (16 Dec, Tanishq: "hooks are shitty, animation is shitty, do better")
+- Line 1 of the script is a shock statement of at most 8 words that says the payoff or the stake ("She sneezed for 976 days."). No setup, no "Did you know".
+- Frames 0-2 s: ONE full-frame extreme close-up of the most visual thing (no host, no small props), camera already whipping or pushing, stat number slams in at 150% scale and settles (not a small pill), a hard cut or whip at 1.0 s and again at 2.0 s.
+- Props must read as the real thing in 0.3 s: build them with more parts (shading, rim light, motion, particles, debris), never a bare box or sphere. Reject any prop that looks like a primitive on the contact sheet and rebuild it.
+- Every 1 s something changes on screen (cut, whip, scale pop, particles). Longer static holds are bugs.
+- Look at frames 0.0 / 0.5 / 1.0 / 1.5 / 2.0 at full size before rendering. If they do not make a stranger stop scrolling, redo the opening.
+- Do not wait for approval to redo an opening; only paid generation (Higgsfield, vidIQ) needs Tanishq's yes.
+
 ## Data (views at last check)
 | posted (UTC) | views | title |
 |---|---|---|
