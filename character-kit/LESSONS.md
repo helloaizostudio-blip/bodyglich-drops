@@ -22,6 +22,8 @@ Keep this file under ~80 lines: rewrite the "Current rules" section each night, 
 ## Data (views at last check)
 | posted (UTC) | views | title |
 |---|---|---|
+| 16 Dec | 986 (2.8 h) | She Sneezed for 976 Days Straight |
+| 13 Dec | 22 (3 d) | She Was Trapped Under Ice for 80 Minutes |
 | 27 Nov | 5419 | This Man Didn't Eat for 382 Days |
 | 28 Nov | 4345 | How Doctors Smash a Kidney Stone Without Cutting You |
 | 26 Nov | 2466 | Can You Roll Your Tongue? |
@@ -32,13 +34,14 @@ Keep this file under ~80 lines: rewrite the "Current rules" section each night, 
 | 4 Dec | 1064 | This Man Hiccuped for 68 Years |
 | 3 Dec | 996 | 4 More Insane Things ... (Part 2) |
 | 2 Dec | 1133 | 4 Insane Things ... (Part 1) |
-| 10 Dec | 2 (48 h) | This Man Held His Breath for 29 Minutes |
-| 12 Dec | 0 (just posted) | How Surgeons Sew a Severed Finger Back On |
+| 10 Dec | 5 (6 d) | This Man Held His Breath for 29 Minutes |
+| 12 Dec | 27 (4 d) | How Surgeons Sew a Severed Finger Back On |
 
 Trend: peak 27-28 Nov, then a flat ~1.0-1.3K plateau from 30 Nov, then a collapse on the 10 Dec Short.
 Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are in the US. Not changed yet (Tanishq set 8 PM IST); candidate test later.
 
 ## Log
+- 16 Dec night: SNEEZE Short (record case, absurd number '976 DAYS' in line 1, tissue-box hook, 'She ... for N days' title) got 986 views in 2.8 h, ~45x the last 3 Shorts. It matches the 382-days winner: HUMAN RECORD + DAY/YEAR COUNT + 'She/He ... for N days' title. Ice (80 min) and finger/breath-hold (explain-how, minutes/hours) stayed near zero. Make the next builds this format: odd human record with a days/years count, shock line 1, counter slamming up.
 - 12 Dec: first analysis written; rules above. Next check: breath-hold views, finger views at 24 h.
 - 12 Dec night: breath-hold still 2 views at ~75 h (restriction or distribution failure, Studio check pending); finger 2 views at 3 h. Plateau rows unchanged.
 - 13 Dec night: finger 11 views at ~27 h, breath-hold 4 at ~3.4 d, ice Short 0 at 3 h. Last 3 Shorts all under 100: channel-level distribution drop since 10 Dec (not topic: 8 Dec sleep Short still 1.2K). Studio check still not answered. Thumbnail effect untestable until Tanishq uploads one.
