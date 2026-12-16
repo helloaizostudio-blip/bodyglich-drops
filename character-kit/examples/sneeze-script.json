@@ -1,0 +1,16 @@
+{
+ "title": "She Sneezed for 976 Days",
+ "voice": "elevenlabs-liam",
+ "speed": 1.08, "lead": 0.05, "outro": 0.5, "gap": 0.1, "music": "tension",
+ "sources": [
+  "Donna Griffiths (UK) holds the Guinness record for the longest sneezing fit, 976 days; first sneeze-free day 16 Sept 1983 (guinnessworldrecords.com/world-records/67595-longest-sneezing-fit)",
+  "Guinness estimates about a million sneezes in the first year (guinnessworldrecords.com/news/2023/8/longest-sneezing-fit-ever-lasted-over-two-years-with-millions-of-sneezes-756455); 1,000,000 / 365 / 24 / 60 is about 1.9 per minute, so one every ~30 s"
+ ],
+ "lines": [
+  { "text": "She sneezed nonstop for nine hundred seventy-six days." },
+  { "text": "About a million sneezes in the first year alone." },
+  { "text": "That's one sneeze every thirty seconds." },
+  { "text": "It finally stopped in September nineteen eighty-three." },
+  { "text": "Could you survive it? Yes or no. Because nine hundred seventy-six days..." }
+ ]
+}
