@@ -1,0 +1,71 @@
+{
+ "duration": 22.073,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1979, Grandma learned one word of French.",
+   "start": 0.15,
+   "end": 3.733
+  },
+  {
+   "i": 1,
+   "text": "\"Baguette.\"",
+   "start": 3.789,
+   "end": 4.489
+  },
+  {
+   "i": 2,
+   "text": "She has been using it in every language since.",
+   "start": 4.575,
+   "end": 6.908
+  },
+  {
+   "i": 3,
+   "text": "In Tokyo, she ordered a baguette.",
+   "start": 6.953,
+   "end": 8.715
+  },
+  {
+   "i": 4,
+   "text": "In Rome, she complimented a stranger's baguette.",
+   "start": 8.789,
+   "end": 11.234
+  },
+  {
+   "i": 5,
+   "text": "In Berlin, she asked for directions to the baguette.",
+   "start": 11.271,
+   "end": 13.881
+  },
+  {
+   "i": 6,
+   "text": "She has been understood four times.",
+   "start": 13.946,
+   "end": 15.818
+  },
+  {
+   "i": 7,
+   "text": "Three bakers have cried.",
+   "start": 15.866,
+   "end": 17.178
+  },
+  {
+   "i": 8,
+   "text": "Last month, the French embassy sent her a medal.",
+   "start": 17.235,
+   "end": 19.573
+  },
+  {
+   "i": 9,
+   "text": "She thanked them for the baguette.",
+   "start": 19.67,
+   "end": 20.861
+  },
+  {
+   "i": 10,
+   "text": "They sent another.",
+   "start": 20.913,
+   "end": 21.817
+  }
+ ]
+}

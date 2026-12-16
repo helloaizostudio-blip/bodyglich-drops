@@ -1,0 +1,20 @@
+{
+ "title": "One French word since 1979",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.25, "outro": 0.9, "gap": 0.3,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "In 1979, Grandma learned one word of French.", "caps": "In *1979, | Grandma learned | *one word | of *French."},
+  {"text": "\"Baguette.\"", "caps": "\"*Baguette.\""},
+  {"text": "She has been using it in every language since.", "caps": "She has been | *using it | in *every | language | since."},
+  {"text": "In Tokyo, she ordered a baguette.", "caps": "In *Tokyo, | she ordered | a *baguette."},
+  {"text": "In Rome, she complimented a stranger's baguette.", "caps": "In *Rome, | she *complimented | a stranger's | *baguette."},
+  {"text": "In Berlin, she asked for directions to the baguette.", "caps": "In *Berlin, | she asked | for *directions | to the *baguette."},
+  {"text": "She has been understood four times.", "caps": "She has been | *understood | *4 times."},
+  {"text": "Three bakers have cried.", "caps": "*3 bakers | have *cried."},
+  {"text": "Last month, the French embassy sent her a medal.", "caps": "Last month, | the *French embassy | sent her | a *medal."},
+  {"text": "She thanked them for the baguette.", "caps": "She *thanked them | for the | *baguette."},
+  {"text": "They sent another.", "caps": "They sent | *another."}
+ ]
+}
