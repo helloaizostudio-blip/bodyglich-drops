@@ -117,3 +117,22 @@
 - The nightly routine now tracks shares and like-rate per video and writes "tag/send to a friend" hooks into every script.
 
 **Needs the user's decision:** posting time. A US-evening slot such as 7 PM New York (5:30 AM IST) would hit the largest audience.
+
+## 2026-12-16 (night)
+
+| Video | Views | Likes | Like % | Comments |
+|---|---|---|---|---|
+| Cereal or milk (today, ~3 h) | 240 | 1 | 0.4% | 2 (1 ours) |
+| Pineapple pizza (1 day) | 1,232 | 7 | 0.6% | 4 (1 ours) |
+| Doctor Doom (2 days) | 1,218 | 9 | 0.7% | 1 (ours) |
+| Exam in 1 hour (3 days) | 1,323 | 25 | 1.9% | 0 |
+
+**Read**
+- Cereal had the weakest start since the plane video. Two food debates in a row look samey in the feed.
+- The food debates get comments but few likes (0.4-0.7%). The everyday dilemma shorts (exam, house fire) get more likes (1.8-1.9%).
+
+**Changes for next short (reply-debate)**
+1. A topic about friends and social life (texting, left on read). It has a built-in "tag that friend" character: Grok's "reads it, replies 3 days later with lol".
+2. Casual lowercase title in the viewer-centred style: "do u reply instantly or leave them on read? 👀".
+3. A different opening visual (a phone chat with "Seen 3 days ago") instead of food.
+4. The description and first comment ask people to send it to / tag that friend.

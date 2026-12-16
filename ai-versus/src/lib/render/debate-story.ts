@@ -574,3 +574,63 @@ export const cerealDebateStory = makeDebateStory({
   ],
   icon: cereal,
 });
+
+function chatPhone(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 8);
+  ctx.scale(s, s);
+  ctx.rotate(Math.sin(t * 1.4) * 0.05);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  rr(ctx, -120, -200, 240, 400, 36);
+  ctx.fillStyle = "#1a1c26";
+  ctx.fill();
+  ctx.stroke();
+  rr(ctx, -100, -170, 200, 340, 18);
+  ctx.fillStyle = "#eef3f7";
+  ctx.fill();
+  // incoming bubble
+  rr(ctx, -88, -150, 140, 50, 16);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  txt(ctx, "hey?", -18, -124, 30, "#0b0b14", { font: UI, weight: "bold", stroke: "#ffffff", sw: 1 });
+  rr(ctx, -88, -88, 120, 50, 16);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.stroke();
+  txt(ctx, "hello??", -28, -62, 28, "#0b0b14", { font: UI, weight: "bold", stroke: "#ffffff", sw: 1 });
+  // "seen" label pulsing
+  const p = 0.6 + 0.4 * Math.sin(t * 4);
+  txt(ctx, "Seen 3 days ago", 0, 30, 30, `rgba(80,90,110,${p})`, { font: UI, weight: "bold", stroke: "#eef3f7", sw: 1 });
+  // typing dots
+  ctx.fillStyle = "#9aa3b5";
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath();
+    ctx.arc(-30 + i * 30, 100 + Math.sin(t * 8 + i) * 6, 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+export const replyDebateStory = makeDebateStory({
+  A: { label: "REPLY INSTANTLY", col: "#3ddc84" },
+  B: { label: "LEAVE ON READ", col: "#4ea8ff" },
+  votes: [
+    [1, 0.12],
+    [1, 0.14],
+    [-1, 0.26],
+    [-1, 0.1],
+    [0, 0],
+  ],
+  marks: [/instant|reply/i, /reply|seconds/i, /read/i, /lol/i, /fight|online/i],
+  stamps: [
+    ["WRONG CHAT!", "#ffd23d"],
+    ["REPLY INSTANTLY", "#3ddc84"],
+    ["LEAVE ON READ", "#4ea8ff"],
+    ["3 DAYS LATER: lol", "#ff7ad9"],
+    ["DOUBLE TEXTING", "#ff5fa2"],
+  ],
+  icon: chatPhone,
+});
