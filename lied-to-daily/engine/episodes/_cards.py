@@ -6,7 +6,7 @@ def build(ep, specs):
     K = Kit
     for n, (li, pose, d) in enumerate(specs):
         def draw(p, t, T, d=d, n=n, li=li):
-            (K.stars(p, seed=n) if n % 2 else K.bg(p))
+            (None if getattr(ep, 'v2', None) else (K.stars(p, seed=n) if n % 2 else K.bg(p)))
             if d.get('icon'): d['icon'](p, t, T)
             if d.get('pill'): K.pill(p, d['pill'], (540, 110), bg=(30, 30, 36), size=d.get('pill_size', 40), scale=pop(t, 0.08))
             if d.get('big'):

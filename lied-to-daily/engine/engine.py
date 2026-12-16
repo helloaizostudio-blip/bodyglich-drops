@@ -474,3 +474,96 @@ class Episode:
         elif a[0] == 'video': self.video(a[1] if len(a) > 1 else self.P / 'renders/out.mp4', float(a[2]) if len(a) > 2 else 1.0)
         else: print('usage: python3 shots.py sheet [out.jpg] [every_s] | frame 1.2,3.4 | video [out.mp4] [scale]')
 
+
+
+# ---------- v2 look (16 Dec): shock hook, punch-in cuts, moving backdrops, shake, progress bar ----------
+V2_COLORS = [((120, 20, 40), (20, 4, 12)), ((20, 60, 140), (4, 10, 30)), ((90, 30, 140), (14, 4, 26)),
+             ((10, 110, 90), (2, 20, 18)), ((160, 70, 10), (26, 10, 2))]
+_burst_cache = {}
+def burst(panel, n, t, accent=YELLOW):
+    """vivid gradient + slowly rotating light rays, colour picked by shot index n"""
+    top, bot = V2_COLORS[n % len(V2_COLORS)]
+    key = (n % len(V2_COLORS), panel.size)
+    if key not in _burst_cache:
+        w, h = panel.size; yy, xx = np.mgrid[0:h, 0:w]
+        r = np.sqrt((xx - w / 2) ** 2 + (yy - h * 0.42) ** 2) / (0.75 * max(w, h))
+        a = np.clip(r, 0, 1)[..., None]
+        base = (np.array(top) * (1 - a) + np.array(bot) * a).astype(np.uint8)
+        _burst_cache[key] = (Image.fromarray(base, 'RGB').convert('RGBA'), np.arctan2(yy - h * 0.42, xx - w / 2))
+    base, ang = _burst_cache[key]
+    panel.paste(base, (0, 0))
+    rays = ((np.sin(ang * 12 + t * 0.6) > 0.55) * 22).astype(np.uint8)
+    lay = Image.fromarray(rays, 'L'); col = Image.new('RGBA', panel.size, (255, 255, 255, 0)); col.putalpha(lay)
+    panel.alpha_composite(col)
+
+
+def v2_hook(fr, T, lines, sub, dur):
+    """full-screen shock card for the first `dur` seconds: red flash, slam-in words, shake"""
+    k = clamp(T / dur)
+    bg = Image.new('RGBA', (W, H), (12, 0, 4, 255)); d = ImageDraw.Draw(bg)
+    flash = max(0, 1 - T / 0.18)
+    if flash: bg.alpha_composite(Image.new('RGBA', (W, H), (255, 40, 40, int(255 * flash))))
+    for i in range(0, W + H, 90):                                   # moving warning stripes top and bottom
+        o = int(T * 400) % 180
+        d.polygon([(i - o, 0), (i - o + 45, 0), (i - o - 255, 300), (i - o - 300, 300)], fill=(200, 20, 30, 120))
+        d.polygon([(i - o, H - 300), (i - o + 45, H - 300), (i - o - 255, H), (i - o - 300, H)], fill=(200, 20, 30, 120))
+    y = 760
+    for j, ln in enumerate(lines):
+        s = pop(T, 0.05 + j * 0.28, 0.3)
+        if s <= 0: continue
+        size = 150
+        while font(size, 'anton').getlength(ln) > W - 90: size -= 6
+        Kit.text(bg, ln, (W / 2, y), size=int(size * (2.2 - 1.2 * min(s, 1)) if s < 1 else size), kind='anton',
+                 fill=YELLOW if j == len(lines) - 1 else WHITE, stroke=10)
+        y += size * 1.05
+    if sub and T > 0.75:
+        Kit.pill(bg, sub, (W / 2, y + 60), bg=(235, 59, 59), size=50, scale=pop(T, 0.75))
+    sx = int(math.sin(T * 90) * 14 * max(0, 1 - T / 0.5)); sy = int(math.cos(T * 70) * 10 * max(0, 1 - T / 0.5))
+    fr.alpha_composite(bg, (sx, sy))
+
+
+def punch(img, t, at_end=1.07, dur=4.0):
+    """slow push-in over the shot, with a quick 1.15 -> 1.0 punch on the cut"""
+    z = 1 + (at_end - 1) * clamp(t / dur)
+    if t < 0.2: z *= 1 + 0.15 * (1 - ease_out(t / 0.2))
+    if abs(z - 1) < 0.003: return img
+    w, h = img.size; cw, ch = int(w / z), int(h / z)
+    return img.crop(((w - cw) // 2, (h - ch) // 2, (w - cw) // 2 + cw, (h - ch) // 2 + ch)).resize((w, h), Image.BILINEAR)
+
+
+def _frame_v2(self, T):
+    cfg = self.v2
+    if T < cfg['hook_dur']:
+        fr = Image.new('RGBA', (W, H), (0, 0, 0, 255)); v2_hook(fr, T, cfg['hook'], cfg.get('hook_sub'), cfg['hook_dur'])
+        self._caption(fr, T); return fr.convert('RGB')
+    fr = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+    fr.alpha_composite(self._title(), (0, 0))
+    idx = max([i for i, s in enumerate(self.shots) if s['at'] <= T] or [0]); s = self.shots[idx]
+    t = max(0, T - max(s['at'], cfg['hook_dur']))
+    panel = Image.new('RGBA', (W, PANEL_H), (0, 0, 0, 255))
+    burst(panel, idx, T, self.accent)
+    s['draw'](panel, max(0, T - s['at']), T)
+    panel = punch(panel, t)
+    # shake on stamps
+    sh = 0
+    for at, kind in self.sounds:
+        if kind == 'thud' and 0 <= T - at < 0.3: sh = 16 * (1 - (T - at) / 0.3)
+    fr.alpha_composite(panel, (int(math.sin(T * 80) * sh), PANEL_Y + int(math.cos(T * 60) * sh)))
+    if t < 0.08: fr.alpha_composite(Image.new('RGBA', (W, PANEL_H), (255, 255, 255, int(160 * (1 - t / 0.08)))), (0, PANEL_Y))
+    # progress bar under the title
+    d = ImageDraw.Draw(fr); d.rectangle([0, PANEL_Y - 10, int(W * T / self.duration), PANEL_Y], fill=self.accent)
+    since = T - s['at']
+    if idx > 0 and self.shots[idx - 1]['pose'] == s['pose']:
+        j = idx
+        while j > 0 and self.shots[j - 1]['pose'] == s['pose']: j -= 1
+        since = T - self.shots[j]['at']
+    mouth = self.mouth[min(int(T * FPS), len(self.mouth) - 1)]
+    # idle sway so the presenter is never frozen
+    self.presenter.draw(fr, s['pose'], since, mouth, x=int(math.sin(T * 1.7) * 8))
+    self._caption(fr, T)
+    return fr.convert('RGB')
+
+_frame_v1 = Episode.frame
+def _frame(self, T):
+    return _frame_v2(self, T) if getattr(self, 'v2', None) else _frame_v1(self, T)
+Episode.frame = _frame
