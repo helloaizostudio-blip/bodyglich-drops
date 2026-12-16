@@ -95,3 +95,25 @@
 1. Same winning formula: a universal everyday food fight (cereal or milk first), ~31 s, on-screen comment badge, first comment.
 2. Fixed the cold-open labels so long side names fit on screen (auto-shrink).
 3. Next to test: re-cut the 3 older queued videos into the new ~30 s format with the comment badge.
+
+## 2026-12-16: deep channel review (user: "see why it's not working")
+
+**Channel totals (Dec 5-16):** ~12,900 views, 15 subscribers gained, **2 shares total**, 11 videos.
+
+**Where views come from:** Shorts feed 10,455 (95%), YouTube search 327, channel page 42, subscribers 15.
+**Who watches:** US 3,627 · India 1,458 · Philippines 850 · UK 314 · Indonesia 259.
+
+**Diagnosis**
+1. **Every video hits the same ceiling (~500-1,700 views).** That is YouTube's first test batch for Shorts. A video only gets pushed further when that first batch reacts strongly, mainly through shares and likes. Our shares are ~0 and likes are 0.4-2.4% of views, so no video ever gets a second push. Retention (55-78%) is fine; it is not the problem.
+2. **Nothing makes people share.** The videos are watchable but there is no "I have to send this to someone" moment. Shares are the strongest signal for Shorts.
+3. **The best video is the outlier because of its title, not its topic.** "which ai is ur fav?" is casual, lowercase and asks about the viewer. It got 78 likes and 11 comments. Our later titles read like ads ("5 AIs decide 💣😱").
+4. **Every video looks the same in the feed.** Same five characters, same lineup, same layout, so repeat viewers swipe past.
+5. **Subscribers don't come back.** Only 15 views came from subscribers. There is no recurring hook (series, running joke or character arc) that gives people a reason to follow.
+6. **Timing:** 8:08 PM IST is 9:38 AM in New York. The US is our biggest audience, and that slot misses US evening scrolling.
+
+**Changes made today**
+- Re-titled the 3 queued videos in the casual, viewer-centred style of the best performer.
+- New first comments built for sharing and tagging ("tag the friend who...").
+- The nightly routine now tracks shares and like-rate per video and writes "tag/send to a friend" hooks into every script.
+
+**Needs the user's decision:** posting time. A US-evening slot such as 7 PM New York (5:30 AM IST) would hit the largest audience.
