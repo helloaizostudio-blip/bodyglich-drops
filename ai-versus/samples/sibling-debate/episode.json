@@ -1,0 +1,107 @@
+{
+  "topic": "Your Sibling Ate Your Leftovers: Tell Mom Or Revenge? Five AIs Argue",
+  "background": {
+    "procedural": "sibling-debate"
+  },
+  "script": {
+    "title": "Sibling Ate My Food",
+    "hookTop": "ur sibling ate ur leftovers",
+    "hookBottom": "tell mom or revenge?",
+    "narratorIntro": "[urgent, dramatic] Your sibling ate your leftovers. Again. Tell Mom, or get revenge?",
+    "narratorOutro": "[tense] The vote is tied. So you decide. Tell Mom, or revenge?",
+    "endingCaption": "TELL MOM or REVENGE? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split yellow and red, open fridge with an empty box labelled MINE DON'T EAT",
+      "hazard": "none",
+      "palette": "neon purple, yellow, red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Revenge! I ate their food back! ...Wait, that was my food too. Why am I hungry?",
+        "emphasis": [
+          "Revenge!",
+          "hungry?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Talk to them first. Then put your name on everything. Then, if needed, tell Mom.",
+        "emphasis": [
+          "Talk",
+          "Mom."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Revenge, sweetie. Change the Wi-Fi password. Watch them suffer.",
+        "emphasis": [
+          "Revenge,",
+          "suffer."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Real ones hide a secret snack stash. Your sibling is watching this right now. Hi.",
+        "emphasis": [
+          "stash.",
+          "Hi."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! You're family! Share everything! Group hug in the kitchen!",
+        "emphasis": [
+          "fight!",
+          "kitchen!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

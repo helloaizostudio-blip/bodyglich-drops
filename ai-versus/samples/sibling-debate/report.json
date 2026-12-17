@@ -1,0 +1,1072 @@
+{
+  "projectId": "9f1a3a67-3666-4649-b9c7-8f6288acfa86",
+  "script": {
+    "title": "Sibling Ate My Food",
+    "hookTop": "ur sibling ate ur leftovers",
+    "hookBottom": "tell mom or revenge?",
+    "narratorIntro": "[urgent, dramatic] Your sibling ate your leftovers. Again. Tell Mom, or get revenge?",
+    "narratorOutro": "[tense] The vote is tied. So you decide. Tell Mom, or revenge?",
+    "endingCaption": "TELL MOM or REVENGE? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split yellow and red, open fridge with an empty box labelled MINE DON'T EAT",
+      "hazard": "none",
+      "palette": "neon purple, yellow, red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] Revenge! I ate their food back! ...Wait, that was my food too. Why am I hungry?",
+        "emphasis": [
+          "Revenge!",
+          "hungry?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused",
+        "caption": "Revenge! I ate their food back! ...Wait, that was my food too. Why am I hungry?"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Talk to them first. Then put your name on everything. Then, if needed, tell Mom.",
+        "emphasis": [
+          "Talk",
+          "Mom."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy",
+        "caption": "Talk to them first. Then put your name on everything. Then, if needed, tell Mom."
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Revenge, sweetie. Change the Wi-Fi password. Watch them suffer.",
+        "emphasis": [
+          "Revenge,",
+          "suffer."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "Revenge, sweetie. Change the Wi-Fi password. Watch them suffer."
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Real ones hide a secret snack stash. Your sibling is watching this right now. Hi.",
+        "emphasis": [
+          "stash.",
+          "Hi."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking",
+        "caption": "Real ones hide a secret snack stash. Your sibling is watching this right now. Hi."
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! You're family! Share everything! Group hug in the kitchen!",
+        "emphasis": [
+          "fight!",
+          "kitchen!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad",
+        "caption": "Please don't fight! You're family! Share everything! Group hug in the kitchen!"
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration": 31.5,
+    "scenes": [
+      {
+        "index": 0,
+        "kind": "intro",
+        "audioRole": "narrator_intro",
+        "start": 0,
+        "end": 4.4,
+        "voiceStart": 0.3,
+        "voiceEnd": 4.087,
+        "words": [
+          {
+            "text": "Your",
+            "start": 0.33999999999999997,
+            "end": 0.52
+          },
+          {
+            "text": "sibling",
+            "start": 0.51,
+            "end": 0.8300000000000001
+          },
+          {
+            "text": "ate",
+            "start": 0.8200000000000001,
+            "end": 1.02
+          },
+          {
+            "text": "your",
+            "start": 1.01,
+            "end": 1.19
+          },
+          {
+            "text": "leftovers.",
+            "start": 1.18,
+            "end": 1.6900000000000002
+          },
+          {
+            "text": "Again.",
+            "start": 1.97,
+            "end": 2.32
+          },
+          {
+            "text": "Tell",
+            "start": 2.6199999999999997,
+            "end": 3.25
+          },
+          {
+            "text": "Mom,",
+            "start": 3.2399999999999998,
+            "end": 3.8
+          },
+          {
+            "text": "or",
+            "start": 3.9299999999999997,
+            "end": 3.9499999999999997
+          },
+          {
+            "text": "get",
+            "start": 3.94,
+            "end": 3.9699999999999998
+          },
+          {
+            "text": "revenge?",
+            "start": 3.96,
+            "end": 4.01
+          }
+        ],
+        "emphasis": [],
+        "mood": "worried",
+        "listenerReaction": "surprised"
+      },
+      {
+        "index": 1,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 4.4,
+        "end": 8.933333333333334,
+        "voiceStart": 4.887,
+        "voiceEnd": 8.637,
+        "words": [
+          {
+            "text": "Revenge!",
+            "start": 4.927,
+            "end": 5.8469999999999995
+          },
+          {
+            "text": "I",
+            "start": 5.936999999999999,
+            "end": 5.976999999999999
+          },
+          {
+            "text": "ate",
+            "start": 5.967,
+            "end": 6.047
+          },
+          {
+            "text": "their",
+            "start": 6.037,
+            "end": 6.167
+          },
+          {
+            "text": "food",
+            "start": 6.157,
+            "end": 6.247
+          },
+          {
+            "text": "back!",
+            "start": 6.237,
+            "end": 6.327
+          },
+          {
+            "text": "...Wait,",
+            "start": 6.526999999999999,
+            "end": 6.757
+          },
+          {
+            "text": "that",
+            "start": 6.856999999999999,
+            "end": 6.946999999999999
+          },
+          {
+            "text": "was",
+            "start": 6.936999999999999,
+            "end": 7.026999999999999
+          },
+          {
+            "text": "my",
+            "start": 7.0169999999999995,
+            "end": 7.087
+          },
+          {
+            "text": "food",
+            "start": 7.077,
+            "end": 7.177
+          },
+          {
+            "text": "too.",
+            "start": 7.167,
+            "end": 7.247
+          },
+          {
+            "text": "Why",
+            "start": 7.3469999999999995,
+            "end": 7.667
+          },
+          {
+            "text": "am",
+            "start": 7.657,
+            "end": 7.877
+          },
+          {
+            "text": "I",
+            "start": 7.866999999999999,
+            "end": 8.017
+          },
+          {
+            "text": "hungry?",
+            "start": 8.007,
+            "end": 8.517
+          }
+        ],
+        "emphasis": [
+          "Revenge!",
+          "hungry?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "index": 2,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 8.933333333333334,
+        "end": 13.866666666666667,
+        "voiceStart": 9.437000000000001,
+        "voiceEnd": 13.567,
+        "words": [
+          {
+            "text": "Talk",
+            "start": 9.497000000000002,
+            "end": 9.747000000000002
+          },
+          {
+            "text": "to",
+            "start": 9.737000000000002,
+            "end": 9.847000000000001
+          },
+          {
+            "text": "them",
+            "start": 9.837000000000002,
+            "end": 10.107000000000001
+          },
+          {
+            "text": "first.",
+            "start": 10.097000000000001,
+            "end": 10.277000000000001
+          },
+          {
+            "text": "Then",
+            "start": 10.387,
+            "end": 10.607000000000001
+          },
+          {
+            "text": "put",
+            "start": 10.597000000000001,
+            "end": 10.767000000000001
+          },
+          {
+            "text": "your",
+            "start": 10.757000000000001,
+            "end": 10.947000000000001
+          },
+          {
+            "text": "name",
+            "start": 10.937000000000001,
+            "end": 11.127
+          },
+          {
+            "text": "on",
+            "start": 11.117,
+            "end": 11.307000000000002
+          },
+          {
+            "text": "everything.",
+            "start": 11.297,
+            "end": 11.767000000000001
+          },
+          {
+            "text": "Then,",
+            "start": 12.017000000000001,
+            "end": 12.277000000000001
+          },
+          {
+            "text": "if",
+            "start": 12.267000000000001,
+            "end": 12.567
+          },
+          {
+            "text": "needed,",
+            "start": 12.557000000000002,
+            "end": 12.977
+          },
+          {
+            "text": "tell",
+            "start": 12.967000000000002,
+            "end": 13.227
+          },
+          {
+            "text": "Mom.",
+            "start": 13.217000000000002,
+            "end": 13.427000000000001
+          }
+        ],
+        "emphasis": [
+          "Talk",
+          "Mom."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "gemini",
+        "audioRole": "gemini",
+        "start": 13.866666666666667,
+        "end": 17.9,
+        "voiceStart": 14.367,
+        "voiceEnd": 17.587,
+        "words": [
+          {
+            "text": "Revenge,",
+            "start": 14.397,
+            "end": 14.727
+          },
+          {
+            "text": "sweetie.",
+            "start": 14.717,
+            "end": 15.147
+          },
+          {
+            "text": "Change",
+            "start": 15.487000000000002,
+            "end": 15.757000000000001
+          },
+          {
+            "text": "the",
+            "start": 15.747000000000002,
+            "end": 15.907
+          },
+          {
+            "text": "Wi-Fi",
+            "start": 15.897,
+            "end": 16.137
+          },
+          {
+            "text": "password.",
+            "start": 16.127000000000002,
+            "end": 16.597
+          },
+          {
+            "text": "Watch",
+            "start": 16.787,
+            "end": 16.967000000000002
+          },
+          {
+            "text": "them",
+            "start": 16.957,
+            "end": 17.137
+          },
+          {
+            "text": "suffer.",
+            "start": 17.127000000000002,
+            "end": 17.507
+          }
+        ],
+        "emphasis": [
+          "Revenge,",
+          "suffer."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 4,
+        "kind": "response",
+        "characterId": "grok",
+        "audioRole": "grok",
+        "start": 17.9,
+        "end": 22.766666666666666,
+        "voiceStart": 18.387,
+        "voiceEnd": 22.467,
+        "words": [
+          {
+            "text": "Real",
+            "start": 18.417,
+            "end": 18.647000000000002
+          },
+          {
+            "text": "ones",
+            "start": 18.637,
+            "end": 18.867
+          },
+          {
+            "text": "hide",
+            "start": 18.857,
+            "end": 19.117
+          },
+          {
+            "text": "a",
+            "start": 19.107,
+            "end": 19.217
+          },
+          {
+            "text": "secret",
+            "start": 19.207,
+            "end": 19.607
+          },
+          {
+            "text": "snack",
+            "start": 19.597,
+            "end": 19.947
+          },
+          {
+            "text": "stash.",
+            "start": 19.937,
+            "end": 20.207
+          },
+          {
+            "text": "Your",
+            "start": 20.327,
+            "end": 20.527
+          },
+          {
+            "text": "sibling",
+            "start": 20.517,
+            "end": 20.807000000000002
+          },
+          {
+            "text": "is",
+            "start": 20.797,
+            "end": 20.917
+          },
+          {
+            "text": "watching",
+            "start": 20.907,
+            "end": 21.247
+          },
+          {
+            "text": "this",
+            "start": 21.237000000000002,
+            "end": 21.477
+          },
+          {
+            "text": "right",
+            "start": 21.467,
+            "end": 21.697
+          },
+          {
+            "text": "now.",
+            "start": 21.687,
+            "end": 21.837
+          },
+          {
+            "text": "Hi.",
+            "start": 22.147000000000002,
+            "end": 22.347
+          }
+        ],
+        "emphasis": [
+          "stash.",
+          "Hi."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "index": 5,
+        "kind": "response",
+        "characterId": "meta",
+        "audioRole": "meta",
+        "start": 22.766666666666666,
+        "end": 26.833333333333332,
+        "voiceStart": 23.267,
+        "voiceEnd": 26.533667,
+        "words": [
+          {
+            "text": "Please",
+            "start": 23.307,
+            "end": 23.557
+          },
+          {
+            "text": "don't",
+            "start": 23.547,
+            "end": 23.807
+          },
+          {
+            "text": "fight!",
+            "start": 23.797,
+            "end": 24.067
+          },
+          {
+            "text": "You're",
+            "start": 24.057,
+            "end": 24.326999999999998
+          },
+          {
+            "text": "family!",
+            "start": 24.317,
+            "end": 24.537
+          },
+          {
+            "text": "Share",
+            "start": 24.637,
+            "end": 24.857
+          },
+          {
+            "text": "everything!",
+            "start": 24.847,
+            "end": 25.307
+          },
+          {
+            "text": "Group",
+            "start": 25.567,
+            "end": 25.797
+          },
+          {
+            "text": "hug",
+            "start": 25.787,
+            "end": 25.907
+          },
+          {
+            "text": "in",
+            "start": 25.897,
+            "end": 25.997
+          },
+          {
+            "text": "the",
+            "start": 25.987,
+            "end": 26.137
+          },
+          {
+            "text": "kitchen!",
+            "start": 26.127,
+            "end": 26.447
+          }
+        ],
+        "emphasis": [
+          "fight!",
+          "kitchen!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      },
+      {
+        "index": 6,
+        "kind": "ending",
+        "audioRole": "narrator_outro",
+        "start": 26.833333333333332,
+        "end": 31.5,
+        "voiceStart": 27.183667000000003,
+        "voiceEnd": 30.511667000000003,
+        "words": [
+          {
+            "text": "The",
+            "start": 27.223667000000003,
+            "end": 27.383667000000003
+          },
+          {
+            "text": "vote",
+            "start": 27.373667000000005,
+            "end": 27.583667000000002
+          },
+          {
+            "text": "is",
+            "start": 27.573667000000004,
+            "end": 27.753667000000004
+          },
+          {
+            "text": "tied.",
+            "start": 27.743667000000002,
+            "end": 27.943667000000005
+          },
+          {
+            "text": "So",
+            "start": 28.323667000000004,
+            "end": 28.733667000000004
+          },
+          {
+            "text": "you",
+            "start": 28.723667000000003,
+            "end": 29.343667000000003
+          },
+          {
+            "text": "decide.",
+            "start": 29.333667000000002,
+            "end": 30.203667000000003
+          },
+          {
+            "text": "Tell",
+            "start": 30.353667,
+            "end": 30.373667000000005
+          },
+          {
+            "text": "Mom,",
+            "start": 30.363667000000003,
+            "end": 30.393667000000004
+          },
+          {
+            "text": "or",
+            "start": 30.383667000000003,
+            "end": 30.403667000000002
+          },
+          {
+            "text": "revenge?",
+            "start": 30.393667000000004,
+            "end": 30.423667000000002
+          }
+        ],
+        "emphasis": [],
+        "mood": "cheerful",
+        "listenerReaction": "happy"
+      }
+    ],
+    "seed": 7
+  },
+  "qc": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "all five AI characters included",
+        "ok": true,
+        "detail": "chatgpt, claude, gemini, grok, meta"
+      },
+      {
+        "name": "all five answers present",
+        "ok": true,
+        "detail": "5 lines"
+      },
+      {
+        "name": "narrator introduces the situation",
+        "ok": true,
+        "detail": "[urgent, dramatic] Your sibling ate your leftovers. Again. Tell Mom, or get revenge?"
+      },
+      {
+        "name": "no superhero / movie content in script",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "narrator_intro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions match the line",
+        "ok": true,
+        "detail": "11 words",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions inside the voice window",
+        "ok": true,
+        "detail": "0.30–4.09s",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: mouth driven by the voice",
+        "ok": true,
+        "detail": "114/114 envelope frames, 79% mouth-active",
+        "scene": 0
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "16 words",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "4.89–8.64s",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "113/113 envelope frames, 90% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "15 words",
+        "scene": 2
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "9.44–13.57s",
+        "scene": 2
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "124/124 envelope frames, 85% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "gemini: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions match the line",
+        "ok": true,
+        "detail": "9 words",
+        "scene": 3
+      },
+      {
+        "name": "gemini: captions inside the voice window",
+        "ok": true,
+        "detail": "14.37–17.59s",
+        "scene": 3
+      },
+      {
+        "name": "gemini: mouth driven by the voice",
+        "ok": true,
+        "detail": "97/97 envelope frames, 72% mouth-active",
+        "scene": 3
+      },
+      {
+        "name": "grok: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions match the line",
+        "ok": true,
+        "detail": "15 words",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions inside the voice window",
+        "ok": true,
+        "detail": "18.39–22.47s",
+        "scene": 4
+      },
+      {
+        "name": "grok: mouth driven by the voice",
+        "ok": true,
+        "detail": "123/122 envelope frames, 86% mouth-active",
+        "scene": 4
+      },
+      {
+        "name": "meta: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions match the line",
+        "ok": true,
+        "detail": "12 words",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions inside the voice window",
+        "ok": true,
+        "detail": "23.27–26.53s",
+        "scene": 5
+      },
+      {
+        "name": "meta: mouth driven by the voice",
+        "ok": true,
+        "detail": "99/98 envelope frames, 84% mouth-active",
+        "scene": 5
+      },
+      {
+        "name": "narrator_outro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions match the line",
+        "ok": true,
+        "detail": "11 words",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions inside the voice window",
+        "ok": true,
+        "detail": "27.18–30.51s",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: mouth driven by the voice",
+        "ok": true,
+        "detail": "100/100 envelope frames, 83% mouth-active",
+        "scene": 6
+      },
+      {
+        "name": "no overlapping voices",
+        "ok": true,
+        "detail": "0.30–4.09 | 4.89–8.64 | 9.44–13.57 | 14.37–17.59 | 18.39–22.47 | 23.27–26.53 | 27.18–30.51"
+      },
+      {
+        "name": "audio not clipping",
+        "ok": true,
+        "detail": "peak 0.960"
+      },
+      {
+        "name": "ChatGPT: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "ChatGPT: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Claude: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Claude: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.2%"
+      },
+      {
+        "name": "Gemini: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Gemini: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Grok: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Grok: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Meta AI: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Meta AI: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "scene 0 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.40s (expected 4.40s)",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 0
+      },
+      {
+        "name": "scene 1 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.53s (expected 4.53s)",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 1
+      },
+      {
+        "name": "scene 2 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.93s (expected 4.93s)",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 2
+      },
+      {
+        "name": "scene 3 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.03s (expected 4.03s)",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 3
+      },
+      {
+        "name": "scene 4 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.87s (expected 4.87s)",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 4
+      },
+      {
+        "name": "scene 5 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.07s (expected 4.07s)",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 5
+      },
+      {
+        "name": "scene 6 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.67s (expected 4.67s)",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 6
+      },
+      {
+        "name": "final: H.264 1080x1920",
+        "ok": true,
+        "detail": "h264 1080x1920 yuv420p"
+      },
+      {
+        "name": "final: 30 FPS",
+        "ok": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "final: AAC audio",
+        "ok": true,
+        "detail": "aac 48000Hz 2ch"
+      },
+      {
+        "name": "final: duration within target",
+        "ok": true,
+        "detail": "31.50s (target 30–50s)"
+      },
+      {
+        "name": "final: ends right after the comparison ending (no extra footage)",
+        "ok": true,
+        "detail": "video 31.50s vs timeline 31.50s; scenes: intro → response → response → response → response → response → ending"
+      },
+      {
+        "name": "final: only generated scenes (no inserted clips)",
+        "ok": true,
+        "detail": "7 scenes, all rendered by the character renderer"
+      },
+      {
+        "name": "final: no black frames",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "failedScenes": [],
+    "checkedAt": "2026-12-17T17:25:49.591Z"
+  }
+}

@@ -634,3 +634,65 @@ export const replyDebateStory = makeDebateStory({
   ],
   icon: chatPhone,
 });
+
+function fridge(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 6);
+  ctx.scale(s, s);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  rr(ctx, -150, -210, 300, 420, 30);
+  ctx.fillStyle = "#e9eef5";
+  ctx.fill();
+  ctx.stroke();
+  // open door (right) swinging a bit
+  const sw = 0.15 + 0.08 * Math.sin(t * 2.5);
+  ctx.save();
+  ctx.translate(150, -210);
+  ctx.transform(1 - sw, 0.1 * sw, 0, 1, 0, 0);
+  rr(ctx, 0, 0, 150, 420, 24);
+  ctx.fillStyle = "#cfd8e4";
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+  // inside: light + shelves + empty labelled box
+  ctx.fillStyle = "#fff6cf";
+  rr(ctx, -130, -190, 260, 380, 20);
+  ctx.fill();
+  ctx.lineWidth = 6;
+  for (const yy of [-60, 70]) {
+    ctx.beginPath();
+    ctx.moveTo(-130, yy);
+    ctx.lineTo(130, yy);
+    ctx.stroke();
+  }
+  rr(ctx, -95, -40, 190, 100, 12);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.stroke();
+  txt(ctx, "MINE.", 0, -10, 40, "#e0201b", { stroke: "#ffffff", sw: 2 });
+  txt(ctx, "DON'T EAT", 0, 30, 28, "#0b0b14", { font: UI, weight: "bold", stroke: "#ffffff", sw: 1 });
+  txt(ctx, "(empty)", 0, 120, 34, "#8a93a8", { font: UI, weight: "bold", stroke: "#fff6cf", sw: 1 });
+  ctx.restore();
+}
+
+export const siblingDebateStory = makeDebateStory({
+  A: { label: "TELL MOM", col: "#ffd23d" },
+  B: { label: "REVENGE", col: "#ff3b3b" },
+  votes: [
+    [-1, 0.1],
+    [1, 0.16],
+    [-1, 0.24],
+    [-1, 0.06],
+    [0, 0],
+  ],
+  marks: [/revenge|mom/i, /talk|mom/i, /revenge|phone/i, /snack|hid/i, /fight|together/i],
+  stamps: [
+    ["ATE THEIRS BACK", "#ffd23d"],
+    ["TALK IT OUT", "#ffd23d"],
+    ["REVENGE", "#ff3b3b"],
+    ["SECRET STASH", "#7ef0c5"],
+    ["GROUP HUG?!", "#ff5fa2"],
+  ],
+  icon: fridge,
+});

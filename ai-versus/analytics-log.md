@@ -136,3 +136,25 @@
 2. Casual lowercase title in the viewer-centred style: "do u reply instantly or leave them on read? 👀".
 3. A different opening visual (a phone chat with "Seen 3 days ago") instead of food.
 4. The description and first comment ask people to send it to / tag that friend.
+
+## 2026-12-17 (night)
+
+| Video | Views | Likes | Like % | Comments |
+|---|---|---|---|---|
+| Reply or read (today, ~3 h) | 264 | 4 | 1.5% | 1 (ours) |
+| Cereal or milk (1 day) | 535 | 3 | 0.6% | 2 (1 ours) |
+| Pineapple pizza (2 days) | 1,253 | 7 | 0.6% | 4 (1 ours) |
+| Doctor Doom (3 days) | 1,220 | 9 | 0.7% | 1 (ours) |
+| Exam in 1 hour (4 days) | 1,324 | 25 | 1.9% | 0 |
+
+Shares (Dec 12-17, Analytics): house fire 1, everything else 0.
+
+**Read**
+- Reply-or-read (friends and texting) has a like rate of 1.5% at 3 h, more than double the food debates (0.4-0.7%). The social/relatable direction is working better.
+- Early views are still low (~250 at 3 h). Volume still needs a stronger opening.
+- Shares are still ~0.
+
+**Changes for next short (sibling-debate)**
+1. Family/sibling topic. It is easy to tag: "send this to your sibling", and Grok's "your sibling is watching this right now. Hi."
+2. A new opening picture (an open fridge with an empty "MINE. DON'T EAT" box), a different look from the phone and food videos.
+3. Casual lowercase title: "ur sibling ate ur leftovers. tell mom or revenge? 😤".
