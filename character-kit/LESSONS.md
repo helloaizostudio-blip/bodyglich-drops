@@ -22,8 +22,8 @@ Keep this file under ~80 lines: rewrite the "Current rules" section each night, 
 ## Data (views at last check)
 | posted (UTC) | views | title |
 |---|---|---|
-| 16 Dec | 986 (2.8 h) | She Sneezed for 976 Days Straight |
-| 13 Dec | 22 (3 d) | She Was Trapped Under Ice for 80 Minutes |
+| 16 Dec | 1504 (~27 h) | She Sneezed for 976 Days Straight |
+| 13 Dec | 22 (4 d) | She Was Trapped Under Ice for 80 Minutes |
 | 27 Nov | 5419 | This Man Didn't Eat for 382 Days |
 | 28 Nov | 4345 | How Doctors Smash a Kidney Stone Without Cutting You |
 | 26 Nov | 2466 | Can You Roll Your Tongue? |
@@ -34,8 +34,8 @@ Keep this file under ~80 lines: rewrite the "Current rules" section each night, 
 | 4 Dec | 1064 | This Man Hiccuped for 68 Years |
 | 3 Dec | 996 | 4 More Insane Things ... (Part 2) |
 | 2 Dec | 1133 | 4 Insane Things ... (Part 1) |
-| 10 Dec | 5 (6 d) | This Man Held His Breath for 29 Minutes |
-| 12 Dec | 27 (4 d) | How Surgeons Sew a Severed Finger Back On |
+| 10 Dec | 5 (7 d) | This Man Held His Breath for 29 Minutes |
+| 12 Dec | 29 (5 d) | How Surgeons Sew a Severed Finger Back On |
 
 Trend: peak 27-28 Nov, then a flat ~1.0-1.3K plateau from 30 Nov, then a collapse on the 10 Dec Short.
 Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are in the US. Not changed yet (Tanishq set 8 PM IST); candidate test later.
@@ -47,6 +47,8 @@ Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are
 - 13 Dec night: finger 11 views at ~27 h, breath-hold 4 at ~3.4 d, ice Short 0 at 3 h. Last 3 Shorts all under 100: channel-level distribution drop since 10 Dec (not topic: 8 Dec sleep Short still 1.2K). Studio check still not answered. Thumbnail effect untestable until Tanishq uploads one.
 - 14 Dec night: ice 18 views (~27 h), finger 14, breath-hold 4; nothing posted 14 Dec (EL sign-in expired, waiting on Tanishq: voice plan card + Studio screenshot). Still channel-wide suppression pattern.
 - 15 Dec night: ice 20, finger 22, breath-hold 5; no post 14-15 Dec (EL sign-in expired, back online 15 Dec evening). Plan: resume 1/day tomorrow with EL; 3/day plan waits on Tanishq card.
+
+- 17 Dec night: sneeze 1,504 views at ~27 h (still climbing slowly, now above every Short except the 27/28 Nov pair); ice 22, finger 29, breath-hold 5 unchanged. Record + day-count format confirmed twice. 17 Dec Short (Randy Gardner, 11 days awake, eye close-up hook) built but the 8 PM IST slot was missed: the build container restarted mid-render at 08:55 UTC; re-rendering now, post moves to 18 Dec 8 PM IST.
 
 ## Thumbnail rule (12 Dec, Tanishq: "people should not be able to skip it")
 - Make route has NO thumbnail field: build thumb.jpg for every Short and tell Tanishq to upload it in Studio/app.
