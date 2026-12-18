@@ -1,0 +1,107 @@
+{
+  "topic": "Group Project And Nobody Is Helping: Do It All Or Let It Fail? Five AIs Argue",
+  "background": {
+    "procedural": "group-debate"
+  },
+  "script": {
+    "title": "Group Project",
+    "hookTop": "nobody did the group project",
+    "hookBottom": "do it all or let it fail?",
+    "narratorIntro": "[urgent, dramatic] Group project. Due tomorrow. Nobody did anything. Do it all yourself, or let it fail?",
+    "narratorOutro": "[tense] The vote is tied. So you decide. Do it all, or let it fail?",
+    "endingCaption": "DO IT ALL or LET IT FAIL? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split green and red, group project poster: you 100%, everyone else 0%",
+      "hazard": "none",
+      "palette": "neon purple, green, red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] I'll do it all myself! Done! ...Wait, this was the history project? I did science.",
+        "emphasis": [
+          "myself!",
+          "science."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Split the work, set a deadline tonight, and tell the teacher who did what. Fair is fair.",
+        "emphasis": [
+          "deadline",
+          "fair."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Let it fail, sweetie. I'm not carrying three people to an A.",
+        "emphasis": [
+          "fail,",
+          "A."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Every group has that one friend who did nothing, then asks, can you put my name on it? Tag them.",
+        "emphasis": [
+          "nothing,",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! We're a team! Group call at midnight? Anyone? Hello?",
+        "emphasis": [
+          "fight!",
+          "Hello?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

@@ -158,3 +158,23 @@ Shares (Dec 12-17, Analytics): house fire 1, everything else 0.
 1. Family/sibling topic. It is easy to tag: "send this to your sibling", and Grok's "your sibling is watching this right now. Hi."
 2. A new opening picture (an open fridge with an empty "MINE. DON'T EAT" box), a different look from the phone and food videos.
 3. Casual lowercase title: "ur sibling ate ur leftovers. tell mom or revenge? 😤".
+
+## 2026-12-18 (night)
+
+| Video | Views | Likes | Like % | Comments |
+|---|---|---|---|---|
+| Sibling leftovers (today, ~3 h) | 538 | 9 | 1.7% | 1 (ours) |
+| Reply or read (1 day) | 797 | 10 | 1.3% | 1 (ours) |
+| Cereal or milk (2 days) | 714 | 7 | 1.0% | 3 (1 ours) |
+| Pineapple pizza (3 days) | 1,283 | 8 | 0.6% | 4 (1 ours) |
+| Exam in 1 hour (5 days) | 1,322 | 25 | 1.9% | 0 |
+
+**Read**
+- Sibling leftovers had the best 3-hour start in a week: 538 views, double the reply short (264 at 3 h). Its like rate is 1.7%.
+- Topics about friends, family and school are steadily beating the food debates on like rate.
+- Comments are still mostly ours. Viewers vote with likes, not comments.
+
+**Changes for next short (group-debate)**
+1. A school topic with a built-in "tag the friend who did nothing" (Grok's "can you add my name?").
+2. A new opening picture: a group-project board showing "YOU 100%, everyone else 0%, DUE TOMORROW".
+3. Stamps shortened so they fit on screen.

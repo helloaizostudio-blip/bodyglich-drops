@@ -696,3 +696,52 @@ export const siblingDebateStory = makeDebateStory({
   ],
   icon: fridge,
 });
+
+function groupBoard(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 6);
+  ctx.scale(s, s);
+  ctx.rotate(-0.04 + Math.sin(t * 1.2) * 0.03);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  rr(ctx, -200, -170, 400, 340, 18);
+  ctx.fillStyle = "#fffaf0";
+  ctx.fill();
+  ctx.stroke();
+  txt(ctx, "GROUP PROJECT", 0, -125, 40, "#1b2a6b", { stroke: "#fffaf0", sw: 2 });
+  const rows: [string, string][] = [
+    ["YOU", "100%"],
+    ["Alex", "0%"],
+    ["Sam", "0%"],
+    ["Jordan", "???"],
+  ];
+  rows.forEach(([n, p], i) => {
+    const yy = -60 + i * 58;
+    txt(ctx, n, -150, yy, 36, "#0b0b14", { align: "left", font: UI, weight: "bold", stroke: "#fffaf0", sw: 1 });
+    txt(ctx, p, 150, yy, 36, i === 0 ? "#2a9d5b" : "#e0201b", { align: "right", font: UI, weight: "bold", stroke: "#fffaf0", sw: 1 });
+  });
+  const due = 0.6 + 0.4 * Math.sin(t * 6);
+  txt(ctx, "DUE TOMORROW", 0, 150, 32, `rgba(224,32,27,${due})`, { stroke: "#fffaf0", sw: 2 });
+  ctx.restore();
+}
+
+export const groupDebateStory = makeDebateStory({
+  A: { label: "DO IT ALL", col: "#3ddc84" },
+  B: { label: "LET IT FAIL", col: "#ff3b3b" },
+  votes: [
+    [1, 0.08],
+    [1, 0.16],
+    [-1, 0.26],
+    [-1, 0.08],
+    [0, 0],
+  ],
+  marks: [/all|myself/i, /tell|teacher|everyone/i, /fail/i, /nothing|name/i, /fight|together/i],
+  stamps: [
+    ["WRONG PROJECT!", "#ffd23d"],
+    ["SPLIT THE WORK", "#3ddc84"],
+    ["LET IT FAIL", "#ff3b3b"],
+    ["\"ADD MY NAME?\"", "#ff7ad9"],
+    ["GROUP HUG?!", "#ff5fa2"],
+  ],
+  icon: groupBoard,
+});
