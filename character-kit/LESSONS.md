@@ -22,7 +22,8 @@ Keep this file under ~80 lines: rewrite the "Current rules" section each night, 
 ## Data (views at last check)
 | posted (UTC) | views | title |
 |---|---|---|
-| 16 Dec | 1504 (~27 h) | She Sneezed for 976 Days Straight |
+| 18 Dec | 948 (3.2 h) | He Stayed Awake for 11 Days |
+| 16 Dec | 1528 (2 d) | She Sneezed for 976 Days Straight |
 | 13 Dec | 22 (4 d) | She Was Trapped Under Ice for 80 Minutes |
 | 27 Nov | 5419 | This Man Didn't Eat for 382 Days |
 | 28 Nov | 4345 | How Doctors Smash a Kidney Stone Without Cutting You |
@@ -49,6 +50,8 @@ Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are
 - 15 Dec night: ice 20, finger 22, breath-hold 5; no post 14-15 Dec (EL sign-in expired, back online 15 Dec evening). Plan: resume 1/day tomorrow with EL; 3/day plan waits on Tanishq card.
 
 - 17 Dec night: sneeze 1,504 views at ~27 h (still climbing slowly, now above every Short except the 27/28 Nov pair); ice 22, finger 29, breath-hold 5 unchanged. Record + day-count format confirmed twice. 17 Dec Short (Randy Gardner, 11 days awake, eye close-up hook) built but the 8 PM IST slot was missed: the build container restarted mid-render at 08:55 UTC; re-rendering now, post moves to 18 Dec 8 PM IST.
+
+- 18 Dec night: AWAKE Short (Randy Gardner, eye close-up hook, "11 DAYS" slam, "He ... for 11 Days" title) 948 views in 3.2 h, on pace with sneeze (986 at 2.8 h). Sneeze plateaued at 1,528 (2 d). Record + day-count format confirmed a 3rd time (382 days, 976 days, 11 days); extreme close-up opening works. Next: another human record with a days/years count (not sleep/food/sneeze again).
 
 ## Thumbnail rule (12 Dec, Tanishq: "people should not be able to skip it")
 - Make route has NO thumbnail field: build thumb.jpg for every Short and tell Tanishq to upload it in Studio/app.
