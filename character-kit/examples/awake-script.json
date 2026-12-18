@@ -1,0 +1,15 @@
+{
+ "title": "He Stayed Awake for 11 Days",
+ "voice": "elevenlabs-liam",
+ "speed": 1.08, "lead": 0.05, "outro": 0.5, "gap": 0.1, "music": "tension",
+ "sources": [
+  "Randy Gardner, 17, stayed awake 264 hours (11 days) from 28 Dec 1963; William Dement monitored; nausea and memory trouble around day 3; slept just over 14 hours afterwards (NPR 2024 articles)"
+ ],
+ "lines": [
+  { "text": "He stayed awake for eleven days straight." },
+  { "text": "That's two hundred sixty-four hours, and he was only seventeen." },
+  { "text": "By day three, his memory was falling apart." },
+  { "text": "Then he finally slept just over fourteen hours." },
+  { "text": "Could you do it? Yes or no. Because eleven days awake..." }
+ ]
+}
