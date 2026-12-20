@@ -1,0 +1,107 @@
+{
+  "topic": "Your Friend Owes You Money And Forgot: Ask For It Or Let It Go? Five AIs Argue",
+  "background": {
+    "procedural": "iou-debate"
+  },
+  "script": {
+    "title": "Friend Owes Me Money",
+    "hookTop": "ur friend owes u $20",
+    "hookBottom": "ask for it or let it go?",
+    "narratorIntro": "[urgent, dramatic] Your friend owes you twenty bucks. It's been forty-seven days. Ask for it, or let it go?",
+    "narratorOutro": "[tense] The vote is tied. So you decide. Ask for it, or let it go?",
+    "endingCaption": "ASK or LET IT GO? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split green and blue, giant IOU sticky note $20 47 days ago",
+      "hazard": "none",
+      "palette": "neon purple, green, blue"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] I asked for it back! And somehow I lent them more. Now they owe me forty.",
+        "emphasis": [
+          "more.",
+          "forty."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Ask kindly and directly. Real friends pay you back. Awkward for a minute beats resentful for a year.",
+        "emphasis": [
+          "kindly",
+          "year."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Ask for it, sweetie. With interest. Daily.",
+        "emphasis": [
+          "interest.",
+          "Daily."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Every group has that friend who always forgot their wallet. Every single time. Tag them. They know.",
+        "emphasis": [
+          "wallet.",
+          "Tag"
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight over money! Friends are priceless! I'll pay for everyone! ...Can I borrow twenty?",
+        "emphasis": [
+          "fight",
+          "twenty?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

@@ -178,3 +178,22 @@ Shares (Dec 12-17, Analytics): house fire 1, everything else 0.
 1. A school topic with a built-in "tag the friend who did nothing" (Grok's "can you add my name?").
 2. A new opening picture: a group-project board showing "YOU 100%, everyone else 0%, DUE TOMORROW".
 3. Stamps shortened so they fit on screen.
+
+## 2026-12-20 (night)  (the Dec 19 upload and review were missed: the session was idle)
+
+| Video | Views | Likes | Like % | Comments |
+|---|---|---|---|---|
+| Group project (today, ~3 h) | 897 | 11 | 1.2% | 1 (ours) |
+| Sibling leftovers (2 days) | 1,243 | 13 | 1.0% | 1 (ours) |
+| Reply or read (3 days) | 1,132 | 12 | 1.1% | 1 (ours) |
+| Cereal or milk (4 days) | 762 | 7 | 0.9% | 3 (1 ours) |
+
+**Read**
+- Group project had the best 3-hour start in two weeks (897 vs 538 for siblings and 264 for reply).
+- The friends/family/school run (reply, siblings, group) all passed 1,100 views; the food debates stalled below 800.
+- Early views are climbing each day within this topic family. That is the strongest signal so far.
+
+**Changes for next short (iou-debate)**
+1. Stay in the friends topic family: "the friend who owes you money".
+2. A built-in tag-a-friend line (Grok: the friend who "forgot their wallet" every time) plus a twist at the end (Meta asks to borrow $20).
+3. A new opening picture: an IOU sticky note reading "$20, 47 DAYS AGO".

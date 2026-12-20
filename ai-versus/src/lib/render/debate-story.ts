@@ -745,3 +745,43 @@ export const groupDebateStory = makeDebateStory({
   ],
   icon: groupBoard,
 });
+
+function iouNote(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 6);
+  ctx.scale(s, s);
+  ctx.rotate(0.05 + Math.sin(t * 1.3) * 0.03);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  rr(ctx, -210, -150, 420, 300, 14);
+  ctx.fillStyle = "#fff7a8";
+  ctx.fill();
+  ctx.stroke();
+  txt(ctx, "I.O.U.", 0, -85, 70, "#0b0b14", { stroke: "#fff7a8", sw: 2 });
+  txt(ctx, "$20", 0, 5, 96, "#2a9d5b", { stroke: "#0b0b14", sw: 10 });
+  txt(ctx, "\"will pay u back tmrw\"", 0, 80, 30, "#0b0b14", { font: UI, weight: "bold", stroke: "#fff7a8", sw: 1 });
+  const p = 0.5 + 0.5 * Math.sin(t * 3);
+  txt(ctx, "47 DAYS AGO", 0, 125, 30, `rgba(224,32,27,${0.5 + 0.5 * p})`, { stroke: "#fff7a8", sw: 2 });
+  ctx.restore();
+}
+
+export const iouDebateStory = makeDebateStory({
+  A: { label: "ASK FOR IT", col: "#3ddc84" },
+  B: { label: "LET IT GO", col: "#4ea8ff" },
+  votes: [
+    [-1, 0.08],
+    [1, 0.16],
+    [1, 0.18],
+    [-1, 0.14],
+    [0, 0],
+  ],
+  marks: [/lent|more/i, /ask|kindly/i, /interest/i, /wallet|venmo|forgot/i, /fight|friends/i],
+  stamps: [
+    ["LENT THEM MORE?!", "#ffd23d"],
+    ["ASK NICELY", "#3ddc84"],
+    ["+ INTEREST", "#ff7ad9"],
+    ["\"FORGOT MY WALLET\"", "#4ea8ff"],
+    ["GROUP HUG?!", "#ff5fa2"],
+  ],
+  icon: iouNote,
+});
