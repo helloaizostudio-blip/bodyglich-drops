@@ -22,8 +22,9 @@ Keep this file under ~80 lines: rewrite the "Current rules" section each night, 
 ## Data (views at last check)
 | posted (UTC) | views | title |
 |---|---|---|
-| 18 Dec | 948 (3.2 h) | He Stayed Awake for 11 Days |
-| 16 Dec | 1528 (2 d) | She Sneezed for 976 Days Straight |
+| 20 Dec | 992 (3 h) | He Grew His Nails for 66 Years |
+| 18 Dec | 1336 (2 d) | He Stayed Awake for 11 Days |
+| 16 Dec | 1551 (4 d) | She Sneezed for 976 Days Straight |
 | 13 Dec | 22 (4 d) | She Was Trapped Under Ice for 80 Minutes |
 | 27 Nov | 5419 | This Man Didn't Eat for 382 Days |
 | 28 Nov | 4345 | How Doctors Smash a Kidney Stone Without Cutting You |
@@ -52,6 +53,8 @@ Posting time 14:30 UTC (8 PM IST) = 9:30 AM US Eastern; about 70% of viewers are
 - 17 Dec night: sneeze 1,504 views at ~27 h (still climbing slowly, now above every Short except the 27/28 Nov pair); ice 22, finger 29, breath-hold 5 unchanged. Record + day-count format confirmed twice. 17 Dec Short (Randy Gardner, 11 days awake, eye close-up hook) built but the 8 PM IST slot was missed: the build container restarted mid-render at 08:55 UTC; re-rendering now, post moves to 18 Dec 8 PM IST.
 
 - 18 Dec night: AWAKE Short (Randy Gardner, eye close-up hook, "11 DAYS" slam, "He ... for 11 Days" title) 948 views in 3.2 h, on pace with sneeze (986 at 2.8 h). Sneeze plateaued at 1,528 (2 d). Record + day-count format confirmed a 3rd time (382 days, 976 days, 11 days); extreme close-up opening works. Next: another human record with a days/years count (not sleep/food/sneeze again).
+
+- 20 Dec night: NAILS Short (Chillal, 66 years, fingertip close-up, year counter + '66 YEARS' slam) 992 views in 3 h, fastest start yet (400 in 30 min). Awake plateaued 1,336, sneeze 1,551: each record Short settles near 1.3-1.5K after ~2 days. Format fully confirmed (4 in a row). Missed slot 19 Dec (API error) cost a day: post window matters. Next: keep the format, vary the body part and look; ask Tanishq to try a 2nd daily Short since this format is reliable.
 
 ## Thumbnail rule (12 Dec, Tanishq: "people should not be able to skip it")
 - Make route has NO thumbnail field: build thumb.jpg for every Short and tell Tanishq to upload it in Studio/app.
