@@ -82,34 +82,15 @@
       "videoId": "QtMGeJyg_0Y",
       "postedAt": "2026-12-18T14:39:08Z",
       "commentId": "UgyqUAJQqlZvXspREQh4AaABAg"
+    },
+    {
+      "id": "group-debate",
+      "videoId": "K-cp6xIZ70g",
+      "postedAt": "2026-12-20T14:39:12Z",
+      "commentId": "UgzhDQiRWgU0GuhXIvV4AaABAg"
     }
   ],
   "queue": [
-    {
-      "id": "group-debate",
-      "status": "queued",
-      "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/427c0beb-5a30-477d-b3d4-4d7b7b3288f0.mp4",
-      "title": "nobody did the group project. do it all or let it fail? 📝 #shorts",
-      "description": "Group project. Due tomorrow. Nobody did anything. Do it all yourself, or let it fail? 5 AIs argue.\nChatGPT does it all (it was the wrong project). Claude splits the work and tells the teacher. Gemini lets it fail. Grok calls out the friend who did nothing and asks \"can you add my name?\". Meta AI wants a midnight group call.\n\nTag the friend who did nothing 👀\nComment DO IT ALL or LET IT FAIL 👇\n\nFictional parody, not real AI outputs.\n\n#shorts #groupproject #school #students #relatable #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
-      "tags": [
-        "group project",
-        "school",
-        "students",
-        "relatable",
-        "college",
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "debate",
-        "ai shorts",
-        "botmoral"
-      ],
-      "firstComment": "DO IT ALL or LET IT FAIL? 👇 Tag the friend who did nothing in the group project 💀"
-    },
     {
       "id": "phone-toilet",
       "status": "queued",
