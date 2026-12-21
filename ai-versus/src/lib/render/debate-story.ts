@@ -785,3 +785,55 @@ export const iouDebateStory = makeDebateStory({
   ],
   icon: iouNote,
 });
+
+function lateClock(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 6);
+  ctx.scale(s, s);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  // big wall clock, hands spinning
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(-70, 10, 140, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(-70, 10);
+  ctx.lineTo(-70 + Math.sin(t * 3) * 100, 10 - Math.cos(t * 3) * 100);
+  ctx.moveTo(-70, 10);
+  ctx.lineTo(-70 + Math.sin(t * 0.25) * 60, 10 - Math.cos(t * 0.25) * 60);
+  ctx.stroke();
+  txt(ctx, "+45 MIN", -70, 100, 34, "#e0201b", { stroke: "#ffffff", sw: 2 });
+  // chat bubble "omw"
+  rr(ctx, 40, -150, 190, 90, 26);
+  ctx.fillStyle = "#3ddc84";
+  ctx.fill();
+  ctx.lineWidth = 8;
+  ctx.stroke();
+  txt(ctx, "omw!!", 135, -102, 48, "#0b0b14", { stroke: "#3ddc84", sw: 2 });
+  txt(ctx, "(still in bed)", 140, -30, 28, "#ffffff", { font: UI, weight: "bold", stroke: "#0b0b14", sw: 5 });
+  ctx.restore();
+}
+
+export const lateDebateStory = makeDebateStory({
+  A: { label: "KEEP WAITING", col: "#ffd23d" },
+  B: { label: "LEAVE THEM", col: "#ff3b3b" },
+  votes: [
+    [1, 0.1],
+    [1, 0.12],
+    [-1, 0.26],
+    [-1, 0.06],
+    [0, 0],
+  ],
+  marks: [/waited|wait/i, /time|earlier/i, /leave|without/i, /omw|shower/i, /fight|together/i],
+  stamps: [
+    ["WAITED 3 HOURS", "#ffd23d"],
+    ["FAKE EARLY TIME", "#3ddc84"],
+    ["LEAVE THEM", "#ff3b3b"],
+    ["\"OMW\" = IN SHOWER", "#ff7ad9"],
+    ["WAIT TOGETHER?!", "#ff5fa2"],
+  ],
+  icon: lateClock,
+});

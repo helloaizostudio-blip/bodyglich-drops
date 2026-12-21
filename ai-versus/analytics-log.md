@@ -197,3 +197,22 @@ Shares (Dec 12-17, Analytics): house fire 1, everything else 0.
 1. Stay in the friends topic family: "the friend who owes you money".
 2. A built-in tag-a-friend line (Grok: the friend who "forgot their wallet" every time) plus a twist at the end (Meta asks to borrow $20).
 3. A new opening picture: an IOU sticky note reading "$20, 47 DAYS AGO".
+
+## 2026-12-21 (night)
+
+| Video | Views | Likes | Like % | Comments |
+|---|---|---|---|---|
+| Friend owes $20 (today, ~3 h) | 439 | 4 | 0.9% | 2 (1 ours, 1 viewer) |
+| Group project (1 day) | 1,257 | 12 | 1.0% | 1 (ours) |
+| Sibling leftovers (3 days) | 1,243 | 13 | 1.0% | 1 (ours) |
+| Reply or read (4 days) | 1,132 | 12 | 1.1% | 1 (ours) |
+
+**Read**
+- The friends/family/school run is consistent: four in a row at or above about 1,100 views once settled (group project already 1,257 after 1 day).
+- The money short had a slower start (439 at 3 h) than the group project (897), but it got a real viewer comment.
+- The like rate has settled around 1%. Getting a second push still needs shares.
+
+**Changes for next short (late-debate)**
+1. The friends topic most people relate to: the friend who's always late. A taggable "omw = still in the shower" line.
+2. A new opening picture: a spinning clock "+45 MIN" and an "omw!! (still in bed)" chat bubble.
+3. Next to try: end on a cliffhanger question that invites replies ("what's the latest your friend has ever been?").

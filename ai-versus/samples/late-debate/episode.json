@@ -1,0 +1,107 @@
+{
+  "topic": "Your Friend Is Always Late: Keep Waiting Or Leave Without Them? Five AIs Argue",
+  "background": {
+    "procedural": "late-debate"
+  },
+  "script": {
+    "title": "Always Late Friend",
+    "hookTop": "ur friend is 45 min late",
+    "hookBottom": "wait or leave them?",
+    "narratorIntro": "[urgent, dramatic] Your friend is forty-five minutes late. Again. Keep waiting, or leave without them?",
+    "narratorOutro": "[tense] The vote is tied. So you decide. Keep waiting, or leave them?",
+    "endingCaption": "WAIT or LEAVE? Comment 👇",
+    "environment": {
+      "prompt": "TV debate stage, LED wall split yellow and red, giant clock +45 min and an 'omw' chat bubble",
+      "hazard": "none",
+      "palette": "neon purple, yellow, red"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] I waited! Three hours! ...Turns out it was yesterday's plan. Nobody was coming.",
+        "emphasis": [
+          "waited!",
+          "coming."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Tell them the plan is one hour earlier than it really is. Everyone arrives on time. Everyone's happy.",
+        "emphasis": [
+          "earlier",
+          "happy."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Leave without them, sweetie. Post the photos. Let them feel it.",
+        "emphasis": [
+          "Leave",
+          "it."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] When they text omw, it means they're still in the shower. Everyone has that friend. Tag them.",
+        "emphasis": [
+          "omw,",
+          "Tag"
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! We'll wait together! Forever! I'm already sending fifty texts!",
+        "emphasis": [
+          "fight!",
+          "texts!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}
