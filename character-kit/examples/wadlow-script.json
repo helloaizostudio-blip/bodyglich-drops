@@ -1,0 +1,29 @@
+{
+ "title": "He Was 8 Foot 11 at 22",
+ "voice": "elevenlabs-liam",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "Robert Wadlow measured 8 ft 11.1 in (2.72 m) on 27 June 1940; tallest man ever with irrefutable evidence; died 15 July 1940 aged 22; pituitary hypertrophy / excess growth hormone, growth continued in adulthood (guinnessworldrecords.com/world-records/tallest-man-ever; en.wikipedia.org/wiki/Robert_Wadlow)"
+ ],
+ "lines": [
+  {
+   "text": "He stood eight foot eleven at twenty-two."
+  },
+  {
+   "text": "Robert Wadlow is still the tallest man ever measured."
+  },
+  {
+   "text": "His body made too much growth hormone, so he kept growing as an adult."
+  },
+  {
+   "text": "He died in nineteen forty, aged twenty-two."
+  },
+  {
+   "text": "Would you want that? Yes or no. Because eight foot eleven..."
+  }
+ ]
+}

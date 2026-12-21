@@ -1,0 +1,29 @@
+{
+ "title": "She Was in a Coma for 37 Years",
+ "voice": "elevenlabs-liam",
+ "speed": 1.08,
+ "lead": 0.05,
+ "outro": 0.5,
+ "gap": 0.1,
+ "music": "tension",
+ "sources": [
+  "Elaine Esposito, coma after appendectomy under anesthesia in Aug 1941 aged 6, died 1978 after 37 years 111 days; once the Guinness longest-coma record, later exceeded by others (time.com 'Longest coma' special; en.wikipedia.org/wiki/Elaine_Esposito)"
+ ],
+ "lines": [
+  {
+   "text": "She was in a coma for thirty-seven years."
+  },
+  {
+   "text": "It started after a routine surgery at age six."
+  },
+  {
+   "text": "She never woke up after the anesthesia."
+  },
+  {
+   "text": "She died in nineteen seventy-eight."
+  },
+  {
+   "text": "Would you wait? Yes or no. Because thirty-seven years..."
+  }
+ ]
+}
