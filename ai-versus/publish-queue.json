@@ -88,34 +88,15 @@
       "videoId": "K-cp6xIZ70g",
       "postedAt": "2026-12-20T14:39:12Z",
       "commentId": "UgzhDQiRWgU0GuhXIvV4AaABAg"
+    },
+    {
+      "id": "iou-debate",
+      "videoId": "-AmkSfVAX0E",
+      "postedAt": "2026-12-21T14:38:50Z",
+      "commentId": "UgydVbBqJX16GDsK6D14AaABAg"
     }
   ],
   "queue": [
-    {
-      "id": "iou-debate",
-      "status": "queued",
-      "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/ad3faf99-7a88-4118-b84a-52bac374f9e7.mp4",
-      "title": "ur friend owes u $20 (47 days ago). ask or let it go? 💸 #shorts",
-      "description": "Your friend owes you $20. It's been 47 days. Ask for it, or let it go? 5 AIs argue.\nChatGPT asks for it back and somehow lends them more. Claude says ask kindly, real friends pay back. Gemini wants it back with interest, daily. Grok calls out the friend who \"forgot their wallet\" every single time. Meta AI offers to pay for everyone… then asks to borrow $20.\n\nTag the friend who owes you money 👀\nComment ASK or LET IT GO 👇\n\nFictional parody, not real AI outputs.\n\n#shorts #friends #relatable #money #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
-      "tags": [
-        "friend owes me money",
-        "friends",
-        "relatable",
-        "money",
-        "borrow money",
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "debate",
-        "ai shorts",
-        "botmoral"
-      ],
-      "firstComment": "ASK or LET IT GO? 👇 Tag the friend who \"forgot their wallet\" again 💸"
-    },
     {
       "id": "phone-toilet",
       "status": "queued",
