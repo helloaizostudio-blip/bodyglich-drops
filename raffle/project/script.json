@@ -1,0 +1,20 @@
+{
+ "title": "My grandma has won the village raffle for 43 years",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.15, "outro": 0.7, "gap": 0.25,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "My grandma has won the village raffle every year for 43 years.", "caps": "My grandma | has *won | the village raffle | every year | for *43 years."},
+  {"text": "43 raffles. 43 wins.", "caps": "*43 raffles. | *43 wins."},
+  {"text": "She entered one in 1983 to win a toaster.", "caps": "She entered one | in *1983 | to win | a *toaster."},
+  {"text": "She won.", "caps": "She *won."},
+  {"text": "She has since won everything.", "caps": "She has since | won | *everything."},
+  {"text": "In 2001, she won the raffle organiser.", "caps": "In *2001, | she won | the *raffle organiser."},
+  {"text": "They are now married.", "caps": "They are | now | *married."},
+  {"text": "The village has tried to ban her twice.", "caps": "The village has | tried to *ban her | *twice."},
+  {"text": "Both bans ended in a raffle. She won.", "caps": "Both bans | ended in a *raffle. | She *won."},
+  {"text": "Last month they introduced a lottery. She won the lottery.", "caps": "Last month | they introduced | a *lottery. | She won | the *lottery."},
+  {"text": "The village is considering disbanding.", "caps": "The village | is considering | *disbanding."}
+ ]
+}
