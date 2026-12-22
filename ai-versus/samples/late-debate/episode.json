@@ -7,8 +7,8 @@
     "title": "Always Late Friend",
     "hookTop": "ur friend is 45 min late",
     "hookBottom": "wait or leave them?",
-    "narratorIntro": "[urgent, dramatic] Your friend is forty-five minutes late. Again. Keep waiting, or leave without them?",
-    "narratorOutro": "[tense] The vote is tied. So you decide. Keep waiting, or leave them?",
+    "narratorIntro": "[excited] Your friend is forty-five minutes late. Again. Keep waiting... or leave without them?",
+    "narratorOutro": "[playful] The vote is tied. So you decide. Keep waiting... or leave them?",
     "endingCaption": "WAIT or LEAVE? Comment 👇",
     "environment": {
       "prompt": "TV debate stage, LED wall split yellow and red, giant clock +45 min and an 'omw' chat bubble",
@@ -103,5 +103,11 @@
       "voice": "af_heart",
       "speed": 1.26
     }
+  },
+  "narratorVoice": {
+    "provider": "elevenlabs",
+    "voice_id": "BHB7Z66nwt8AwhsR3PXZ",
+    "name": "Jacob L. - Upbeat Commercial & Promo",
+    "model": "eleven_v4"
   }
 }
