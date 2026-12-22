@@ -1,0 +1,71 @@
+{
+ "duration": 23.097,
+ "lines": [
+  {
+   "i": 0,
+   "text": "My grandpa has been in the same post office queue for 11 years.",
+   "start": 0.15,
+   "end": 4.056
+  },
+  {
+   "i": 1,
+   "text": "He's a tourist attraction now.",
+   "start": 4.13,
+   "end": 5.68
+  },
+  {
+   "i": 2,
+   "text": "He joined the queue in 2015 to post one letter.",
+   "start": 5.717,
+   "end": 8.692
+  },
+  {
+   "i": 3,
+   "text": "The number on his ticket was 4,782.",
+   "start": 8.734,
+   "end": 10.725
+  },
+  {
+   "i": 4,
+   "text": "They're currently serving 4,780.",
+   "start": 11.923,
+   "end": 13.637
+  },
+  {
+   "i": 5,
+   "text": "The post office has moved building twice.",
+   "start": 14.443,
+   "end": 16.622
+  },
+  {
+   "i": 6,
+   "text": "He moved with it.",
+   "start": 16.724,
+   "end": 17.424
+  },
+  {
+   "i": 7,
+   "text": "There's a plaque.",
+   "start": 17.46,
+   "end": 18.166
+  },
+  {
+   "i": 8,
+   "text": "It says: \"he was here first.\"",
+   "start": 18.24,
+   "end": 19.942
+  },
+  {
+   "i": 9,
+   "text": "His letter is to the council.",
+   "start": 20.013,
+   "end": 21.286
+  },
+  {
+   "i": 10,
+   "text": "It's a complaint about the queue.",
+   "start": 21.323,
+   "end": 22.842
+  }
+ ]
+}

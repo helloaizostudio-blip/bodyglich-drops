@@ -1,0 +1,20 @@
+{
+ "title": "My grandpa has been in a post office queue for 11 years",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.15, "outro": 0.7, "gap": 0.25,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "My grandpa has been in the same post office queue for 11 years.", "caps": "My grandpa | has been | in the same | *post office queue | for *11 years."},
+  {"text": "He's a tourist attraction now.", "caps": "He's a | *tourist attraction | now."},
+  {"text": "He joined the queue in 2015 to post one letter.", "caps": "He joined the queue | in *2015 | to post | *one letter."},
+  {"text": "The number on his ticket was 4,782.", "caps": "The number | on his ticket | was *4,782."},
+  {"text": "They're currently serving 4,780.", "caps": "They're currently | serving | *4,780."},
+  {"text": "The post office has moved building twice.", "caps": "The post office | has *moved building | *twice."},
+  {"text": "He moved with it.", "caps": "He *moved | with it."},
+  {"text": "There's a plaque.", "caps": "There's a | *plaque."},
+  {"text": "It says: \"he was here first.\"", "caps": "It says: | *\"he was here first.\""},
+  {"text": "His letter is to the council.", "caps": "His letter | is to the | *council."},
+  {"text": "It's a complaint about the queue.", "caps": "It's a | *complaint | about the *queue."}
+ ]
+}

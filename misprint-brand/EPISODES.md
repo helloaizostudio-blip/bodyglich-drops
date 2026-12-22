@@ -18,6 +18,7 @@ Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTu
 | 9 | My grandson said "see you later" to Grandpa in 2019. He took it literally | `see-you-later/` | SCHEDULED: uploaded private 12 Dec, publishAt Sun 13 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/O2ux-r1N3qU |
 | 10 | Grandpa returns every pen he's ever borrowed. By post. With a letter. Since 1972 | `pens/` | SCHEDULED: uploaded private 13 Dec, publishAt Mon 14 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/Pj-rvl26okI |
 | 11 | Grandma learned one word of French in 1979. She's been using it in every language since | `french-word/` | SCHEDULED: uploaded private 16 Dec, publishAt Tue 16 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. | https://youtube.com/shorts/6g7S0uTrubI |
+| 12 | My grandpa has been in the same post office queue for 11 years | `queue/` | SCHEDULED: uploaded private 22 Dec, publishAt Tue 22 Dec 2026, 4:00 PM IST. Voice: ElevenLabs Rai. First episode on the new hook rule (payoff in frame 1, loud number, debate title). First of 3/day from 22 Dec. | |
 
 ## Direction (6 Dec)
 - Promotion (Stylit) paused for a few days at the user's request. Regular story episodes only; focus on views and subscribers: strongest possible first-second hook (payoff image + a number), tight escalation.
