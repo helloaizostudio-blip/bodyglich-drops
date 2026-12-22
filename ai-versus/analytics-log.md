@@ -219,3 +219,19 @@ Shares (Dec 12-17, Analytics): house fire 1, everything else 0.
 
 ## 2026-12-22: upload blocked
 The late-debate upload was throttled by Zapier 3 times (8:08 PM, 8:10 PM and 8:31 PM IST): "This action has been throttled without retry." Reads work and the account has plenty of tasks left (2/1000), so the block is on the YouTube upload action itself. Nothing was posted. late-debate stays first in the queue.
+
+## 2026-12-22 (night)
+
+| Video | Views | Likes | Like % | Comments |
+|---|---|---|---|---|
+| Friend owes $20 (1 day) | 1,109 | 7 | 0.6% | 2 (1 viewer) |
+| Group project (2 days) | 1,274 | 13 | 1.0% | 1 (ours) |
+| Sibling leftovers (4 days) | 1,249 | 13 | 1.0% | 1 (ours) |
+
+Subscribers: 18 (target 100 by Jan 5). Shares: still ~0.
+
+**Blockers tonight**
+- The YouTube upload through Zapier is throttled. late-debate was not posted and stays first in the queue.
+- ElevenLabs free credits are used up (9,996/10,000; reset ~Jan 14). New narration falls back to the free Kokoro voice until then.
+
+**Decision:** no new short tonight. The queue already has 4 unposted videos, and uploads are blocked, so a 5th adds nothing until uploading works again.
