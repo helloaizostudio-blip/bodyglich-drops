@@ -216,3 +216,6 @@ Shares (Dec 12-17, Analytics): house fire 1, everything else 0.
 1. The friends topic most people relate to: the friend who's always late. A taggable "omw = still in the shower" line.
 2. A new opening picture: a spinning clock "+45 MIN" and an "omw!! (still in bed)" chat bubble.
 3. Next to try: end on a cliffhanger question that invites replies ("what's the latest your friend has ever been?").
+
+## 2026-12-22: upload blocked
+The late-debate upload was throttled by Zapier 3 times (8:08 PM, 8:10 PM and 8:31 PM IST): "This action has been throttled without retry." Reads work and the account has plenty of tasks left (2/1000), so the block is on the YouTube upload action itself. Nothing was posted. late-debate stays first in the queue.
