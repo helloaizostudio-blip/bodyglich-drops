@@ -235,3 +235,22 @@ Subscribers: 18 (target 100 by Jan 5). Shares: still ~0.
 - ElevenLabs free credits are used up (9,996/10,000; reset ~Jan 14). New narration falls back to the free Kokoro voice until then.
 
 **Decision:** no new short tonight. The queue already has 4 unposted videos, and uploads are blocked, so a 5th adds nothing until uploading works again.
+
+## 2026-12-23 (night)
+
+| Video | Views | Likes | Comments |
+|---|---|---|---|
+| Always-late friend (~3 h; first with the ElevenLabs narrator) | 261 | 2 | 1 (ours) |
+| Friend owes $20 (2 days) | 1,224 | 8 | 2 |
+| Group project (3 days) | 1,279 | 13 | 1 |
+
+Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
+
+**Read**
+- Always-late had a slow start (261 at 3 h). The day without a post and the posting time probably matter more than the voice, since one video is too few to judge the voice.
+- The settled pattern holds: every friends/family/school short ends at about 1,100-1,300 views.
+
+**Changes for next short (charger-debate, "AI GROUP CHAT ep. 1")**
+1. First episode branded as a series in the title, with a "Follow for ep. 2" line in the description.
+2. Loop-style outro ("Because tomorrow? Your charger's gone. Again.").
+3. Narrator back on the free Kokoro voice (ElevenLabs credits used up until ~Jan 14).

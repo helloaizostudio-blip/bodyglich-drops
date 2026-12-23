@@ -837,3 +837,63 @@ export const lateDebateStory = makeDebateStory({
   ],
   icon: lateClock,
 });
+
+function charger(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 6);
+  ctx.scale(s, s);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  // phone at 1% (left)
+  rr(ctx, -210, -170, 160, 300, 24);
+  ctx.fillStyle = "#1a1c26";
+  ctx.fill();
+  ctx.stroke();
+  rr(ctx, -192, -150, 124, 260, 12);
+  ctx.fillStyle = "#2a2d3e";
+  ctx.fill();
+  const blink = Math.sin(t * 8) > 0 ? "#ff3b3b" : "#7a1a1a";
+  rr(ctx, -165, -40, 70, 34, 6);
+  ctx.strokeStyle = blink;
+  ctx.lineWidth = 6;
+  ctx.stroke();
+  ctx.fillStyle = blink;
+  ctx.fillRect(-160, -35, 6, 24);
+  txt(ctx, "1%", -130, 40, 46, "#ff3b3b", { stroke: "#2a2d3e", sw: 2 });
+  // empty plug socket + cable missing (right)
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  rr(ctx, 40, -120, 170, 210, 26);
+  ctx.fillStyle = "#f3f5f8";
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#0b0b14";
+  rr(ctx, 95, -50, 16, 44, 6);
+  ctx.fill();
+  rr(ctx, 139, -50, 16, 44, 6);
+  ctx.fill();
+  txt(ctx, "CHARGER:", 125, 125, 34, "#0b0b14", { stroke: "#ffffff", sw: 4 });
+  txt(ctx, "MISSING", 125, 165, 40, "#e0201b", { stroke: "#ffffff", sw: 4 });
+  ctx.restore();
+}
+
+export const chargerDebateStory = makeDebateStory({
+  A: { label: "STEAL IT BACK", col: "#ff7ad9" },
+  B: { label: "BUY A NEW ONE", col: "#3ddc84" },
+  votes: [
+    [1, 0.08],
+    [-1, 0.14],
+    [1, 0.24],
+    [1, 0.08],
+    [0, 0],
+  ],
+  marks: [/stole|back/i, /label|buy|name/i, /hide|password/i, /tag|lend/i, /fight|share/i],
+  stamps: [
+    ["WRONG CABLE!", "#ffd23d"],
+    ["LABEL IT", "#3ddc84"],
+    ["STEAL IT BACK", "#ff7ad9"],
+    ["\"CAN I BORROW?\"", "#4ea8ff"],
+    ["SHARE IT?!", "#ff5fa2"],
+  ],
+  icon: charger,
+});

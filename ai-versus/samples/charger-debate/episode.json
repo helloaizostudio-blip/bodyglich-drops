@@ -1,0 +1,107 @@
+{
+  "topic": "AI Group Chat Episode 1: Your Sibling Stole Your Charger",
+  "background": {
+    "procedural": "charger-debate"
+  },
+  "script": {
+    "title": "AI Group Chat ep. 1",
+    "hookTop": "AI GROUP CHAT ep. 1",
+    "hookBottom": "they stole ur charger",
+    "narratorIntro": "[urgent, dramatic] Phone at one percent. Your sibling stole your charger. Again. Steal it back, or buy a new one?",
+    "narratorOutro": "[tense] The vote is tied. You decide. Because tomorrow? Your charger's gone. Again.",
+    "endingCaption": "STEAL IT BACK or BUY NEW? 👇",
+    "environment": {
+      "prompt": "TV debate stage, phone at 1% and an empty plug socket labelled charger missing",
+      "hazard": "none",
+      "palette": "neon purple, pink, green"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, clueless] I stole it back! ...It's the TV remote. Why is it not charging?",
+        "emphasis": [
+          "back!",
+          "charging?"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm, heroic] Label it with your name. Buy them their own. Peace costs ten dollars.",
+        "emphasis": [
+          "Label",
+          "dollars."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Steal it back, sweetie. Then hide theirs. And change the Wi-Fi password.",
+        "emphasis": [
+          "back,",
+          "password."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Every family has that sibling who says, can I borrow it? Then it's gone forever. Tag them.",
+        "emphasis": [
+          "borrow",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! Just share one charger! Ten percent each! Forever!",
+        "emphasis": [
+          "fight!",
+          "Forever!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}
