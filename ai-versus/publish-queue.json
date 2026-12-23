@@ -94,34 +94,16 @@
       "videoId": "-AmkSfVAX0E",
       "postedAt": "2026-12-21T14:38:50Z",
       "commentId": "UgydVbBqJX16GDsK6D14AaABAg"
+    },
+    {
+      "id": "late-debate",
+      "videoId": "gxwa6qCRVZc",
+      "postedAt": "2026-12-23T14:39:14Z",
+      "commentId": "UgydyRZWf3Sn7BBhm1p4AaABAg",
+      "narrator": "elevenlabs:Jacob L."
     }
   ],
   "queue": [
-    {
-      "id": "late-debate",
-      "status": "queued",
-      "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/903e8851-01bc-4705-bfc5-9eb9ba345a88.mp4",
-      "title": "ur friend is 45 min late (again). wait or leave them? ⏰ #shorts",
-      "description": "Your friend is 45 minutes late. Again. Keep waiting, or leave without them? 5 AIs argue.\nChatGPT waits 3 hours (it was yesterday's plan). Claude tells them the plan is an hour earlier. Gemini leaves and posts the photos. Grok knows \"omw\" means they're still in the shower. Meta AI sends 50 texts.\n\nTag the friend who's always late 👀\nComment WAIT or LEAVE 👇\n\nFictional parody, not real AI outputs.\n\n#shorts #friends #relatable #alwayslate #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
-      "tags": [
-        "always late friend",
-        "friends",
-        "relatable",
-        "late",
-        "omw",
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "debate",
-        "ai shorts",
-        "botmoral"
-      ],
-      "firstComment": "WAIT or LEAVE? 👇 Tag the friend whose \"omw\" means still in the shower ⏰"
-    },
     {
       "id": "phone-toilet",
       "status": "queued",
