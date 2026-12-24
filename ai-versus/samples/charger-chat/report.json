@@ -1,5 +1,5 @@
 {
-  "projectId": "f34b22ed-f2fb-447c-b287-2593ed92a63e",
+  "projectId": "3ebb5091-35d2-4bc8-9443-dbd51fb748f8",
   "script": {
     "title": "AI Group Chat ep. 1",
     "hookTop": "AI GROUP CHAT ep. 1",
@@ -15,16 +15,28 @@
     "disclaimer": "Fictional parody · not real AI outputs",
     "lines": [
       {
-        "characterId": "chatgpt",
-        "text": "[proud, clueless] I stole it back! ...It's the TV remote. Why is it not charging?",
+        "characterId": "gemini",
+        "text": "[sassy, cold] Steal it back, sweetie. Then hide theirs. And change the Wi-Fi password.",
         "emphasis": [
-          "back!",
-          "charging?"
+          "back,",
+          "password."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "Steal it back, sweetie. Then hide theirs. And change the Wi-Fi password."
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then slowly realizing] Easy, I'll find the thief. Black cable, tape on the end... wait. That's plugged in next to MY bed. ...I'm the sibling.",
+        "emphasis": [
+          "thief.",
+          "sibling."
         ],
         "mood": "cheerful",
         "listenerReaction": "surprised",
         "finalPose": "confused",
-        "caption": "I stole it back! ...It's the TV remote. Why is it not charging?"
+        "caption": "Easy, I'll find the thief. Black cable, tape on the end... wait. That's plugged in next to MY bed. ...I'm the sibling."
       },
       {
         "characterId": "claude",
@@ -37,18 +49,6 @@
         "listenerReaction": "happy",
         "finalPose": "happy",
         "caption": "Label it with your name. Buy them their own. Peace costs ten dollars."
-      },
-      {
-        "characterId": "gemini",
-        "text": "[sassy, cold] Steal it back, sweetie. Then hide theirs. And change the Wi-Fi password.",
-        "emphasis": [
-          "back,",
-          "password."
-        ],
-        "mood": "smug",
-        "listenerReaction": "surprised",
-        "finalPose": "happy",
-        "caption": "Steal it back, sweetie. Then hide theirs. And change the Wi-Fi password."
       },
       {
         "characterId": "grok",
@@ -80,7 +80,7 @@
     "fps": 30,
     "width": 1080,
     "height": 1920,
-    "duration": 32.96666666666667,
+    "duration": 35.666666666666664,
     "scenes": [
       {
         "index": 0,
@@ -189,240 +189,72 @@
       {
         "index": 1,
         "kind": "response",
-        "characterId": "chatgpt",
-        "audioRole": "chatgpt",
-        "start": 5.666666666666667,
-        "end": 9.6,
-        "voiceStart": 6.18,
-        "voiceEnd": 9.3,
-        "words": [
-          {
-            "text": "I",
-            "start": 6.21,
-            "end": 6.31
-          },
-          {
-            "text": "stole",
-            "start": 6.3,
-            "end": 6.59
-          },
-          {
-            "text": "it",
-            "start": 6.58,
-            "end": 6.79
-          },
-          {
-            "text": "back!",
-            "start": 6.779999999999999,
-            "end": 7.14
-          },
-          {
-            "text": "...It's",
-            "start": 7.13,
-            "end": 7.43
-          },
-          {
-            "text": "the",
-            "start": 7.42,
-            "end": 7.6
-          },
-          {
-            "text": "TV",
-            "start": 7.59,
-            "end": 7.74
-          },
-          {
-            "text": "remote.",
-            "start": 7.7299999999999995,
-            "end": 8.02
-          },
-          {
-            "text": "Why",
-            "start": 8.19,
-            "end": 8.35
-          },
-          {
-            "text": "is",
-            "start": 8.34,
-            "end": 8.48
-          },
-          {
-            "text": "it",
-            "start": 8.469999999999999,
-            "end": 8.6
-          },
-          {
-            "text": "not",
-            "start": 8.59,
-            "end": 8.82
-          },
-          {
-            "text": "charging?",
-            "start": 8.809999999999999,
-            "end": 9.219999999999999
-          }
-        ],
-        "emphasis": [
-          "back!",
-          "charging?"
-        ],
-        "mood": "cheerful",
-        "listenerReaction": "surprised",
-        "finalPose": "confused"
-      },
-      {
-        "index": 2,
-        "kind": "response",
-        "characterId": "claude",
-        "audioRole": "claude",
-        "start": 9.6,
-        "end": 13.933333333333334,
-        "voiceStart": 10.100000000000001,
-        "voiceEnd": 13.620000000000001,
-        "words": [
-          {
-            "text": "Label",
-            "start": 10.14,
-            "end": 10.360000000000001
-          },
-          {
-            "text": "it",
-            "start": 10.350000000000001,
-            "end": 10.47
-          },
-          {
-            "text": "with",
-            "start": 10.46,
-            "end": 10.680000000000001
-          },
-          {
-            "text": "your",
-            "start": 10.670000000000002,
-            "end": 10.860000000000001
-          },
-          {
-            "text": "name.",
-            "start": 10.850000000000001,
-            "end": 11.030000000000001
-          },
-          {
-            "text": "Buy",
-            "start": 11.170000000000002,
-            "end": 11.350000000000001
-          },
-          {
-            "text": "them",
-            "start": 11.350000000000001,
-            "end": 11.570000000000002
-          },
-          {
-            "text": "their",
-            "start": 11.570000000000002,
-            "end": 11.850000000000001
-          },
-          {
-            "text": "own.",
-            "start": 11.850000000000001,
-            "end": 12.030000000000001
-          },
-          {
-            "text": "Peace",
-            "start": 12.120000000000001,
-            "end": 12.48
-          },
-          {
-            "text": "costs",
-            "start": 12.470000000000002,
-            "end": 12.850000000000001
-          },
-          {
-            "text": "ten",
-            "start": 12.840000000000002,
-            "end": 13.070000000000002
-          },
-          {
-            "text": "dollars.",
-            "start": 13.060000000000002,
-            "end": 13.520000000000001
-          }
-        ],
-        "emphasis": [
-          "Label",
-          "dollars."
-        ],
-        "mood": "calm",
-        "listenerReaction": "happy",
-        "finalPose": "happy"
-      },
-      {
-        "index": 3,
-        "kind": "response",
         "characterId": "gemini",
         "audioRole": "gemini",
-        "start": 13.933333333333334,
-        "end": 18.3,
-        "voiceStart": 14.420000000000002,
-        "voiceEnd": 18,
+        "start": 5.666666666666667,
+        "end": 10.066666666666666,
+        "voiceStart": 6.18,
+        "voiceEnd": 9.76,
         "words": [
           {
             "text": "Steal",
-            "start": 14.470000000000002,
-            "end": 14.660000000000002
+            "start": 6.2299999999999995,
+            "end": 6.42
           },
           {
             "text": "it",
-            "start": 14.650000000000002,
-            "end": 14.820000000000002
+            "start": 6.41,
+            "end": 6.58
           },
           {
             "text": "back,",
-            "start": 14.810000000000002,
-            "end": 15.100000000000001
+            "start": 6.569999999999999,
+            "end": 6.859999999999999
           },
           {
             "text": "sweetie.",
-            "start": 15.090000000000002,
-            "end": 15.360000000000001
+            "start": 6.85,
+            "end": 7.12
           },
           {
             "text": "Then",
-            "start": 15.720000000000002,
-            "end": 15.890000000000002
+            "start": 7.4799999999999995,
+            "end": 7.6499999999999995
           },
           {
             "text": "hide",
-            "start": 15.880000000000003,
-            "end": 16.060000000000002
+            "start": 7.64,
+            "end": 7.82
           },
           {
             "text": "theirs.",
-            "start": 16.05,
-            "end": 16.330000000000002
+            "start": 7.81,
+            "end": 8.09
           },
           {
             "text": "And",
-            "start": 16.580000000000002,
-            "end": 16.73
+            "start": 8.34,
+            "end": 8.49
           },
           {
             "text": "change",
-            "start": 16.720000000000002,
-            "end": 16.96
+            "start": 8.48,
+            "end": 8.719999999999999
           },
           {
             "text": "the",
-            "start": 16.950000000000003,
-            "end": 17.130000000000003
+            "start": 8.71,
+            "end": 8.89
           },
           {
             "text": "Wi-Fi",
-            "start": 17.12,
-            "end": 17.380000000000003
+            "start": 8.879999999999999,
+            "end": 9.14
           },
           {
             "text": "password.",
-            "start": 17.37,
-            "end": 17.910000000000004
+            "start": 9.129999999999999,
+            "end": 9.67
           }
         ],
         "emphasis": [
@@ -434,99 +266,312 @@
         "finalPose": "happy"
       },
       {
+        "index": 2,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 10.066666666666666,
+        "end": 16.666666666666668,
+        "voiceStart": 10.56,
+        "voiceEnd": 16.380000000000003,
+        "words": [
+          {
+            "text": "Easy,",
+            "start": 10.610000000000001,
+            "end": 11.41
+          },
+          {
+            "text": "I'll",
+            "start": 11.5,
+            "end": 11.540000000000001
+          },
+          {
+            "text": "find",
+            "start": 11.530000000000001,
+            "end": 11.58
+          },
+          {
+            "text": "the",
+            "start": 11.57,
+            "end": 11.620000000000001
+          },
+          {
+            "text": "thief.",
+            "start": 11.610000000000001,
+            "end": 11.66
+          },
+          {
+            "text": "Black",
+            "start": 11.870000000000001,
+            "end": 12.22
+          },
+          {
+            "text": "cable,",
+            "start": 12.21,
+            "end": 12.540000000000001
+          },
+          {
+            "text": "tape",
+            "start": 12.530000000000001,
+            "end": 12.82
+          },
+          {
+            "text": "on",
+            "start": 12.81,
+            "end": 12.97
+          },
+          {
+            "text": "the",
+            "start": 12.96,
+            "end": 13.15
+          },
+          {
+            "text": "end...",
+            "start": 13.14,
+            "end": 13.33
+          },
+          {
+            "text": "wait.",
+            "start": 13.450000000000001,
+            "end": 13.71
+          },
+          {
+            "text": "That's",
+            "start": 13.83,
+            "end": 14.18
+          },
+          {
+            "text": "plugged",
+            "start": 14.17,
+            "end": 14.49
+          },
+          {
+            "text": "in",
+            "start": 14.48,
+            "end": 14.61
+          },
+          {
+            "text": "next",
+            "start": 14.600000000000001,
+            "end": 14.86
+          },
+          {
+            "text": "to",
+            "start": 14.850000000000001,
+            "end": 14.98
+          },
+          {
+            "text": "MY",
+            "start": 14.97,
+            "end": 15.120000000000001
+          },
+          {
+            "text": "bed.",
+            "start": 15.11,
+            "end": 15.3
+          },
+          {
+            "text": "...I'm",
+            "start": 15.600000000000001,
+            "end": 15.75
+          },
+          {
+            "text": "the",
+            "start": 15.75,
+            "end": 15.93
+          },
+          {
+            "text": "sibling.",
+            "start": 15.93,
+            "end": 16.3
+          }
+        ],
+        "emphasis": [
+          "thief.",
+          "sibling."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "surprised",
+        "finalPose": "confused"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 16.666666666666668,
+        "end": 21,
+        "voiceStart": 17.180000000000003,
+        "voiceEnd": 20.700000000000003,
+        "words": [
+          {
+            "text": "Label",
+            "start": 17.220000000000002,
+            "end": 17.440000000000005
+          },
+          {
+            "text": "it",
+            "start": 17.430000000000003,
+            "end": 17.550000000000004
+          },
+          {
+            "text": "with",
+            "start": 17.540000000000003,
+            "end": 17.76
+          },
+          {
+            "text": "your",
+            "start": 17.750000000000004,
+            "end": 17.940000000000005
+          },
+          {
+            "text": "name.",
+            "start": 17.930000000000003,
+            "end": 18.110000000000003
+          },
+          {
+            "text": "Buy",
+            "start": 18.250000000000004,
+            "end": 18.430000000000003
+          },
+          {
+            "text": "them",
+            "start": 18.430000000000003,
+            "end": 18.650000000000002
+          },
+          {
+            "text": "their",
+            "start": 18.650000000000002,
+            "end": 18.930000000000003
+          },
+          {
+            "text": "own.",
+            "start": 18.930000000000003,
+            "end": 19.110000000000003
+          },
+          {
+            "text": "Peace",
+            "start": 19.200000000000003,
+            "end": 19.560000000000002
+          },
+          {
+            "text": "costs",
+            "start": 19.550000000000004,
+            "end": 19.930000000000003
+          },
+          {
+            "text": "ten",
+            "start": 19.92,
+            "end": 20.150000000000002
+          },
+          {
+            "text": "dollars.",
+            "start": 20.140000000000004,
+            "end": 20.6
+          }
+        ],
+        "emphasis": [
+          "Label",
+          "dollars."
+        ],
+        "mood": "calm",
+        "listenerReaction": "happy",
+        "finalPose": "happy"
+      },
+      {
         "index": 4,
         "kind": "response",
         "characterId": "grok",
         "audioRole": "grok",
-        "start": 18.3,
-        "end": 23.366666666666667,
-        "voiceStart": 18.8,
-        "voiceEnd": 23.07,
+        "start": 21,
+        "end": 26.066666666666666,
+        "voiceStart": 21.500000000000004,
+        "voiceEnd": 25.770000000000003,
         "words": [
           {
             "text": "Every",
-            "start": 18.85,
-            "end": 19.09
+            "start": 21.550000000000004,
+            "end": 21.790000000000003
           },
           {
             "text": "family",
-            "start": 19.080000000000002,
-            "end": 19.43
+            "start": 21.780000000000005,
+            "end": 22.130000000000003
           },
           {
             "text": "has",
-            "start": 19.42,
-            "end": 19.6
+            "start": 22.120000000000005,
+            "end": 22.300000000000004
           },
           {
             "text": "that",
-            "start": 19.59,
-            "end": 19.830000000000002
+            "start": 22.290000000000003,
+            "end": 22.530000000000005
           },
           {
             "text": "sibling",
-            "start": 19.82,
-            "end": 20.14
+            "start": 22.520000000000003,
+            "end": 22.840000000000003
           },
           {
             "text": "who",
-            "start": 20.130000000000003,
-            "end": 20.3
+            "start": 22.830000000000005,
+            "end": 23.000000000000004
           },
           {
             "text": "says,",
-            "start": 20.29,
-            "end": 20.51
+            "start": 22.990000000000002,
+            "end": 23.210000000000004
           },
           {
             "text": "can",
-            "start": 20.5,
-            "end": 20.71
+            "start": 23.200000000000003,
+            "end": 23.410000000000004
           },
           {
             "text": "I",
-            "start": 20.7,
-            "end": 20.8
+            "start": 23.400000000000002,
+            "end": 23.500000000000004
           },
           {
             "text": "borrow",
-            "start": 20.8,
-            "end": 21.11
+            "start": 23.500000000000004,
+            "end": 23.810000000000002
           },
           {
             "text": "it?",
-            "start": 21.1,
-            "end": 21.23
+            "start": 23.800000000000004,
+            "end": 23.930000000000003
           },
           {
             "text": "Then",
-            "start": 21.55,
-            "end": 21.72
+            "start": 24.250000000000004,
+            "end": 24.42
           },
           {
             "text": "it's",
-            "start": 21.71,
-            "end": 21.900000000000002
+            "start": 24.410000000000004,
+            "end": 24.600000000000005
           },
           {
             "text": "gone",
-            "start": 21.900000000000002,
-            "end": 22.14
+            "start": 24.600000000000005,
+            "end": 24.840000000000003
           },
           {
             "text": "forever.",
-            "start": 22.130000000000003,
-            "end": 22.44
+            "start": 24.830000000000005,
+            "end": 25.140000000000004
           },
           {
             "text": "Tag",
-            "start": 22.62,
-            "end": 22.740000000000002
+            "start": 25.320000000000004,
+            "end": 25.440000000000005
           },
           {
             "text": "them.",
-            "start": 22.73,
-            "end": 22.96
+            "start": 25.430000000000003,
+            "end": 25.660000000000004
           }
         ],
         "emphasis": [
@@ -542,65 +587,65 @@
         "kind": "response",
         "characterId": "meta",
         "audioRole": "meta",
-        "start": 23.366666666666667,
-        "end": 27.566666666666666,
-        "voiceStart": 23.87,
-        "voiceEnd": 27.27,
+        "start": 26.066666666666666,
+        "end": 30.266666666666666,
+        "voiceStart": 26.570000000000004,
+        "voiceEnd": 29.970000000000002,
         "words": [
           {
             "text": "Please",
-            "start": 23.91,
-            "end": 24.14
+            "start": 26.610000000000003,
+            "end": 26.840000000000003
           },
           {
             "text": "don't",
-            "start": 24.130000000000003,
-            "end": 24.35
+            "start": 26.830000000000005,
+            "end": 27.050000000000004
           },
           {
             "text": "fight!",
-            "start": 24.35,
-            "end": 24.51
+            "start": 27.050000000000004,
+            "end": 27.210000000000004
           },
           {
             "text": "Just",
-            "start": 24.77,
-            "end": 24.990000000000002
+            "start": 27.470000000000002,
+            "end": 27.690000000000005
           },
           {
             "text": "share",
-            "start": 24.98,
-            "end": 25.25
+            "start": 27.680000000000003,
+            "end": 27.950000000000003
           },
           {
             "text": "one",
-            "start": 25.240000000000002,
-            "end": 25.44
+            "start": 27.940000000000005,
+            "end": 28.140000000000004
           },
           {
             "text": "charger!",
-            "start": 25.43,
-            "end": 25.79
+            "start": 28.130000000000003,
+            "end": 28.490000000000002
           },
           {
             "text": "Ten",
-            "start": 25.89,
-            "end": 26.07
+            "start": 28.590000000000003,
+            "end": 28.770000000000003
           },
           {
             "text": "percent",
-            "start": 26.060000000000002,
-            "end": 26.43
+            "start": 28.760000000000005,
+            "end": 29.130000000000003
           },
           {
             "text": "each!",
-            "start": 26.42,
-            "end": 26.67
+            "start": 29.120000000000005,
+            "end": 29.370000000000005
           },
           {
             "text": "Forever!",
-            "start": 26.85,
-            "end": 27.17
+            "start": 29.550000000000004,
+            "end": 29.870000000000005
           }
         ],
         "emphasis": [
@@ -615,70 +660,70 @@
         "index": 6,
         "kind": "ending",
         "audioRole": "narrator_outro",
-        "start": 27.566666666666666,
-        "end": 32.96666666666667,
-        "voiceStart": 27.92,
-        "voiceEnd": 31.970000000000002,
+        "start": 30.266666666666666,
+        "end": 35.666666666666664,
+        "voiceStart": 30.620000000000005,
+        "voiceEnd": 34.67,
         "words": [
           {
             "text": "The",
-            "start": 27.96,
-            "end": 28.12
+            "start": 30.660000000000004,
+            "end": 30.820000000000004
           },
           {
             "text": "vote",
-            "start": 28.110000000000003,
-            "end": 28.32
+            "start": 30.810000000000006,
+            "end": 31.020000000000003
           },
           {
             "text": "is",
-            "start": 28.310000000000002,
-            "end": 28.48
+            "start": 31.010000000000005,
+            "end": 31.180000000000003
           },
           {
             "text": "tied.",
-            "start": 28.470000000000002,
-            "end": 28.66
+            "start": 31.170000000000005,
+            "end": 31.360000000000003
           },
           {
             "text": "You",
-            "start": 29.090000000000003,
-            "end": 29.290000000000003
+            "start": 31.790000000000006,
+            "end": 31.990000000000006
           },
           {
             "text": "decide.",
-            "start": 29.28,
-            "end": 29.62
+            "start": 31.980000000000004,
+            "end": 32.32000000000001
           },
           {
             "text": "Because",
-            "start": 29.610000000000003,
-            "end": 30.080000000000002
+            "start": 32.31,
+            "end": 32.78
           },
           {
             "text": "tomorrow?",
-            "start": 30.07,
-            "end": 30.5
+            "start": 32.77,
+            "end": 33.2
           },
           {
             "text": "Your",
-            "start": 30.490000000000002,
-            "end": 30.770000000000003
+            "start": 33.190000000000005,
+            "end": 33.470000000000006
           },
           {
             "text": "charger's",
-            "start": 30.76,
-            "end": 31.21
+            "start": 33.46000000000001,
+            "end": 33.910000000000004
           },
           {
             "text": "gone.",
-            "start": 31.200000000000003,
-            "end": 31.46
+            "start": 33.900000000000006,
+            "end": 34.160000000000004
           },
           {
             "text": "Again.",
-            "start": 31.560000000000002,
-            "end": 31.82
+            "start": 34.260000000000005,
+            "end": 34.52
           }
         ],
         "emphasis": [],
@@ -694,7 +739,7 @@
       {
         "name": "all five AI characters included",
         "ok": true,
-        "detail": "chatgpt, claude, gemini, grok, meta"
+        "detail": "gemini, chatgpt, claude, grok, meta"
       },
       {
         "name": "all five answers present",
@@ -736,75 +781,75 @@
         "scene": 0
       },
       {
-        "name": "chatgpt: speaks the scripted answer",
-        "ok": true,
-        "detail": "TTS input matches script",
-        "scene": 1
-      },
-      {
-        "name": "chatgpt: captions match the line",
-        "ok": true,
-        "detail": "13 words",
-        "scene": 1
-      },
-      {
-        "name": "chatgpt: captions inside the voice window",
-        "ok": true,
-        "detail": "6.18–9.30s",
-        "scene": 1
-      },
-      {
-        "name": "chatgpt: mouth driven by the voice",
-        "ok": true,
-        "detail": "94/94 envelope frames, 88% mouth-active",
-        "scene": 1
-      },
-      {
-        "name": "claude: speaks the scripted answer",
-        "ok": true,
-        "detail": "TTS input matches script",
-        "scene": 2
-      },
-      {
-        "name": "claude: captions match the line",
-        "ok": true,
-        "detail": "13 words",
-        "scene": 2
-      },
-      {
-        "name": "claude: captions inside the voice window",
-        "ok": true,
-        "detail": "10.10–13.62s",
-        "scene": 2
-      },
-      {
-        "name": "claude: mouth driven by the voice",
-        "ok": true,
-        "detail": "106/106 envelope frames, 88% mouth-active",
-        "scene": 2
-      },
-      {
         "name": "gemini: speaks the scripted answer",
         "ok": true,
         "detail": "TTS input matches script",
-        "scene": 3
+        "scene": 1
       },
       {
         "name": "gemini: captions match the line",
         "ok": true,
         "detail": "12 words",
-        "scene": 3
+        "scene": 1
       },
       {
         "name": "gemini: captions inside the voice window",
         "ok": true,
-        "detail": "14.42–18.00s",
-        "scene": 3
+        "detail": "6.18–9.76s",
+        "scene": 1
       },
       {
         "name": "gemini: mouth driven by the voice",
         "ok": true,
         "detail": "108/107 envelope frames, 71% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "22 words",
+        "scene": 2
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "10.56–16.38s",
+        "scene": 2
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "175/175 envelope frames, 86% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "13 words",
+        "scene": 3
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "17.18–20.70s",
+        "scene": 3
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "106/106 envelope frames, 88% mouth-active",
         "scene": 3
       },
       {
@@ -822,7 +867,7 @@
       {
         "name": "grok: captions inside the voice window",
         "ok": true,
-        "detail": "18.80–23.07s",
+        "detail": "21.50–25.77s",
         "scene": 4
       },
       {
@@ -846,7 +891,7 @@
       {
         "name": "meta: captions inside the voice window",
         "ok": true,
-        "detail": "23.87–27.27s",
+        "detail": "26.57–29.97s",
         "scene": 5
       },
       {
@@ -870,7 +915,7 @@
       {
         "name": "narrator_outro: captions inside the voice window",
         "ok": true,
-        "detail": "27.92–31.97s",
+        "detail": "30.62–34.67s",
         "scene": 6
       },
       {
@@ -882,12 +927,12 @@
       {
         "name": "no overlapping voices",
         "ok": true,
-        "detail": "0.30–5.38 | 6.18–9.30 | 10.10–13.62 | 14.42–18.00 | 18.80–23.07 | 23.87–27.27 | 27.92–31.97"
+        "detail": "0.30–5.38 | 6.18–9.76 | 10.56–16.38 | 17.18–20.70 | 21.50–25.77 | 26.57–29.97 | 30.62–34.67"
       },
       {
         "name": "audio not clipping",
         "ok": true,
-        "detail": "peak 0.888"
+        "detail": "peak 0.882"
       },
       {
         "name": "ChatGPT: rendered with library sprites",
@@ -960,7 +1005,7 @@
       {
         "name": "scene 1 clip valid",
         "ok": true,
-        "detail": "h264 1080x1920 3.93s (expected 3.93s)",
+        "detail": "h264 1080x1920 4.40s (expected 4.40s)",
         "scene": 1
       },
       {
@@ -978,7 +1023,7 @@
       {
         "name": "scene 2 clip valid",
         "ok": true,
-        "detail": "h264 1080x1920 4.33s (expected 4.33s)",
+        "detail": "h264 1080x1920 6.60s (expected 6.60s)",
         "scene": 2
       },
       {
@@ -996,7 +1041,7 @@
       {
         "name": "scene 3 clip valid",
         "ok": true,
-        "detail": "h264 1080x1920 4.37s (expected 4.37s)",
+        "detail": "h264 1080x1920 4.33s (expected 4.33s)",
         "scene": 3
       },
       {
@@ -1083,12 +1128,12 @@
       {
         "name": "final: duration within target",
         "ok": true,
-        "detail": "32.97s (target 30–50s)"
+        "detail": "35.67s (target 30–50s)"
       },
       {
         "name": "final: ends right after the comparison ending (no extra footage)",
         "ok": true,
-        "detail": "video 32.97s vs timeline 32.97s; scenes: intro → response → response → response → response → response → ending"
+        "detail": "video 35.67s vs timeline 35.67s; scenes: intro → response → response → response → response → response → ending"
       },
       {
         "name": "final: only generated scenes (no inserted clips)",
@@ -1102,6 +1147,6 @@
       }
     ],
     "failedScenes": [],
-    "checkedAt": "2026-12-24T06:13:00.028Z"
+    "checkedAt": "2026-12-24T06:31:38.670Z"
   }
 }

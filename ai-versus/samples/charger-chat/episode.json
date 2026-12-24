@@ -18,11 +18,22 @@
     "disclaimer": "Fictional parody · not real AI outputs",
     "lines": [
       {
-        "characterId": "chatgpt",
-        "text": "[proud, clueless] I stole it back! ...It's the TV remote. Why is it not charging?",
+        "characterId": "gemini",
+        "text": "[sassy, cold] Steal it back, sweetie. Then hide theirs. And change the Wi-Fi password.",
         "emphasis": [
-          "back!",
-          "charging?"
+          "back,",
+          "password."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then slowly realizing] Easy, I'll find the thief. Black cable, tape on the end... wait. That's plugged in next to MY bed. ...I'm the sibling.",
+        "emphasis": [
+          "thief.",
+          "sibling."
         ],
         "mood": "cheerful",
         "listenerReaction": "surprised",
@@ -37,17 +48,6 @@
         ],
         "mood": "calm",
         "listenerReaction": "happy",
-        "finalPose": "happy"
-      },
-      {
-        "characterId": "gemini",
-        "text": "[sassy, cold] Steal it back, sweetie. Then hide theirs. And change the Wi-Fi password.",
-        "emphasis": [
-          "back,",
-          "password."
-        ],
-        "mood": "smug",
-        "listenerReaction": "surprised",
         "finalPose": "happy"
       },
       {

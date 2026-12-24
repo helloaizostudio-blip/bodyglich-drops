@@ -294,7 +294,7 @@ export function makeChatStory(cfg: ChatCfg): Story {
 export const chargerChatStory = makeChatStory({
   group: "AI GROUP CHAT",
   system: [
-    { after: 2, text: "Gemini changed the Wi-Fi password" },
+    { after: 0, text: "Gemini changed the Wi-Fi password" },
     { after: 3, text: "Grok removed ChatGPT from the group" },
   ],
   reactions: [

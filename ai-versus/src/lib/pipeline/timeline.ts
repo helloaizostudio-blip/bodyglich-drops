@@ -47,7 +47,10 @@ export function buildTimeline(script: Script, audio: Partial<Record<AudioRole, A
   });
   t = scenes[0].end;
 
-  CHARACTER_ORDER.forEach((id, i) => {
+  // speak in the script's order when it lists all five; otherwise the default order
+  const scriptOrder = script.lines.map((l) => l.characterId);
+  const order = CHARACTER_ORDER.every((id) => scriptOrder.includes(id)) && scriptOrder.length === CHARACTER_ORDER.length ? scriptOrder : [...CHARACTER_ORDER];
+  order.forEach((id, i) => {
     const line = script.lines.find((l) => l.characterId === id);
     if (!line) throw new Error(`script has no line for ${id}`);
     const c = need(id);
