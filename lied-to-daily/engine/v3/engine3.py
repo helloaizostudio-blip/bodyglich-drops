@@ -117,6 +117,10 @@ def shake(img, t, hits, amp=22):
         out = Image.new('RGBA', (W, H), (0, 0, 0, 255)); out.alpha_composite(img.resize((W + 60, H + 106)), (int(-30 + dx), int(-53 + dy))); return out
     return img
 
+_FR = None
+def _fb(i): return _FR(i).tobytes()
+def _fs(i): return _FR(i).resize((225, 400))
+
 def run(shots, argv, thuds=(), pops=(), flashes=(), key=0, cap=True, cap_kw=None, overlay=None):
     """shots: [(t0, fn)] fn(t, u) -> RGBA full frame"""
     N = S['n']; cap_kw = cap_kw or {}
@@ -130,12 +134,15 @@ def run(shots, argv, thuds=(), pops=(), flashes=(), key=0, cap=True, cap_kw=None
             u = t - f0
             if 0 <= u < 0.12: fr = Image.blend(fr, Image.new('RGBA', (W, H), (255, 255, 255, 255)), 0.8 * (1 - u / 0.12))
         return fr.convert('RGB')
+    global _FR; _FR = frame
+    from multiprocessing import get_context
     mode = argv[1] if len(argv) > 1 else 'video'; rv = os.path.join(ROOT, 'review'); os.makedirs(rv, exist_ok=True)
     if mode == 'sheet':
         step = float(argv[2]) if len(argv) > 2 else 1.0; ts = np.arange(0.3, S['dur'], step); cols = 8; tw, th = 225, 400
         rows = math.ceil(len(ts) / cols); sh = Image.new('RGB', (cols * tw, rows * (th + 26)), (40, 40, 40)); ds = ImageDraw.Draw(sh)
+        with get_context('fork').Pool() as pool: ims = pool.map(_fs, [int(tt * FPS) for tt in ts])
         for n, tt in enumerate(ts):
-            x, y = (n % cols) * tw, (n // cols) * (th + 26); sh.paste(frame(int(tt * FPS)).resize((tw, th)), (x, y + 26)); ds.text((x + 4, y + 2), f'{tt:.1f}s', fill='white', font=F800(18))
+            x, y = (n % cols) * tw, (n // cols) * (th + 26); sh.paste(ims[n], (x, y + 26)); ds.text((x + 4, y + 2), f'{tt:.1f}s', fill='white', font=F800(18))
         sh.save(os.path.join(rv, S['name'] + '_sheet.jpg'), quality=82)
     elif mode == 'frames':
         for tt in argv[2].split(','): frame(int(float(tt) * FPS)).save(os.path.join(rv, f"{S['name']}_{tt}.jpg"), quality=88)
@@ -143,9 +150,10 @@ def run(shots, argv, thuds=(), pops=(), flashes=(), key=0, cap=True, cap_kw=None
         E.build_mix([s[0] for s in shots[1:]], thuds, pops, key)
         out = argv[2]
         p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                              '-i', os.path.join(S['dir'], 'mix.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
+                              '-i', os.path.join(S['dir'], 'mix.wav'), '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-pix_fmt', 'yuv420p',
                               '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-        for i in range(N): p.stdin.write(frame(i).tobytes())
+        with get_context('fork').Pool() as pool:
+            for b in pool.imap(_fb, range(N), chunksize=4): p.stdin.write(b)
         p.stdin.close(); p.wait(); print('done', out)
 
 def share(t, u, bgpath=None, bottom='WHO STILL BELIEVES IT'):
