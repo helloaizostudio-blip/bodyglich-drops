@@ -39,6 +39,8 @@ export interface SfxCue {
 }
 
 export interface Story {
+  /** the story draws the whole frame itself (no stage, cards, captions, shake or transitions) */
+  fullscreen?: boolean;
   /** world behind the characters (drawn inside the camera transform) */
   back(ctx: SKRSContext2D, st: StageState, k: number): void;
   /** effects in front of the characters, behind captions/cards */

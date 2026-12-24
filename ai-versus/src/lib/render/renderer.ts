@@ -851,6 +851,10 @@ export class SceneRenderer {
     ctx.fillStyle = "#101018";
     ctx.fillRect(0, 0, W, H);
     // camera shake: story events + a kick on every highlighted word
+    if (this.story?.fullscreen) {
+      this.story.top?.(ctx, this.st, k);
+      return this.canvas.data();
+    }
     let amp = this.story?.shake?.(this.st) ?? 0;
     if (sc.kind === "response")
       for (const w of sc.words) if (t >= w.start && sc.emphasis.some((e) => norm(e) === norm(w.text))) amp += 7 * Math.exp(-(t - w.start) * 10);

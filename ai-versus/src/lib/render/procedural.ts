@@ -9,6 +9,7 @@ import { zombieStory } from "./zombie-story";
 import { examStory } from "./exam-story";
 import { toiletStory } from "./toilet-story";
 import { debateStory, pizzaDebateStory, cerealDebateStory, replyDebateStory, siblingDebateStory, groupDebateStory, iouDebateStory, lateDebateStory, chargerDebateStory } from "./debate-story";
+import { chargerChatStory } from "./chat-story";
 import { trainStory } from "./train-story";
 import type { Story } from "./story";
 
@@ -16,7 +17,7 @@ import type { Story } from "./story";
  * Procedural, fully animated environments drawn in code (no image generation needed).
  * Coordinates use the 1080x1920 reference space; `k` scales to the output size.
  */
-export const PROCEDURAL_SCENES = ["blackhole-cockpit", "phone-battery", "runaway-train", "plane-parachute", "sinking-ship", "house-fire", "bomb-wires", "zombie-bunker", "exam-panic", "phone-toilet", "doom-debate", "pizza-debate", "cereal-debate", "reply-debate", "sibling-debate", "group-debate", "iou-debate", "late-debate", "charger-debate"] as const;
+export const PROCEDURAL_SCENES = ["blackhole-cockpit", "phone-battery", "runaway-train", "plane-parachute", "sinking-ship", "house-fire", "bomb-wires", "zombie-bunker", "exam-panic", "phone-toilet", "doom-debate", "pizza-debate", "cereal-debate", "reply-debate", "sibling-debate", "group-debate", "iou-debate", "late-debate", "charger-debate", "charger-chat"] as const;
 export type ProceduralScene = (typeof PROCEDURAL_SCENES)[number];
 
 const HOLE = { x: 540, y: 560 };
@@ -323,6 +324,7 @@ const STORIES: Record<ProceduralScene, Story> = {
   "iou-debate": iouDebateStory,
   "late-debate": lateDebateStory,
   "charger-debate": chargerDebateStory,
+  "charger-chat": chargerChatStory,
 };
 export const getStory = (name: ProceduralScene): Story => STORIES[name];
 
