@@ -254,3 +254,22 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 1. First episode branded as a series in the title, with a "Follow for ep. 2" line in the description.
 2. Loop-style outro ("Because tomorrow? Your charger's gone. Again.").
 3. Narrator back on the free Kokoro voice (ElevenLabs credits used up until ~Jan 14).
+
+## 2026-12-24 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| Charger group chat (~3 h) | group chat | 130 | 0 |
+| Always-late friend (1 day) | debate stage, ElevenLabs narrator | 563 | 6 |
+| Friend owes $20 (3 days) | debate stage | 1,231 | 8 |
+| Group project (4 days) | debate stage | 1,278 | 13 |
+
+**Read**
+- The group-chat format had the weakest 3-hour start (130). Its first frame is an almost empty dark screen, so there is nothing to stop the scroll. It is also Christmas Eve, when viewing is low. Not a final verdict yet.
+- Lesson for every format: frame 0 must be bright and busy, with something already happening.
+
+**Next short (excuse-tier): new format, TIER LIST**
+- A bright, colourful S-to-F board. An excuse card slams into F tier on frame 0.
+- Gemini first; ChatGPT funny-dumb ("my alarm didn't ring", S tier… then realises he set it for PM).
+- The twist card "The truth: you overslept" lands at the end.
+- Open-ended comment prompt: "comment your best excuse".

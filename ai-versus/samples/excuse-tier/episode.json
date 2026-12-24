@@ -1,0 +1,107 @@
+{
+  "topic": "5 AIs Rank Your Excuses For Being Late (Tier List)",
+  "background": {
+    "procedural": "excuse-tier"
+  },
+  "script": {
+    "title": "Late Excuses Tier List",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[excited] Five AIs rank your excuses for being late. Which one is yours?",
+    "narratorOutro": "[playful] And the truth? You just overslept. Comment your best excuse.",
+    "endingCaption": "Comment your best excuse 👇",
+    "environment": {
+      "prompt": "tier list board S A B C F with excuse cards",
+      "hazard": "none",
+      "palette": "purple, rainbow tiers"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Traffic? You live two minutes away. F tier, sweetie.",
+        "emphasis": [
+          "F",
+          "sweetie."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then realizing] My alarm didn't ring? S tier, totally valid! Wait. I set the alarm. For P.M.",
+        "emphasis": [
+          "S",
+          "P.M."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] I helped a stranger? A tier, if it's true. Bring the stranger as proof.",
+        "emphasis": [
+          "A",
+          "proof."
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Five more minutes means two hours. C tier. Everyone has that friend. Tag them.",
+        "emphasis": [
+          "C",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] I missed you too much to leave? S tier! That makes no sense. Still S!",
+        "emphasis": [
+          "S",
+          "S!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}
