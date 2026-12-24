@@ -1,0 +1,53 @@
+{
+ "duration": 19.474,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Grandma called her bank to close her account.",
+   "start": 0.15,
+   "end": 2.784
+  },
+  {
+   "i": 1,
+   "text": "In 2009.",
+   "start": 2.823,
+   "end": 3.813
+  },
+  {
+   "i": 2,
+   "text": "Seventeen years later, she's still on hold.",
+   "start": 4.141,
+   "end": 6.942
+  },
+  {
+   "i": 3,
+   "text": "The hold music outlived three prime ministers.",
+   "start": 6.995,
+   "end": 9.827
+  },
+  {
+   "i": 4,
+   "text": "She missed Christmas. Two funerals.",
+   "start": 9.871,
+   "end": 12.31
+  },
+  {
+   "i": 5,
+   "text": "Her own 80th birthday.",
+   "start": 12.406,
+   "end": 14.071
+  },
+  {
+   "i": 6,
+   "text": "All because she wanted to cancel a two-pound overdraft fee.",
+   "start": 14.191,
+   "end": 17.442
+  },
+  {
+   "i": 7,
+   "text": "Did your bank ever do this to you?",
+   "start": 17.468,
+   "end": 19.228
+  }
+ ]
+}

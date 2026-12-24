@@ -21,6 +21,7 @@ Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTu
 | 12 | My grandpa has been in the same post office queue for 11 years | `queue/` | SCHEDULED: uploaded private 23 Dec, publishAt Wed 23 Dec 2026, 4:00 PM IST. Voice: ElevenLabs Rai. First episode on new hook rule. (Slipped from 22 Dec — YouTube daily upload quota blocked all 22 Dec attempts.) | https://youtube.com/shorts/vTe_3nP_Ttw |
 | 13 | My grandma has won the village raffle for 43 years. The village wants her banned | `raffle/` | SCHEDULED: uploaded private 23 Dec, publishAt Wed 23 Dec 2026, 7:00 PM IST. Voice: ElevenLabs Rai. New hook rule. | https://youtube.com/shorts/L7Gj23mSwg8 |
 | 14 | My grandpa ordered one pizza. The restaurant renamed itself after him | `pizza/` | SCHEDULED: uploaded private 23 Dec, publishAt Wed 23 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. New hook rule. | https://youtube.com/shorts/maOcy7V5Q3Y |
+| 15 | On hold since 2009 — is your bank this bad? | `hsbc-hold/` | SCHEDULED: uploaded private 24 Dec, publishAt Fri 25 Dec 2026, 9:00 PM IST. Voice: ElevenLabs Rai. First episode on frame-first pivot (ElevenLabs image gen for opening frame + thumbnail; canvas engine for shots 2-6). | TBD |
 
 ## Direction (6 Dec)
 - Promotion (Stylit) paused for a few days at the user's request. Regular story episodes only; focus on views and subscribers: strongest possible first-second hook (payoff image + a number), tight escalation.

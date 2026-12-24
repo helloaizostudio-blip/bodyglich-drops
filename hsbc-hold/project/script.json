@@ -1,0 +1,17 @@
+{
+ "title": "On hold since 2009",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.15, "outro": 0.7, "gap": 0.25,
+ "sources": ["Original satire (fiction)."],
+ "lines": [
+  {"text": "Grandma called her bank to close her account.", "caps": "Grandma called | *her bank | to close her account."},
+  {"text": "In 2009.", "caps": "In *2009."},
+  {"text": "Seventeen years later, she's still on hold.", "caps": "*Seventeen years later, | she's *still on hold."},
+  {"text": "The hold music outlived three prime ministers.", "caps": "The hold music | *outlived | *three prime ministers."},
+  {"text": "She missed Christmas. Two funerals.", "caps": "She missed *Christmas. | *Two funerals."},
+  {"text": "Her own 80th birthday.", "caps": "Her own | *80th birthday."},
+  {"text": "All because she wanted to cancel a two-pound overdraft fee.", "caps": "All because | she wanted to cancel | a *two-pound overdraft fee."},
+  {"text": "Did your bank ever do this to you?", "caps": "*Did your bank | *ever do this | to you?"}
+ ]
+}
