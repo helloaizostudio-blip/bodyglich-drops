@@ -897,3 +897,48 @@ export const chargerDebateStory = makeDebateStory({
   ],
   icon: charger,
 });
+
+export const billDebateStory = makeDebateStory({
+  A: { label: "SPLIT IT EVENLY", col: "#ffd23d" },
+  B: { label: "PAY FOR YOURS", col: "#3ddc84" },
+  // speaking order: gemini, chatgpt, claude, grok, meta
+  votes: [
+    [-1, 0.22],
+    [1, 0.16],
+    [-1, 0.08],
+    [-1, 0.1],
+    [0, 0],
+  ],
+  marks: [/lobster|ate/i, /desserts|three/i, /itemize|math/i, /steak|tag/i, /lend|money/i],
+  stamps: [
+    ["YOU HAD WATER", "#3ddc84"],
+    ["3 DESSERTS?!", "#ffd23d"],
+    ["ITEMIZE IT", "#3ddc84"],
+    ["STEAK FRIEND", "#4ea8ff"],
+    ["BROKE AGAIN", "#ff5fa2"],
+  ],
+  icon: billReceipt,
+});
+
+function billReceipt(ctx: Ctx, x: number, y: number, s: number, t: number) {
+  ctx.save();
+  ctx.translate(x, y + Math.sin(t * 2) * 6);
+  ctx.scale(s, s);
+  ctx.rotate(-0.04 + Math.sin(t * 1.3) * 0.03);
+  ctx.strokeStyle = "#0b0b14";
+  ctx.lineWidth = 10;
+  rr(ctx, -200, -170, 400, 340, 14);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.stroke();
+  txt(ctx, "THE BILL", 0, -118, 54, "#0b0b14", { stroke: "#ffffff", sw: 2 });
+  const rows: [string, string][] = [["lobster x2", "$96"], ["steak", "$58"], ["3 desserts", "$36"], ["1 salad (you)", "$10"]];
+  rows.forEach(([a, b], i) => {
+    txt(ctx, a, -170, -60 + i * 38, 28, "#333", { font: UI, weight: "bold", align: "left", stroke: "#fff", sw: 0 });
+    txt(ctx, b, 170, -60 + i * 38, 28, "#333", { font: UI, weight: "bold", align: "right", stroke: "#fff", sw: 0 });
+  });
+  const p = 0.5 + 0.5 * Math.sin(t * 3);
+  txt(ctx, "TOTAL $200", 0, 122, 60, `rgba(224,32,27,${0.6 + 0.4 * p})`, { stroke: "#0b0b14", sw: 8 });
+  ctx.restore();
+}
+

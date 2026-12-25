@@ -1,0 +1,107 @@
+{
+  "topic": "The Bill Is $200 And You Had A Salad: Split It Or Pay For Yours?",
+  "background": {
+    "procedural": "bill-debate"
+  },
+  "script": {
+    "title": "Split The Bill?",
+    "hookTop": "$200 BILL",
+    "hookBottom": "u only had a salad",
+    "narratorIntro": "[outraged] The bill is two hundred dollars. You had a salad. Split it evenly, or pay for what you ordered?",
+    "narratorOutro": "[playful] The vote is close. You decide. But next time? Order the lobster.",
+    "endingCaption": "SPLIT IT or PAY FOR YOURS? 👇",
+    "environment": {
+      "prompt": "TV debate stage, restaurant bill",
+      "hazard": "none",
+      "palette": "gold, green"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] You ordered water, sweetie. They ordered lobster. Everyone pays for what they ate.",
+        "emphasis": [
+          "lobster.",
+          "ate."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[confident, then nervous] Split it evenly, it's fair! Wait. I ordered three desserts. Yeah. Evenly. Definitely evenly.",
+        "emphasis": [
+          "fair!",
+          "desserts."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] Split evenly only if everyone ordered about the same. Otherwise, itemize. Math protects friendships.",
+        "emphasis": [
+          "itemize.",
+          "friendships."
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Every group has that friend who says let's just split it, right after ordering the steak. Tag them.",
+        "emphasis": [
+          "steak.",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! I'll pay for everyone! ...Can somebody lend me money?",
+        "emphasis": [
+          "everyone!",
+          "money?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

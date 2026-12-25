@@ -273,3 +273,23 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - Gemini first; ChatGPT funny-dumb ("my alarm didn't ring", S tier… then realises he set it for PM).
 - The twist card "The truth: you overslept" lands at the end.
 - Open-ended comment prompt: "comment your best excuse".
+
+## 2026-12-25 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| Late excuses tier list (~3 h) | tier list (NEW) | 469 | 12 |
+| Charger group chat (1 day) | group chat | 244 | 2 |
+| Always-late friend (2 days) | debate stage | 624 | 6 |
+| Friend owes $20 (4 days) | debate stage | 1,231 | 8 |
+
+**Read**
+- The tier list had the best 3-hour start of any video: 469 views and 12 likes (2.6% like rate, the highest so far). Its first frame is bright and busy, with a card slamming into the board.
+- The group chat is the weakest (244 after a day). Its dark, empty opening is the likely cause. Don't reuse it until the first frame is redesigned.
+- Plan: tier list again soon (in 2 videos), on a different topic.
+
+**Next short (bill-debate): debate stage (allowed, last one was 3 videos ago)**
+- "$200 bill, you had a salad: split it or pay for yours?"
+- The first frame is a big itemised receipt reading TOTAL $200.
+- Gemini first; ChatGPT funny-dumb ("split it, it's fair… wait, I ordered 3 desserts").
+- Fix: the "AI n OF 5" badge now follows the speaking order.

@@ -575,7 +575,8 @@ export class SceneRenderer {
     ctx.lineWidth = 6 * k;
     ctx.stroke();
     // name + index
-    const n = CHARACTER_ORDER.indexOf(id) + 1;
+    const spoken = this.st?.tl.scenes.filter((x) => x.kind === "response").map((x) => x.characterId) ?? [];
+    const n = (spoken.indexOf(id) >= 0 ? spoken.indexOf(id) : CHARACTER_ORDER.indexOf(id)) + 1;
     this.text(c.displayName, x + 160, cy - 14, { size: 70, color: c.textOnColor, align: "left", stroke: 10, strokeColor: "rgba(0,0,0,0.25)", maxWidth: 380 });
     this.text(`AI ${n} OF 5`, x + 162, cy + 42, { size: 28, color: "rgba(255,255,255,0.85)", align: "left", font: UI });
     // speaking indicator: live waveform bars from the real voice envelope
