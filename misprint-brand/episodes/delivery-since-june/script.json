@@ -1,0 +1,17 @@
+{
+ "title": "Out for delivery since June",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.15, "outro": 0.7, "gap": 0.25,
+ "sources": ["Original satire (fiction)."],
+ "lines": [
+  {"text": "Dave ordered a lamp.", "caps": "Dave ordered | *a lamp."},
+  {"text": "In June.", "caps": "In *June."},
+  {"text": "The app said \"out for delivery today\".", "caps": "The app said | *out for delivery today."},
+  {"text": "Six months later, the notification hasn't changed.", "caps": "*Six months later, | the notification | *hasn't changed."},
+  {"text": "The driver's still outside.", "caps": "The driver's | *still outside."},
+  {"text": "He's missed his wedding. His kid's birth. Christmas.", "caps": "He's missed his wedding. | *His kid's birth. | *Christmas."},
+  {"text": "Dave just orders a new lamp. From someone else.", "caps": "Dave just orders | a new lamp. | *From someone else."},
+  {"text": "Which courier does this to you the most?", "caps": "*Which courier | does this to you | the *most?"}
+ ]
+}
