@@ -70,7 +70,7 @@ def s1(t, u):
     badge(fr, t, 1, Wd('one', 2)); myth(fr, t, Wd('edison'), Wd('wrong')); solid(fr, W/2, 880, 'WRONG', 190, RED, t - Wd('wrong')); return fr
 def s1b(t, u):
     fr, d = scene((20, 105, 110), t)
-    if t < Wd('he', 4) - .06:
+    if t < Wd('he', 5) - .06:
         for j, (x, y, yr) in enumerate([(210, 700, '1840'), (540, 700, '1841'), (870, 700, '1860')]):
             q = popk(t, Wd('others') + .15 + j*.3)
             if q > .05: bulb(fr, d, x, y, .8*q, .85, (255, 190, 80)); pill(fr, x, 1030, yr, 66, k=q)
