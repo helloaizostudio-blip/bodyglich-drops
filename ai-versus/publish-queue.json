@@ -126,6 +126,30 @@
   ],
   "queue": [
     {
+      "id": "wake-tier",
+      "format": "tier-list",
+      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/774f56a4-cddb-453d-b795-eaa38a2cb9c3.mp4",
+      "title": "5 AIs ranked every way to wake up… the last one called me out 💀 #shorts",
+      "description": "5 AIs ranked every way to wake up, S tier to F tier.\nGemini puts 10 alarms in F tier. ChatGPT puts the phone across the room in S tier… until he realizes he can't scroll in bed. Claude says sleep before midnight (boring but true). Grok: mom yelling your full name, zero failures. Meta AI just calls you every 5 minutes.\n\nWhat's YOUR wake-up trick? Comment it 👇\nTag the friend who never wakes up.\n\nFictional parody, not real AI outputs.\n\n#shorts #tierlist #sleep #alarm #relatable #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
+      "tags": [
+        "tier list",
+        "wake up",
+        "alarm",
+        "sleep",
+        "relatable",
+        "ai",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "grok",
+        "meta ai",
+        "ai shorts",
+        "botmoral",
+        "ranking"
+      ],
+      "firstComment": "What's your wake-up trick? 👇 Honest answers only 😴"
+    },
+    {
       "id": "phone-toilet",
       "status": "queued",
       "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",

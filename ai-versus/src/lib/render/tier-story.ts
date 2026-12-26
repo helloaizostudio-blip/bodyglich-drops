@@ -36,6 +36,8 @@ export interface TierCfg {
   /** final twist item, lands when the outro word matches */
   twist: { label: string; tier: number; at: RegExp };
   prompt: string;
+  /** panel heading during the intro */
+  intro?: string;
 }
 
 const clean = (w: Scene["words"]) => w.filter((x) => !x.text.startsWith("[") && !/\]$/.test(x.text));
@@ -175,7 +177,7 @@ function makeTop(cfg: TierCfg) {
       ctx.stroke();
       txt(ctx, NAMES[who], 260, panelY + 70, 52, COLORS[who], { align: "left", stroke: "#0b0b14", sw: 10 });
     } else {
-      txt(ctx, sc.index === 0 ? "RATE MY EXCUSE" : "FINAL RANKING", 540, panelY + 70, 52, "#ffd23d", { stroke: "#0b0b14", sw: 10 });
+      txt(ctx, sc.index === 0 ? cfg.intro ?? "RATE MY EXCUSE" : "FINAL RANKING", 540, panelY + 70, 52, "#ffd23d", { stroke: "#0b0b14", sw: 10 });
     }
     // word-synced caption: last ~9 spoken words
     const spoken = clean(sc.words).filter((w) => w.start <= t + 0.05);
@@ -233,4 +235,19 @@ export const excuseTierStory = makeTierStory({
   ],
   twist: { label: "The truth: you overslept", tier: 2, at: /truth|overslept/i },
   prompt: "COMMENT YOUR BEST EXCUSE",
+});
+
+export const wakeTierStory = makeTierStory({
+  title: "WAKE-UP HACKS",
+  intro: "HOW DO YOU WAKE UP?",
+  hook: { label: "Snooze button x9", tier: 4 },
+  items: [
+    { label: "10 alarms, 1 min apart", tier: 4, at: /^F[.,!?]?$/ },
+    { label: "Phone across the room", tier: 3, at: /^C[.,!?]?$/ },
+    { label: "Sleep before midnight", tier: 1, at: /^A[.,!?]?$/ },
+    { label: "Mom yelling your name", tier: 0, at: /^S[.,!?]?$/ },
+    { label: "Meta AI calling every 5 min", tier: 0, at: /^S[.,!?]?$/ },
+  ],
+  twist: { label: "You, watching this at 2 AM", tier: 4, at: /^2$|truth/i },
+  prompt: "COMMENT YOUR WAKE-UP TRICK",
 });

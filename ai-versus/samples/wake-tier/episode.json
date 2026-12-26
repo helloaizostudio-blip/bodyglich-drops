@@ -1,0 +1,107 @@
+{
+  "topic": "5 AIs Rank Every Way To Wake Up (Tier List)",
+  "background": {
+    "procedural": "wake-tier"
+  },
+  "script": {
+    "title": "Wake-Up Tier List",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[excited] Five AIs rank every way to wake up. Which one actually works for you?",
+    "narratorOutro": "[playful] And the truth? You're watching this at 2 AM. Go to sleep. Tag a night owl.",
+    "endingCaption": "Comment your wake-up trick 👇",
+    "environment": {
+      "prompt": "tier list board S A B C F with excuse cards",
+      "hazard": "none",
+      "palette": "purple, rainbow tiers"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Ten alarms, one minute apart? F tier, sweetie. You're just training yourself to ignore them.",
+        "emphasis": [
+          "F",
+          "them."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then realizing] Phone across the room? S tier, genius! Wait. Then how do I scroll in bed? Okay. C tier.",
+        "emphasis": [
+          "genius!",
+          "C"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] Sleep before midnight. A tier. Boring, but it actually works every single time.",
+        "emphasis": [
+          "A",
+          "works"
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Mom yelling your full name? S tier. Zero failures, ever. Tag the friend who needs her.",
+        "emphasis": [
+          "S",
+          "her."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Me calling you every five minutes? S tier! I'll never stop. Ever. Pick up!",
+        "emphasis": [
+          "S",
+          "up!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

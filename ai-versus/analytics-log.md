@@ -293,3 +293,27 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - The first frame is a big itemised receipt reading TOTAL $200.
 - Gemini first; ChatGPT funny-dumb ("split it, it's fair… wait, I ordered 3 desserts").
 - Fix: the "AI n OF 5" badge now follows the speaking order.
+
+## 2026-12-26 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| Split the bill (~3 h) | debate stage | 555 | 8 |
+| Late excuses tier list (1 day) | tier list | 1,019 | 15 |
+| Charger group chat (2 days) | group chat | 314 | 3 |
+| Always-late friend (3 days) | debate stage | 627 | 6 |
+
+**Read**
+- The tier list is the winner: 1,019 views and 15 likes in a day.
+- The receipt-opening debate also started well (555 at 3 h, against 130 for the chat).
+- Bright, busy first frames work.
+
+**Infra note**
+- The session moved to a new machine.
+- Restored: npm packages and the Kokoro voices (`data/` is gitignored).
+- Character sprite art under `data/media/characters` was LOST; it is not in git. Fullscreen formats (tier list, group chat) still render, using `assets/avatars`. Stage formats need the sprites regenerated first.
+
+**Next short (wake-tier): tier list #2**
+- "Every way to wake up".
+- Gemini first; ChatGPT funny-dumb ("S tier… then how do I scroll in bed? C tier").
+- Twist card: "You, watching this at 2 AM".
