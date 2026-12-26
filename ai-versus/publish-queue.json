@@ -115,33 +115,16 @@
       "postedAt": "2026-12-25T14:39:15Z",
       "commentId": "UgxiaHIezGN1Rc2tnT14AaABAg",
       "format": "tier-list"
+    },
+    {
+      "id": "bill-debate",
+      "videoId": "dq0onEl7CUk",
+      "postedAt": "2026-12-26T14:39:45Z",
+      "commentId": "Ugx5rzDW-huw_fjrxGd4AaABAg",
+      "format": "debate-stage"
     }
   ],
   "queue": [
-    {
-      "id": "bill-debate",
-      "format": "debate-stage",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/30e1f9d6-9e34-4594-aefb-c957c8a03ab6.mp4",
-      "title": "the bill is $200 and you only had a salad… split it? 😭 #shorts",
-      "description": "The bill is $200. You had a $10 salad. 5 AIs vote: split it evenly or pay for what you ordered?\nGemini: you had water, sweetie. ChatGPT says split it… then remembers his 3 desserts. Claude says itemize. Grok knows the friend who orders steak then says \"let's just split it\". Meta AI offers to pay for everyone… with borrowed money.\n\nTag the steak friend 👀\nComment SPLIT IT or PAY FOR YOURS 👇\n\nFictional parody, not real AI outputs.\n\n#shorts #splitthebill #friends #money #relatable #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
-      "tags": [
-        "split the bill",
-        "friends",
-        "money",
-        "restaurant",
-        "relatable",
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "debate",
-        "ai shorts",
-        "botmoral"
-      ],
-      "firstComment": "SPLIT IT or PAY FOR YOURS? 👇 Tag the friend who orders the steak then says \"let's just split it\" 🥩"
-    },
     {
       "id": "phone-toilet",
       "status": "queued",
