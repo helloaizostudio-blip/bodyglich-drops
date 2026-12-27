@@ -18,7 +18,7 @@ const COLORS: Record<string, string> = { chatgpt: "#10a37f", claude: "#d97757", 
 
 const avatars: Record<string, Image> = {};
 const avatarDir = path.resolve(process.cwd(), "assets/avatars");
-for (const id of [...ORDER, "mom"]) {
+for (const id of [...ORDER, "mom", "roommate"]) {
   loadImage(path.join(avatarDir, `${id}.png`))
     .then((im) => (avatars[id] = im))
     .catch(() => undefined);
@@ -30,7 +30,9 @@ export interface ChatCfg {
   system: { after: number; text: string }[];
   /** reaction stickers: on AI message i, shown when AI message j starts */
   reactions: { on: number; when: number; label: string }[];
-  twist: { name: string; text: string; color: string };
+  twist: { name: string; text: string; color: string; avatar?: string };
+  /** big bright cold-open card for the first ~2.5 s */
+  hook?: { top: string; big: string };
   A: string;
   B: string;
 }
@@ -193,7 +195,7 @@ function makeTop(cfg: ChatCfg) {
       ctx.scale(pop, pop);
       ctx.translate(-ox, -my);
       if (!mine) {
-        const id = m.who === "twist" ? "mom" : m.who;
+        const id = m.who === "twist" ? cfg.twist.avatar ?? "mom" : m.who;
         avatar(ctx, id, 85, my + bh - 40, 48, m.who === "twist" ? cfg.twist.color : COLORS[m.who] || "#fff");
       }
       rr(ctx, bx, my, bw, bh, 34);
@@ -269,6 +271,28 @@ function makeTop(cfg: ChatCfg) {
     ctx.fillStyle = "#2b8cd6";
     ctx.fill();
     txt(ctx, ">", 984, 1772, 50, "#ffffff", { font: UI, weight: "bold", stroke: "rgba(0,0,0,0)", sw: 0 });
+    if (cfg.hook && t < 2.6) {
+      const a = t < 2.1 ? 1 : 1 - (t - 2.1) / 0.5;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = "rgba(10,10,20,0.55)";
+      ctx.fillRect(0, 0, 1080, 1920);
+      const pop = 1 + 0.12 * Math.max(0, 1 - t / 0.25);
+      ctx.save();
+      ctx.translate(540, 820);
+      ctx.rotate(-0.04);
+      ctx.scale(pop, pop);
+      rr(ctx, -460, -230, 920, 460, 40);
+      ctx.fillStyle = "#ffd23d";
+      ctx.fill();
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = "#0b0b14";
+      ctx.stroke();
+      txt(ctx, cfg.hook.top, 0, -130, 56, "#0b0b14", { font: UI, weight: "bold", stroke: "rgba(0,0,0,0)", sw: 0 });
+      const lines = wrap(ctx, cfg.hook.big, 820, "112px Lilita");
+      lines.slice(0, 2).forEach((l, i) => txt(ctx, l, 0, (lines.length > 1 ? -10 : 40) + i * 120, 112, "#ff3b3b", { stroke: "#0b0b14", sw: 14 }));
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    }
     ctx.restore();
   };
 }
@@ -304,4 +328,20 @@ export const chargerChatStory = makeChatStory({
   twist: { name: "Mom", text: "whoever took my charger has 5 minutes.", color: "#ff7a7a" },
   A: "steal it back",
   B: "buy new",
+});
+
+export const fridgeChatStory = makeChatStory({
+  group: "FRIDGE CRIMES",
+  hook: { top: "my name was ON the box", big: "WHO ATE MY LEFTOVERS?" },
+  system: [
+    { after: 0, text: "Gemini renamed the group \"FRIDGE WAR\"" },
+    { after: 3, text: "Grok removed ChatGPT from the group" },
+  ],
+  reactions: [
+    { on: 0, when: 1, label: "SUS" },
+    { on: 2, when: 0, label: "SAVAGE" },
+  ],
+  twist: { name: "Roommate", text: "the pasta was mid tbh", color: "#7ab8ff", avatar: "roommate" },
+  A: "confront them",
+  B: "eat theirs",
 });

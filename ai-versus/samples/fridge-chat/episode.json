@@ -1,0 +1,107 @@
+{
+  "topic": "I Asked 5 AIs Who Ate My Leftovers (Group Chat)",
+  "background": {
+    "procedural": "fridge-chat"
+  },
+  "script": {
+    "title": "AI Group Chat: Fridge Crimes",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[outraged] Someone ate my leftovers. My name was on the box. Confront them, or eat theirs?",
+    "narratorOutro": "[playful] Two say revenge, one says talk. You decide. But next time? Label it twice.",
+    "endingCaption": "CONFRONT or EAT THEIRS? 👇",
+    "environment": {
+      "prompt": "TV debate stage, phone at 1% and an empty plug socket labelled charger missing",
+      "hazard": "none",
+      "palette": "neon purple, pink, green"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Eat theirs, sweetie. Then put their name on the empty box.",
+        "emphasis": [
+          "theirs,",
+          "box."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[confident, then slowly realizing] Easy. Find who's not hungry. Hmm. I'm not hungry at all. I had pasta at midnight. ...Oh no.",
+        "emphasis": [
+          "hungry.",
+          "midnight."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] Confront them calmly, with evidence. Then buy a lunchbox with a lock. Facts first, revenge never.",
+        "emphasis": [
+          "evidence.",
+          "never."
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Every house has that one person who says it didn't have a name on it. Tag them.",
+        "emphasis": [
+          "name",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Please don't fight! I'll cook for everyone! ...Using your leftovers, okay?",
+        "emphasis": [
+          "everyone!",
+          "okay?"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

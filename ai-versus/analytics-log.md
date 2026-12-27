@@ -317,3 +317,22 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - "Every way to wake up".
 - Gemini first; ChatGPT funny-dumb ("S tier… then how do I scroll in bed? C tier").
 - Twist card: "You, watching this at 2 AM".
+
+## 2026-12-27 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| Wake-up tier list (~3 h) | tier list | 258 | 3 |
+| Split the bill (1 day) | debate stage | 1,033 | 9 |
+| Late excuses tier list (2 days) | tier list | 1,059 | 15 |
+| Charger group chat (3 days) | group chat | 318 | 3 |
+
+**Read**
+- Tier list #2 started slower than #1 (258 against 469 at 3 h). Repeating a format two videos apart already shows fatigue, or the topic is weaker.
+- The bill debate reached about 1k in a day.
+- The group chat is still the worst performer. Its dark opening is the suspect.
+
+**Next short (fridge-chat): group chat, redesigned opening**
+- A bright yellow cold-open card fills the first 2.5 s: "WHO ATE MY LEFTOVERS?". This tests whether the opening was the problem.
+- Gemini first; ChatGPT funny-dumb (he investigates and remembers his own midnight pasta).
+- New twist character: Roommate joins with "the pasta was mid tbh".
