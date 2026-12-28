@@ -336,3 +336,22 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - A bright yellow cold-open card fills the first 2.5 s: "WHO ATE MY LEFTOVERS?". This tests whether the opening was the problem.
 - Gemini first; ChatGPT funny-dumb (he investigates and remembers his own midnight pasta).
 - New twist character: Roommate joins with "the pasta was mid tbh".
+
+## 2026-12-28 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| Leftovers group chat, bright opening (~3 h) | group chat | 141 | 0 |
+| Wake-up tier list (1 day) | tier list | 436 | 3 |
+| Split the bill (2 days) | debate stage | 1,218 | 12 |
+| Late excuses tier list (3 days) | tier list | 1,069 | 15 |
+
+**Read**
+- The group chat started weakly again even with the bright opening card (141 at 3 h). The format itself underperforms, not just its opening. Retire it.
+- Strongest videos: the debate stage (bill) and the first tier list.
+
+**Next short (hey-judge): NEW format, AI JUDGES PANEL (judge-story.ts)**
+- A talent-show panel scoring the text "hey" sent to a crush.
+- Score cards flip up as each AI speaks, with a live average.
+- Gemini first; ChatGPT funny-dumb ("10! …wait, did you send it to the family group chat? Still 10").
+- Twist: the crush replies "hey".

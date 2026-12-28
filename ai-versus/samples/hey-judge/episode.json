@@ -1,0 +1,107 @@
+{
+  "topic": "5 AIs Rate The Text I Sent My Crush",
+  "background": {
+    "procedural": "hey-judge"
+  },
+  "script": {
+    "title": "Rate My Text",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[nervous] I texted my crush. Just one word. Hey. Five AIs, rate it.",
+    "narratorOutro": "[playful] Final score, five point eight. And then they replied. Hey. Tag the friend who needs this.",
+    "endingCaption": "Rate it 0-10 👇",
+    "environment": {
+      "prompt": "tier list board S A B C F with excuse cards",
+      "hazard": "none",
+      "palette": "purple, rainbow tiers"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Just hey? Two out of ten, sweetie. That's not a text, that's a sigh.",
+        "emphasis": [
+          "Two",
+          "sigh."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then realizing] Ten! Short and mysterious. Wait, did you send it to the family group chat? ...Still ten.",
+        "emphasis": [
+          "Ten!",
+          "family"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] Six. Friendly, but give them something to answer. Ask a real question.",
+        "emphasis": [
+          "Six.",
+          "question."
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Zero. Everyone has that friend who sends hey, then waits three days. Tag them.",
+        "emphasis": [
+          "Zero.",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Eleven! I would reply instantly! I already did! Fourteen times!",
+        "emphasis": [
+          "Eleven!",
+          "Fourteen"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}
