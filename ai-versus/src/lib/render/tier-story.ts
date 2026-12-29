@@ -251,3 +251,18 @@ export const wakeTierStory = makeTierStory({
   twist: { label: "You, watching this at 2 AM", tier: 4, at: /^2$|truth/i },
   prompt: "COMMENT YOUR WAKE-UP TRICK",
 });
+
+export const moneyTierStory = makeTierStory({
+  title: "SAVING MONEY",
+  intro: "HOW DO YOU SAVE?",
+  hook: { label: "Coffee shop every day", tier: 4 },
+  items: [
+    { label: "Cancel apps you forgot about", tier: 1, at: /^A[.,!?]?$/ },
+    { label: "Buying stuff \"on sale\"", tier: 4, at: /^F[.,!?]?$/ },
+    { label: "A budget you actually follow", tier: 0, at: /^S[.,!?]?$/ },
+    { label: "Never going out", tier: 2, at: /^B[.,!?]?$/ },
+    { label: "Give Meta AI your money", tier: 0, at: /^S[.,!?]?$/ },
+  ],
+  twist: { label: "You, ordering takeout tonight", tier: 4, at: /^takeout/i },
+  prompt: "COMMENT YOUR BEST MONEY TIP",
+});

@@ -355,3 +355,22 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - Score cards flip up as each AI speaks, with a live average.
 - Gemini first; ChatGPT funny-dumb ("10! …wait, did you send it to the family group chat? Still 10").
 - Twist: the crush replies "hey".
+
+## 2026-12-29 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| "hey" judges panel (~3 h) | judges panel (NEW) | 208 | 4 |
+| Leftovers group chat (1 day) | group chat | 262 | 1 |
+| Wake-up tier list (2 days) | tier list | 461 | 3 |
+| Split the bill (3 days) | debate stage | 1,224 | 12 |
+
+**Read**
+- The judges panel started at 208 views and 4 likes (1.9% like rate), mid-range.
+- Views overall are down this week, likely holiday-week dip plus format churn.
+- The money/food topics (bill, excuses) do best.
+
+**Next short (money-tier): tier list, money topic**
+- "Every way to save money".
+- Gemini first; ChatGPT funny-dumb ("saved $50 by spending $200… F tier").
+- Twist card: "You, ordering takeout tonight".

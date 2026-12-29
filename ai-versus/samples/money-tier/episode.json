@@ -1,0 +1,107 @@
+{
+  "topic": "5 AIs Rank Every Way To Save Money (Tier List)",
+  "background": {
+    "procedural": "money-tier"
+  },
+  "script": {
+    "title": "Saving Money Tier List",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[excited] Five AIs rank every way to save money. Which one do you actually do?",
+    "narratorOutro": "[playful] And the truth? You're ordering takeout tonight anyway. Comment your best money tip.",
+    "endingCaption": "Comment your money tip 👇",
+    "environment": {
+      "prompt": "tier list board S A B C F with excuse cards",
+      "hazard": "none",
+      "palette": "purple, rainbow tiers"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Cancel the apps you forgot about. A tier, sweetie. You're paying for nine streaming services.",
+        "emphasis": [
+          "A",
+          "nine"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then realizing] Buying things on sale! I saved fifty dollars, by spending two hundred. Wait. Okay. F tier.",
+        "emphasis": [
+          "fifty",
+          "F"
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] A budget you actually follow. S tier. Boring, but it works every month.",
+        "emphasis": [
+          "S",
+          "works"
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Never going out? B tier. Saves money, loses friends. Tag the friend who's always broke.",
+        "emphasis": [
+          "B",
+          "broke."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Give me all your money so I can keep it safe? S tier! Trust me!",
+        "emphasis": [
+          "S",
+          "me!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}
