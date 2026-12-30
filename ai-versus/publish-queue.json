@@ -143,33 +143,16 @@
       "postedAt": "2026-12-29T14:39:03Z",
       "commentId": "UgyGrLo0Vd2lkh9HEJF4AaABAg",
       "format": "judges-panel"
+    },
+    {
+      "id": "money-tier",
+      "videoId": "8XjYtt_lE3s",
+      "postedAt": "2026-12-30T14:39:01Z",
+      "commentId": "UgxYArpcwxChBzAqx054AaABAg",
+      "format": "tier-list"
     }
   ],
   "queue": [
-    {
-      "id": "money-tier",
-      "format": "tier-list",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/8a82a78c-3dc4-41f4-841b-6baddd42593d.mp4",
-      "title": "5 AIs ranked every way to save money… ChatGPT's tip cost $200 💀 #shorts",
-      "description": "5 AIs ranked every way to save money, S tier to F tier.\nGemini: cancel the 9 streaming apps you forgot about, sweetie. ChatGPT \"saved\" $50 by spending $200. Claude: a budget you actually follow. Grok: never going out (saves money, loses friends). Meta AI: just give it all your money 🙃\n\nWhat's YOUR best money tip? Comment it 👇\nTag the friend who's always broke.\n\nFictional parody, not real AI outputs.\n\n#shorts #tierlist #money #savingmoney #relatable #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
-      "tags": [
-        "tier list",
-        "saving money",
-        "money tips",
-        "budget",
-        "relatable",
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "ai shorts",
-        "botmoral",
-        "ranking"
-      ],
-      "firstComment": "What's your best money tip? 👇 (ordering takeout doesn't count 😭)"
-    },
     {
       "id": "phone-toilet",
       "status": "queued",
