@@ -25,6 +25,7 @@ export interface JudgeCfg {
   /** what is being judged: a text bubble */
   sent: string;
   sentMeta: string;
+  contact?: string;
   /** score per speaking position, and the word that reveals it */
   scores: { score: string; at: RegExp }[];
   twist: { name: string; text: string; at: RegExp };
@@ -57,17 +58,22 @@ function plan(tl: Timeline, cfg: JudgeCfg) {
   return out;
 }
 
-function bubble(ctx: Ctx, text: string, x: number, y: number, mine: boolean, scale: number) {
+function bubble(ctx: Ctx, text: string, _x: number, y: number, mine: boolean, scale: number) {
+  let size = 72;
+  ctx.font = `bold ${size}px ${UI}`;
+  while (ctx.measureText(text).width > 700 && size > 40) {
+    size -= 2;
+    ctx.font = `bold ${size}px ${UI}`;
+  }
+  const w = ctx.measureText(text).width + 90;
+  const cx = mine ? 950 - w / 2 : 130 + w / 2;
   ctx.save();
-  ctx.translate(x, y);
+  ctx.translate(cx, y);
   ctx.scale(scale, scale);
-  ctx.font = `bold 72px ${UI}`;
-  const w = Math.min(820, ctx.measureText(text).width + 90);
-  const bx = mine ? -w / 2 : -w / 2;
-  rr(ctx, bx, -65, w, 130, 50);
+  rr(ctx, -w / 2, -65, w, 130, 50);
   ctx.fillStyle = mine ? "#2f7cf6" : "#e9e9eb";
   ctx.fill();
-  txt(ctx, text, 0, 4, 72, mine ? "#ffffff" : "#111", { font: UI, weight: "bold", stroke: "rgba(0,0,0,0)", sw: 0 });
+  txt(ctx, text, 0, 4, size, mine ? "#ffffff" : "#111", { font: UI, weight: "bold", stroke: "rgba(0,0,0,0)", sw: 0 });
   ctx.restore();
 }
 
@@ -104,7 +110,7 @@ function makeTop(cfg: JudgeCfg) {
     ctx.lineWidth = 10;
     ctx.strokeStyle = "#0b0b14";
     ctx.stroke();
-    txt(ctx, "Crush 💗", 540, 290, 40, "#111", { font: UI, weight: "bold", stroke: "rgba(0,0,0,0)", sw: 0 });
+    txt(ctx, cfg.contact ?? "Crush 💗", 540, 290, 40, "#111", { font: UI, weight: "bold", stroke: "rgba(0,0,0,0)", sw: 0 });
     ctx.fillStyle = "#ddd";
     ctx.fillRect(110, 325, 860, 3);
     const pop = 1 + 0.25 * Math.max(0, 1 - t / 0.3);
@@ -247,4 +253,20 @@ export const heyJudgeStory = makeJudgeStory({
   ],
   twist: { name: "Crush", text: "hey", at: /^replied\.?$/i },
   prompt: "COMMENT YOUR SCORE (0-10)",
+});
+
+export const socksJudgeStory = makeJudgeStory({
+  title: "RATE MY GIFT",
+  contact: "Little Sibling",
+  sent: "happy bday! got u socks",
+  sentMeta: "Delivered",
+  scores: [
+    { score: "3", at: /^three[,.!]?$/i },
+    { score: "9", at: /^nine[,.!]?$/i },
+    { score: "7", at: /^seven[,.!]?$/i },
+    { score: "1", at: /^one[,.!]?$/i },
+    { score: "10", at: /^ten[,.!]?$/i },
+  ],
+  twist: { name: "Sibling", text: "lol got u socks too", at: /^socks/i },
+  prompt: "RATE IT 0-10 IN THE COMMENTS",
 });

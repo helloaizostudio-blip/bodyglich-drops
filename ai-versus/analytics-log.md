@@ -374,3 +374,24 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - "Every way to save money".
 - Gemini first; ChatGPT funny-dumb ("saved $50 by spending $200… F tier").
 - Twist card: "You, ordering takeout tonight".
+
+## 2026-12-30 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| Saving money tier list (~3 h) | tier list | 88 | 1 |
+| "hey" judges panel (1 day) | judges panel | 371 | 2 |
+| Leftovers group chat (2 days) | group chat | 315 | 1 |
+| Split the bill (4 days) | debate stage | 1,226 | 12 |
+
+**Read**
+- Tier list #3 had the weakest start yet (88 at 3 h). The tier format is tiring fast: 469 → 258 → 88.
+- The judges panel held at 371 in a day.
+- The channel is in a holiday-week slump.
+- Need a new format next, or rebuild the stage characters so the debate stage (best performer) can come back.
+
+**Next short (socks-judge): judges panel #2**
+- "I got my sibling socks for their birthday".
+- Gemini first; ChatGPT funny-dumb ("9… are those the socks they gave YOU last year? Still 9").
+- Twist: the sibling replies "lol got u socks too".
+- Fix: text bubbles now auto-fit inside the phone card.
