@@ -150,33 +150,16 @@
       "postedAt": "2026-12-30T14:39:01Z",
       "commentId": "UgxYArpcwxChBzAqx054AaABAg",
       "format": "tier-list"
+    },
+    {
+      "id": "socks-judge",
+      "videoId": "V2RKkVh7hDk",
+      "postedAt": "2026-12-31T14:39:06Z",
+      "commentId": "Ugxne0u3xjQdC9cNKHp4AaABAg",
+      "format": "judges-panel"
     }
   ],
   "queue": [
-    {
-      "id": "socks-judge",
-      "format": "judges-panel",
-      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/1cf1e94b-2ef4-4b56-b4ef-706c8e234586.mp4",
-      "title": "i got my sibling socks for their birthday and made 5 AIs rate it 🧦 #shorts",
-      "description": "I got my little sibling socks for their birthday. Then I made ChatGPT, Claude, Gemini, Grok and Meta AI rate the gift out of 10.\nGemini: 3, that's a chore not a gift. ChatGPT: 9… wait, are those the socks THEY gave YOU last year? Claude: 7, add a note. Grok: 1. Meta AI: 10, would wear them in the shower. And then my sibling texted back…\n\nRate it 0-10 👇\nTag your sibling.\n\nFictional parody, not real AI outputs.\n\n#shorts #siblings #birthday #gift #relatable #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
-      "tags": [
-        "siblings",
-        "birthday gift",
-        "socks",
-        "rate my gift",
-        "relatable",
-        "ai",
-        "chatgpt",
-        "claude",
-        "gemini",
-        "grok",
-        "meta ai",
-        "ai shorts",
-        "botmoral",
-        "family"
-      ],
-      "firstComment": "Rate the socks 0-10 👇 Worst gift your sibling ever gave you?"
-    },
     {
       "id": "phone-toilet",
       "status": "queued",
