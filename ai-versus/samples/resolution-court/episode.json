@@ -1,0 +1,107 @@
+{
+  "topic": "AI Court: Guilty Of Saying New Year New Me Again?",
+  "background": {
+    "procedural": "resolution-court"
+  },
+  "script": {
+    "title": "AI Court: New Year New Me",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[dramatic] Order in the court! You're charged with saying new year, new me. For the fifth year in a row.",
+    "narratorOutro": "[playful] The verdict? Guilty, three to two. And exhibit A? You're watching this in bed. Tag your gym buddy.",
+    "endingCaption": "Guilty or not guilty? 👇",
+    "environment": {
+      "prompt": "tier list board S A B C F with excuse cards",
+      "hazard": "none",
+      "palette": "purple, rainbow tiers"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Guilty, sweetie. Your gym membership hasn't been used since February.",
+        "emphasis": [
+          "Guilty,",
+          "February."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then realizing] Not guilty! You really changed! Wait. This is the same list as last year. Even the typos. ...Still not guilty.",
+        "emphasis": [
+          "changed!",
+          "typos."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] Guilty, but with mercy. Pick one goal, not twelve. Small steps actually stick.",
+        "emphasis": [
+          "Guilty,",
+          "one"
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Guilty. Everyone has that friend who quits by January third. Tag them.",
+        "emphasis": [
+          "Guilty.",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Not guilty! I believe in you! I'll remind you every hour! Forever!",
+        "emphasis": [
+          "believe",
+          "Forever!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

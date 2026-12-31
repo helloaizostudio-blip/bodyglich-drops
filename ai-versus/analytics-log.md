@@ -395,3 +395,23 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - Gemini first; ChatGPT funny-dumb ("9… are those the socks they gave YOU last year? Still 9").
 - Twist: the sibling replies "lol got u socks too".
 - Fix: text bubbles now auto-fit inside the phone card.
+
+## 2026-12-31 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| Socks judges panel (~3 h) | judges panel | 66 | 3 |
+| Saving money tier list (1 day) | tier list | 126 | 1 |
+| "hey" judges panel (2 days) | judges panel | 414 | 2 |
+| Split the bill (5 days) | debate stage | 1,227 | 12 |
+
+**Read**
+- The New Year's Eve slump is deep: 66 views at 3 h is the lowest so far.
+- The judges panel keeps its like rate (3 likes on 66 views).
+
+**Next short (resolution-court): NEW format, AI COURT (court-story.ts)**
+- A wood-panel courtroom. The charge card reads "saying new year new me for the 5th year in a row".
+- Five AI jurors each slam a GUILTY / NOT GUILTY stamp, with a live tally.
+- Gemini first; ChatGPT funny-dumb ("not guilty… same list as last year, even the typos").
+- Twist: an EXHIBIT A card, "It's January 1st and you're still in bed".
+- Timely topic: it posts on Jan 1.

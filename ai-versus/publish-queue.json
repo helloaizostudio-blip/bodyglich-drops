@@ -161,6 +161,30 @@
   ],
   "queue": [
     {
+      "id": "resolution-court",
+      "format": "court",
+      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/cc65708e-d147-4202-b36a-b5e65a920336.mp4",
+      "title": "5 AIs put me on trial for saying \"new year new me\" again 😭 #shorts",
+      "description": "AI COURT is in session. The charge: saying \"new year, new me\" for the 5th year in a row.\nGemini: guilty, your gym card hasn't been used since February. ChatGPT: not guilty… wait, this is the same list as last year, even the typos. Claude: guilty, pick ONE goal. Grok: guilty. Meta AI: not guilty, will remind you every hour forever. Then the prosecution showed Exhibit A…\n\nGuilty or not guilty? Comment 👇\nTag your gym buddy.\n\nFictional parody, not real AI outputs.\n\n#shorts #newyear #newyearnewme #resolutions #relatable #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
+      "tags": [
+        "new year new me",
+        "new year resolutions",
+        "2027",
+        "gym",
+        "relatable",
+        "ai court",
+        "ai",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "grok",
+        "meta ai",
+        "ai shorts",
+        "botmoral"
+      ],
+      "firstComment": "GUILTY or NOT GUILTY? 👇 What's your resolution that won't last past Jan 3? 😭"
+    },
+    {
       "id": "phone-toilet",
       "status": "queued",
       "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",
