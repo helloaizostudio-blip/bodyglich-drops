@@ -1,0 +1,107 @@
+{
+  "topic": "5 AIs Rate The Text I Sent My Mom Asking For Money",
+  "background": {
+    "procedural": "mom-judge"
+  },
+  "script": {
+    "title": "Rate My Text To Mom",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[nervous] I texted my mom. Mom, can you send twenty dollars. Five AIs, rate it.",
+    "narratorOutro": "[playful] Final score, five point two. And then mom replied. Call me. Tag the friend who needs this.",
+    "endingCaption": "Rate it 0-10 👇",
+    "environment": {
+      "prompt": "tier list board S A B C F with excuse cards",
+      "hazard": "none",
+      "palette": "purple, rainbow tiers"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Two, sweetie. No please, no reason, no shame.",
+        "emphasis": [
+          "Two,",
+          "shame."
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then realizing] Nine, short and efficient! Wait. You asked for twenty last week too. And the week before. ...Still nine.",
+        "emphasis": [
+          "Nine,",
+          "before."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] Five. Say what it's for, and offer to do a chore. Moms respect a deal.",
+        "emphasis": [
+          "Five.",
+          "deal."
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Zero. Everyone has that friend who texts mom for money and calls it a loan. Tag them.",
+        "emphasis": [
+          "Zero.",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Ten! I'd send you twenty! I don't have money! I'll send love instead!",
+        "emphasis": [
+          "Ten!",
+          "love"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}

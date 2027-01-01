@@ -415,3 +415,22 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - Gemini first; ChatGPT funny-dumb ("not guilty… same list as last year, even the typos").
 - Twist: an EXHIBIT A card, "It's January 1st and you're still in bed".
 - Timely topic: it posts on Jan 1.
+
+## 2027-01-01 (night)
+
+| Video | Format | Views | Likes |
+|---|---|---|---|
+| New Year AI court (~3 h) | court (NEW) | 3 | 0 |
+| Socks judges panel (1 day) | judges panel | 90 | 3 |
+| Saving money tier list (2 days) | tier list | 141 | 1 |
+| "hey" judges panel (3 days) | judges panel | 415 | 2 |
+
+**Read**
+- The court video has only 3 views at 3 h. That is far below even the holiday slump and looks like YouTube is not distributing it at all (held, or not pushed to the Shorts feed on Jan 1).
+- Recheck tomorrow. If it is still near 0, check it in YouTube Studio: it could be a processing issue, or a reused-content / limited-distribution flag.
+- The judges panel stays steady on likes.
+
+**Next short (mom-judge): judges panel #3**
+- The text being rated: "mom can u send $20".
+- Gemini first; ChatGPT funny-dumb ("9… you asked last week too. And the week before. Still 9").
+- Twist: mom replies "call me."

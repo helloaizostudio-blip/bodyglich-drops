@@ -168,6 +168,30 @@
   ],
   "queue": [
     {
+      "id": "mom-judge",
+      "format": "judges-panel",
+      "videoUrl": "https://d2ol7oe51mr4n9.cloudfront.net/user_3J3JOtdGUMhT8ZnQ1T8sUeBLcY2/808791c4-2815-488b-82b5-bada9e28481f.mp4",
+      "title": "i texted my mom \"can u send $20\" and made 5 AIs rate it 💀 #shorts",
+      "description": "I texted my mom: \"mom can u send $20\". Then I made ChatGPT, Claude, Gemini, Grok and Meta AI rate it out of 10.\nGemini: 2, no please, no reason, no shame. ChatGPT: 9… wait, you asked last week too. And the week before. Claude: 5, offer a chore, moms respect a deal. Grok: 0. Meta AI: 10 (it has no money, sends love instead). And then mom replied…\n\nRate it 0-10 👇\nTag the friend who texts mom for money.\n\nFictional parody, not real AI outputs.\n\n#shorts #mom #money #texting #relatable #ai #chatgpt #claude #gemini #grok #metaai #funny #botmoral",
+      "tags": [
+        "mom",
+        "asking for money",
+        "texting",
+        "rate my text",
+        "relatable",
+        "ai",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "grok",
+        "meta ai",
+        "ai shorts",
+        "botmoral",
+        "family"
+      ],
+      "firstComment": "Rate the text 0-10 👇 What does YOUR mom reply when you ask for money? 😭"
+    },
+    {
       "id": "phone-toilet",
       "status": "queued",
       "file": "ai-versus/samples/bomb-wires/bomb-wires.mp4",

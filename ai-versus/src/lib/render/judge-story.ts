@@ -270,3 +270,19 @@ export const socksJudgeStory = makeJudgeStory({
   twist: { name: "Sibling", text: "lol got u socks too", at: /^socks/i },
   prompt: "RATE IT 0-10 IN THE COMMENTS",
 });
+
+export const momJudgeStory = makeJudgeStory({
+  title: "RATE MY TEXT",
+  contact: "Mom",
+  sent: "mom can u send $20",
+  sentMeta: "Read 9:41 PM",
+  scores: [
+    { score: "2", at: /^two[,.!]?$/i },
+    { score: "9", at: /^nine[,.!]?$/i },
+    { score: "5", at: /^five[,.!]?$/i },
+    { score: "0", at: /^zero[,.!]?$/i },
+    { score: "10", at: /^ten[,.!]?$/i },
+  ],
+  twist: { name: "Mom", text: "call me.", at: /^call$/i },
+  prompt: "RATE IT 0-10 IN THE COMMENTS",
+});
