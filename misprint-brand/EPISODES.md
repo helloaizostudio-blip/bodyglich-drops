@@ -42,3 +42,12 @@ Channel: misprint `@misprint.talestv` (`UC8PX7ddu4pYcGESGJAf_6CA`). Zapier YouTu
 - Voice: ElevenLabs `eleven_v4`, voice Rai `Cx1u6YPIa1SPiAbYj3gJ`, one take only, `[deadpan]`. Word times from Scribe (`eleven_scribe_v1`, connect to the speech node), then `tools/tighten.py` (SPEED/HOLDS env vars).
 - QA every frame with `node tools/capture.mjs sheet review/all.jpg 0.5 10` before the final render; share copy at 7 Mbps.
 - Upload: commit and push the mp4 to branch `ccr-91fe0269-bxs7xl`, then Zapier `youtube_upload_video` with `video` = the raw.githubusercontent.com URL of that file, category 23, public, not made for kids, `connection_id` = the Misprint one above.
+
+## Ep 18 — "Jess said 5 minutes" (thjf5vC7tUs)
+Scheduled 2 Jan 2027, 9 PM IST. Frame-first (gemini-3.1-flash-image) + Rai voice, static opening as full-video background.
+
+## Ep 19 — "Dentist said 2 weeks" (prC7zgjN_xU)
+Scheduled 3 Jan 2027, 12 PM IST. Same workflow.
+
+## Ep 20 — "2 minutes away (for 2 hours)" (to be uploaded)
+Scheduled 3 Jan 2027, 5 PM IST. Same workflow.
