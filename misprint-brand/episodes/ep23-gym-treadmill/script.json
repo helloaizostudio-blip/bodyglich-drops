@@ -1,0 +1,17 @@
+{
+ "title": "Joined the gym January 1 — still warming up 11 months later",
+ "voice": "elevenlabs:Rai",
+ "music": "bounce",
+ "lead": 0.15, "outro": 0.7, "gap": 0.25,
+ "sources": ["Original comedy script (fiction)."],
+ "lines": [
+  {"text": "Mark joined the gym on January the first.", "caps": "Mark joined | the gym | *January the first."},
+  {"text": "He's been on the treadmill since.", "caps": "He's been | *on the treadmill | since."},
+  {"text": "He tells himself this is the warm up.", "caps": "He tells himself | this is the | *warm up."},
+  {"text": "One visit.", "caps": "*One visit."},
+  {"text": "Still counting.", "caps": "*Still counting."},
+  {"text": "It is now New Year's Eve.", "caps": "It is now | *New Year's Eve."},
+  {"text": "He is still warming up.", "caps": "He is | *still warming up."},
+  {"text": "What resolution did you give up fastest?", "caps": "What resolution | did you | *give up fastest?"}
+ ]
+}
