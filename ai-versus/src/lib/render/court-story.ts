@@ -263,3 +263,17 @@ export const resolutionCourtStory = makeCourtStory({
   exhibit: { text: "It's January 1st and you're still in bed", at: /^bed[.,!]?$/i },
   prompt: "GUILTY OR NOT GUILTY? COMMENT",
 });
+
+export const readCourtStory = makeCourtStory({
+  caseNo: "CASE #404",
+  charge: "Leaving a friend on read for 3 days",
+  verdicts: [
+    { guilty: true, at: /^guilty/i },
+    { guilty: false, at: /^not$/i },
+    { guilty: true, at: /^guilty/i },
+    { guilty: true, at: /^guilty/i },
+    { guilty: false, at: /^not$/i },
+  ],
+  exhibit: { text: "You're about to scroll away without commenting", at: /^scroll/i },
+  prompt: "GUILTY OR NOT GUILTY? COMMENT",
+});

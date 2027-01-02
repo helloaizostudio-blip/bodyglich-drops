@@ -1,0 +1,1132 @@
+{
+  "projectId": "0cacf3c2-5fed-43ec-85f4-c67aac128457",
+  "script": {
+    "title": "AI Court: Left On Read",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[dramatic] Order in the court! You're charged with leaving your friend on read. For three days.",
+    "narratorOutro": "[playful] Guilty, three to two. And exhibit A? You're about to scroll away without commenting. Prove us wrong.",
+    "endingCaption": "Guilty or not guilty? 👇",
+    "environment": {
+      "prompt": "tier list board S A B C F with excuse cards",
+      "hazard": "none",
+      "palette": "purple, rainbow tiers"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Guilty, sweetie. You posted a story while ignoring them.",
+        "emphasis": [
+          "Guilty,",
+          "story"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "Guilty, sweetie. You posted a story while ignoring them."
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then realizing] Not guilty! Maybe the message never arrived! Wait. It says read. With a time. ...Still not guilty.",
+        "emphasis": [
+          "arrived!",
+          "read."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused",
+        "caption": "Not guilty! Maybe the message never arrived! Wait. It says read. With a time. ...Still not guilty."
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] Guilty, but fixable. Reply now and apologize. Honesty beats excuses.",
+        "emphasis": [
+          "Guilty,",
+          "Honesty"
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy",
+        "caption": "Guilty, but fixable. Reply now and apologize. Honesty beats excuses."
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Guilty. Everyone has that friend who replies lol sorry just saw this, three days later. Tag them.",
+        "emphasis": [
+          "Guilty.",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking",
+        "caption": "Guilty. Everyone has that friend who replies lol sorry just saw this, three days later. Tag them."
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Not guilty! I never leave anyone on read! I reply in one second! Every time! Forever!",
+        "emphasis": [
+          "second!",
+          "Forever!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad",
+        "caption": "Not guilty! I never leave anyone on read! I reply in one second! Every time! Forever!"
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "duration": 36.6,
+    "scenes": [
+      {
+        "index": 0,
+        "kind": "intro",
+        "audioRole": "narrator_intro",
+        "start": 0,
+        "end": 4.933333333333334,
+        "voiceStart": 0.3,
+        "voiceEnd": 4.64,
+        "words": [
+          {
+            "text": "Order",
+            "start": 0.32999999999999996,
+            "end": 0.53
+          },
+          {
+            "text": "in",
+            "start": 0.52,
+            "end": 0.63
+          },
+          {
+            "text": "the",
+            "start": 0.63,
+            "end": 0.81
+          },
+          {
+            "text": "court!",
+            "start": 0.8,
+            "end": 1.01
+          },
+          {
+            "text": "You're",
+            "start": 1.3900000000000001,
+            "end": 1.6500000000000001
+          },
+          {
+            "text": "charged",
+            "start": 1.6400000000000001,
+            "end": 1.9500000000000002
+          },
+          {
+            "text": "with",
+            "start": 1.9400000000000002,
+            "end": 2.23
+          },
+          {
+            "text": "leaving",
+            "start": 2.2199999999999998,
+            "end": 2.53
+          },
+          {
+            "text": "your",
+            "start": 2.52,
+            "end": 2.7399999999999998
+          },
+          {
+            "text": "friend",
+            "start": 2.73,
+            "end": 3.01
+          },
+          {
+            "text": "on",
+            "start": 3,
+            "end": 3.13
+          },
+          {
+            "text": "read.",
+            "start": 3.1199999999999997,
+            "end": 3.33
+          },
+          {
+            "text": "For",
+            "start": 3.73,
+            "end": 3.92
+          },
+          {
+            "text": "three",
+            "start": 3.92,
+            "end": 4.18
+          },
+          {
+            "text": "days.",
+            "start": 4.18,
+            "end": 4.56
+          }
+        ],
+        "emphasis": [],
+        "mood": "worried",
+        "listenerReaction": "surprised"
+      },
+      {
+        "index": 1,
+        "kind": "response",
+        "characterId": "gemini",
+        "audioRole": "gemini",
+        "start": 4.933333333333334,
+        "end": 8.633333333333333,
+        "voiceStart": 5.4399999999999995,
+        "voiceEnd": 8.34,
+        "words": [
+          {
+            "text": "Guilty,",
+            "start": 5.47,
+            "end": 5.829999999999999
+          },
+          {
+            "text": "sweetie.",
+            "start": 5.819999999999999,
+            "end": 6.279999999999999
+          },
+          {
+            "text": "You",
+            "start": 6.6499999999999995,
+            "end": 6.85
+          },
+          {
+            "text": "posted",
+            "start": 6.84,
+            "end": 7.129999999999999
+          },
+          {
+            "text": "a",
+            "start": 7.119999999999999,
+            "end": 7.26
+          },
+          {
+            "text": "story",
+            "start": 7.25,
+            "end": 7.47
+          },
+          {
+            "text": "while",
+            "start": 7.459999999999999,
+            "end": 7.67
+          },
+          {
+            "text": "ignoring",
+            "start": 7.66,
+            "end": 7.9799999999999995
+          },
+          {
+            "text": "them.",
+            "start": 7.97,
+            "end": 8.219999999999999
+          }
+        ],
+        "emphasis": [
+          "Guilty,",
+          "story"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 2,
+        "kind": "response",
+        "characterId": "chatgpt",
+        "audioRole": "chatgpt",
+        "start": 8.633333333333333,
+        "end": 14.233333333333333,
+        "voiceStart": 9.14,
+        "voiceEnd": 13.93,
+        "words": [
+          {
+            "text": "Not",
+            "start": 9.190000000000001,
+            "end": 9.42
+          },
+          {
+            "text": "guilty!",
+            "start": 9.41,
+            "end": 9.74
+          },
+          {
+            "text": "Maybe",
+            "start": 9.73,
+            "end": 9.98
+          },
+          {
+            "text": "the",
+            "start": 9.97,
+            "end": 10.15
+          },
+          {
+            "text": "message",
+            "start": 10.14,
+            "end": 10.48
+          },
+          {
+            "text": "never",
+            "start": 10.47,
+            "end": 10.72
+          },
+          {
+            "text": "arrived!",
+            "start": 10.71,
+            "end": 11.030000000000001
+          },
+          {
+            "text": "Wait.",
+            "start": 11.190000000000001,
+            "end": 11.38
+          },
+          {
+            "text": "It",
+            "start": 11.5,
+            "end": 11.82
+          },
+          {
+            "text": "says",
+            "start": 11.81,
+            "end": 12.31
+          },
+          {
+            "text": "read.",
+            "start": 12.3,
+            "end": 12.760000000000002
+          },
+          {
+            "text": "With",
+            "start": 12.950000000000001,
+            "end": 13.16
+          },
+          {
+            "text": "a",
+            "start": 13.15,
+            "end": 13.24
+          },
+          {
+            "text": "time.",
+            "start": 13.23,
+            "end": 13.41
+          },
+          {
+            "text": "...Still",
+            "start": 13.510000000000002,
+            "end": 13.580000000000002
+          },
+          {
+            "text": "not",
+            "start": 13.57,
+            "end": 13.68
+          },
+          {
+            "text": "guilty.",
+            "start": 13.670000000000002,
+            "end": 13.84
+          }
+        ],
+        "emphasis": [
+          "arrived!",
+          "read."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "index": 3,
+        "kind": "response",
+        "characterId": "claude",
+        "audioRole": "claude",
+        "start": 14.233333333333333,
+        "end": 19.466666666666665,
+        "voiceStart": 14.73,
+        "voiceEnd": 19.18,
+        "words": [
+          {
+            "text": "Guilty,",
+            "start": 14.77,
+            "end": 15
+          },
+          {
+            "text": "but",
+            "start": 14.99,
+            "end": 15.1
+          },
+          {
+            "text": "fixable.",
+            "start": 15.09,
+            "end": 15.280000000000001
+          },
+          {
+            "text": "Reply",
+            "start": 15.42,
+            "end": 15.950000000000001
+          },
+          {
+            "text": "now",
+            "start": 15.940000000000001,
+            "end": 16.37
+          },
+          {
+            "text": "and",
+            "start": 16.36,
+            "end": 16.69
+          },
+          {
+            "text": "apologize.",
+            "start": 16.68,
+            "end": 17.48
+          },
+          {
+            "text": "Honesty",
+            "start": 17.72,
+            "end": 18.18
+          },
+          {
+            "text": "beats",
+            "start": 18.17,
+            "end": 18.6
+          },
+          {
+            "text": "excuses.",
+            "start": 18.59,
+            "end": 19.09
+          }
+        ],
+        "emphasis": [
+          "Guilty,",
+          "Honesty"
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "index": 4,
+        "kind": "response",
+        "characterId": "grok",
+        "audioRole": "grok",
+        "start": 19.466666666666665,
+        "end": 24.833333333333332,
+        "voiceStart": 19.98,
+        "voiceEnd": 24.52,
+        "words": [
+          {
+            "text": "Guilty.",
+            "start": 20.04,
+            "end": 20.39
+          },
+          {
+            "text": "Everyone",
+            "start": 20.48,
+            "end": 20.810000000000002
+          },
+          {
+            "text": "has",
+            "start": 20.8,
+            "end": 20.97
+          },
+          {
+            "text": "that",
+            "start": 20.96,
+            "end": 21.28
+          },
+          {
+            "text": "friend",
+            "start": 21.27,
+            "end": 21.54
+          },
+          {
+            "text": "who",
+            "start": 21.53,
+            "end": 21.76
+          },
+          {
+            "text": "replies",
+            "start": 21.75,
+            "end": 22.060000000000002
+          },
+          {
+            "text": "lol",
+            "start": 22.05,
+            "end": 22.22
+          },
+          {
+            "text": "sorry",
+            "start": 22.21,
+            "end": 22.45
+          },
+          {
+            "text": "just",
+            "start": 22.44,
+            "end": 22.64
+          },
+          {
+            "text": "saw",
+            "start": 22.63,
+            "end": 22.8
+          },
+          {
+            "text": "this,",
+            "start": 22.79,
+            "end": 22.990000000000002
+          },
+          {
+            "text": "three",
+            "start": 22.98,
+            "end": 23.3
+          },
+          {
+            "text": "days",
+            "start": 23.29,
+            "end": 23.5
+          },
+          {
+            "text": "later.",
+            "start": 23.490000000000002,
+            "end": 23.740000000000002
+          },
+          {
+            "text": "Tag",
+            "start": 24.08,
+            "end": 24.23
+          },
+          {
+            "text": "them.",
+            "start": 24.22,
+            "end": 24.44
+          }
+        ],
+        "emphasis": [
+          "Guilty.",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "index": 5,
+        "kind": "response",
+        "characterId": "meta",
+        "audioRole": "meta",
+        "start": 24.833333333333332,
+        "end": 30.066666666666666,
+        "voiceStart": 25.32,
+        "voiceEnd": 29.77,
+        "words": [
+          {
+            "text": "Not",
+            "start": 25.36,
+            "end": 25.59
+          },
+          {
+            "text": "guilty!",
+            "start": 25.580000000000002,
+            "end": 25.89
+          },
+          {
+            "text": "I",
+            "start": 25.88,
+            "end": 26.03
+          },
+          {
+            "text": "never",
+            "start": 26.02,
+            "end": 26.29
+          },
+          {
+            "text": "leave",
+            "start": 26.28,
+            "end": 26.52
+          },
+          {
+            "text": "anyone",
+            "start": 26.51,
+            "end": 26.78
+          },
+          {
+            "text": "on",
+            "start": 26.77,
+            "end": 26.9
+          },
+          {
+            "text": "read!",
+            "start": 26.89,
+            "end": 27.12
+          },
+          {
+            "text": "I",
+            "start": 27.48,
+            "end": 27.57
+          },
+          {
+            "text": "reply",
+            "start": 27.560000000000002,
+            "end": 27.86
+          },
+          {
+            "text": "in",
+            "start": 27.85,
+            "end": 27.98
+          },
+          {
+            "text": "one",
+            "start": 27.97,
+            "end": 28.13
+          },
+          {
+            "text": "second!",
+            "start": 28.12,
+            "end": 28.5
+          },
+          {
+            "text": "Every",
+            "start": 28.66,
+            "end": 29.01
+          },
+          {
+            "text": "time!",
+            "start": 29,
+            "end": 29.27
+          },
+          {
+            "text": "Forever!",
+            "start": 29.380000000000003,
+            "end": 29.65
+          }
+        ],
+        "emphasis": [
+          "second!",
+          "Forever!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      },
+      {
+        "index": 6,
+        "kind": "ending",
+        "audioRole": "narrator_outro",
+        "start": 30.066666666666666,
+        "end": 36.6,
+        "voiceStart": 30.42,
+        "voiceEnd": 35.61,
+        "words": [
+          {
+            "text": "Guilty,",
+            "start": 30.46,
+            "end": 30.830000000000002
+          },
+          {
+            "text": "three",
+            "start": 30.82,
+            "end": 31.17
+          },
+          {
+            "text": "to",
+            "start": 31.16,
+            "end": 31.360000000000003
+          },
+          {
+            "text": "two.",
+            "start": 31.35,
+            "end": 31.55
+          },
+          {
+            "text": "And",
+            "start": 31.71,
+            "end": 31.900000000000002
+          },
+          {
+            "text": "exhibit",
+            "start": 31.89,
+            "end": 32.24
+          },
+          {
+            "text": "A?",
+            "start": 32.230000000000004,
+            "end": 32.36
+          },
+          {
+            "text": "You're",
+            "start": 32.85,
+            "end": 33.07
+          },
+          {
+            "text": "about",
+            "start": 33.06,
+            "end": 33.34
+          },
+          {
+            "text": "to",
+            "start": 33.33,
+            "end": 33.54
+          },
+          {
+            "text": "scroll",
+            "start": 33.53,
+            "end": 33.79
+          },
+          {
+            "text": "away",
+            "start": 33.78,
+            "end": 33.980000000000004
+          },
+          {
+            "text": "without",
+            "start": 33.97,
+            "end": 34.34
+          },
+          {
+            "text": "commenting.",
+            "start": 34.33,
+            "end": 34.79
+          },
+          {
+            "text": "Prove",
+            "start": 34.92,
+            "end": 35.160000000000004
+          },
+          {
+            "text": "us",
+            "start": 35.150000000000006,
+            "end": 35.28
+          },
+          {
+            "text": "wrong.",
+            "start": 35.27,
+            "end": 35.53
+          }
+        ],
+        "emphasis": [],
+        "mood": "cheerful",
+        "listenerReaction": "happy"
+      }
+    ],
+    "seed": 7
+  },
+  "qc": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "all five AI characters included",
+        "ok": true,
+        "detail": "gemini, chatgpt, claude, grok, meta"
+      },
+      {
+        "name": "all five answers present",
+        "ok": true,
+        "detail": "5 lines"
+      },
+      {
+        "name": "narrator introduces the situation",
+        "ok": true,
+        "detail": "[dramatic] Order in the court! You're charged with leaving your friend on read. For three days."
+      },
+      {
+        "name": "no superhero / movie content in script",
+        "ok": true,
+        "detail": "clean"
+      },
+      {
+        "name": "narrator_intro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions match the line",
+        "ok": true,
+        "detail": "15 words",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: captions inside the voice window",
+        "ok": true,
+        "detail": "0.30–4.64s",
+        "scene": 0
+      },
+      {
+        "name": "narrator_intro: mouth driven by the voice",
+        "ok": true,
+        "detail": "131/130 envelope frames, 79% mouth-active",
+        "scene": 0
+      },
+      {
+        "name": "gemini: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 1
+      },
+      {
+        "name": "gemini: captions match the line",
+        "ok": true,
+        "detail": "9 words",
+        "scene": 1
+      },
+      {
+        "name": "gemini: captions inside the voice window",
+        "ok": true,
+        "detail": "5.44–8.34s",
+        "scene": 1
+      },
+      {
+        "name": "gemini: mouth driven by the voice",
+        "ok": true,
+        "detail": "87/87 envelope frames, 79% mouth-active",
+        "scene": 1
+      },
+      {
+        "name": "chatgpt: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 2
+      },
+      {
+        "name": "chatgpt: captions match the line",
+        "ok": true,
+        "detail": "17 words",
+        "scene": 2
+      },
+      {
+        "name": "chatgpt: captions inside the voice window",
+        "ok": true,
+        "detail": "9.14–13.93s",
+        "scene": 2
+      },
+      {
+        "name": "chatgpt: mouth driven by the voice",
+        "ok": true,
+        "detail": "144/144 envelope frames, 86% mouth-active",
+        "scene": 2
+      },
+      {
+        "name": "claude: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 3
+      },
+      {
+        "name": "claude: captions match the line",
+        "ok": true,
+        "detail": "10 words",
+        "scene": 3
+      },
+      {
+        "name": "claude: captions inside the voice window",
+        "ok": true,
+        "detail": "14.73–19.18s",
+        "scene": 3
+      },
+      {
+        "name": "claude: mouth driven by the voice",
+        "ok": true,
+        "detail": "134/134 envelope frames, 86% mouth-active",
+        "scene": 3
+      },
+      {
+        "name": "grok: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions match the line",
+        "ok": true,
+        "detail": "17 words",
+        "scene": 4
+      },
+      {
+        "name": "grok: captions inside the voice window",
+        "ok": true,
+        "detail": "19.98–24.52s",
+        "scene": 4
+      },
+      {
+        "name": "grok: mouth driven by the voice",
+        "ok": true,
+        "detail": "137/136 envelope frames, 85% mouth-active",
+        "scene": 4
+      },
+      {
+        "name": "meta: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions match the line",
+        "ok": true,
+        "detail": "16 words",
+        "scene": 5
+      },
+      {
+        "name": "meta: captions inside the voice window",
+        "ok": true,
+        "detail": "25.32–29.77s",
+        "scene": 5
+      },
+      {
+        "name": "meta: mouth driven by the voice",
+        "ok": true,
+        "detail": "134/134 envelope frames, 84% mouth-active",
+        "scene": 5
+      },
+      {
+        "name": "narrator_outro: speaks the scripted answer",
+        "ok": true,
+        "detail": "TTS input matches script",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions match the line",
+        "ok": true,
+        "detail": "17 words",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: captions inside the voice window",
+        "ok": true,
+        "detail": "30.42–35.61s",
+        "scene": 6
+      },
+      {
+        "name": "narrator_outro: mouth driven by the voice",
+        "ok": true,
+        "detail": "156/156 envelope frames, 78% mouth-active",
+        "scene": 6
+      },
+      {
+        "name": "no overlapping voices",
+        "ok": true,
+        "detail": "0.30–4.64 | 5.44–8.34 | 9.14–13.93 | 14.73–19.18 | 19.98–24.52 | 25.32–29.77 | 30.42–35.61"
+      },
+      {
+        "name": "audio not clipping",
+        "ok": true,
+        "detail": "peak 0.960"
+      },
+      {
+        "name": "ChatGPT: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "ChatGPT: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Claude: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Claude: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.2%"
+      },
+      {
+        "name": "Gemini: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Gemini: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Grok: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Grok: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "Meta AI: rendered with library sprites",
+        "ok": true,
+        "detail": "matches character library"
+      },
+      {
+        "name": "Meta AI: expression sprites aligned",
+        "ok": true,
+        "detail": "body overlap 99.7%"
+      },
+      {
+        "name": "scene 0 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 4.93s (expected 4.93s)",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 0
+      },
+      {
+        "name": "scene 0 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 0
+      },
+      {
+        "name": "scene 1 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 3.70s (expected 3.70s)",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 1
+      },
+      {
+        "name": "scene 1 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 1
+      },
+      {
+        "name": "scene 2 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.60s (expected 5.60s)",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 2
+      },
+      {
+        "name": "scene 2 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 2
+      },
+      {
+        "name": "scene 3 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.23s (expected 5.23s)",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 3
+      },
+      {
+        "name": "scene 3 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 3
+      },
+      {
+        "name": "scene 4 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.37s (expected 5.37s)",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 4
+      },
+      {
+        "name": "scene 4 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 4
+      },
+      {
+        "name": "scene 5 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 5.23s (expected 5.23s)",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 5
+      },
+      {
+        "name": "scene 5 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 5
+      },
+      {
+        "name": "scene 6 clip valid",
+        "ok": true,
+        "detail": "h264 1080x1920 6.53s (expected 6.53s)",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 decodes cleanly",
+        "ok": true,
+        "detail": "ok",
+        "scene": 6
+      },
+      {
+        "name": "scene 6 has no black frames",
+        "ok": true,
+        "detail": "none",
+        "scene": 6
+      },
+      {
+        "name": "final: H.264 1080x1920",
+        "ok": true,
+        "detail": "h264 1080x1920 yuv420p"
+      },
+      {
+        "name": "final: 30 FPS",
+        "ok": true,
+        "detail": "30/1"
+      },
+      {
+        "name": "final: AAC audio",
+        "ok": true,
+        "detail": "aac 48000Hz 2ch"
+      },
+      {
+        "name": "final: duration within target",
+        "ok": true,
+        "detail": "36.60s (target 30–50s)"
+      },
+      {
+        "name": "final: ends right after the comparison ending (no extra footage)",
+        "ok": true,
+        "detail": "video 36.60s vs timeline 36.60s; scenes: intro → response → response → response → response → response → ending"
+      },
+      {
+        "name": "final: only generated scenes (no inserted clips)",
+        "ok": true,
+        "detail": "7 scenes, all rendered by the character renderer"
+      },
+      {
+        "name": "final: no black frames",
+        "ok": true,
+        "detail": "none"
+      }
+    ],
+    "failedScenes": [],
+    "checkedAt": "2027-01-02T17:24:56.434Z"
+  }
+}

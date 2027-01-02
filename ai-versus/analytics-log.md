@@ -434,3 +434,14 @@ Channel: 19,191 views, 18 subscribers (target 100 by Jan 5).
 - The text being rated: "mom can u send $20".
 - Gemini first; ChatGPT funny-dumb ("9… you asked last week too. And the week before. Still 9").
 - Twist: mom replies "call me."
+
+## 2027-01-02 (night)
+
+**Upload:** Zapier throttled the upload 4 times today (14:39, 15:25 and 16:26 UTC), so nothing posted. mom-judge stays first in the queue for tomorrow. I skipped the stats pull to avoid more Zapier calls.
+
+**Court check:** the New Year court video is fully processed, public and has no flags. It reached 25 views by the next morning, so the low count was a slow start, not a block.
+
+**Next short (read-court): court #2, queued second, after mom-judge (judges panel)**
+- The charge: "Leaving a friend on read for 3 days".
+- Gemini first; ChatGPT funny-dumb ("maybe it never arrived… wait, it says read. With a time").
+- Exhibit A: "You're about to scroll away without commenting".

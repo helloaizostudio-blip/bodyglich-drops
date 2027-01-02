@@ -1,0 +1,107 @@
+{
+  "topic": "AI Court: Guilty Of Leaving A Friend On Read?",
+  "background": {
+    "procedural": "read-court"
+  },
+  "script": {
+    "title": "AI Court: Left On Read",
+    "hookTop": "",
+    "hookBottom": "",
+    "narratorIntro": "[dramatic] Order in the court! You're charged with leaving your friend on read. For three days.",
+    "narratorOutro": "[playful] Guilty, three to two. And exhibit A? You're about to scroll away without commenting. Prove us wrong.",
+    "endingCaption": "Guilty or not guilty? 👇",
+    "environment": {
+      "prompt": "tier list board S A B C F with excuse cards",
+      "hazard": "none",
+      "palette": "purple, rainbow tiers"
+    },
+    "disclaimer": "Fictional parody · not real AI outputs",
+    "lines": [
+      {
+        "characterId": "gemini",
+        "text": "[sassy, cold] Guilty, sweetie. You posted a story while ignoring them.",
+        "emphasis": [
+          "Guilty,",
+          "story"
+        ],
+        "mood": "smug",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "chatgpt",
+        "text": "[proud, then realizing] Not guilty! Maybe the message never arrived! Wait. It says read. With a time. ...Still not guilty.",
+        "emphasis": [
+          "arrived!",
+          "read."
+        ],
+        "mood": "cheerful",
+        "listenerReaction": "happy",
+        "finalPose": "confused"
+      },
+      {
+        "characterId": "claude",
+        "text": "[calm] Guilty, but fixable. Reply now and apologize. Honesty beats excuses.",
+        "emphasis": [
+          "Guilty,",
+          "Honesty"
+        ],
+        "mood": "calm",
+        "listenerReaction": "surprised",
+        "finalPose": "happy"
+      },
+      {
+        "characterId": "grok",
+        "text": "[playful] Guilty. Everyone has that friend who replies lol sorry just saw this, three days later. Tag them.",
+        "emphasis": [
+          "Guilty.",
+          "them."
+        ],
+        "mood": "excited",
+        "listenerReaction": "confused",
+        "finalPose": "thinking"
+      },
+      {
+        "characterId": "meta",
+        "text": "[whiny, clingy] Not guilty! I never leave anyone on read! I reply in one second! Every time! Forever!",
+        "emphasis": [
+          "second!",
+          "Forever!"
+        ],
+        "mood": "worried",
+        "listenerReaction": "confused",
+        "finalPose": "sad"
+      }
+    ]
+  },
+  "localVoices": {
+    "narrator_intro": {
+      "voice": "am_michael",
+      "speed": 1.26
+    },
+    "narrator_outro": {
+      "voice": "am_michael",
+      "speed": 1.21
+    },
+    "chatgpt": {
+      "voice": "am_puck",
+      "speed": 1.24
+    },
+    "claude": {
+      "voice": "am_fenrir",
+      "speed": 1.15
+    },
+    "gemini": {
+      "voice": "af_bella",
+      "speed": 1.26
+    },
+    "grok": {
+      "voice": "am_liam",
+      "speed": 1.22
+    },
+    "meta": {
+      "voice": "af_heart",
+      "speed": 1.26
+    }
+  }
+}
